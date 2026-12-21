@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">
+  <defs>
+    <g id="half">
+      <path fill="#f3c37a" d="M20 5 14 11 9 10 2 3 3 13 6 20 4 24 9 29 9 24 13 31 20 38Z"/>
+      <path fill="#470f2f" d="M20 7 14 13 9 12 4 7 5 14 8 20 6 24 9 21 14 30 20 36Z"/>
+      <path fill="#ce2736" d="M20 10 15 15 9 13 6 10 7 15 13 20 17 25 20 23Z"/>
+      <path fill="#fc5744" d="M6 10 12 14 16 14 19 11 16 17 11 16 7 14Z"/>
+      <path fill="#0b152d" d="M6 16 15 19 20 26 20 32 17 27 12 25Z"/>
+      <path fill="#fff3c9" d="M10 19 15 21 17 25 13 23Z"/>
+      <path fill="#fa433a" d="M11 24 16 28 20 35 15 31Z"/>
+      <path fill="#ffb960" d="M9 15 14 17 11 17Z"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="translate(40 0) scale(-1 1)"/>
+  <path fill="#ffb45e" d="M20 11 23 18 20 24 17 18Z"/>
+  <path fill="#941535" d="M20 15 21 18 20 21 19 18Z"/>
+  <path fill="#ffe89f" d="M20 26 21 29 20 34 19 29Z"/>
+</svg>

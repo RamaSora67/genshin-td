@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" shape-rendering="crispEdges">
+  <defs>
+    <g id="half">
+      <path fill="#cfeeff" d="M24 16 17 10 9 4 0 1 2 12 5 19 9 23 8 27 12 33 19 37 21 31 24 27Z"/>
+      <path fill="#132a57" d="M24 18 16 12 9 7 3 4 5 12 8 18 12 23 10 27 13 31 18 34 20 29 24 25Z"/>
+      <path fill="#f3fdff" d="M10 8 13 10 18 15 21 21 19 22 14 16Z"/>
+      <path fill="#8fdcff" d="M6 8 9 10 14 16 18 22 15 22 9 16Z"/>
+      <path fill="#4c8fd8" d="M7 15 11 18 15 23 12 22 9 19Z"/>
+      <path fill="#f3fdff" d="M12 26 16 24 21 25 19 29 15 31 12 28Z"/>
+      <path fill="#4c8fd8" d="M14 26 17 26 17 28 15 29 14 28Z"/>
+      <path fill="#cfeeff" d="M22 13 20 10 19 6 21 6 22 9 24 12Z"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="translate(48 0) scale(-1 1)"/>
+  <path fill="#cfeeff" d="M24 10 28 14 28 18 27 23 28 29 24 40 20 29 21 23 20 18 20 14Z"/>
+  <path fill="#132a57" d="M24 12 27 15 27 18 26 23 27 29 24 37 21 29 22 23 21 18 21 15Z"/>
+  <path fill="#ffffff" d="M22 15 24 17 22 18ZM26 15 24 17 26 18Z"/>
+  <path fill="#f3fdff" d="M24 26 21 21 23 19 24 21 25 19 27 21Z"/>
+  <path fill="#8fdcff" d="M24 28 26 31 24 35 22 31Z"/>
+</svg>

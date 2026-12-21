@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <path fill="#ff4a48" d="M18 3H30V5H35V8H39V12H42V17H44V31H42V36H39V40H35V43H30V45H18V43H13V40H9V36H6V31H4V17H6V12H9V8H13V5H18Z"/>
+  <path fill="#5e0812" d="M18 5H30V7H35V10H38V13H40V18H42V30H40V35H38V38H35V41H30V43H18V41H13V38H10V35H8V30H6V18H8V13H10V10H13V7H18Z"/>
+  <path fill="#140306" d="M19 8H29V10H33V12H36V15H38V19H39V29H38V33H36V36H33V38H29V40H19V38H15V36H12V33H10V29H9V19H10V15H12V12H15V10H19Z"/>
+  <defs>
+    <g id="blade">
+      <path fill="#140306" d="M24 25 18 21 10 12 1 1 12 9 21 17Z"/>
+      <path fill="#c9182a" d="M24 24 18 19 11 12 3 3 12 10 20 17Z"/>
+      <path fill="#ff8a78" d="M24 24 19 18 12 11 3 3 13 10 21 17Z"/>
+      <path fill="#fff0d8" d="M24 24 20 19 17 16 20 18Z"/>
+    </g>
+  </defs>
+  <use href="#blade"/>
+  <use href="#blade" transform="translate(48 0) scale(-1 1)"/>
+  <use href="#blade" transform="translate(0 48) scale(1 -1)"/>
+  <use href="#blade" transform="translate(48 48) scale(-1 -1)"/>
+  <path fill="#140306" d="M24 18 30 24 24 30 18 24Z"/>
+  <path fill="#ff4a48" d="M24 20 28 24 24 28 20 24Z"/>
+  <path fill="#fff0d8" d="M24 22 26 24 24 26 22 24Z"/>
+</svg>

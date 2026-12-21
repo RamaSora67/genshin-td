@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <defs><path id="t" d="M20 1h8l1 8H19Z"/></defs>
+  <g fill="#1a1420"><circle cx="24" cy="24" r="19"/><use href="#t"/><use href="#t" transform="rotate(45 24 24)"/><use href="#t" transform="rotate(90 24 24)"/><use href="#t" transform="rotate(135 24 24)"/><use href="#t" transform="rotate(180 24 24)"/><use href="#t" transform="rotate(225 24 24)"/><use href="#t" transform="rotate(270 24 24)"/><use href="#t" transform="rotate(315 24 24)"/></g>
+  <circle cx="24" cy="24" r="16" fill="#e0b95c"/>
+  <circle cx="24" cy="24" r="13" fill="#7a1c28"/>
+  <path fill="#f3f1ea" d="M24 12 27 21 36 24 27 27 24 36 21 27 12 24 21 21Z"/>
+  <path fill="#4cc4ff" d="M24 18 26 22 30 24 26 26 24 30 22 26 18 24 22 22Z"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <defs><g id="ray"><path fill="#f1fcff" d="M24 0 19 16 24 24Z"/><path fill="#a8dcff" d="M24 0 29 16 24 24Z"/></g><g id="gem"><path fill="#f1fcff" d="M8 8 15 11 18 18Z"/><path fill="#8a9cf0" d="M8 8 11 15 18 18Z"/></g></defs>
+  <use href="#gem" transform="rotate(0 24 24)"/><use href="#gem" transform="rotate(90 24 24)"/><use href="#gem" transform="rotate(180 24 24)"/><use href="#gem" transform="rotate(270 24 24)"/>
+  <use href="#ray" transform="rotate(0 24 24)"/><use href="#ray" transform="rotate(90 24 24)"/><use href="#ray" transform="rotate(180 24 24)"/><use href="#ray" transform="rotate(270 24 24)"/>
+  <path fill="#ffe3f0" d="M18 11 30 11 37 18 37 30 30 37 18 37 11 30 11 18Z"/>
+  <path fill="#2a1c48" d="M19 13 29 13 35 19 35 29 29 35 19 35 13 29 13 19Z"/>
+  <path fill="#ffd3e6" d="M24 33 15 24 15 19 18 16 21 16 24 19Z"/>
+  <path fill="#f08fba" d="M24 33 33 24 33 19 30 16 27 16 24 19Z"/>
+  <path fill="#ffffff" d="M18 18 21 18 22 21 18 23 17 20Z"/>
+  <path fill="#b9ecff" d="M24 19 27 23 24 33 21 23Z"/>
+</svg>

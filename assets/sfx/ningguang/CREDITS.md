@@ -1,0 +1,1 @@
+`chamber-falls.wav` and `chamber-lands.wav` are layered by `tools/build_ningguang_sfx.py` from clips already in this project. Their authors and licenses are listed in [hearth](../hearth/CREDITS.md), [capitano](../capitano/CREDITS.md) and the sources of the Abyss clips. Nothing new was downloaded.

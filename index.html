@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genshin TD</title>
+  <link rel="stylesheet" href="style.css?v=86" />
+  <link rel="stylesheet" href="boss-bars.css?v=15" />
+</head>
+<body>
+  <main id="menu">
+    <section id="home" class="menu-page">
+      <h1>Genshin TD</h1>
+      <div id="current-mode"></div>
+      <nav aria-label="Main menu">
+        <button class="px-btn px-btn-primary" id="play">Play</button>
+        <button class="px-btn" id="open-loadout">Loadout</button>
+        <button class="px-btn" id="open-map">Map</button>
+      </nav>
+    </section>
+    <section class="menu-page menu-panel" id="loadout" hidden>
+      <header><h2>Loadout</h2><button class="back px-btn px-btn-primary">Done</button></header>
+      <p>Choose a slot, then a character to swap in.</p>
+      <div id="party" aria-label="Equipped towers"></div>
+      <div class="roster-label" id="roster-label" aria-live="polite"></div>
+      <div id="roster"></div>
+    </section>
+    <section class="menu-page menu-panel" id="map" hidden>
+      <header><h2>Map</h2><button class="back px-btn px-btn-primary">Done</button></header>
+      <p>Choose a mode for the Whispering Woods route.</p>
+      <div id="mode-list"></div>
+    </section>
+  </main>
+  <div id="game-shell" class="hidden">
+    <!-- Fullscreen Pixel Canvas Stage -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- TDS Top-Center HUD -->
+    <div class="tds-top-bar">
+      <div class="tds-pill tds-wave">
+        <span class="pill-label">WAVE</span>
+        <strong id="wave-val">0 / 5</strong>
+      </div>
+      <div class="tds-pill tds-lives">
+        <span class="pill-label">BASE HP</span>
+        <strong id="lives-val">100</strong>
+      </div>
+      <div class="tds-pill tds-mora">
+        <span class="pill-label">MORA</span>
+        <strong id="mora-val">725</strong>
+      </div>
+      <button class="px-btn px-btn-primary" id="btn-wave">START WAVE</button>
+    </div>
+
+    <div class="tds-pill tds-tower-count">
+      <span class="pill-label">TOWERS</span>
+      <strong id="tower-count"></strong>
+    </div>
+    <a class="px-btn px-btn-sm encounter-link" id="encounter-link" href="index.html">MAIN MENU</a>
+    <div class="wave-caption hidden" id="wave-caption"></div>
+    <div class="boss-bars" id="boss-bars" aria-label="Boss health" hidden></div>
+    <template id="boss-bar-template">
+      <div class="boss-bar">
+        <i class="boss-bar-emblem" aria-hidden="true"></i>
+        <i class="boss-bar-cap" aria-hidden="true"></i>
+        <div class="boss-bar-label">
+          <strong class="boss-bar-name"></strong>
+          <span class="boss-bar-subtitle"></span>
+          <span class="boss-bar-phase"></span>
+          <span class="boss-bar-hp"></span>
+        </div>
+        <div class="boss-bar-heat" hidden>
+          <span>OVERHEAT</span>
+          <div class="boss-bar-heat-track"><progress max="100" value="0" aria-label="Overheat"></progress></div>
+          <output>0%</output>
+        </div>
+        <progress class="boss-bar-meter"></progress>
+        <i class="boss-bar-bond" aria-hidden="true"></i>
+        <i class="boss-bar-mark" aria-hidden="true"></i>
+      </div>
+    </template>
+
+    <!-- Fatui Patrol: the swap after every tenth wave -->
+    <section class="swap-panel" id="swap-panel" aria-labelledby="swap-title" hidden>
+      <h2 id="swap-title"></h2>
+      <p id="swap-next"></p>
+      <div class="swap-advice" id="swap-advice"></div>
+      <h3>Who leaves?</h3>
+      <div class="swap-row" id="swap-out"></div>
+      <h3>Who joins?</h3>
+      <div class="swap-row" id="swap-in"></div>
+      <button class="px-btn px-btn-gold" id="swap-confirm" disabled></button>
+    </section>
+
+    <!-- The Heretic, wave 80: who goes into his Moonwither Realm -->
+    <section class="swap-panel realm-panel" id="realm-panel" aria-labelledby="realm-title" hidden>
+      <h2 id="realm-title">The Moonwither Realm</h2>
+      <p id="realm-text"></p>
+      <h3 id="realm-ask"></h3>
+      <div class="swap-row" id="realm-team"></div>
+      <button class="px-btn px-btn-gold" id="realm-confirm" disabled></button>
+      <button class="px-btn" id="realm-cancel">STAY OUTSIDE</button>
+    </section>
+
+    <!-- Top-Right Compact Controls -->
+    <div class="tds-top-right">
+      <button class="px-btn px-btn-sm" id="btn-speed">1X</button>
+      <button class="px-btn px-btn-sm" id="btn-auto">AUTO: OFF</button>
+      <button class="px-btn px-btn-sm" id="btn-pause">PAUSE</button>
+      <div class="tds-audio-controls" role="group" aria-label="Audio">
+        <button class="px-btn px-btn-sm" id="btn-mute">SFX: ON</button>
+        <button class="px-btn px-btn-sm" id="btn-voice">VOICE: ON</button>
+        <div class="royal-music-controls" id="royal-music-controls" hidden>
+          <button class="px-btn px-btn-sm" id="music-toggle" type="button" aria-pressed="true">MUSIC: ON</button>
+          <span class="music-feedback" id="music-feedback" role="status" hidden></span>
+        </div>
+      </div>
+      <button class="px-btn px-btn-sm px-btn-purple" id="btn-sandbox-toggle">TEST</button>
+      <button class="px-btn px-btn-sm px-btn-danger" id="btn-reset">RESET</button>
+    </div>
+
+    <!-- Collapsible Sandbox Drawer (Top-Right) -->
+    <div class="tds-sandbox hidden" id="sandbox-drawer">
+      <div class="panel-title">TEST SANDBOX</div>
+      <div class="test-grid">
+        <button class="px-btn px-btn-sm full-span" id="test-infinite-base-hp" type="button"
+                aria-pressed="false" title="Protect the base until turned off or reset. Characters still take damage">INFINITE BASE HP: OFF</button>
+        <button class="px-btn px-btn-sm full-span" id="test-infinite-mora" type="button"
+                aria-pressed="false" title="Place and upgrade towers for free until turned off or reset">INFINITE MORA: OFF</button>
+        <label class="full-span" for="test-wave">CHOOSE WAVE</label>
+        <select class="full-span enemy-picker" id="test-wave"></select>
+        <button class="px-btn px-btn-sm px-btn-primary full-span" id="test-wave-action">START WAVE</button>
+        <button class="px-btn px-btn-sm" id="test-stun-sel">STUN SEL</button>
+        <button class="px-btn px-btn-sm px-btn-danger" id="test-dmg-sel">DMG SEL (-50)</button>
+        <button class="px-btn px-btn-sm px-btn-primary" id="test-heal-sel">HEAL SEL (+80)</button>
+        <button class="px-btn px-btn-sm px-btn-purple" id="test-max-energy">MAX ENERGY</button>
+        <button class="px-btn px-btn-sm px-btn-gold full-span" id="test-add-mora">+500 MORA</button>
+        <label class="full-span" for="test-enemy-type">TEST ENEMY</label>
+        <select class="full-span enemy-picker" id="test-enemy-type"></select>
+        <button class="px-btn px-btn-sm full-span" id="test-spawn-enemy">SPAWN ENEMY</button>
+        <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-royal-finale" href="index.html?encounter=royal">PLAY ROYAL FINALE</a>
+        <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-fatui-patrol" href="index.html?encounter=fatui">PLAY FATUI PATROL · 100 WAVES</a>
+      </div>
+    </div>
+
+    <!-- TDS Left Upgrade Popup (ONLY visible when a placed tower is clicked) -->
+    <aside class="tds-upgrade-panel hidden" id="upgrade-panel">
+      <div class="upg-header">
+        <div class="upg-title-wrap">
+          <img class="upg-portrait" id="upg-portrait" alt="" />
+          <div>
+            <div class="upg-name" id="upg-name">Aether</div>
+            <div class="upg-level" id="upg-level-name">Lv 1: Dull Blade</div>
+          </div>
+        </div>
+        <button class="px-btn px-btn-sm upg-close" id="btn-close-upg">X</button>
+      </div>
+
+      <!-- Shield bar, only while a shield holds -->
+      <div class="upg-hp-wrap hidden" id="upg-shield">
+        <div class="upg-hp-row">
+          <span>SHIELD</span>
+          <strong id="upg-shield-text">0 / 0</strong>
+          <span class="shield-time" id="upg-shield-time"></span>
+        </div>
+        <div class="hp-track">
+          <div class="hp-fill shield-fill" id="upg-shield-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Character HP Bar -->
+      <div class="upg-hp-wrap">
+        <div class="upg-hp-row">
+          <span>HP</span>
+          <strong id="upg-hp-text">180 / 180</strong>
+          <span class="bond-tag hidden" id="upg-bond" title="Bond of Life: healing pays this off first"></span>
+          <span class="status-tag" id="upg-status">READY</span>
+        </div>
+        <div class="hp-track" id="upg-hp-track">
+          <div class="hp-fill" id="upg-hp-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Elemental Energy Bar (charged by kills) -->
+      <div class="upg-hp-wrap">
+        <div class="upg-hp-row">
+          <span>ENERGY</span>
+          <strong id="upg-energy-text">0 / 60</strong>
+        </div>
+        <div class="hp-track">
+          <div class="hp-fill energy-fill" id="upg-energy-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Active Skill & Burst Buttons -->
+      <div class="ability-row">
+        <div id="auto-attack" class="sub-label hidden"></div>
+        <button class="px-btn px-btn-sm hidden" id="btn-attack-mode"></button>
+        <button class="px-btn px-btn-sm px-btn-hydro hidden" id="btn-swap">WATER BLADES [T]</button>
+        <button class="px-btn px-btn-sm px-btn-pyro hidden" id="btn-skill">BARON BUNNY [R]</button>
+        <button class="px-btn px-btn-sm px-btn-burst full-btn" id="btn-burst">BURST [Q]</button>
+        <button class="px-btn px-btn-sm px-btn-gold hidden" id="btn-contract">AUTHORITY OF CONTRACTS [Y]</button>
+      </div>
+
+      <!-- Level Pips -->
+      <div class="upg-pips" id="upg-pips"></div>
+
+      <!-- Stat Comparison (Current -> Next) -->
+      <div class="upg-stats" id="upg-stats"></div>
+
+      <div class="upg-desc" id="upg-desc"></div>
+
+      <!-- Traveler Element Switcher -->
+      <div class="element-box hidden" id="element-section">
+        <div class="sub-label">SWITCH ELEMENT <span id="element-label"></span></div>
+        <div class="element-grid" id="element-grid"></div>
+      </div>
+
+      <!-- Debt to Zhongli: an estimate, or what is left while a contract runs -->
+      <div class="upg-hp-wrap hidden" id="upg-debt">
+        <div class="upg-hp-row">
+          <span id="upg-debt-label">DEBT IF SIGNED</span>
+          <strong id="upg-debt-text">0</strong>
+        </div>
+        <div class="hp-track">
+          <div class="hp-fill debt-fill" id="upg-debt-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Who this tower aims at, the buttons come from TARGETING in data.js -->
+      <div class="target-box">
+        <div class="sub-label">TARGET</div>
+        <div class="target-grid" id="target-grid"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="upg-actions">
+        <button class="px-btn px-btn-gold full-btn" id="btn-upgrade">UPGRADE (E)</button>
+        <button class="px-btn px-btn-gold full-btn" id="btn-upgrade-max" title="Buys as many levels as your Mora allows">UPGRADE TO MAX [M]</button>
+        <button class="px-btn px-btn-sm px-btn-danger full-btn" id="btn-sell">SELL</button>
+      </div>
+    </aside>
+
+    <!-- Placement Hint Pill -->
+    <div class="placement-banner hidden" id="placement-banner">
+      Click grass to place • Right-click or ESC to cancel
+    </div>
+
+    <!-- TDS Bottom-Center 5-Slot Loadout Hotbar -->
+    <footer class="tds-hotbar" id="tds-hotbar"></footer>
+  </div>
+
+  <script src="src/images.js?v=1"></script>
+  <script src="src/data.js?v=121"></script>
+  <script src="src/abyss-data.js?v=5"></script>
+  <script src="src/childe-data.js?v=14"></script>
+  <script src="src/childe-combat.js?v=14"></script>
+  <script src="src/childe-whale.js?v=14"></script>
+  <script src="src/signora-data.js?v=17"></script>
+  <script src="src/signora-combat.js?v=26"></script>
+  <script src="src/hearth-data.js?v=47"></script>
+  <script src="src/hearth-combat.js?v=42"></script>
+  <script src="src/capitano-data.js?v=15"></script>
+  <script src="src/capitano-combat.js?v=12"></script>
+  <script src="src/sandrone-data.js?v=32"></script>
+  <script src="src/sandrone-combat.js?v=28"></script>
+  <script src="src/dottore-data.js?v=14"></script>
+  <script src="src/dottore-combat.js?v=9"></script>
+  <script src="src/heretic-data.js?v=13"></script>
+  <script src="src/heretic-combat.js?v=5"></script>
+  <script src="src/exalted-data.js?v=5"></script>
+  <script src="src/exalted-combat.js?v=4"></script>
+  <script src="src/scaramouche-data.js?v=9"></script>
+  <script src="src/scaramouche-combat.js?v=8"></script>
+  <script src="src/shouki-data.js?v=14"></script>
+  <script src="src/shouki-combat.js?v=11"></script>
+  <script src="src/prodigal-data.js?v=16"></script>
+  <script src="src/prodigal-combat.js?v=14"></script>
+  <script src="src/rerir-data.js?v=4"></script>
+  <script src="src/rerir-combat.js?v=5"></script>
+  <script src="src/pantalone-data.js?v=7"></script>
+  <script src="src/pantalone-combat.js?v=5"></script>
+  <script src="src/pulcinella-data.js?v=5"></script>
+  <script src="src/pulcinella-combat.js?v=6"></script>
+  <script src="src/pierro-data.js?v=5"></script>
+  <script src="src/pierro-combat.js?v=3"></script>
+  <script src="src/landcruiser-data.js?v=3"></script>
+  <script src="src/landcruiser-combat.js?v=4"></script>
+  <script src="src/dottore-waves.js?v=2"></script>
+  <script src="src/fatui-data.js?v=99"></script>
+  <script src="src/royal-data.js?v=48"></script>
+  <script src="src/boss-advice.js?v=12"></script>
+  <script src="src/audio.js?v=197"></script>
+  <script src="src/enemy-combat.js?v=147"></script>
+  <script src="src/flight.js?v=1"></script>
+  <script src="src/game.js?v=184"></script>
+  <script src="src/childe-tower.js?v=14"></script>
+  <script src="src/ganyu-tower.js?v=6"></script>
+  <script src="src/zhongli-tower.js?v=11"></script>
+  <script src="src/arlecchino-tower.js?v=12"></script>
+  <script src="src/kokomi-tower.js?v=9"></script>
+  <script src="src/keqing-tower.js?v=7"></script>
+  <script src="src/aether-tower.js?v=1"></script>
+  <script src="src/nahida-tower.js?v=7"></script>
+  <script src="src/columbina-tower.js?v=5"></script>
+  <script src="src/nightsoul.js?v=1"></script>
+  <script src="src/chasca-tower.js?v=8"></script>
+  <script src="src/ningguang-tower.js?v=2"></script>
+  <script src="src/heretic-realm.js?v=4"></script>
+  <script src="src/zhongli-vfx.js?v=11"></script>
+  <script src="src/signora-vfx.js?v=73"></script>
+  <script src="src/hearth-vfx.js?v=50"></script>
+  <script src="src/arlecchino-vfx.js?v=19"></script>
+  <script src="src/mirror-vfx.js?v=1"></script>
+  <script src="src/kokomi-vfx.js?v=13"></script>
+  <script src="src/keqing-vfx.js?v=8"></script>
+  <script src="src/ningguang-vfx.js?v=1"></script>
+  <script src="src/capitano-vfx.js?v=15"></script>
+  <script src="src/ororon-vfx.js?v=3"></script>
+  <script src="src/capitano-scene.js?v=13"></script>
+  <script src="src/dottore-vfx.js?v=6"></script>
+  <script src="src/dottore-waves-vfx.js?v=2"></script>
+  <script src="src/pixel-easel.js?v=7"></script>
+  <script src="src/heretic-vfx.js?v=6"></script>
+  <script src="src/exalted-vfx.js?v=2"></script>
+  <script src="src/scaramouche-vfx.js?v=7"></script>
+  <script src="src/shouki-vfx.js?v=9"></script>
+  <script src="src/prodigal-vfx.js?v=13"></script>
+  <script src="src/rerir-vfx.js?v=4"></script>
+  <script src="src/pantalone-vfx.js?v=5"></script>
+  <script src="src/pulcinella-vfx.js?v=4"></script>
+  <script src="src/pierro-vfx.js?v=3"></script>
+  <script src="src/tower-light.js?v=13"></script>
+  <script src="src/tower-vfx.js?v=14"></script>
+  <script src="src/aether-vfx.js?v=13"></script>
+  <script src="src/childe-vfx.js?v=2"></script>
+  <script src="src/ganyu-vfx.js?v=7"></script>
+  <script src="src/nahida-capsule.js?v=2"></script>
+  <script src="src/nahida-vfx.js?v=6"></script>
+  <script src="src/chasca-vfx.js?v=12"></script>
+  <script src="src/columbina-vfx.js?v=5"></script>
+  <script src="src/lunar-vfx.js?v=2"></script>
+  <script src="src/royal-vfx.js?v=11"></script>
+  <script src="src/vesna-danica-vfx.js?v=4"></script>
+  <script src="src/sandrone-scene.js?v=23"></script>
+  <script src="src/landcruiser-scene.js?v=3"></script>
+  <script src="src/motion.js?v=27"></script>
+  <script src="src/renderer.js?v=200"></script>
+  <script src="src/royal-music.js?v=35"></script>
+  <script src="src/test-setup.js?v=3"></script>
+  <script src="src/main.js?v=197"></script>
+  <script src="src/menu.js?v=72"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+/* Boss health bars. The pictures in assets/bars/ are drawn by docs/sprite-sources/boss_bars.py. */
+.boss-bars {
+  position: absolute;
+  top: 81px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(580px, calc(100vw - 28px));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px 8px;
+  z-index: 8;
+  pointer-events: none;
+}
+.boss-bars[hidden] { display: none; }
+
+/* ---- Minibosses: a plain bar ---- */
+.boss-bar {
+  flex: 0 1 calc(50% - 4px);
+  max-width: 216px;
+  min-width: 0;
+  padding: 4px 8px 6px;
+  color: var(--text);
+  background: var(--panel-dark);
+  border: 1px solid #68738b;
+  box-shadow: 0 2px 0 #121520;
+  font-size: 11px;
+}
+
+/* Arlecchino's three children share one row. */
+.boss-bar:is([data-unit="lyney"],[data-unit="lynette"],[data-unit="freminet"]) { flex-basis: calc(33.33% - 6px); }
+.boss-bar[data-unit="lyney"] { border-color: #ff7a5c; }
+.boss-bar[data-unit="lynette"] { border-color: #7fe3c4; }
+.boss-bar[data-unit="freminet"] { border-color: #8fd8ff; }
+/* Sandrone's machines sit under her bar and carry their heat, Q.E.D. or measurement. */
+.boss-bar:is([data-unit="pulonia"],[data-unit="fagio"]) { flex-basis: 64%; max-width: 340px; border-color: #ffb13c; }
+.boss-bar[data-unit="fagio"] { border-color: #a8efff; }
+
+.boss-bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.boss-bar-hp {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.boss-bar-phase:empty {
+  display: none;
+}
+
+.boss-bar-meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 1px solid #692b36;
+  background: #301d28;
+  color: #e45966;
+}
+
+.boss-bar-meter::-webkit-progress-bar {
+  background: #301d28;
+}
+
+.boss-bar-meter::-webkit-progress-value {
+  background: #e45966;
+}
+
+.boss-bar-meter::-moz-progress-bar {
+  background: #e45966;
+}
+
+/* Dottore's segment has a small bar. While he controls someone, the way to free them replaces his title. */
+.boss-bar:is([data-unit="dottore_clone"], [data-unit="pantalone"]) .boss-bar-label { display: grid; grid-template: "name hp" auto "subtitle subtitle" auto / 1fr auto; gap: 3px 10px; }
+.boss-bar[data-unit="dottore_clone"] { max-width: 270px; } /* his name is long */
+.boss-bar[data-unit="dottore_clone"] .boss-bar-name { white-space: nowrap; }
+.boss-bar[data-unit="dottore_clone"] .boss-bar-phase { grid-area: subtitle; color: #7dffc2; font-size: 11px; line-height: 1; white-space: nowrap; }
+.boss-bar[data-unit="dottore_clone"] .boss-bar-label:has(.boss-bar-phase:not(:empty)) .boss-bar-subtitle { display: none; }
+.boss-bar-subtitle { color: #a7ddff; font-size: 11px; line-height: 1; white-space: nowrap; }
+.boss-bar:is([data-unit="dottore_clone"], [data-unit="pantalone"]) .boss-bar-subtitle { grid-area: subtitle; }
+.boss-bar[hidden], .boss-bar-emblem, .boss-bar-cap, .boss-bar-bond, .boss-bar-mark, .boss-bar-subtitle:empty { display: none; }
+
+/* ---- Harbingers, the Tsaritsa and Dottore ----
+   Pixel art on one grid, two screen pixels per pixel. A look is four pictures from boss_bars.py (emblem, cap, plate, tile)
+   and three colors: --accent for the small text, --edge around the meter, --shade behind the name. */
+.boss-bar-big {
+  --left: 102px; --right: 56px;
+  order: -1;
+  flex: 0 1 100%;
+  max-width: none;
+  height: 76px;
+  margin-block: 8px; /* the emblem stands out past the frame */
+  padding: 12px var(--right) 0 var(--left);
+  color: #f4f7ff;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+  image-rendering: pixelated;
+}
+.boss-bar-big::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--plate) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 0 #0007);
+}
+.boss-bar-big :is(.boss-bar-emblem,.boss-bar-cap) { display: block; position: absolute; filter: drop-shadow(0 2px 0 #0008); }
+.boss-bar-big .boss-bar-emblem { left: 2px; top: -10px; width: 96px; height: 96px; background: var(--emblem) center / contain no-repeat; }
+.boss-bar-big .boss-bar-cap { right: 0; top: 0; width: 52px; height: 76px; background: var(--cap) center / contain no-repeat; }
+.boss-bar-big .boss-bar-label { display: grid; grid-template: "name hp" auto "subtitle phase" auto / 1fr auto; align-items: center; gap: 3px 10px; margin-bottom: 5px; }
+.boss-bar-big .boss-bar-label > * { line-height: 1; white-space: nowrap; }
+.boss-bar-big .boss-bar-hp { grid-area: hp; justify-self: end; }
+.boss-bar-big .boss-bar-subtitle { grid-area: subtitle; color: var(--accent); }
+.boss-bar-big .boss-bar-phase { grid-area: phase; justify-self: end; color: var(--accent); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+/* The name may run into the HP column, so a long status text below can't push the label wider than the bar. */
+.boss-bar-big .boss-bar-name { grid-area: 1 / 1 / 2 / 3; }
+.boss-bar-big .boss-bar-name { color: #fffaf0; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 2px 2px var(--shade); }
+.boss-bar-big .boss-bar-hp { font-size: 13px; text-shadow: 1px 1px #000a; }
+.boss-bar-big .boss-bar-meter {
+  height: 18px;
+  background: #10131f;
+  border: 2px solid var(--edge);
+  clip-path: polygon(0 2px,2px 2px,2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px));
+}
+
+.boss-bar-big .boss-bar-meter::-webkit-progress-bar { background: #10131f; }
+.boss-bar-big .boss-bar-meter::-webkit-progress-value { background: var(--fill, var(--tile) 0 0 / auto 14px); }
+.boss-bar-big .boss-bar-meter::-moz-progress-bar { background: var(--fill, var(--tile) 0 0 / auto 14px); }
+
+/* Childe: his red mask, and the tail of the narwhal. Waves, then the lightning of his Delusion, then the abyss of Foul Legacy. */
+.boss-bar[data-unit="childe"] {
+  --accent: #b9f3ff; --edge: #f4cc8b; --shade: #90313e;
+  --emblem: url("assets/bars/childe-1.png"); --cap: url("assets/bars/childe-1-cap.png"); --plate: url("assets/bars/childe-1-frame.png"); --tile: url("assets/bars/childe-1-fill.png");
+}
+.boss-bar[data-unit="childe"][data-phase="1"] {
+  --accent: #ecd0ff; --edge: #f4cc8b; --shade: #90313e;
+  --emblem: url("assets/bars/childe-2.png"); --cap: url("assets/bars/childe-2-cap.png"); --plate: url("assets/bars/childe-2-frame.png"); --tile: url("assets/bars/childe-2-fill.png");
+}
+.boss-bar[data-unit="childe"][data-phase="2"] {
+  --accent: #c4dcff; --edge: #f4cc8b; --shade: #90313e;
+  --emblem: url("assets/bars/childe-3.png"); --cap: url("assets/bars/childe-3-cap.png"); --plate: url("assets/bars/childe-3-frame.png"); --tile: url("assets/bars/childe-3-fill.png");
+}
+/* The diamond marks half of the meter, where the whale comes. */
+.boss-bar-big:not([data-phase="1"])[data-whale="ready"] .boss-bar-mark {
+  display: block;
+  position: absolute;
+  top: 48px;
+  left: calc(50% + (var(--left) - var(--right)) / 2 - 7px);
+  width: 14px; height: 14px;
+  background: linear-gradient(#bf293c,#bf293c) center / 6px 6px no-repeat, #fff5c0;
+  clip-path: polygon(6px 0,8px 0,8px 2px,10px 2px,10px 4px,12px 4px,12px 6px,14px 6px,14px 8px,12px 8px,12px 10px,10px 10px,10px 12px,8px 12px,8px 14px,6px 14px,6px 12px,4px 12px,4px 10px,2px 10px,2px 8px,0 8px,0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px);
+}
+.boss-bar[data-whale="casting"] .boss-bar-phase { color: #fff1ae; }
+.boss-bar[data-whale="casting"] .boss-bar-meter { --fill: repeating-linear-gradient(90deg,#fff1ae 0 6px,#c69244 6px 10px); }
+
+/* Signora: her moth, in frost for the Fair Lady and in embers for the Witch. */
+.boss-bar[data-unit="signora"] {
+  --accent: #e2f8ff; --edge: #bfe6ff; --shade: #1d4f93;
+  --emblem: url("assets/bars/signora-ice.png"); --cap: url("assets/bars/signora-ice-cap.png"); --plate: url("assets/bars/signora-ice-frame.png"); --tile: url("assets/bars/signora-ice-fill.png");
+}
+.boss-bar[data-unit="signora"][data-form="witch"] {
+  --accent: #ffd9a0; --edge: #ff9a4d; --shade: #8c1a1c;
+  --emblem: url("assets/bars/signora-ember.png"); --cap: url("assets/bars/signora-ember-cap.png"); --plate: url("assets/bars/signora-ember-frame.png"); --tile: url("assets/bars/signora-ember-fill.png");
+}
+.boss-bar[data-unit="signora"][data-form="cocoon"] .boss-bar-meter { filter: brightness(1.25) saturate(0.7); }
+
+/* Scaramouche: his hat, and the pendant that hangs from it. */
+.boss-bar[data-unit="scaramouche"] {
+  --accent: #e9c8ff; --edge: #c9a06a; --shade: #8e1f1c;
+  --emblem: url("assets/bars/scaramouche.png"); --cap: url("assets/bars/scaramouche-cap.png"); --plate: url("assets/bars/scaramouche-frame.png"); --tile: url("assets/bars/scaramouche-fill.png");
+}
+
+/* Shouki no Kami: the drum on his chest and the rope over his shoulders. */
+.boss-bar[data-unit="shouki_no_kami"] {
+  --accent: #eddcff; --edge: #e3b65c; --shade: #4a1fa0;
+  --emblem: url("assets/bars/shouki.png"); --cap: url("assets/bars/shouki-cap.png"); --plate: url("assets/bars/shouki-frame.png"); --tile: url("assets/bars/shouki-fill.png");
+}
+.boss-bar[data-unit="shouki_no_kami"] .boss-bar-name { font-size: 15px; letter-spacing: 0; }
+
+/* On two legs: one of his floating disks in the broken red halo. The rope and the drum stay. */
+.boss-bar[data-unit="prodigal"] {
+  --accent: #ffd9e2; --edge: #e3b65c; --shade: #7c1638;
+  --emblem: url("assets/bars/prodigal.png"); --cap: url("assets/bars/shouki-cap.png"); --plate: url("assets/bars/shouki-frame.png"); --tile: url("assets/bars/shouki-fill.png");
+}
+.boss-bar[data-unit="prodigal"] .boss-bar-name { font-size: 15px; letter-spacing: 0; }
+.boss-bar:is([data-unit="shouki_no_kami"],[data-unit="prodigal"]) { --right: 66px; }
+
+/* Arlecchino: the hand around a flame, then the black moon and crossed blades. Scythe points and a harlequin's diamonds. */
+.boss-bar[data-unit="arlecchino"] {
+  --accent: #ffb0a4; --edge: #8c1524; --shade: #74091a;
+  --emblem: url("assets/bars/arlecchino.png"); --cap: url("assets/bars/arlecchino-cap.png"); --plate: url("assets/bars/arlecchino-frame.png"); --tile: url("assets/bars/arlecchino-fill.png");
+}
+.boss-bar[data-unit="arlecchino"][data-phase="1"] {
+  --accent: #ffc0a8; --edge: #8c1524; --shade: #74091a;
+  --emblem: url("assets/bars/arlecchino-moon.png"); --cap: url("assets/bars/arlecchino-moon-cap.png"); --plate: url("assets/bars/arlecchino-moon-frame.png"); --tile: url("assets/bars/arlecchino-moon-fill.png");
+}
+/* Her own Bond of Life fills this outline. The notch is where her hits get stronger. */
+.boss-bar[data-unit="arlecchino"] .boss-bar-bond {
+  display: block;
+  position: absolute;
+  left: calc(var(--left) - 2px); right: calc(var(--right) - 2px); top: 44px;
+  height: 22px;
+  border: 2px solid #3a040c;
+}
+.boss-bar-bond::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #ff5a63;
+  clip-path: inset(0 calc(100% - var(--bond,0%)) 0 0);
+}
+.boss-bar[data-bond="full"] .boss-bar-bond::before { border-color: #ff8a78; box-shadow: 0 0 6px #ff3030; }
+
+/* Capitano: three nails under the star of his helmet, then the flames of the Nightsoul. */
+.boss-bar[data-unit="capitano"] {
+  --accent: #cfe4ff; --edge: #8ba6d8; --shade: #1b2c66;
+  --emblem: url("assets/bars/capitano.png"); --cap: url("assets/bars/capitano-cap.png"); --plate: url("assets/bars/capitano-frame.png"); --tile: url("assets/bars/capitano-fill.png");
+}
+.boss-bar[data-unit="capitano"][data-phase="1"] {
+  --accent: #e8fbff; --edge: #9fe0ff; --shade: #1d3fa0;
+  --emblem: url("assets/bars/capitano-soul.png"); --cap: url("assets/bars/capitano-soul-cap.png"); --plate: url("assets/bars/capitano-soul-frame.png"); --tile: url("assets/bars/capitano-soul-fill.png");
+}
+
+/* Sandrone: gears on a blueprint. Brass for Pulonia, white porcelain and blue light for Fagio. */
+.boss-bar[data-unit="sandrone"] {
+  --accent: #ffe3a0; --edge: #e0b95c; --shade: #7a1c28;
+  --emblem: url("assets/bars/sandrone.png"); --cap: url("assets/bars/sandrone-cap.png"); --plate: url("assets/bars/sandrone-frame.png"); --tile: url("assets/bars/sandrone-fill.png");
+}
+.boss-bar[data-unit="sandrone"][data-phase="1"] {
+  --accent: #d8f6ff; --edge: #dfe9f2; --shade: #1f5fd0;
+  --emblem: url("assets/bars/sandrone-fagio.png"); --cap: url("assets/bars/sandrone-fagio-cap.png"); --plate: url("assets/bars/sandrone-fagio-frame.png"); --tile: url("assets/bars/sandrone-fagio-fill.png");
+}
+.boss-bar[data-unit="sandrone"] .boss-bar-name { letter-spacing: 1px; }
+
+/* The Tsaritsa: the star of her constellation on a bar cut from ice crystal, with a slight pink shine. Her crown gives way to a heart. */
+.boss-bar[data-unit="tsaritsa"] {
+  --accent: #d6f2ff; --edge: #b8eeff; --shade: #2b6cb0;
+  --emblem: url("assets/bars/tsaritsa.png?v=4"); --cap: url("assets/bars/tsaritsa-cap.png?v=4"); --plate: url("assets/bars/tsaritsa-frame.png?v=4"); --tile: url("assets/bars/tsaritsa-fill.png?v=4");
+}
+.boss-bar[data-unit="tsaritsa"][data-phase="1"] {
+  --accent: #ffe3ef; --edge: #ffd3e6; --shade: #7a3f78;
+  --emblem: url("assets/bars/tsaritsa-heart.png?v=4"); --cap: url("assets/bars/tsaritsa-heart-cap.png?v=4"); --plate: url("assets/bars/tsaritsa-heart-frame.png?v=4"); --tile: url("assets/bars/tsaritsa-heart-fill.png?v=4");
+}
+.boss-bar[data-unit="tsaritsa"]:not([hidden]) { animation: tsaritsa-bar-fade 570ms ease-out both; }
+@keyframes tsaritsa-bar-fade { 0% { opacity: 0; } 35% { opacity: 0.82; } 100% { opacity: 1; } }
+
+/* Dottore: the beak mask of the plague doctor. His health is the liquid in a test tube. */
+.boss-bar[data-unit="dottore"] {
+  --accent: #d6fbff; --edge: #bfe9ff; --shade: #1a62b4;
+  --emblem: url("assets/bars/dottore.png"); --cap: url("assets/bars/dottore-cap.png"); --plate: url("assets/bars/dottore-frame.png"); --tile: url("assets/bars/dottore-fill.png");
+}
+.boss-bar[data-unit="dottore"] .boss-bar-phase { color: #7dffc2; }
+
+/* ---- The overheat bar of Pulonia or Fagio ---- */
+.boss-bar-heat {
+  --heat: #5fc8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--heat);
+}
+.boss-bar-heat[hidden] { display: none; }
+.boss-bar-heat[data-state="high"] { --heat: #ff9a2e; }
+.boss-bar-heat[data-state="over"] { --heat: #ff5a48; }
+.boss-bar-heat output { min-width: 4ch; text-align: right; }
+.boss-bar-heat-track { position: relative; display: flex; flex: 1; min-width: 0; }
+.boss-bar-heat progress {
+  width: 100%;
+  height: 8px;
+  border: 1px solid #3a4560;
+  background: #12131c;
+  appearance: none;
+}
+.boss-bar-heat progress::-webkit-progress-bar { background: #12131c; }
+.boss-bar-heat progress::-webkit-progress-value { background: var(--heat); }
+.boss-bar-heat progress::-moz-progress-bar { background: var(--heat); }
+.boss-bar-heat[data-state="over"] progress {
+  border-color: #ffd0a0;
+  animation: boss-overheat 0.35s steps(2) infinite;
+}
+/* While the machine cools, a white mark shows where it gets going again. */
+.boss-bar-heat[data-state="over"] .boss-bar-heat-track::after {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px var(--restart);
+  width: 2px;
+  background: #ffffff;
+}
+@keyframes boss-overheat { to { filter: brightness(1.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .boss-bar-heat[data-state="over"] progress { animation: none; }
+}
+
+@media (max-width: 900px) { .boss-bars { top: 132px; } }
+@media (max-width: 480px) {
+  .boss-bar-big { --left: 62px; --right: 30px; }
+  .boss-bar-big .boss-bar-emblem { top: 9px; left: 1px; width: 58px; height: 58px; }
+  .boss-bar-big .boss-bar-cap { width: 28px; }
+  .boss-bar[data-unit].boss-bar-big .boss-bar-name { font-size: 12px; letter-spacing: 0; }
+  .boss-bar-big .boss-bar-hp { font-size: 10px; }
+  .boss-bar-big .boss-bar-subtitle { font-size: 8px; }
+  .boss-bar-big .boss-bar-phase { font-size: 8px; }
+  .boss-bar-big:not([data-phase="1"])[data-whale="ready"] .boss-bar-mark { top: 42px; }
+  .boss-bar[data-unit="arlecchino"] .boss-bar-bond { top: 38px; }
+}
+
+/* Rerir: the thorned orb from his back over torn red, then the crystal of the polearm. */
+.boss-bar[data-unit="rerir"] {
+  --accent: #ffc6cf; --edge: #c98a9a; --shade: #98122c;
+  --emblem: url("assets/bars/rerir.png"); --cap: url("assets/bars/rerir-cap.png"); --plate: url("assets/bars/rerir-frame.png"); --tile: url("assets/bars/rerir-fill.png");
+}
+.boss-bar[data-unit="rerir"][data-phase="1"] {
+  --accent: #ffd0f4; --edge: #ff8ad8; --shade: #8c1470;
+  --emblem: url("assets/bars/rerir-pole.png"); --cap: url("assets/bars/rerir-pole-cap.png"); --plate: url("assets/bars/rerir-pole-frame.png"); --tile: url("assets/bars/rerir-pole-fill.png");
+}
+
+/* The Heretic: his broken golden moon. The Exalted Master: a cube of data, blue and later red. */
+.boss-bar[data-unit="heretic"] {
+  --accent: #ffe6b0; --edge: #e0b060; --shade: #173a86;
+  --emblem: url("assets/bars/heretic.png"); --cap: url("assets/bars/heretic-cap.png"); --plate: url("assets/bars/heretic-frame.png"); --tile: url("assets/bars/heretic-fill.png");
+}
+.boss-bar[data-unit="exalted_master"] {
+  --accent: #cdf2ff; --edge: #78c8f0; --shade: #16408c;
+  --emblem: url("assets/bars/exalted.png"); --cap: url("assets/bars/exalted-cap.png"); --plate: url("assets/bars/exalted-frame.png"); --tile: url("assets/bars/exalted-fill.png");
+}
+.boss-bar[data-unit="exalted_master"][data-phase="1"] {
+  --accent: #ffd0d4; --edge: #ff7482; --shade: #8c1028;
+  --emblem: url("assets/bars/exalted-red.png"); --cap: url("assets/bars/exalted-red-cap.png"); --plate: url("assets/bars/exalted-red-frame.png"); --tile: url("assets/bars/exalted-red-fill.png");
+}
+
+/* Pantalone (wave 95): hooded cloak with silver trim, then Northland Bank gold for Foreclosure. */
+.boss-bar[data-unit="regrator"] {
+  --accent: #ecdfff; --edge: #c3a4ff; --shade: #3b2a70;
+  --emblem: url("assets/bars/pantalone.png"); --cap: url("assets/bars/pantalone-cap.png"); --plate: url("assets/bars/pantalone-frame.png"); --tile: url("assets/bars/pantalone-fill.png");
+}
+.boss-bar[data-unit="regrator"][data-phase="1"] {
+  --accent: #fff2c4; --edge: #ffbe4a; --shade: #5c2a6e;
+  --emblem: url("assets/bars/pantalone-gold.png"); --cap: url("assets/bars/pantalone-gold-cap.png"); --plate: url("assets/bars/pantalone-gold-frame.png"); --tile: url("assets/bars/pantalone-gold-fill.png");
+}
+
+/* Pulcinella: his top hat on the snowflake of his coat, the pennants of the council hall and his quill. The State of Emergency lights them up. */
+.boss-bar[data-unit="pulcinella"] {
+  --accent: #f0dcae; --edge: #c9a35c; --shade: #28306a;
+  --emblem: url("assets/bars/pulcinella.png"); --cap: url("assets/bars/pulcinella-cap.png"); --plate: url("assets/bars/pulcinella-frame.png"); --tile: url("assets/bars/pulcinella-fill.png");
+}
+.boss-bar[data-unit="pulcinella"][data-phase="1"] {
+  --accent: #dfe6ff; --edge: #f0c868; --shade: #2a3aa0;
+  --emblem: url("assets/bars/pulcinella-law.png"); --cap: url("assets/bars/pulcinella-law-cap.png"); --plate: url("assets/bars/pulcinella-law-frame.png"); --tile: url("assets/bars/pulcinella-law-fill.png");
+}
+.boss-bar[data-unit="pulcinella"] .boss-bar-label:has(.boss-bar-phase:not(:empty)) .boss-bar-subtitle { display: none; }
+.boss-bar[data-unit="pulcinella"] .boss-bar-phase { grid-column: 1 / -1; justify-self: start; }
+
+/* Pierro: the Eye of the Fatui on royal blue and feathers, dim at first. It opens in phase 2, goes dark when it is burnt out, and the last spear turns it red. */
+.boss-bar[data-unit="pierro"] {
+  --accent: #f2deaa; --edge: #c9b074; --shade: #1c3180;
+  --emblem: url("assets/bars/pierro.png"); --cap: url("assets/bars/pierro-cap.png"); --plate: url("assets/bars/pierro-frame.png"); --tile: url("assets/bars/pierro-fill.png");
+}
+.boss-bar[data-unit="pierro"][data-phase="1"] {
+  --accent: #f0d4ff; --edge: #c98cff; --shade: #5a24b8;
+  --emblem: url("assets/bars/pierro-eye.png"); --cap: url("assets/bars/pierro-eye-cap.png"); --plate: url("assets/bars/pierro-eye-frame.png"); --tile: url("assets/bars/pierro-eye-fill.png");
+}
+/* His orders are long, so they take the place of his title. */
+.boss-bar[data-unit="pierro"] .boss-bar-label:has(.boss-bar-phase:not(:empty)) .boss-bar-subtitle { display: none; }
+.boss-bar[data-unit="pierro"] .boss-bar-phase { grid-column: 1 / -1; justify-self: start; }
+.boss-bar[data-unit="pierro"][data-eye="burnt"] { --emblem: url("assets/bars/pierro-burnt.png"); }
+.boss-bar[data-unit="pierro"][data-eye="curse"] { --accent: #ffb4c4; --edge: #ff5c86; --shade: #8c1440; }
+.boss-bar[data-unit="pierro"][data-eye="curse"] .boss-bar-emblem { filter: hue-rotate(50deg) saturate(1.3) drop-shadow(0 2px 0 #0008); }
