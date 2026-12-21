@@ -387,6 +387,8 @@ window.GTD = window.GTD || {};
   }
   const TSARITSA_LOUD = new Set(['real-evernight-crash', 'real-doom', 'real-ascend', 'real-honor-dawn']); // everything else steps back for a moment
 
+  const SOUNDS_AT_ONCE = 6;
+
   class PixelAudio {
     constructor() {
       this.ctx = null;
@@ -394,6 +396,7 @@ window.GTD = window.GTD || {};
       this.noiseBuffer = null;
       this.buffers = {};
       this.rawArrays = {};
+      this.fetching = {};
       this.lastEnemySfx = {};
       this.tsaritsaTurns = {};
       this.speed = 1;
@@ -467,17 +470,36 @@ window.GTD = window.GTD || {};
       return this._clip('assets/sfx/tsaritsa/' + file + '.wav', volume, charge ? this.speed : 1, null, true, charge);
     }
 
+    // Over the internet all sounds at once would hold up the sprites for a minute, and everyone would be a plain circle.
+    // So the pictures come first, then the sounds, a few at a time. A sound that is needed right now doesn't wait.
     _prefetchSamples() {
-      for (const [key, url] of Object.entries(SAMPLE_FILES)) {
-        fetch(url)
-          .then((r) => (r.ok ? r.arrayBuffer() : null))
-          .then((arr) => {
-            if (!arr) return;
-            this.rawArrays[key] = arr;
-            if (this.ctx) this._decodeOne(key);
-          })
-          .catch(() => {});
-      }
+      const waiting = Object.keys(SAMPLE_FILES);
+      const next = () => {
+        const key = waiting.shift();
+        if (key) this._fetchSample(key).then(next);
+      };
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        for (let i = 0; i < SOUNDS_AT_ONCE; i++) next();
+      };
+      if (typeof document === 'undefined' || document.readyState === 'complete' || !window.addEventListener) return start();
+      window.addEventListener('load', start, { once: true });
+      setTimeout(start, 15000); // one picture that hangs must not keep the game silent
+    }
+
+    _fetchSample(key) {
+      if (this.rawArrays[key]) return Promise.resolve();
+      return this.fetching[key] ??= fetch(SAMPLE_FILES[key])
+        .then((r) => (r.ok ? r.arrayBuffer() : null))
+        .then((arr) => {
+          if (!arr) return;
+          this.rawArrays[key] = arr;
+          if (this.ctx) this._decodeOne(key);
+        })
+        .catch(() => {})
+        .then(() => { delete this.fetching[key]; });
     }
 
     _decodeOne(key) {
@@ -523,7 +545,8 @@ window.GTD = window.GTD || {};
       const ctx = this._ensureCtx();
       if (!ctx) return false;
       if (!this.buffers[key]) {
-        this._decodeOne(key);
+        if (this.rawArrays[key]) this._decodeOne(key);
+        else if (SAMPLE_FILES[key]) this._fetchSample(key);
         return false;
       }
       const src = ctx.createBufferSource();
