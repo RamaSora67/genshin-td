@@ -350,6 +350,10 @@
   --emblem: url("assets/bars/pantalone-gold.png"); --cap: url("assets/bars/pantalone-gold-cap.png"); --plate: url("assets/bars/pantalone-gold-frame.png"); --tile: url("assets/bars/pantalone-gold-fill.png");
 }
 
+/* What to do against his guns is a long text, so in phase 2 it takes the place of his title. */
+.boss-bar[data-unit="regrator"][data-phase="1"] .boss-bar-label:has(.boss-bar-phase:not(:empty)) .boss-bar-subtitle { display: none; }
+.boss-bar[data-unit="regrator"][data-phase="1"] .boss-bar-phase { grid-column: 1 / -1; justify-self: start; }
+
 /* Pulcinella: his top hat on the snowflake of his coat, the pennants of the council hall and his quill. The State of Emergency lights them up. */
 .boss-bar[data-unit="pulcinella"] {
   --accent: #f0dcae; --edge: #c9a35c; --shade: #28306a;
