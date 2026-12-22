@@ -196,6 +196,7 @@ html, body {
 .tds-wave strong { color: #8ad8ff; }
 .tds-lives strong { color: #ff6b6b; }
 .tds-mora strong { color: var(--gold); }
+#bank-debt { color: #cbb0ff; font-size: 10px; white-space: nowrap; }
 
 .tds-tower-count {
   position: absolute;
@@ -448,6 +449,7 @@ html, body {
 .energy-fill.ready {
   background: var(--gold);
 }
+.vault .energy-fill { background: var(--gold); }
 
 .ability-row {
   display: flex;

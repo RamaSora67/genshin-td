@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Genshin TD</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
-  <link rel="stylesheet" href="style.css?v=86" />
-  <link rel="stylesheet" href="boss-bars.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=87" />
+  <link rel="stylesheet" href="boss-bars.css?v=18" />
 </head>
 <body>
   <main id="menu">
@@ -56,6 +56,7 @@
     <div class="tds-pill tds-tower-count">
       <span class="pill-label">TOWERS</span>
       <strong id="tower-count"></strong>
+      <small id="bank-debt" title="Half of what you earn goes to Pantalone until this is paid" hidden></small>
     </div>
     <a class="px-btn px-btn-sm encounter-link" id="encounter-link" href="index.html">MAIN MENU</a>
     <div class="wave-caption hidden" id="wave-caption"></div>
@@ -139,6 +140,7 @@
         <label class="full-span" for="test-enemy-type">TEST ENEMY</label>
         <select class="full-span enemy-picker" id="test-enemy-type"></select>
         <button class="px-btn px-btn-sm full-span" id="test-spawn-enemy">SPAWN ENEMY</button>
+        <button class="px-btn px-btn-sm full-span" id="test-place-sahur">PLACE SAHUR (INF HP · 1 DMG)</button>
         <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-royal-finale" href="index.html?encounter=royal">PLAY ROYAL FINALE</a>
         <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-fatui-patrol" href="index.html?encounter=fatui">PLAY FATUI PATROL · 100 WAVES</a>
       </div>
@@ -251,6 +253,6 @@
     <footer class="tds-hotbar" id="tds-hotbar"></footer>
   </div>
 
-  <script src="game.js?v=1f636e335d"></script>
+  <script src="game.js?v=c0f740aca3"></script>
 </body>
 </html>

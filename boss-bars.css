@@ -251,6 +251,15 @@
   --emblem: url("assets/bars/tsaritsa-heart.png?v=4"); --cap: url("assets/bars/tsaritsa-heart-cap.png?v=4"); --plate: url("assets/bars/tsaritsa-heart-frame.png?v=4"); --tile: url("assets/bars/tsaritsa-heart-fill.png?v=4");
 }
 .boss-bar[data-unit="tsaritsa"]:not([hidden]) { animation: tsaritsa-bar-fade 570ms ease-out both; }
+/* Phase 3: the night behind the crystal, the seven elements along the rim, and a gem for each Gnosis around her star. */
+.boss-bar[data-unit="anastasya"] {
+  --accent: #dfe8ff; --edge: #a9c4ff; --shade: #2a3cb8;
+  --emblem: url("assets/bars/tsaritsa-true.png"); --cap: url("assets/bars/tsaritsa-true-cap.png"); --plate: url("assets/bars/tsaritsa-true-frame.png"); --tile: url("assets/bars/tsaritsa-true-fill.png");
+}
+.boss-bar[data-unit="anastasya"] .boss-bar-name { font-size: 13px; letter-spacing: 0; }
+.boss-bar[data-unit="anastasya"]:not([hidden]) { animation: tsaritsa-bar-fade 570ms ease-out both; }
+.boss-bar[data-unit="anastasya"] .boss-bar-label:has(.boss-bar-phase:not(:empty)) .boss-bar-subtitle { display: none; }
+.boss-bar[data-unit="anastasya"] .boss-bar-phase { grid-column: 1 / -1; justify-self: start; }
 @keyframes tsaritsa-bar-fade { 0% { opacity: 0; } 35% { opacity: 0.82; } 100% { opacity: 1; } }
 
 /* Dottore: the beak mask of the plague doctor. His health is the liquid in a test tube. */
