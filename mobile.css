@@ -1,0 +1,131 @@
+/* Phones: one layout held sideways and one held upright. Bigger screens use style.css alone. */
+
+/* Fingers drag a character onto the map instead of scrolling or zooming the page. */
+#game-canvas, .slot-card { touch-action: none; -webkit-touch-callout: none; }
+button, .px-btn, select { touch-action: manipulation; }
+
+/* ---- Both ways: the stage sits where the layout puts it, its icon layer on top ---- */
+@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-width: 600px) {
+  #game-shell { height: 100vh; height: 100dvh; }
+  #game-canvas, .application-layer {
+    position: absolute;
+    top: var(--stage-y);
+    left: calc((100vw - var(--stage-w)) / 2);
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    width: var(--stage-w);
+    height: calc(var(--stage-w) * 9 / 16);
+  }
+  #game-canvas { box-shadow: none; }
+
+  .tds-top-bar { top: 2px; gap: 4px; padding: 3px 4px; white-space: nowrap; }
+  .tds-pill { font-size: 11px; padding: 2px 5px; }
+  .pill-label { font-size: 8px; }
+
+  /* Every button in one block; the groups inside give their buttons to it. */
+  .tds-top-right { display: grid; gap: 4px; z-index: 11; }
+  .tds-audio-controls, .royal-music-controls:not([hidden]) { display: contents; }
+  .tds-top-right .px-btn { min-width: 0; height: 38px; padding: 1px; font-size: 9px; }
+  .encounter-link { display: flex; align-items: center; justify-content: center; padding: 1px; }
+
+  .tds-sandbox .px-btn, .enemy-picker { min-height: 32px; }
+  .tds-upgrade-panel { transform: none; max-height: none; overscroll-behavior: contain; }
+  /* Upgrade and sell stay in reach while the rest of the panel scrolls. */
+  .upg-actions { position: sticky; bottom: -10px; flex-direction: row; gap: 4px; padding: 6px 0; margin-bottom: -10px; background: var(--panel); }
+  .upg-actions .px-btn { flex: 1; min-width: 0; min-height: 40px; padding: 2px; font-size: 9px; }
+  .upg-actions #btn-sell { flex: 0.6; }
+  .target-grid .el-btn, .element-grid .el-btn { min-height: 32px; }
+  .upg-close { min-width: 36px; min-height: 32px; }
+
+  .placement-banner { width: max-content; max-width: calc(100vw - 16px); font-size: 10px; text-align: center; }
+  .slot-key { display: none; }
+  .cast small { display: none; } /* keyboard letters */
+}
+
+/* ---- Held sideways: buttons on the left, characters on the right, the map between ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+  #game-shell {
+    --side: 112px;
+    --stage-y: 42px;
+    --stage-w: min(100vw - 2 * var(--side), (100vh - 44px) * 16 / 9);
+    --stage-w: min(100vw - 2 * var(--side), (100dvh - 44px) * 16 / 9);
+  }
+
+  .tds-top-bar #btn-wave { min-height: 32px; padding-block: 2px; }
+  .tds-tower-count { top: 6px; left: 4px; }
+  .encounter-link { top: 40px; left: 4px; width: 104px; height: 34px; }
+  .tds-top-right { top: 80px; left: 4px; right: auto; width: 104px; grid-template-columns: 1fr 1fr; }
+  .wave-caption { top: 46px; }
+  .boss-bars { top: 46px; width: var(--stage-w); transform: translateX(-50%) scale(0.75); transform-origin: top center; }
+  .tds-sandbox { top: 42px; right: 4px; max-height: calc(100dvh - 48px); }
+  .tds-upgrade-panel { left: 4px; top: 40px; bottom: 4px; width: 244px; }
+  .placement-banner { bottom: 6px; }
+
+  .tds-hotbar {
+    top: 40px;
+    bottom: 4px;
+    right: 3px;
+    left: auto;
+    transform: none;
+    width: 106px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px;
+    border-width: 2px;
+    box-shadow: none;
+  }
+  .loadout-slot { flex: 1; min-height: 0; }
+  .slot-card, .slot-card[data-slot-index] { width: 100%; height: 100%; flex-direction: row; gap: 2px; padding: 1px 2px; }
+  .slot-sprite { width: 34px; height: 34px; max-height: 100%; margin: 0; }
+  .slot-bottom { flex-direction: column; flex: 1; min-width: 0; font-size: 9px; overflow: hidden; }
+  .slot-cap { top: 1px; right: 2px; font-size: 8px; }
+
+  /* A character's abilities open to the left of their card. */
+  .cast-row, .cast-row:has(.cast:nth-child(4):not([hidden])) {
+    top: 50%;
+    bottom: auto;
+    right: calc(100% + 10px);
+    transform: translateY(-50%);
+    width: max-content;
+    gap: 5px;
+    z-index: 1;
+  }
+  .cast-row .cast, .cast-row:has(.cast:nth-child(4):not([hidden])) .cast { width: 36px; height: 36px; }
+}
+
+/* ---- Held upright: controls above the map, characters and abilities below it ---- */
+@media (orientation: portrait) and (max-width: 600px) {
+  #game-shell {
+    --stage-y: 184px;
+    --stage-w: 100vw;
+    --below: calc(var(--stage-y) + 100vw * 9 / 16);
+  }
+
+  .tds-top-bar { left: 4px; right: 4px; transform: none; justify-content: space-between; }
+  .tds-top-bar .tds-pill { flex-direction: column; flex: 1; gap: 1px; min-height: 40px; justify-content: center; }
+  .tds-top-bar #btn-wave { flex: 1.4; min-height: 40px; padding: 2px 4px; white-space: normal; }
+  .tds-top-right { top: 56px; left: 4px; right: 4px; grid-template-columns: repeat(4, 1fr); }
+  .tds-tower-count { top: 141px; left: 4px; height: 36px; }
+  .encounter-link { top: 141px; left: auto; right: 4px; width: 110px; height: 36px; }
+  .wave-caption { top: calc(var(--below) + 6px); width: max-content; max-width: 92vw; }
+  .boss-bars { top: calc(var(--below) + 28px); }
+  .tds-sandbox { top: var(--stage-y); right: 4px; max-height: calc(100dvh - var(--stage-y) - 92px); }
+  .tds-upgrade-panel { left: 4px; right: 4px; width: auto; top: calc(var(--below) + 4px); bottom: 176px; }
+  .placement-banner { bottom: 180px; }
+
+  .tds-hotbar { bottom: 4px; width: calc(100vw - 8px); gap: 3px; padding: 4px; box-shadow: none; }
+  .loadout-slot { flex: 1; min-width: 0; }
+  .slot-card, .slot-card[data-slot-index] { width: 100%; height: 76px; padding-inline: 0; }
+  .slot-sprite { width: 40px; height: 40px; }
+  .slot-bottom { flex-direction: column; font-size: 9px; overflow: hidden; }
+
+  /* Up to two abilities beside each other, more of them stack upwards. */
+  .cast-row, .cast-row:has(.cast:nth-child(4):not([hidden])) { flex-wrap: wrap-reverse; bottom: calc(100% + 10px); gap: 4px; }
+  .cast-row .cast, .cast-row:has(.cast:nth-child(4):not([hidden])) .cast { width: 31px; height: 34px; }
+}
+
+/* Short upright phones have no room for the panel above the abilities, so it covers them. */
+@media (orientation: portrait) and (max-width: 600px) and (max-height: 700px) {
+  .tds-upgrade-panel { bottom: 92px; }
+}
