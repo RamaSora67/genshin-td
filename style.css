@@ -683,6 +683,25 @@ html, body {
   cursor: not-allowed;
 }
 
+/* Frozen by Anastasya: a frame of ice with icicles, as on the party list in Genshin. */
+.slot-card.iced {
+  opacity: 1;
+  border-color: #dff4ff;
+  background: #1d3f63;
+  box-shadow: 0 0 0 1px #7fc4f2, 0 0 9px #7fc4f2;
+}
+.slot-card.iced .slot-sprite { filter: saturate(0.35) brightness(1.15) sepia(0.2) hue-rotate(165deg); }
+.slot-card.iced::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: linear-gradient(#f4fbff, #8fd0f6);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    4% 32%, 7% 9%, 14% 21%, 19% 7%, 27% 14%, 34% 6%, 43% 11%, 50% 6%, 60% 16%, 67% 6%, 77% 12%, 84% 7%, 91% 25%, 94% 9%, 96% 40%,
+    97% 82%, 93% 96%, 70% 94%, 40% 97%, 12% 94%, 5% 97%, 3% 80%, 4% 32%, 0 0);
+}
+
 .slot-card.empty {
   border-style: dashed;
   opacity: 0.45;
@@ -846,6 +865,7 @@ html, body {
 #roster b { position: absolute; top: 11px; right: 10px; font-size: 12px; }
 #roster img { width: 60px; }
 #roster .affinity { width: 18px; vertical-align: middle; margin-left: 6px; }
+#roster .special { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--gold); border-radius: 4px; color: var(--gold); font-size: 11px; font-style: normal; vertical-align: middle; }
 #roster em { display: block; font-size: 12px; color: #f0d496; }
 #roster small { min-height: 2.8em; }
 .el-btn { background-size: 15px; background-position: 6px center; background-repeat: no-repeat; }
@@ -960,3 +980,9 @@ html, body {
 .realm-panel .swap-card img { width: 38px; height: 38px; }
 .realm-panel .px-btn { margin-top: 8px; padding: 7px 16px; }
 .realm-panel h2 { color: #ff8ea2; }
+
+/* Skirk's New Disciple, built like the Heretic's rift window */
+.pupil-panel { width: min(440px, calc(100% - 24px)); border-color: #8fdcff; }
+.pupil-panel h2 { color: #bfeaff; }
+.pupil-panel img { width: 52px; height: 52px; image-rendering: pixelated; }
+.pupil-panel .px-btn { margin-inline: 4px; }

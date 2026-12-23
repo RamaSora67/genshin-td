@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Genshin TD</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=1" />
-  <link rel="stylesheet" href="style.css?v=87" />
+  <link rel="stylesheet" href="style.css?v=91" />
   <link rel="stylesheet" href="boss-bars.css?v=18" />
 </head>
 <body>
@@ -104,6 +104,15 @@
       <button class="px-btn" id="realm-cancel">STAY OUTSIDE</button>
     </section>
 
+    <!-- Skirk: New Disciple -->
+    <section class="swap-panel realm-panel pupil-panel" id="pupil-panel" aria-labelledby="pupil-title" hidden>
+      <img id="pupil-face" alt="">
+      <h2 id="pupil-title"></h2>
+      <p id="pupil-text"></p>
+      <button class="px-btn px-btn-gold" id="pupil-confirm">YES</button>
+      <button class="px-btn" id="pupil-cancel">NO</button>
+    </section>
+
     <!-- Top-Right Compact Controls -->
     <div class="tds-top-right">
       <button class="px-btn px-btn-sm" id="btn-speed">1X</button>
@@ -140,6 +149,9 @@
         <label class="full-span" for="test-enemy-type">TEST ENEMY</label>
         <select class="full-span enemy-picker" id="test-enemy-type"></select>
         <button class="px-btn px-btn-sm full-span" id="test-spawn-enemy">SPAWN ENEMY</button>
+        <button class="px-btn px-btn-sm px-btn-danger full-span" id="test-boss-ult" type="button">BOSS ULT</button>
+        <button class="px-btn px-btn-sm px-btn-danger full-span" id="test-next-phase" type="button"
+                title="Damages every boss on the map into their next phase">NEXT PHASE</button>
         <button class="px-btn px-btn-sm full-span" id="test-place-sahur">PLACE SAHUR (INF HP · 1 DMG)</button>
         <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-royal-finale" href="index.html?encounter=royal">PLAY ROYAL FINALE</a>
         <a class="px-btn px-btn-sm px-btn-purple full-span" id="test-fatui-patrol" href="index.html?encounter=fatui">PLAY FATUI PATROL · 100 WAVES</a>
@@ -203,6 +215,7 @@
         <button class="px-btn px-btn-sm px-btn-pyro hidden" id="btn-skill">BARON BUNNY [R]</button>
         <button class="px-btn px-btn-sm px-btn-burst full-btn" id="btn-burst">BURST [Q]</button>
         <button class="px-btn px-btn-sm px-btn-gold hidden" id="btn-contract">AUTHORITY OF CONTRACTS [Y]</button>
+        <button class="px-btn px-btn-sm px-btn-gold hidden" id="btn-descend">DESCEND [U]</button>
       </div>
 
       <!-- Level Pips -->
@@ -253,6 +266,6 @@
     <footer class="tds-hotbar" id="tds-hotbar"></footer>
   </div>
 
-  <script src="game.js?v=c0f740aca3"></script>
+  <script src="game.js?v=b4b7ca67c0"></script>
 </body>
 </html>

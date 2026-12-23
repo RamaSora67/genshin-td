@@ -115,6 +115,7 @@ window.GTD.LIGHT = {
   pulse: { radius: 100, cooldown: 3 },
   // Neutral: the same on every shield. Other elements range from 0.55 to 3.
   shield: 1.5,
+  power: 1.4, // his sword attacks in Original Form, as a share of the level's damage
 };
 
 // Traveler can change resonance from level 2. Unaligned becomes Original Form from level 21.
@@ -224,12 +225,12 @@ window.GTD.CHARACTERS = {
       dash: { at: 0.42, power: 1.5, width: 30 },
       cut: { at: 0.85, power: 2.5, radius: 88, cone: 3.6 },
       sever: { aim: 1.07, at: 1.5, power: 4, cone: 2.1 }, // across the whole map. He chooses the direction while he draws the blade back
-      push: { small: 110, large: 45, boss: 12, bossRest: 12, time: 0.45 }, // px along the path
+      push: { small: 160, large: 70, boss: 24, bossRest: 12, time: 0.45 }, // px along the path
     },
     levels: [
       {
         level: 1,
-        name: 'Lv 1: Dull Blade',
+        name: 'Lv 1: Where Am I?',
         upgradeCost: 0,
         maxHp: 150,
         damage: 5,
@@ -247,7 +248,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 2,
-        name: 'Lv 2: Palm Vortex',
+        name: 'Lv 2: Catching the Wind',
         defaultElement: 'anemo',
         upgradeCost: 250,
         maxHp: 220,
@@ -265,7 +266,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 3,
-        name: 'Lv 3: Raging Vortex',
+        name: 'Lv 3: Stormterror Tamer',
         upgradeCost: 400,
         maxHp: 300,
         damage: 11,
@@ -282,7 +283,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 4,
-        name: 'Lv 4: Sweeping Gale',
+        name: 'Lv 4: Honorary Knight',
         upgradeCost: 650,
         maxHp: 400,
         damage: 16,
@@ -299,7 +300,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 5,
-        name: 'Lv 5: Steady Blade',
+        name: 'Lv 5: Commissions Done!',
         upgradeCost: 1100,
         maxHp: 550,
         damage: 28,
@@ -331,7 +332,7 @@ window.GTD.CHARACTERS = {
         const level = rank + 5, original = level >= 21;
         const vortexTickDamage = Math.floor(damage / 5);
         return {
-          level, name: 'Lv ' + level + (original ? ': Original Form' : ': Steady Blade'), upgradeCost,
+          level, name: 'Lv ' + level + (original ? ': Original Form' : ': ' + ['Commissions Done!', 'Chest Hunter', 'Across Seven Nations', 'Still Seeking Lumine'][Math.floor((level - 5) / 4)]), upgradeCost,
           ...(level === 21 && { defaultElement: 'none' }),
           damage, maxHp: 550 + 75 * rank, range: 70 + Math.min(2 * rank, 16 + rank), // half as much range per level after 21
          
@@ -369,7 +370,7 @@ window.GTD.CHARACTERS = {
     levels: [
       {
         level: 1,
-        name: 'Lv 1: Sharpshooter',
+        name: 'Lv 1: Outrider, Reporting!',
         upgradeCost: 0,
         maxHp: 100,
         damage: 4,
@@ -383,7 +384,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 2,
-        name: 'Lv 2: Quick Draw',
+        name: 'Lv 2: Quick as a Bunny!',
         upgradeCost: 50,
         maxHp: 150,
         damage: 6,
@@ -397,7 +398,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 3,
-        name: 'Lv 3: Pyro Aimed Shot',
+        name: 'Lv 3: Got You in My Sights!',
         upgradeCost: 375,
         maxHp: 210,
         damage: 8,
@@ -411,7 +412,7 @@ window.GTD.CHARACTERS = {
       },
       {
         level: 4,
-        name: 'Lv 4: Fiery Rain',
+        name: 'Lv 4: Let It Rain Fire!',
         upgradeCost: 1900,
         maxHp: 280,
         damage: 12,
@@ -447,25 +448,25 @@ window.GTD.CHARACTERS = {
     energyOnHit: 3,
     levels: [
       {
-        level: 1, name: 'Lv 1: Whisper of Water', upgradeCost: 0,
+        level: 1, name: 'Lv 1: Time for Rehearsal!', upgradeCost: 0,
         maxHp: 105, damage: 3, range: 66, cooldown: 1.3, projectileSpeed: 180,
         healRadius: 56, pulseHeal: 8, hitHeal: 2, burstHeal: 42,
         desc: 'Hydro orbs apply Wet. Melody Loop heals nearby towers.',
       },
       {
-        level: 2, name: 'Lv 2: Rising Chorus', upgradeCost: 425,
+        level: 2, name: 'Lv 2: Sing Along with Me!', upgradeCost: 425,
         maxHp: 145, damage: 4, range: 72, cooldown: 1.2, projectileSpeed: 195,
         healRadius: 64, pulseHeal: 11, hitHeal: 3, burstHeal: 58,
         desc: 'Melody Loop reaches farther and restores more HP.',
       },
       {
-        level: 3, name: 'Lv 3: Clear Harmony', upgradeCost: 650,
+        level: 3, name: 'Lv 3: Feel Better Soon!', upgradeCost: 650,
         maxHp: 195, damage: 5, range: 78, cooldown: 1.1, projectileSpeed: 210,
         healRadius: 70, pulseHeal: 15, hitHeal: 4, burstHeal: 78,
         desc: 'Stronger Hydro hits and healing pulses.',
       },
       {
-        level: 4, name: 'Lv 4: Grand Encore', upgradeCost: 2400,
+        level: 4, name: 'Lv 4: Encore! Encore!', upgradeCost: 2400,
         maxHp: 255, damage: 6, range: 84, cooldown: 1.0, projectileSpeed: 225,
         healRadius: 76, pulseHeal: 19, hitHeal: 5, burstHeal: 102,
         desc: 'Shining Miracle restores 102 HP to every deployed tower. The Favonius Codex shares Energy.',
@@ -483,12 +484,12 @@ window.GTD.CHARACTERS = {
     // Regular TDS Farm prices and payouts, from placement through its fifth upgrade.
     // Six Ningguangs share the output of eight Farms at every tier.
     levels: [
-      ['Sparkling Scatter', 0, 105, 2, 68, 1.8, 60],
-      ['Trade Routes', 200, 140, 3, 72, 1.7, 100],
-      ['Golden Exchange', 600, 180, 4, 76, 1.6, 225],
-      ['Floating Palace', 1250, 225, 5, 80, 1.5, 500],
-      ['Wealth of Liyue', 2500, 285, 6, 84, 1.4, 900],
-      ['Tianquan', 4500, 285, 6, 84, 1.4, 1500],
+      ['Spare Change', 0, 105, 2, 68, 1.8, 60],
+      ['A Fair Price', 200, 140, 3, 72, 1.7, 100],
+      ['Every Mora Counts', 600, 180, 4, 76, 1.6, 225],
+      ['Money Is No Object', 1250, 225, 5, 80, 1.5, 500],
+      ['Liyue Profits, I Profit', 2500, 285, 6, 84, 1.4, 900],
+      ['The Tianquan Has Spoken', 4500, 285, 6, 84, 1.4, 1500],
       ['Jade Chamber', 100000, 285, 6, 84, 1.4, 1500], // opens T and adds nothing else
     ].map(([name, upgradeCost, maxHp, damage, range, cooldown, farmIncome], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, cooldown,
@@ -505,14 +506,42 @@ window.GTD.CHARACTERS = {
     favonius: 'Favonius Sword',
     // He has to stand next to the path, so he has about twice the HP of ranged characters.
     levels: [
-      ['Ceremonial Bladework', 0, 290, 4, 42, 0.95, 0.75],
-      ['Cold Steel', 300, 400, 6, 45, 0.88, 1],
-      ['Cold-Blooded Strike', 450, 520, 8, 48, 0.79, 1.25],
-      ['Frozen Kiss', 1700, 660, 11, 52, 0.7, 1.5],
+      ['Shall We Dance?', 0, 290, 4, 42, 0.95, 0.75],
+      ['Keep Your Cool', 300, 400, 6, 45, 0.88, 1],
+      ['Nothing Personal', 450, 520, 8, 48, 0.79, 1.25],
+      ['How Cold of Me', 1700, 660, 11, 52, 0.7, 1.5],
     ].map(([name, upgradeCost, maxHp, damage, range, cooldown, slow], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, cooldown, slow,
       desc: 'Cryo strikes slow by 35% for ' + slow + 's.' + (i >= 2 ? ' Frostgnaw heals 10 HP per hit.' : ' Freeze Wet enemies.')
         + (i === 3 ? ' The Favonius Sword shares Energy.' : ''),
+    })),
+  },
+  // Oz stands where the player puts him and keeps Electro on that spot. Damage of his and hers are shares of `damage`.
+  fischl: {
+    id: 'fischl', name: 'Fischl', weapon: 'bow', spriteKey: 'fischl', spriteSize: 36,
+    cost: 450, radius: 9, color: '#a884ff', outline: '#2a1a52', maxPlaced: 3,
+    element: 'electro', attackType: 'downfall', maxLevel: 5, energyOnHit: 3,
+    skillName: 'NIGHTRIDER', skillCooldown: 20, moveName: 'OZ, FLY!', // the button while he is out
+    // R asks for a click in her range. `place` is the method that gets it. From the ability bar the engine picks the spot.
+    aimedSkill: { place: 'placeOz' },
+    burstName: 'MIDNIGHT PHANTASMAGORIA', burstCost: 60,
+    charged: { every: 5, power: 1.5 }, // every fifth arrow is Electro
+    draw: { plain: 0.44, charged: 0.6 }, // seconds a shot takes, the arrow leaves halfway
+    // Oz lands `lands` seconds after the cast. While he is out, R moves him: no damage, his time runs on.
+    oz: { duration: 10, lands: 0.3, first: 1, every: 1, power: 1, speed: 270, arrival: 1.2, radius: 26, moveRest: 0.6 },
+    raven: { duration: 2, power: 2.1, reach: 20, margin: 34 }, // she flies along the path from `margin` before the first enemy to `margin` behind the last
+    hex: { level: 2, power: 0.8, rest: 0.5 }, // Undone Be Thy Sinful Hex
+    predator: { level: 3, power: 1, radius: 24 }, // Stellar Predator
+    devourer: { level: 4, power: 2.4, radius: 32, heal: 0.2 }, // Devourer of All Sins, and Her Pilgrimage of Bleak heals her after Q
+    evernight: { level: 5, duration: 12, power: 0.3 }, // Evernight Raven
+    levels: [
+      ['Behold, the Prinzessin!', 0, 100, 4, 92, 0.9, 62, 'R, then click a spot in her range: Oz lands there and shoots Electro once a second for 10 seconds. Q: she flies along the path as a raven.'],
+      ['Translate, Oz!', 300, 140, 6, 100, 0.85, 66, 'When anyone sets off an Electro reaction near Oz, a bolt hits that enemy.'],
+      ['Fate Obeys My Eye!', 650, 190, 9, 108, 0.8, 70, 'While Oz is out, every fifth arrow calls lightning on everyone around its target.'],
+      ['Kneel, Sinners!', 1600, 250, 12, 116, 0.74, 74, 'Oz arrives with twice the damage and a wider blast. Q gives her 20% of her HP back.'],
+      ['Night Eternal Descends!', 3000, 330, 16, 124, 0.68, 80, 'Oz stays 2 seconds longer and shoots along with each of her arrows.'],
+    ].map(([name, upgradeCost, maxHp, damage, range, cooldown, ozRange, desc], i) => ({
+      level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, cooldown, ozRange, projectileSpeed: 260, desc,
     })),
   },
   klee: {
@@ -533,11 +562,11 @@ window.GTD.CHARACTERS = {
     ],
     levels: [
       ['Kaboom!', 0, 95, 8, 73, 1.35, 17],
-      ['Pounding Surprise', 300, 135, 12, 78, 1.2, 20],
-      ['Explosive Spark', 950, 180, 17, 83, 1.06, 23],
-      ['Blazing Delight', 2400, 230, 24, 89, 0.95, 26],
-      ['Explosive Frags', 4000, 340, 29, 95, 0.91, 28],
-      ['Chained Reactions', 6500, 480, 35, 102, 0.86, 30],
+      ['Fish Blasting!', 300, 135, 12, 78, 1.2, 20],
+      ['Spark Knight!', 950, 180, 17, 83, 1.06, 23],
+      ['Playtime with Dodoco!', 2400, 230, 24, 89, 0.95, 26],
+      ['All of My Treasures!', 4000, 340, 29, 95, 0.91, 28],
+      ['Biggest Boom Ever!', 6500, 480, 35, 102, 0.86, 30],
     ].map(([name, upgradeCost, maxHp, damage, range, cooldown, splashRadius], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, cooldown, splashRadius,
       desc: 'Pyro bombs hit a ' + splashRadius + 'px radius. ' + (i === 4 ? 'Enemies hit by her mines take 15% more damage from everyone for 6s.'
@@ -557,10 +586,10 @@ window.GTD.CHARACTERS = {
     voyage: { duration: 10, every: 1, power: 3, land: 0.6, animation: 0.95 },
     levels: [
       // name, upgrade cost, HP, damage, range, cooldown, circle radius, heal, boost
-      ['Strike of Fortune', 0, 300, 5, 42, 0.9, 48, 4, 0.1],
-      ['Grand Expectation', 350, 410, 7, 45, 0.84, 54, 6, 0.14],
-      ['Impetuous Hero', 900, 540, 10, 48, 0.76, 60, 8, 0.19],
-      ['Fire Ventures With Me', 2200, 900, 14, 52, 0.68, 66, 11, 0.25],
+      ['Benny\'s Adventure Team!', 0, 300, 5, 42, 0.9, 48, 4, 0.1],
+      ['Just a Scratch!', 350, 410, 7, 45, 0.84, 54, 6, 0.14],
+      ['This Time for Sure!', 900, 540, 10, 48, 0.76, 60, 8, 0.19],
+      ['Bad Luck Can\'t Stop Me!', 2200, 900, 14, 52, 0.68, 66, 11, 0.25],
     ].map(([name, upgradeCost, maxHp, damage, range, cooldown, circle, heal, boost], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, cooldown, circle, heal, boost,
       desc: `Q: everyone within ${circle}px of him heals ${heal} HP per second and deals ${Math.round(boost * 100)}% more damage for 10s. Random attacks always find him.`,
@@ -587,16 +616,16 @@ window.GTD.CHARACTERS = {
     westward: { step: 0.05, every: 3, max: 0.25, linger: 3 },
     levels: [
       // name, upgrade cost, HP, range, cooldown, arrow, bloom, bloom radius, lotus, rain, rain radius, what is new
-      ['Liutian Archery', 0, 300, 135, 2.1, 12, 20, 29, 29, 0, 0, 'Charged Frostflake Arrows bloom around whoever they hit. R leaves an Ice Lotus that enemies attack instead of your characters.'],
-      ['Undivided Heart', 1000, 350, 139, 2.1, 14, 24, 30, 34, 0, 0, 'Every fifth arrow deals double damage.'],
-      ['Dew-Drinker', 1500, 410, 143, 2.1, 17, 27, 32, 39, 0, 0, 'Enemies hit by her arrows take 15% more Cryo damage for 6 seconds, and each hit gives 2 extra Energy.'],
-      ['Celestial Shower', 2000, 480, 147, 2.1, 19, 32, 34, 45, 70, 50, 'Q summons a Sacred Cryo Pearl that rains ice for 15 seconds.'],
-      ['The Auspicious', 2500, 560, 152, 2.05, 23, 37, 36, 53, 83, 51, 'The Ice Lotus holds two charges.'],
-      ['Harmony between Heaven and Earth', 3500, 630, 156, 2.05, 26, 43, 38, 61, 93, 52, 'Characters under the pearl deal 20% more Cryo damage.'],
-      ['Cloud-Strider', 4500, 710, 161, 2.05, 30, 51, 40, 73, 140, 60, 'A stronger and wider rain.'],
-      ['Westward Sojourn', 5500, 790, 165, 2, 34, 58, 42, 83, 160, 61, 'Enemies in the rain take 5% more damage, up to 25% the longer they stay.'],
-      ['The Merciful', 7000, 870, 170, 2, 39, 67, 44, 128, 183, 63, 'A much stronger Ice Lotus.'],
-      ['The Clement', 10000, 950, 175, 2, 45, 76, 46, 148, 207, 65, 'After R, her next arrow needs no charging.'],
+      ['Reporting for Work', 0, 300, 135, 2.1, 12, 20, 29, 29, 0, 0, 'Charged Frostflake Arrows bloom around whoever they hit. R leaves an Ice Lotus that enemies attack instead of your characters.'],
+      ['Staying a Little Late', 1000, 350, 139, 2.1, 14, 24, 30, 34, 0, 0, 'Every fifth arrow deals double damage.'],
+      ['Morning Dew Break', 1500, 410, 143, 2.1, 17, 27, 32, 39, 0, 0, 'Enemies hit by her arrows take 15% more Cryo damage for 6 seconds, and each hit gives 2 extra Energy.'],
+      ['Raining Paperwork', 2000, 480, 147, 2.1, 19, 32, 34, 45, 70, 50, 'Q summons a Sacred Cryo Pearl that rains ice for 15 seconds.'],
+      ['I Am Not a Cocogoat!', 2500, 560, 152, 2.05, 23, 37, 36, 53, 83, 51, 'The Ice Lotus holds two charges.'],
+      ['Secretary of the Qixing', 3500, 630, 156, 2.05, 26, 43, 38, 61, 93, 52, 'Characters under the pearl deal 20% more Cryo damage.'],
+      ['Just One More Report', 4500, 710, 161, 2.05, 30, 51, 40, 73, 140, 60, 'A stronger and wider rain.'],
+      ['Overtime Again', 5500, 790, 165, 2, 34, 58, 42, 83, 160, 61, 'Enemies in the rain take 5% more damage, up to 25% the longer they stay.'],
+      ['Please, Let Me Nap', 7000, 870, 170, 2, 39, 67, 44, 128, 183, 63, 'A much stronger Ice Lotus.'],
+      ['Qilin on Duty', 10000, 950, 175, 2, 45, 76, 46, 148, 207, 65, 'After R, her next arrow needs no charging.'],
     ].map(([name, upgradeCost, maxHp, range, cooldown, damage, bloom, bloomRadius, lotus, rain, rainRadius, desc], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, range, cooldown, damage, bloom, bloomRadius,
       lotus, rain, rainRadius, desc, projectileSpeed: 300,
@@ -611,14 +640,14 @@ window.GTD.CHARACTERS = {
     swapName: 'THUNDERCLAP SLASH',
     burstName: 'STARWARD SWORD', burstCost: 40, burstLevel: 4,
     // Five cuts, then two together. `graze` is the share of a cut for everyone but the enemy she aims at.
-    combo: [0.8, 0.85, 1, 0.95, 1.15], graze: 0.35,
+    combo: [0.8, 0.85, 1, 0.95, 1.15], graze: 0.6,
     charged: { power: 0.95, gap: 0.12 },
     // The Stiletto: its hit, the slash after the teleport, and the cuts of T. The mark and her stay there last 5 seconds each.
-    stiletto: { flight: 0.22, lasts: 5, stays: 5, radius: 22, slashRadius: 34, energy: 4, graze: 0.5,
+    stiletto: { flight: 0.22, lasts: 5, stays: 5, radius: 22, slashRadius: 34, energy: 4, graze: 0.6,
       hit: 1.5, slash: 5, cut: 0.9, cuts: 4, cutEvery: 0.11 },
     penance: { level: 2, duration: 5 },
     might: { level: 3, power: 1.5, radius: 28 },
-    starward: { duration: 2, blastAt: 0.25, cutsAt: 0.45, cutEvery: 0.13, lastAt: 1.72, cuts: 8, graze: 0.4,
+    starward: { duration: 2, blastAt: 0.25, cutsAt: 0.45, cutEvery: 0.13, lastAt: 1.72, cuts: 8, graze: 0.6,
       blast: 2.5, cut: 0.9, last: 6 },
     // Stormscar marks from the Stiletto. `every` is for her two quick cuts, which can use one from `chargedLevel`.
     scar: { level: 4, duration: 10, power: 5, graze: 0.4, chargedLevel: 7, every: 5 },
@@ -626,22 +655,131 @@ window.GTD.CHARACTERS = {
     keen: { level: 6, every: 5, energy: 6 },
     attuned: { level: 8, duration: 10, damage: 1.25 },
     stars: { level: 10, duration: 8, each: 0.06 },
-    accord: { liyue: ['ningguang', 'ganyu', 'zhongli'], others: 1, cuts: 1.15, skills: 1.25 },
+    accord: { liyue: ['ningguang', 'ganyu', 'zhongli', 'hutao'], others: 1, cuts: 1.15, skills: 1.25 },
     levels: [
       // name, upgrade cost, HP, damage, range, throw range, burst radius, burst power, what is new
-      ['Stellar Restoration', 0, 320, 12, 40, 78, 0, 0, 'R, then click a spot: her Stiletto marks it for 5 seconds. R again teleports her there to fight for 5 seconds. T sets the mark off from afar instead.'],
-      ['Thundering Penance', 1000, 380, 14, 41, 80, 0, 0, 'Her sword is Electro for 5 seconds after she teleports.'],
-      ['Thundering Might', 1500, 440, 16, 42, 82, 0, 0, 'Teleporting also blasts where she leaves and where she lands.'],
-      ['Starward Sword', 2000, 510, 18, 43, 84, 56, 1, 'Q: eight cuts and a heavy last one, and nothing can hit her. The Stiletto leaves a Stormscar, and the last cut turns each one into a Sublime Starslash.'],
-      ['Aristocratic Dignity', 2500, 580, 21, 44, 86, 57, 1, 'After Q she deals 15% more damage and gains 15% more Energy for 8 seconds. Her reactions are 20% stronger.'],
-      ['Keen Extraction', 3500, 660, 24, 45, 88, 58, 1, 'Cutting an enemy with Electro on it gives 6 extra Energy, every 5 seconds.'],
-      ['Foreseen Reformation', 4500, 740, 27, 46, 90, 60, 1.2, 'A stronger Starward Sword. Her two quick cuts also turn a Stormscar into a Starslash, every 5 seconds.'],
-      ['Attunement', 5500, 830, 29, 47, 92, 61, 1.2, 'Setting off an Electro reaction gives her 25% more damage for 10 seconds.'],
-      ['Beckoning Stars', 7000, 920, 31, 48, 94, 62, 1.2, 'A much stronger Stellar Restoration.'],
-      ['Tenacious Star', 10000, 1020, 34, 50, 96, 64, 1.2, 'Cuts, quick cuts or T, R and Q each give her 6% more Electro damage for 8 seconds.'],
+      ['No Time to Waste', 0, 320, 14, 40, 78, 0, 0, 'R, then click a spot: her Stiletto marks it for 5 seconds. R again teleports her there to fight for 5 seconds. T sets the mark off from afar instead.'],
+      ['Do It Yourself', 1000, 380, 16, 41, 80, 0, 0, 'Her sword is Electro for 5 seconds after she teleports.'],
+      ['Faster Than the Gods', 1500, 440, 18, 42, 82, 0, 0, 'Teleporting also blasts where she leaves and where she lands.'],
+      ['Overtime Slash', 2000, 510, 21, 43, 84, 56, 1, 'Q: eight cuts and a heavy last one, and nothing can hit her. The Stiletto leaves a Stormscar, and the last cut turns each one into a Sublime Starslash.'],
+      ['Yuheng Standards', 2500, 580, 24, 44, 86, 57, 1, 'After Q she deals 15% more damage and gains 15% more Energy for 8 seconds. Her reactions are 20% stronger.'],
+      ['Efficiency Is Everything', 3500, 660, 28, 45, 88, 58, 1, 'Cutting an enemy with Electro on it gives 6 extra Energy, every 5 seconds.'],
+      ['Revise the Plan', 4500, 740, 31, 46, 90, 60, 1.2, 'A stronger Starward Sword. Her two quick cuts also turn a Stormscar into a Starslash, every 5 seconds.'],
+      ['Humans Can Do It', 5500, 830, 33, 47, 92, 61, 1.2, 'Setting off an Electro reaction gives her 25% more damage for 10 seconds.'],
+      ['I Won\'t Wait on Gods', 7000, 920, 36, 48, 94, 62, 1.2, 'A much stronger Stellar Restoration.'],
+      ['Never Clocking Out', 10000, 1020, 39, 50, 96, 64, 1.2, 'Cuts, quick cuts or T, R and Q each give her 6% more Electro damage for 8 seconds.'],
     ].map(([name, upgradeCost, maxHp, damage, range, throwRange, starwardRadius, starwardPower, desc], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, desc, damage, range, throwRange,
       starwardRadius, starwardPower, skillPower: i >= 8 ? 1.3 : 1, cooldown: 0.42, coneAngle: Math.PI * 0.6,
+    })),
+  },
+  // Built from her playable kit. The moves are in yae-tower.js. Shares multiply her damage.
+  yae: {
+    id: 'yae', name: 'Yae Miko', weapon: 'catalyst', spriteKey: 'yae', spriteSize: 36,
+    cost: 2500, radius: 10, color: '#ff9ad8', outline: '#3c1a4c', maxPlaced: 3,
+    element: 'electro', attackType: 'spiritfox', maxLevel: 10, energyOnHit: 2,
+    // R holds two totems at first and three from level 3. `place` gets the click, `spot` picks one for the ability bar.
+    skillName: 'YAKAN EVOCATION', skillCooldown: 6, skillCharges: 3, skillChargeLevel: 3, firstCharges: 2,
+    aimedSkill: { place: 'placeSakura', spot: 'sakuraSpot' },
+    burstName: 'TENKO KENSHIN', burstCost: 90, burstLevel: 4,
+    combo: [1, 0.97, 1.45], fox: { speed: 200 }, sheetFrames: 44,
+    // A totem strikes a random enemy in its reach, and whoever stands within `blast` of them. Her own totems within `link` px raise
+    // each other's step. Two can't stand closer than `apart`.
+    sakura: { duration: 24, first: 0.7, every: 2.5, blast: 26, link: 48, apart: 16, steps: [1, 1.25, 1.56, 1.95], energy: 1 },
+    edict: { level: 2, power: 1.8, every: 2.5, again: 0.3 }, // Edict of Cleansing: a Superconduct every 2.5 seconds at most
+    tofu: { level: 5, energy: 8 }, // Yakan Offering: for every Thunderbolt
+    mooncall: { level: 6 }, // Fox's Mooncall: one step stronger
+    channel: { level: 8, radius: 100, electro: 0.2, duration: 5 }, // Sakura Channeling
+    daisesshou: { level: 10, ignores: 0.2 }, // Forbidden Art: Daisesshou: a share of the soldiers' Defense
+    // The first strike `lands` seconds after the cast, then a Thunderbolt for each totem. They follow the target up to `follows` px.
+    kenshin: { lands: 1.27, every: 0.45, follows: 40 },
+    levels: [
+      // name, upgrade cost, HP, damage, range, totem's reach, totem strike, bolt radius, great strike, Thunderbolt, what is new
+      ['Amuse Me, Little One', 0, 300, 11, 110, 56, 1.5, 0, 0, 0, 'R, then click a spot in her range: a totem stands there for 24 seconds and lightning strikes a random enemy near it. She can have two. Close together they are stronger.'],
+      ['A Shrine Maiden\'s Work', 1000, 350, 13, 113, 57, 1.5, 0, 0, 0, 'After a Superconduct the next strike of a totem is 80% stronger. With Sandrone or Anastasya on the map it strikes once more.'],
+      ['Three Is Good Company', 1500, 410, 15, 116, 58, 1.5, 0, 0, 0, 'She can have three totems.'],
+      ['The Fox Shows Her Tails', 2000, 480, 17, 119, 59, 1.5, 34, 4.5, 6, 'Q: a great strike, then a Thunderbolt for every totem. The totems stay, and their time starts over.'],
+      ['Fried Tofu Break', 2500, 550, 19, 122, 60, 1.5, 35, 4.5, 6, 'Every Thunderbolt gives 8 Energy back.'],
+      ['Read My New Light Novel!', 3500, 620, 21, 126, 70, 1.5, 36, 4.5, 6, 'Totems are one step stronger and reach farther.'],
+      ['Fetch My Manuscript', 4500, 700, 23, 130, 71, 1.8, 37, 4.5, 6, 'Stronger totems.'],
+      ['Don\'t Tell Ei', 5500, 780, 25, 133, 72, 1.8, 38, 4.5, 6, 'When a totem hits, she and everyone near her deal 20% more Electro damage for 5 seconds.'],
+      ['Oh My, Did That Sting?', 7000, 850, 27, 136, 73, 1.8, 42, 7, 9, 'A much stronger Q.'],
+      ['Bow to the Guuji', 10000, 930, 30, 140, 75, 1.8, 43, 7, 9, 'Totems ignore 20% of the soldiers\' Defense.'],
+    ].map(([name, upgradeCost, maxHp, damage, range, sakuraRadius, sakura, boltRadius, strike, bolt, desc], i) => ({
+      level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, damage, range, sakuraRadius, sakura, boltRadius, strike, bolt, desc, cooldown: 0.8,
+    })),
+  },
+  // Built from her playable kit and her 7.4 beta buffs, with the user's own ultimate. The moves are in hutao-tower.js.
+  hutao: {
+    id: 'hutao', name: 'Hu Tao', weapon: 'polearm', spriteKey: 'hutao', spriteSize: 36,
+    cost: 2500, radius: 10, color: '#ff6b4a', outline: '#3a1712', maxPlaced: 3,
+    element: 'pyro', attackType: 'wangsheng', maxLevel: 10, energyOnHit: 2,
+    skillName: 'GUIDE TO AFTERLIFE', skillCooldown: 16,
+    burstName: 'SPIRIT SOOTHER', burstCost: 60, burstLevel: 4,
+    // T: the user's ultimate, see `bouquet`.
+    swapName: 'CRIMSON BOUQUET', swapLevel: 10,
+    // Two thrusts, then the charged lunge. `graze` is the share for everyone but the enemy she aims at.
+    combo: [1, 1.1], graze: 0.35,
+    charged: { power: 1.8, width: 10, graze: 0.7 },
+    // Guide to Afterlife takes `hpCost` of her current HP. While in it, `hpShare` of her max HP adds to all of her damage.
+    paramita: { duration: 9, hpCost: 0.3, hpShare: 0.02 },
+    blossom: { duration: 8, every: 2 },
+    // Spirit Soother heals `heal` of her max HP for each enemy hit, up to `most`, and twice that for a lone one.
+    soother: { delay: 0.35, heal: 0.06, most: 5, lowBoost: 1.25, blossomLevel: 5 },
+    // Sanguine Rouge: `some` below `high` of her HP, `low` below `half`, which stays `lingers` seconds after a heal.
+    rouge: { level: 7, high: 0.75, half: 0.5, some: 0.33, low: 0.44, lingers: 8 },
+    accord: { liyue: ['ningguang', 'ganyu', 'zhongli', 'keqing'], others: 1, cuts: 1.15, skills: 1.25 },
+    // Crimson Bouquet hits every enemy on the map, `near` times as hard within `radius` of the ritual. It pays no Mora.
+    // It heals and shields the whole team, and she dies. `rest` counts waves, `back` seconds until another Hu Tao can be placed.
+    bouquet: { fall: 2, lingers: 2.4, radius: 70, damage: 6000, near: 2, heal: 0.5, shield: 0.15, shieldLasts: 10, rest: 3, back: 10 },
+    levels: [
+      // name, upgrade cost, HP, damage, range, lunge, blossom, burst radius, burst power, R cooldown, what is new
+      ['Two Coffins, One Price!', 0, 450, 13, 44, 58, 0.5, 0, 0, 16, 'R costs 30% of her HP: for 9 seconds her spear is Pyro and much stronger, and her lunge leaves Blood Blossoms that keep burning.'],
+      ['Business Is Booming!', 1000, 540, 15, 45, 60, 0.55, 0, 0, 16, 'She hits harder.'],
+      ['Boo! Did I Scare You?', 1500, 640, 18, 46, 68, 0.6, 0, 0, 16, 'Her lunge reaches farther.'],
+      ['Off You Go, Spirit!', 2000, 750, 20, 47, 70, 0.6, 56, 6, 16, 'Q: a fire spirit bursts around her and heals her for every enemy it hits, twice as much for a lone one. Below half HP it is stronger.'],
+      ['Poet of the Back Alleys', 2500, 860, 23, 48, 72, 0.65, 58, 6, 16, 'Spirit Soother leaves Blood Blossoms too.'],
+      ['Little Ghost, Big Trouble', 3500, 970, 26, 49, 74, 0.7, 60, 6.5, 14, 'R is ready 2 seconds sooner.'],
+      ['Half Dead, Fully Lively!', 4500, 1100, 29, 50, 76, 0.75, 62, 7, 14, 'Below three quarters of her HP she deals 33% more Pyro damage in Paramita, below half 44%.'],
+      ['Yoo-hoo, Over Here!', 5500, 1240, 32, 51, 78, 0.8, 64, 7, 14, 'Her Blood Blossoms burn harder.'],
+      ['Today Only: Half Off!', 7000, 1390, 35, 52, 80, 0.85, 66, 8, 13, 'A much stronger Spirit Soother.'],
+      ['I\'ll Light Your Way', 10000, 1550, 38, 54, 84, 0.9, 70, 8, 13, 'T: light a ritual anywhere. Fire rains on the whole map, your team is healed and shielded, and Hu Tao dies.'],
+    ].map(([name, upgradeCost, maxHp, damage, range, lunge, blossom, sootherRadius, sootherPower, skillCooldown, desc], i) => ({
+      level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, desc, damage, range, lunge, blossom,
+      sootherRadius, sootherPower, skillCooldown, cooldown: 0.5, coneAngle: Math.PI * 0.45,
+    })),
+  },
+  // Built from her playable kit. The moves are in jean-tower.js.
+  jean: {
+    id: 'jean', name: 'Jean', weapon: 'sword', spriteKey: 'jean', spriteSize: 36,
+    cost: 2500, radius: 10, color: '#7ff0d4', outline: '#1d2a4d', maxPlaced: 2,
+    element: 'anemo', attackType: 'bladework', maxLevel: 10, energyOnHit: 1,
+    skillName: 'GALE BLADE', skillCooldown: 10,
+    burstName: 'DANDELION BREEZE', burstCost: 80, burstLevel: 3,
+    favonius: 'Favonius Sword',
+    // Five cuts. `graze` is the share of a cut for everyone but the enemy she aims at.
+    combo: [0.8, 0.76, 1, 1.1, 1.34], graze: 0.5,
+    companion: { every: 2 },
+    // The storm pulls for `pull` seconds to `tip` px before her, then throws everyone back. Nobody is thrown twice within `immune` seconds.
+    gale: { pull: 1, after: 0.35, angle: Math.PI * 0.7, tip: 26, speed: 110, flight: 0.35, immune: 12 },
+    dandelion: { animation: 1.1, opens: 0.7, duration: 10, crossRest: 1,
+      lead: { level: 5, energy: 16 }, lands: { level: 8, anemo: 0.4 }, fang: { level: 10, less: 0.35 } },
+    aegis: { level: 7, radius: 100, haste: 1.15, duration: 8 },
+    levels: [
+      // name, upgrade cost, HP, damage, range, heal per second cut, Q heals all, field heal, field radius, throw, storm reach, storm power, R cooldown, what is new
+      ['Acting Grand Master, Reporting', 0, 550, 9, 42, 3, 0, 0, 0, 45, 66, 5, 10, 'Every second cut that hits heals the whole team. R: a storm pulls in everyone in front of her, then throws them back along the path. Bosses, robots, flyers and shielded enemies only take the damage.'],
+      ['One More Report to Sign', 1000, 650, 10, 43, 3, 0, 0, 0, 48, 67, 5, 10, 'She hits harder and throws farther.'],
+      ['Leave It to Me', 1500, 760, 12, 44, 4, 90, 10, 72, 51, 68, 5, 10, 'Q: heals the whole team, and a field of dandelions heals everyone inside for 10 seconds. It takes off elements, cold, fire and stuns.'],
+      ['Coffee First, Then Duty', 2000, 880, 13, 45, 4, 105, 12, 74, 60, 69, 5, 10, 'R throws farther.'],
+      ['The Wind Knows the Way', 2500, 1000, 15, 46, 5, 120, 14, 76, 63, 70, 5, 10, 'Q gives back 16 Energy.'],
+      ['Stand Behind Me', 3500, 1130, 17, 47, 6, 140, 16, 78, 66, 88, 7, 10, 'R pulls from farther away and hits 40% harder.'],
+      ['Knights, Follow My Lead', 4500, 1270, 19, 48, 6, 160, 18, 80, 70, 90, 7, 10, 'When she picks up Energy orbs, everyone near her attacks 15% faster for 8 seconds. R makes one when it hits.'],
+      ['For Mondstadt, As Always', 5500, 1410, 21, 49, 7, 180, 20, 82, 74, 92, 7, 10, 'Enemies in her field take 40% more Anemo damage.'],
+      ['A Day Off? Maybe Tomorrow', 7000, 1550, 23, 50, 8, 200, 22, 84, 78, 94, 7, 8, 'R is ready 2 seconds sooner.'],
+      ['Lion\'s Fang of Mondstadt', 10000, 1700, 26, 52, 9, 225, 25, 88, 90, 96, 7, 8, 'Everyone in her field takes 35% less damage. The Favonius Sword shares Energy.'],
+    ].map(([name, upgradeCost, maxHp, damage, range, cutHeal, burstHeal, fieldHeal, fieldRadius, throwFar, galeReach, galePower, skillCooldown, desc], i) => ({
+      level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, desc, damage, range, cutHeal, burstHeal, fieldHeal, fieldRadius,
+      throwFar, galeReach, galePower, skillCooldown, burstPower: 9, crossPower: 1.8, cooldown: 0.5, coneAngle: Math.PI * 0.6,
     })),
   },
   // Built from his playable kit. The moves are in childe-tower.js, his boss fight is separate.
@@ -662,16 +800,16 @@ window.GTD.CHARACTERS = {
     burst: { bow: 6, radius: 36, refund: 20, blades: 5, reach: 22, blast: 2, volt: 5 },
     levels: [
       // name, upgrade cost, HP, bow damage, bow range, blade damage, blade range, what is new
-      ['Cutting Torrent', 0, 420, 12, 100, 19, 46, 'T swaps his bow for water blades. Every fourth arrow is charged and marks its target with Riptide.'],
-      ['Sword of Torrents', 1000, 500, 14, 103, 22, 47, 'Blade hits mark enemies with Riptide too.'],
-      ['Riptide Burst', 1500, 590, 17, 106, 26, 48, 'Marked enemies burst when they fall and spread Riptide.'],
-      ['Havoc: Obliteration', 2000, 690, 20, 109, 31, 50, 'Q fires a huge arrow with the bow. With the blades it sets off every Riptide mark around him.'],
-      ['Never Ending', 2500, 790, 23, 112, 36, 51, 'Riptide lasts 8 seconds longer.'],
-      ['Delusion', 3500, 900, 26, 115, 40, 53, 'R uses his Delusion: 10 seconds of fast Electro blades for 20% of his HP. His burst then adds Electro and chains between enemies.'],
-      ['Tide Withholder', 4500, 1010, 30, 118, 46, 54, 'The water blades recharge 20% faster.'],
-      ['Understream', 5500, 1130, 34, 122, 53, 56, 'Gains 4 Energy whenever a marked enemy falls.'],
-      ['Hydrospout', 7000, 1260, 39, 126, 61, 58, 'Riptide goes off by itself every 4 seconds.'],
-      ['Annihilation', 10000, 1400, 45, 130, 70, 60, 'The blade version of his burst resets the recharge of his water blades.'],
+      ['Let\'s Spar!', 0, 420, 14, 100, 22, 46, 'T swaps his bow for water blades. Every fourth arrow is charged and marks its target with Riptide.'],
+      ['Two Blades, Twice the Fun', 1000, 500, 16, 103, 25, 47, 'Blade hits mark enemies with Riptide too.'],
+      ['Now It\'s Getting Fun', 1500, 590, 20, 106, 30, 48, 'Marked enemies burst when they fall and spread Riptide.'],
+      ['Show Me Everything!', 2000, 690, 23, 109, 36, 50, 'Q fires a huge arrow with the bow. With the blades it sets off every Riptide mark around him.'],
+      ['Don\'t Stop Now', 2500, 790, 26, 112, 41, 51, 'Riptide lasts 8 seconds longer.'],
+      ['Time to Get Serious', 3500, 900, 30, 115, 46, 53, 'R uses his Delusion: 10 seconds of fast Electro blades for 20% of his HP. His burst then adds Electro and chains between enemies.'],
+      ['No Rest for Me', 4500, 1010, 35, 118, 53, 54, 'The water blades recharge 20% faster.'],
+      ['Deeper and Deeper', 5500, 1130, 39, 122, 61, 56, 'Gains 4 Energy whenever a marked enemy falls.'],
+      ['Big Brother\'s Got This', 7000, 1260, 45, 126, 70, 58, 'Riptide goes off by itself every 4 seconds.'],
+      ['Conquer the World', 10000, 1400, 52, 130, 81, 60, 'The blade version of his burst resets the recharge of his water blades.'],
     ].map(([name, upgradeCost, maxHp, bow, range, blade, reach, desc], i) => ({
       level: i + 1, name: 'Lv ' + (i + 1) + ': ' + name, upgradeCost, maxHp, desc,
       damage: bow, range, cooldown: 0.6, projectileSpeed: 260,
@@ -681,7 +819,7 @@ window.GTD.CHARACTERS = {
   // Built from her playable kit. The moves are in arlecchino-tower.js, her boss fight is separate.
   arlecchino: {
     id: 'arlecchino', name: 'Arlecchino', weapon: 'polearm', spriteKey: 'arlecchino', spriteSize: 36,
-    cost: 15000, radius: 10, color: '#d90f24', outline: '#2a0a12', maxPlaced: 1,
+    cost: 60000, radius: 10, color: '#d90f24', outline: '#2a0a12', maxPlaced: 1,
     element: 'pyro', attackType: 'knave', maxLevel: 20, targeting: 'strong',
     swapName: 'BLOOD-DEBT DUE',
     skillName: 'ALL IS ASH', skillCooldown: 30,
@@ -704,15 +842,15 @@ window.GTD.CHARACTERS = {
     // 19 upgrades. The named ones add something new, the levels between raise her numbers.
     levels: (() => {
       const names = {
-        1: ['All Is Ash', 'R strikes the area in front of her and marks everyone in it with a Blood-Debt. T collects them as Bond of Life, twice as much once the X is glowing. With Bond her cuts are Pyro and much stronger.'],
-        4: ['Balemoon Rising', 'Q collects every mark, blasts everyone around her, heals her to full and readies R. It spends all of her Bond. Nothing else can heal her.'],
-        7: ['Strength Alone Can Defend', 'She takes up to 20% less damage as her HP falls.'],
-        10: ['All Reprisals and Arrears, Mine to Bear', 'Bond makes her cuts much stronger, and she can\'t be stunned while she wears the Masque.'],
-        12: ['All Rewards and Retribution, Mine to Bestow', 'Marks glow after 2 seconds, and collecting a glowing one blasts its owner.'],
-        14: ['You Shall Become a New Member of Our Family', 'Her cuts grow stronger still.'],
-        16: ['You Shall Love and Protect Each Other From Now On', 'Collecting marks gives 15 Energy and makes Balemoon Rising ready 2 seconds sooner.'],
-        18: ['From This Day On, We Shall Delight in New Life Together', 'Balemoon Rising grows with her Bond, and every third hit in the Masque deals 75% more damage.'],
-        20: ['Crimson Moon\'s Semblance', 'Her own scythe, at its strongest.'],
+        1: ['Father Is Watching', 'R strikes the area in front of her and marks everyone in it with a Blood-Debt. T collects them as Bond of Life, twice as much once the X is glowing. With Bond her cuts are Pyro and much stronger.'],
+        4: ['Your Debt Is Due', 'Q collects every mark, blasts everyone around her, heals her to full and readies R. It spends all of her Bond. Nothing else can heal her.'],
+        7: ['Stand Up Straight', 'She takes up to 20% less damage as her HP falls.'],
+        10: ['I Will Bear It', 'Bond makes her cuts much stronger, and she can\'t be stunned while she wears the Masque.'],
+        12: ['Earn Your Reward', 'Marks glow after 2 seconds, and collecting a glowing one blasts its owner.'],
+        14: ['Welcome to the Family', 'Her cuts grow stronger still.'],
+        16: ['Look After Your Siblings', 'Collecting marks gives 15 Energy and makes Balemoon Rising ready 2 seconds sooner.'],
+        18: ['Dinner Is at the Hearth', 'Balemoon Rising grows with her Bond, and every third hit in the Masque deals 75% more damage.'],
+        20: ['Under My Crimson Moon', 'Her own scythe, at its strongest.'],
       };
       const costs = [0, 5000, 5900, 6900, 8200, 9700, 11500, 13600, 16000, 19000, 22500, 26500, 31500, 37000, 44000, 52000, 61000, 72500, 85500, 101000];
       return costs.map((upgradeCost, i) => {
@@ -723,7 +861,7 @@ window.GTD.CHARACTERS = {
           level, name: 'Lv ' + level + ': ' + title, upgradeCost, desc, damage,
           maxHp: Math.round((900 + 90 * i + 2.6 * i * i) / 10) * 10,
           range: 50 + Math.round(i * 0.8), cooldown: 0.45, coneAngle: Math.PI * 0.7,
-          masque: Math.round(damage * (level >= 14 ? 3 : level >= 10 ? 2.6 : 1.9)),
+          masque: Math.round(damage * (level >= 14 ? 4.2 : level >= 10 ? 3.64 : 2.66)),
           ashRadius: 38 + Math.round(i / 2), collect: 90 + i,
           moon: level >= 4 ? Math.round(damage * 7) : 0, moonRadius: 78 + i, moonBond: level >= 18 ? Math.round(damage * 3) : 0,
           reckoning: level >= 12 ? Math.round(damage * 6) : 0, crit: level >= 18, unbowed: level >= 10,
@@ -734,12 +872,13 @@ window.GTD.CHARACTERS = {
   // Built from her playable kit. The moves are in chasca-tower.js, the Nightsoul bar in nightsoul.js and flying in flight.js.
   chasca: {
     id: 'chasca', name: 'Chasca', weapon: 'bow', spriteKey: 'chasca', spriteSize: 36, nation: 'natlan',
-    cost: 15000, radius: 9, color: '#3ee8d2', outline: '#1d1a3a', maxPlaced: 3,
+    cost: 50000, radius: 9, color: '#3ee8d2', outline: '#1d1a3a', maxPlaced: 3,
     element: 'anemo', attackType: 'feathers', maxLevel: 20, energyOnHit: 1,
     skillName: 'SPIRIT REINS', skillCooldown: 6.5, // counts from the landing
     burstName: 'SOUL REAPER\'S FATAL ROUND', burstCost: 60, burstLevel: 4,
     combo: [1, 0.95, 1.1, 1.5], // her four plain arrows
     nightsoul: { max: 80, drain: 8 },
+    soulBurst: { ready: 'canCover', answer: '_intentToCover' }, // how she answers a Nightsoul Burst, see nightsoul.js
     // `lift` is how high she flies, in pixels. `reach` is the extra range up there.
     flight: { lift: 22, rise: 0.4, fall: 0.35, reach: 22, gust: { radius: 44, power: 1.4 } },
     // Six shells, one every `each` seconds. Then two shots of three, `between` seconds apart. A shot is there at once and hits everyone
@@ -757,15 +896,15 @@ window.GTD.CHARACTERS = {
     round: { rest: 15, aim: 0.55, power: 3.5, radius: 46, shells: 6, each: 1.5, scatter: 26, reach: 95, wait: 0.28, gap: 0.05, speed: 420 },
     levels: (() => {
       const names = {
-        1: ['Spirit Reins, Shadow Hunt', 'R: she flies for 10 seconds, out of reach of ground attacks, loads six shells and fires them in two blasts. Each hits everyone in a narrow cone, hardest whoever she aims at. Teammates with Pyro, Hydro, Cryo or Electro turn up to three of them into their element, which hits twice as hard. She lands when her Nightsoul is gone.'],
-        4: ['Soul Reaper\'s Fatal Round', 'Q: one big shell bursts and splits into six. Each matching teammate turns two of them into their element.'],
-        7: ['Intent to Cover', 'Elemental hits of the team set off a Nightsoul Burst every 18 seconds, sooner with other Natlan characters. She answers each with an extra shot.'],
-        10: ['Bullet Trick', 'The third shell can change its element too: 33, 67 or 100% with 1, 2 or 3 elements in the team. Element shells hit 10% harder for each.'],
-        12: ['Cylinder, the Restless Roulette', 'When the third shell changes, the second one does too.'],
-        14: ['Muzzle, the Searing Smoke', 'One element shell of every volley explodes.'],
-        16: ['Sparks, the Sudden Shot', 'Her burst gives Energy back, and one of its shells explodes.'],
-        18: ['Mediation\'s True Meaning', 'An enemy who falls in her range gives her 25 Nightsoul, at most every 12 seconds.'],
-        20: ['Showdown, the Glory of Battle', 'After the third shell changed, the next volley loads at once and hits 40% harder, at most every 3 seconds.'],
+        1: ['Let\'s Talk This Out', 'R: she flies for 10 seconds, out of reach of ground attacks, loads six shells and fires them in two blasts. Each hits everyone in a narrow cone, hardest whoever she aims at. Teammates with Pyro, Hydro, Cryo or Electro turn up to three of them into their element, which hits twice as hard. She lands when her Nightsoul is gone.'],
+        4: ['One Shot, One Truce', 'Q: one big shell bursts and splits into six. Each matching teammate turns two of them into their element.'],
+        7: ['I\'ve Got Your Back', 'Elemental hits of the team set off a Nightsoul Burst every 18 seconds, sooner with other Natlan characters. She answers each with an extra shot.'],
+        10: ['Watch This Trick', 'The third shell can change its element too: 33, 67 or 100% with 1, 2 or 3 elements in the team. Element shells hit 10% harder for each.'],
+        12: ['Spin the Cylinder', 'When the third shell changes, the second one does too.'],
+        14: ['Smoke Gets Everywhere', 'One element shell of every volley explodes.'],
+        16: ['Sudden Disagreement', 'Her burst gives Energy back, and one of its shells explodes.'],
+        18: ['Peace Comes First', 'An enemy who falls in her range gives her 25 Nightsoul, at most every 12 seconds.'],
+        20: ['Last Word Is Mine', 'After the third shell changed, the next volley loads at once and hits 40% harder, at most every 3 seconds.'],
       };
       const costs = [0, 3500, 4100, 4800, 5700, 6700, 8000, 9400, 11100, 13200, 15600, 18400, 21800, 25700, 30300, 35800, 42200, 49900, 58900, 70000];
       return costs.map((upgradeCost, i) => {
@@ -781,17 +920,69 @@ window.GTD.CHARACTERS = {
       });
     })(),
   },
+  // Built from his playable kit, with the user's own lantern on T. The moves are in flins-tower.js. `D` is his damage at each level.
+  flins: {
+    id: 'flins', name: 'Flins', weapon: 'polearm', spriteKey: 'flins', spriteSize: 36, nation: 'nodkrai',
+    cost: 50000, radius: 10, color: '#6f9bff', outline: '#1b1c2e', maxPlaced: 1,
+    element: 'electro', attackType: 'demonspear', maxLevel: 20, energyOnHit: 1,
+    skillName: 'ARCANE LIGHT', stormName: 'NORTHLAND SPEARSTORM', skillCooldown: 16,
+    burstName: 'COMETH THE NIGHT', symphonyName: 'THUNDEROUS SYMPHONY', burstCost: 80, burstLevel: 4,
+    swapName: 'KEEPER\'S LANTERN', swapLevel: 2,
+    moonbound: true, huntDamage: 1.5, // both decided by the user
+    // Five hits, the fourth strikes twice. `graze` is the share for everyone but the enemy he aims at.
+    combo: [[0.8], [0.8], [1], [0.57, 0.57], [1.37]], twice: 0.13, graze: 0.4,
+    flame: { duration: 10, power: 1.3, energy: 3 },
+    // Q within `opens` seconds after a Spearstorm is the short one.
+    storm: { power: 3.2, delay: 0.28, radius: 40, graze: 0.6, reach: 14, opens: 6, every: 6, quick: 4, quickLevel: 7 },
+    symphony: { cost: 30, away: 0.5, power: 5, second: 7.5, gap: 0.34, graze: 0.4, near: 30 },
+    night: { rest: 20, wider: 25, first: 6, small: 1.2, last: 9, at: 0.75, small1: 1.15, gap: 0.2, end: 0.35, after: 0.45 },
+    // Lunar-Charged for the whole team without Columbina. `more` is how much stronger his thunderclouds are, from level 1 to 20.
+    secrets: { more: [0.05, 0.14] },
+    winter: { allies: ['columbina'], damage: 0.2 }, // a second character from Nod-Krai, later also Ineffa, Aino, Jahoda, Lauma, Nefer, Illuga, Linnea and Zibai
+    veil: { level: 7, energy: 8, every: 5.5 },
+    wall: { level: 10, power: 1.5, radius: 38, electro: 0.2, duration: 7 },
+    stranger: { level: 12, burst: 1.15 },
+    bald: { level: 14, all: 1.1 },
+    shadow: { level: 16, skill: 1.15 },
+    dances: { level: 18, own: 0.35, team: 0.1 },
+    ruins: { level: 20, lunar: 0.35, duration: 3.5, all: 1.1, lasts: 6, energy: 12, every: 14 }, // Bloodsoaked Ruins
+    // T, the user's idea: for `lasts` seconds nobody in the light can be stunned or marked. The Wild Hunt is stunned, Rerir for less.
+    lantern: { radius: 100, lasts: 3, cooldown: 40, delay: 0.3, stun: 4, rerir: 1.5 },
+    levels: (() => {
+      const names = {
+        1: ['A Good Evening to You', 'R: his lantern flares up. For 10 seconds his spear is Electro and hits harder, and he can\'t be stunned. R again: spears of light shoot out of the ground. While he is here, the team\'s Electro-Charged becomes Lunar-Charged. He deals 50% more damage to the Wild Hunt, and they go for him first.'],
+        2: ['Step Into the Light', 'T: he raises his lantern. For 3 seconds nobody near him can be stunned, frozen or marked with an element. The Wild Hunt is stunned in its light.'],
+        4: ['Shall I Put Out the Light?', 'Q right after a Spearstorm costs 30 Energy: he vanishes into his lantern and lightning strikes around him, twice with a thundercloud nearby. At any other time Q costs 80: pillars of lightning hit everyone in a wider circle.'],
+        7: ['The Dead Are Good Company', 'Northland Spearstorm is ready every 4 seconds. Lunar-Charged gives him 8 Energy, every 5.5 seconds at most.'],
+        10: ['Forgive the Cold Reception', 'His first spear hit after a Spearstorm sends out a wave of lightning. Enemies he hits with Electro take 20% more Electro damage for 7 seconds.'],
+        12: ['The Night Is Young', 'Q hits 15% harder.'],
+        14: ['I Rarely Get Visitors', 'All of his damage is 10% higher.'],
+        16: ['Allow Me to Light the Way', 'His burning spear and Northland Spearstorm hit 15% harder.'],
+        18: ['One Last Dance', 'His Lunar damage is 35% higher, the team\'s Lunar-Charged 10%.'],
+        20: ['Rest Now, the Watch Is Mine', 'Bloodsoaked Ruins: after Q his Lunar damage is 35% higher for 3.5 seconds. Lunar-Charged gives him 12 Energy and 10% more damage for 6 seconds, every 14 seconds.'],
+      };
+      const costs = [0, 3500, 4100, 4800, 5700, 6700, 8000, 9400, 11100, 13200, 15600, 18400, 21800, 25700, 30300, 35800, 42200, 49900, 58900, 70000];
+      return costs.map((upgradeCost, i) => {
+        const level = i + 1, latest = Math.max(...Object.keys(names).map(Number).filter(n => n <= level)), [title, desc] = names[latest];
+        return {
+          level, name: 'Lv ' + level + ': ' + title, upgradeCost, desc,
+          damage: Math.round(36 + 2.7 * i + 0.058 * i * i), maxHp: Math.round((850 + 85 * i + 2.4 * i * i) / 10) * 10,
+          range: 50 + Math.round(i * 0.8), symphonyRadius: 66 + i, cooldown: 0.5, coneAngle: Math.PI * 0.6,
+        };
+      });
+    })(),
+  },
   // Built from her playable kit, a draft for balance testing. The moves are in kokomi-tower.js.
   kokomi: {
     id: 'kokomi', name: 'Kokomi', weapon: 'catalyst', spriteKey: 'kokomi', spriteSize: 36, circlingFish: true,
-    cost: 12000, radius: 9, color: '#7fd0ff', outline: '#2b2f7a', maxPlaced: 3,
+    cost: 45000, radius: 9, color: '#7fd0ff', outline: '#2b2f7a', maxPlaced: 3,
     element: 'hydro', attackType: 'water_fish', maxLevel: 20, energyOnHit: 2,
-    skillName: 'KURAGE\'S OATH', skillCooldown: 20,
+    skillName: 'KURAGE\'S OATH', skillCooldown: 14,
     burstName: 'NEREID\'S ASCENSION', burstCost: 70, burstLevel: 5,
     // `healing` below raises all of her healing. Flawless Strategy, 25% more, is already in it.
     combo: 1.5, // the third fish
-    // The jellyfish beats every 2 seconds. `energy` is for each beat that hits an enemy.
-    kurage: { duration: 12, first: 0.4, every: 2, energy: 1 },
+    // The jellyfish beats every second, with half of what a beat every 2 seconds gave. `energy` is for each beat that hits an enemy.
+    kurage: { duration: 12, first: 0.4, every: 1, energy: 0.5 },
     // Ocean-Hued Clam: the foam fills for `fill` seconds, deals `share` of the healing up to `foamCap`, and the next one can start after `rest`.
     clam: { level: 3, fill: 3, share: 0.9, rest: 0.5 },
     garment: { duration: 10, kurage: 1.4, lands: 0.42 }, // `lands`: the ribbons of water break, with the crash in her burst sound
@@ -801,16 +992,16 @@ window.GTD.CHARACTERS = {
     sango: { level: 20, above: 0.8, hydro: 0.4, duration: 4 },
     levels: (() => {
       const names = {
-        1: ['Kurage\'s Oath', 'R, then click a spot in her range: a Bake-Kurage heals characters and hits enemies around it for 12 seconds.'],
-        3: ['Ocean-Hued Clam', 'Her healing gathers as foam on the jellyfish, also on characters with full HP. After 3 seconds it bursts for 90% of that as damage.'],
-        5: ['Nereid\'s Ascension', 'Q: for 10 seconds her hits are stronger and heal everyone near her, and she can\'t be stunned. A jellyfish that is already out starts over.'],
-        8: ['Song of Pearls', 'Her hits are even stronger during Nereid\'s Ascension.'],
-        10: ['At Water\'s Edge', 'Every third hit during Nereid\'s Ascension throws an extra fish.'],
-        12: ['The Clouds Like Waves Rippling', 'Heals characters below half HP 40% more.'],
-        14: ['The Moon, a Ship O\'er the Seas', 'A stronger Nereid\'s Ascension.'],
-        16: ['The Moon Overlooks the Waters', 'Attacks faster and gains Energy during Nereid\'s Ascension.'],
-        18: ['All Streams Flow to the Sea', 'A stronger jellyfish.'],
-        20: ['Sango Isshin', 'During Nereid\'s Ascension, healing someone above 80% HP gives her 40% more Hydro damage for 4 seconds.'],
+        1: ['According to Plan', 'R, then click a spot in her range: a Bake-Kurage heals characters and hits enemies around it for 12 seconds.'],
+        3: ['Saving My Energy', 'Her healing gathers as foam on the jellyfish, also on characters with full HP. After 3 seconds it bursts for 90% of that as damage.'],
+        5: ['Time to Lead', 'Q: for 10 seconds her hits are stronger and heal everyone near her, and she can\'t be stunned. A jellyfish that is already out starts over.'],
+        8: ['Morale Is High', 'Her hits are even stronger during Nereid\'s Ascension.'],
+        10: ['Plan B Is Ready', 'Every third hit during Nereid\'s Ascension throws an extra fish.'],
+        12: ['No Seafood, Please', 'Heals characters below half HP 40% more.'],
+        14: ['A Quiet Night to Read', 'A stronger Nereid\'s Ascension.'],
+        16: ['Fully Recharged', 'Attacks faster and gains Energy during Nereid\'s Ascension.'],
+        18: ['A Plan for Everything', 'A stronger jellyfish.'],
+        20: ['Her Excellency Decides', 'During Nereid\'s Ascension, healing someone above 80% HP gives her 40% more Hydro damage for 4 seconds.'],
       };
       const costs = [0, 2500, 2900, 3400, 4100, 4800, 5500, 6400, 7600, 8800, 10400, 12000, 14100, 16500, 19300, 22700, 26500, 30900, 36300, 42400];
       return costs.map((upgradeCost, i) => {
@@ -821,7 +1012,7 @@ window.GTD.CHARACTERS = {
           level, name: 'Lv ' + level + ': ' + title, upgradeCost, desc, damage,
           maxHp: Math.round((750 + 75 * i + 1.2 * i * i) / 10) * 10,
           range: 92 + Math.round(i * 1.2), cooldown: 0.9, projectileSpeed: 210,
-          kurage: Math.round((7 + 1.2 * i + 0.04 * i * i) * streams), kurageHeal: Math.round((30 + 3.9 * i + 0.04 * i * i) * healing * streams),
+          kurage: Math.round((7 + 1.2 * i + 0.04 * i * i) * streams / 2), kurageHeal: Math.round((30 + 3.9 * i + 0.04 * i * i) * healing * streams / 2),
           kurageRadius: 58 + i, foamCap: level >= 3 ? Math.round((110 + 14 * i + 0.8 * i * i) / 10) * 10 : 0, foamRadius: 42 + Math.round(i * 0.7),
           ascension: level >= 5 ? Math.round(damage * 5 * moon) : 0, garmentRadius: 62 + i,
           garmentHeal: level >= 5 ? Math.round((14 + 1.6 * i + 0.035 * i * i) * healing * moon) : 0,
@@ -857,16 +1048,16 @@ window.GTD.CHARACTERS = {
     // 30 upgrades. Something new comes every third level, the levels between raise his numbers.
     levels: (() => {
       const names = {
-        1: ['Stone Stele', 'R raises a Stone Stele on the path. It blocks ground enemies and pulses with Geo.'],
-        4: ['Jade Shield', 'R also gives everyone near him a Jade Shield. Enemies close to them take 20% more damage.'],
-        7: ['Planet Befall', 'Q drops a meteor on the biggest group and petrifies it.'],
-        10: ['Resonant Waves', 'Every hit on a Jade Shield makes it 5% stronger, up to 25%.'],
-        13: ['Dominance of Earth', 'His max HP adds to all of his damage.'],
-        16: ['Rock, the Backbone of Earth', 'Two Stone Steles at once.'],
-        19: ['Stone, the Cradle of Jade', 'Planet Befall also gives everyone near him a Jade Shield.'],
-        22: ['Jade, Shimmering through Darkness', 'A much stronger Jade Shield and Stele.'],
-        25: ['Topaz, Unbreakable and Fearless', 'Y signs a contract with a teammate: triple damage and no damage taken for 15 seconds, but they must work off a debt. Planet Befall is 20% wider and petrifies for 2 seconds longer.'],
-        28: ['Chrysos, Bounty of Dominator', '40% of the damage a Jade Shield takes heals that character, up to 8% of their max HP per hit.'],
+        1: ['An Old Story', 'R raises a Stone Stele on the path. It blocks ground enemies and pulses with Geo.'],
+        4: ['Allow Me to Shield You', 'R also gives everyone near him a Jade Shield. Enemies close to them take 20% more damage.'],
+        7: ['Order Will Be Restored', 'Q drops a meteor on the biggest group and petrifies it.'],
+        10: ['As Sturdy as Stone', 'Every hit on a Jade Shield makes it 5% stronger, up to 25%.'],
+        13: ['I Speak from Experience', 'His max HP adds to all of his damage.'],
+        16: ['Put It on My Tab', 'Two Stone Steles at once.'],
+        19: ['Aged Like Fine Wine', 'Planet Befall also gives everyone near him a Jade Shield.'],
+        22: ['Only the Finest Quality', 'A much stronger Jade Shield and Stele.'],
+        25: ['I Forgot My Wallet', 'Y signs a contract with a teammate: triple damage and no damage taken for 15 seconds, but they must work off a debt. Planet Befall is 20% wider and petrifies for 2 seconds longer.'],
+        28: ['A Contract Is a Contract', '40% of the damage a Jade Shield takes heals that character, up to 8% of their max HP per hit.'],
         31: ['Archon Form', 'T turns him into the Geo Archon for 20 seconds: giant spears strike anywhere on the map, and R rains a barrage of them.'],
       };
       // Cheap until level 10, his mid-game. Then each level costs about 19% more than the last.
@@ -924,16 +1115,16 @@ window.GTD.CHARACTERS = {
     // 30 upgrades. Something new comes every third level, the levels between raise her numbers.
     levels: (() => {
       const names = {
-        1: ['All Schemes to Know', 'R opens her camera: the frame follows the mouse, and a click links up to 8 enemies in it. When one of them has a reaction, Tri-Karma Purification hits all of them.'],
-        4: ['Awakening Elucidated', 'A much stronger Tri-Karma Purification.'],
-        7: ['Illusory Heart', 'Q opens the Shrine of Maya around her. Pyro characters inside make Tri-Karma stronger, Electro faster, and Hydro keeps the Shrine open longer.'],
-        10: ['Compassion Illuminated', 'Characters in the Shrine set off 25% stronger reactions.'],
-        13: ['The Seed of Stored Knowledge', 'Pyro, Electro and Hydro each count as one more character in the Shrine.'],
-        16: ['The Root of All Fullness', 'Dendro reactions on linked enemies are 20% stronger, and after Quicken, Aggravate or Spread they take 15% more damage for 8 seconds.'],
-        19: ['The Shoot of Conscious Attainment', 'A stronger R, and her camera reaches the whole map.'],
-        22: ['The Stem of Manifest Inference', '5% more damage for every linked enemy, up to 20%.'],
-        25: ['The Leaves of Enlightening Speech', 'A bigger and stronger Shrine. Y feeds an enemy a Divine Knowledge Capsule: a heavy Dendro hit, 8 seconds of stun, 4 for bosses, and 25% more damage taken. Everyone linked to them is stunned for 3 seconds.'],
-        28: ['The Fruit of Reason\'s Culmination', 'For 10 seconds after Q her own hits on a linked enemy strike all of them, up to 6 times.'],
+        1: ['Ooh, What\'s That?', 'R opens her camera: the frame follows the mouse, and a click links up to 8 enemies in it. When one of them has a reaction, Tri-Karma Purification hits all of them.'],
+        4: ['Let Me Guess!', 'A much stronger Tri-Karma Purification.'],
+        7: ['Come Dream with Me', 'Q opens the Shrine of Maya around her. Pyro characters inside make Tri-Karma stronger, Electro faster, and Hydro keeps the Shrine open longer.'],
+        10: ['I Can Feel Your Heart', 'Characters in the Shrine set off 25% stronger reactions.'],
+        13: ['Planting a Little Seed', 'Pyro, Electro and Hydro each count as one more character in the Shrine.'],
+        16: ['Roots Run Deep', 'Dendro reactions on linked enemies are 20% stronger, and after Quicken, Aggravate or Spread they take 15% more damage for 8 seconds.'],
+        19: ['Look, a New Sprout!', 'A stronger R, and her camera reaches the whole map.'],
+        22: ['Think Like a Gardener', '5% more damage for every linked enemy, up to 20%.'],
+        25: ['Leaves Whisper Secrets', 'A bigger and stronger Shrine. Y feeds an enemy a Divine Knowledge Capsule: a heavy Dendro hit, 8 seconds of stun, 4 for bosses, and 25% more damage taken. Everyone linked to them is stunned for 3 seconds.'],
+        28: ['Ripe for Wisdom', 'For 10 seconds after Q her own hits on a linked enemy strike all of them, up to 6 times.'],
         31: ['Samsara', 'T turns the dream back by 8 seconds: enemies return to where they were, bosses half as far, but their wounds stay. Her team gets back the HP it lost.'],
       };
       // The same prices as Zhongli
@@ -975,7 +1166,7 @@ window.GTD.CHARACTERS = {
     },
     ripple: { duration: 20, first: 0.4, every: 2, energy: 2, opening: 2 },
     // Lunar reactions fill `rate` a second for `lasts` seconds, up to `full`. Then the moon strikes, `power` times `gravity` below.
-    gravity: { rate: 10, lasts: 2, full: 60, fall: 0.5, charged: 1, bloom: 0.36, shots: 5, gap: 0.13, crystallize: 1.25 },
+    gravity: { rate: 16, lasts: 2, full: 60, fall: 0.5, charged: 1, bloom: 0.36, shots: 5, gap: 0.13, crystallize: 1.25, carry: 2.5 }, // `carry`: with another moonbound character on the map
     domain: { duration: 20 },
     lure: { level: 10, each: 0.05, most: 3, duration: 10 },
     newMoon: { level: 13, chance: 0.33, dew: 3, window: 18 }, // in the Domain
@@ -994,16 +1185,16 @@ window.GTD.CHARACTERS = {
     // 30 upgrades. Something new comes every third level, the levels between raise her numbers.
     levels: (() => {
       const names = {
-        1: ['Eternal Tides', 'While she is here, Electro-Charged, Bloom and Crystallize on Wet enemies become stronger Lunar reactions. R, then click a character: a Gravity Ripple follows them for 20 seconds. Lunar reactions near it fill Gravity, and then the moon strikes.'],
-        4: ['Moondew Cleanse', 'Lunar-Bloom forms Verdant Dew. With it her next attack becomes three Dendro hits.'],
-        7: ['Moonlit Melancholy', 'Q opens a Lunar Domain around her for 20 seconds. Characters inside deal more damage with Lunar reactions.'],
-        10: ['Lunacy\'s Lure', 'Each Gravity strike gives her 5% more damage for 10 seconds, up to 15%.'],
-        13: ['Law of the New Moon', 'In the Domain, thunderclouds and Moondrifts have a 33% chance to strike twice, and Lunar-Bloom forms extra Verdant Dew.'],
-        16: ['Radiance Over Blossoms and Peaks', 'R fires a Gravity strike at once. Each strike helps the Ripple\'s character: 6 Energy, no stuns for 8 seconds, or a shield.'],
-        19: ['Not in Lone Splendor', 'Gravity fills 34% faster. After each strike the Ripple\'s character deals 12% more damage for 8 seconds.'],
-        22: ['Dreamlike Glow Across Tranquil Waters', '15% stronger Ripple and Gravity strikes. Once per wave a character who falls comes back with 30% HP, but not on boss waves.'],
-        25: ['Cloudveiled Ridges in Floral Mists', 'T, then click the path: the Moon Gate banishes weak enemies. Stronger ones come out further along without shield or mutation and with half their Defense, bosses take 20% more damage for 10 seconds. Gravity strikes also hit 10% harder and give 4 Energy.'],
-        28: ['Silence Tending One Lone Song', 'A bigger and stronger Domain. After a Lunar reaction everyone inside deals 20% more damage with its element for 8 seconds.'],
+        1: ['Hmm, Hmm...', 'While she is here, Electro-Charged, Bloom and Crystallize on Wet enemies become stronger Lunar reactions. R, then click a character: a Gravity Ripple follows them for 20 seconds. Lunar reactions near it fill Gravity, and then the moon strikes.'],
+        4: ['A Bath in Moonlight', 'Lunar-Bloom forms Verdant Dew. With it her next attack becomes three Dendro hits.'],
+        7: ['Feeling Wistful', 'Q opens a Lunar Domain around her for 20 seconds. Characters inside deal more damage with Lunar reactions.'],
+        10: ['Won\'t You Come Closer?', 'Each Gravity strike gives her 5% more damage for 10 seconds, up to 15%.'],
+        13: ['My Own Little Moon', 'In the Domain, thunderclouds and Moondrifts have a 33% chance to strike twice, and Lunar-Bloom forms extra Verdant Dew.'],
+        16: ['Flowers Under the Moon', 'R fires a Gravity strike at once. Each strike helps the Ripple\'s character: 6 Energy, no stuns for 8 seconds, or a shield.'],
+        19: ['Not So Lonely Now', 'Gravity fills 34% faster. After each strike the Ripple\'s character deals 12% more damage for 8 seconds.'],
+        22: ['A Dreamy Little Nap', '15% stronger Ripple and Gravity strikes. Once per wave a character who falls comes back with 30% HP, but not on boss waves.'],
+        25: ['Lost in the Mist', 'T, then click the path: the Moon Gate banishes weak enemies. Stronger ones come out further along without shield or mutation and with half their Defense, bosses take 20% more damage for 10 seconds. Gravity strikes also hit 10% harder and give 4 Energy.'],
+        28: ['One Song in the Quiet', 'A bigger and stronger Domain. After a Lunar reaction everyone inside deals 20% more damage with its element for 8 seconds.'],
         31: ['Trilunar Authority', 'Y awakens her for 24 seconds: moonbeams strike anywhere on the map while three moons take turns. The first slows and wets every enemy, the second strengthens Lunar reactions and gives Energy, the third doubles her moonbeams. At the end they strike together.'],
       };
       const costs = [0, 2250, 2450, 2700, 2950, 3250, 3550, 3900, 4250, 4700, 5700, 6900, 8300, 10000, 12100,
@@ -1041,8 +1232,9 @@ window.GTD.CHARACTERS = {
     spear: { range: 130, power: 1.6, every: 1.6, aim: 0.25, speed: 420, length: 200, width: 5 },
     subtlety: { max: 62, cut: 0.6, rift: 8 },
     rifts: { every: 4, max: 3, lasts: 18, reactionLevel: 10, reactionEvery: 2.5, rest: 3, longer: 2, longest: 8, heal: 0.03 },
-    // R in the stance. She opens the crack, is gone, then steps out: these many seconds each, 3 in all, and `quick` in all from `quickLevel`.
-    teleport: { name: 'TELEPORT', open: 1.5, gone: 1, out: 0.5, quickLevel: 28, quick: 2, cooldown: 8 },
+    // R in the stance. She opens the crack, is gone, then steps out: these many seconds each, 2.4 in all, and `quick` in all from `quickLevel`.
+    // The cooldown starts when she has arrived.
+    teleport: { name: 'TELEPORT', open: 1.2, gone: 0.8, out: 0.4, quickLevel: 28, quick: 1.6, cooldown: 1 },
     // `slashes` hits of `slash`, `gap` apart, then the `last` one. Each point over the cost adds `over`.
     ruin: { range: 220, radius: 70, wideLevel: 22, wide: 85, slashes: 5, slash: 2, last: 6, over: 0.03, cutIn: 0.6, gap: 0.1, lastGap: 0.25 },
     // Q in the stance. Then the next `cuts` cuts that hit are stronger by `boost`, and `perRift` more for each rift it absorbed.
@@ -1050,18 +1242,19 @@ window.GTD.CHARACTERS = {
     // Death's Crossing: how much stronger her stance cuts are with 0 to 3 teammates who hit with Hydro or Cryo
     crossing: { level: 16, lasts: 20, boost: [0, 0.08, 0.16, 0.3] },
     disciple: { name: 'NEW DISCIPLE', range: 90, perWave: 0.05, max: 1 },
+    frozen: 0.15, // more damage from her against a frozen enemy, whoever froze it
     levels: (() => {
       const names = {
-        1: ['Havoc: Sunder', 'R, Havoc: Warp: her combat stance for 15 seconds, with much stronger Cryo cuts. In it, R teleports her to any free spot on the map. Her cuts can\'t reach flyers. With nobody on the ground in reach she throws a spear.'],
-        4: ['Void Rifts', 'Rifts appear where she fights. T absorbs them: they heal her and fill her Subtlety, and in the stance they make it last longer.'],
-        7: ['Havoc: Ruin', 'Q outside the stance: six huge slashes on one spot, also against flyers. Needs 50 Subtlety, and more makes it stronger. Entering the stance empties her Subtlety.'],
-        10: ['Reason Beyond Reason', 'Frozen, Superconduct, and Swirl or Crystallize with Cryo make Void Rifts too, whoever sets them off.'],
-        13: ['Havoc: Extinction', 'Q in the stance: a burst that absorbs all rifts. Her next 10 cuts that hit deal 60% more, and 10% more for each rift.'],
-        16: ['Return to Oblivion', 'Teammates who hit with Hydro or Cryo make her stance cuts stronger: 8, 16 or 30% with 1, 2 or 3 of them.'],
-        19: ['New Disciple', 'Y, then click a character near her: they deal 5% more damage for every wave you finish, up to 100%. Disciples can\'t be sold. Childe is her disciple by himself.'],
-        22: ['All Shall Wither', 'Havoc: Ruin hits a bigger area.'],
-        25: ['Far to Fall', 'Her combat stance lasts 20 seconds.'],
-        28: ['Into the Abyss', 'Her teleport takes 2 seconds instead of 3.'],
+        1: ['Watch Closely', 'R, Havoc: Warp: her combat stance for 15 seconds, with much stronger Cryo cuts. In it, R teleports her to any free spot on the map. Her cuts can\'t reach flyers. With nobody on the ground in reach she throws a spear.'],
+        4: ['Pick Up the Pieces', 'Rifts appear where she fights. T absorbs them: they heal her and fill her Subtlety, and in the stance they make it last longer.'],
+        7: ['Too Slow', 'Q outside the stance: six huge slashes on one spot, also against flyers. Needs 50 Subtlety, and more makes it stronger. Entering the stance empties her Subtlety.'],
+        10: ['Don\'t Think, Cut', 'Frozen, Superconduct, and Swirl or Crystallize with Cryo make Void Rifts too, whoever sets them off.'],
+        13: ['Leave Nothing Behind', 'Q in the stance: a burst that absorbs all rifts. Her next 10 cuts that hit deal 60% more, and 10% more for each rift.'],
+        16: ['Forget Your Old Tricks', 'Teammates who hit with Hydro or Cryo make her stance cuts stronger: 8, 16 or 30% with 1, 2 or 3 of them.'],
+        19: ['Try Not to Die', 'Y, then click a character near her: they deal 5% more damage for every wave you finish, up to 100%. Disciples can\'t be sold. Childe is her disciple by himself.'],
+        22: ['Everything Withers', 'Havoc: Ruin hits a bigger area.'],
+        25: ['It Is a Long Way Down', 'Her combat stance lasts 20 seconds.'],
+        28: ['The Abyss Bores Me', 'Her teleport takes 2 seconds instead of 3.'],
         31: ['To the Source', 'Havoc: Extinction strengthens 20 cuts instead of 10.'],
       };
       return Array.from({ length: 31 }, (_, i) => {
@@ -1069,10 +1262,133 @@ window.GTD.CHARACTERS = {
         const [title, desc] = names[latest];
         return {
           level, name: 'Lv ' + level + ': ' + title, desc,
-          upgradeCost: i ? Math.round(6096 * 1.14 ** (i - 1) / 100) * 100 : 0,
+          upgradeCost: i ? Math.round(7220 * 1.14 ** (i - 1) / 100) * 100 : 0,
           damage: Math.round(40 + 8 * i + 0.34 * i * i),
           maxHp: Math.round((900 + 70 * i + 0.9 * i * i) / 10) * 10,
           range: Math.round(52 + 0.6 * i), cooldown: 0.45,
+        };
+      });
+    })(),
+  },
+  // Built from her playable kit, with an Authority of our own. The moves are in mavuika-tower.js, the design in docs/mavuika.md.
+  mavuika: {
+    id: 'mavuika', name: 'Mavuika', weapon: 'claymore', spriteKey: 'mavuika', spriteSize: 36, nation: 'natlan', special: true,
+    cost: 30000, radius: 9, color: '#ff7a2e', outline: '#2a0d12', maxPlaced: 1,
+    element: 'pyro', attackType: 'flamesWeave', maxLevel: 31,
+    skillName: 'THE NAMED MOMENT', skillCooldown: 12, // counts from the end of her Nightsoul. T shares it
+    burstName: 'HOUR OF BURNING SKIES', burstCost: 100, burstLevel: 7, // paid with Fighting Spirit
+    swapName: 'RING OF SEARING RADIANCE', swapLevel: 4,
+    warLevel: 25, unfetteredLevel: 31,
+    // One swing after the other, in hits `again` seconds apart, as in her combat video. `time` is the whole swing, `shown` its light. `arcs` is how much of the circle around her each covers, in radians.
+    // Whoever she aims at takes all of a hit, others the `graze` share. After `restart` seconds without a swing the combo starts over.
+    combo: { power: [[1.5], [0.7, 0.7], [0.6, 0.6, 0.6], [2.2]], arcs: [2.9, 3.6, 6.3, 6.3], graze: 0.6, again: [0, 0.2, 0.17, 0], time: [0.64, 0.72, 0.84, 0.64], shown: [0.36, 0.54, 0.68, 0.38], restart: 2.2 },
+    // `ride` and `ring` are what each spends a second. From `longLevel` on she has `long` points.
+    nightsoul: { max: 80, ride: 8, ring: 4, longLevel: 16, long: 120 },
+    // Whoever answers a Nightsoul Burst names how, see nightsoul.js.
+    soulBurst: { ready: 'canGift', answer: '_flamingFlowers' },
+    gift: { level: 10, lasts: 10, damage: 0.3 },
+    // Fighting Spirit: 1 for each point of Nightsoul anyone from Natlan spends, `hit` for each normal attack of a teammate that hits, `perSecond` at most.
+    spirit: { max: 200, soul: 1, hit: 0.5, perSecond: 1.5, moreLevel: 16, more: 1.25 },
+    // The motorcycle. `over` hits whoever she runs over, once every `again` seconds.
+    ride: { mount: 0.5, speed: 210, over: 1, width: 13, again: 1.2, reach: 16, strongLevel: 19, strong: 1.2,
+      blows: [0.8, 0.85, 0.95, 0.95, 1.6], each: 0.3, hitAt: 0.13, graze: 0.5, splash: 26 },
+    // Two or more enemies close together: she drifts around them, hits every `every` seconds, then the slash.
+    circle: { from: 2, radius: 42, wideLevel: 28, wide: 52, lasts: 2, turns: 2, every: 0.25, power: 0.6, slash: 3.6, slashTime: 0.55, slashAt: 0.24 },
+    // R while she rides. For `stays` seconds afterwards she looks for enemies within `near` px of that spot first.
+    dash: { name: 'DASH', cost: 10, speed: 620, power: 2, reach: 40, stays: 5, near: 90 },
+    // T: she and everyone up to `near` px from her place wear a ring. Characters stand at least 22 px apart, so that is right next to her.
+    // However many rings there are, each enemy is hit once every `every` seconds.
+    ring: { every: 2, power: 1.9, radius: 58, near: 30, exposeLevel: 19, expose: 0.15, exposed: 2.3, strongLevel: 28, strong: 1.3 },
+    // She rises, waits in the sun, falls. `over` more for each point of spirit beyond the cost.
+    sunfall: { rise: 0.55, wait: 0.45, fall: 0.25, power: 14, over: 0.004, radius: 70, wideLevel: 22, wide: 88, strong: 1.3, rest: 18 },
+    crucible: { lasts: 7, power: 0.003 }, // `power` more for each point of spirit she has spent
+    lead: { level: 13, lasts: 20, damage: 0.15, steadyLevel: 25 },
+    // Who falls meanwhile burns on. Each needs a victory: `kills` enemies, or `boss` of a boss's HP.
+    war: { name: 'AUTHORITY OF WAR', cooldown: 180, lasts: 15, kills: 5, boss: 0.04, hp: 0.5, haste: 1.5 },
+    // Everyone wears a ring. A ring reaches the same enemy only every `gap` seconds, however many there are.
+    unfettered: { name: 'HUMANITY\'S NAME', cooldown: 180, lasts: 20, gap: 0.5, most: 3, bike: 1.2, flight: 0.34, radius: 24 },
+    levels: (() => {
+      const names = {
+        1: ['Need a Lift?', 'R: she rides her motorcycle down the path to her enemies and runs over everyone on the way. She circles a group in fire and fights a single one with five fast blows. When her Nightsoul is gone she rides back. None of this reaches flyers. R again: click the path and she races there.'],
+        4: ['Keep This Fire for Me', 'T: a burning ring floats around her and everyone right next to her. Enemies near the rings are hit every 2 seconds, flyers too. More rings reach further, but don\'t hit harder. R and T share Nightsoul and cooldown, and she can switch in the middle.'],
+        7: ['Look Up at the Sun', 'Q: she leaps into the sun and falls on the biggest group, then rides for 7 seconds without spending Nightsoul. It costs Fighting Spirit instead of Energy. She gets it from Nightsoul and from the normal attacks of the team.'],
+        10: ['Flowers for the Brave', 'After a Nightsoul Burst she deals 30% more damage for 10 seconds.'],
+        13: ['Follow My Lead', 'After Q everyone deals 15% more damage. It fades over 20 seconds.'],
+        16: ['Miles to Go', '120 Nightsoul instead of 80, and 25% more Fighting Spirit.'],
+        19: ['No Victory Is Free', 'Enemies hit by a ring take 15% more damage from everyone. The motorcycle hits 20% harder.'],
+        22: ['Brighter Than Noon', 'A stronger and wider fall from the sun.'],
+        25: ['No One Fights Alone', 'Y, Authority of War: for 15 seconds teammates who fall fight on in flames, 50% faster. If the team wins enough meanwhile they stand up again with half of their HP. If Mavuika falls, they all do. The 15% after Q no longer fade.'],
+        28: ['The Truth Is Warm', 'A 30% stronger ring, and she circles bigger groups.'],
+        31: ['Humanity Rides With Me', 'U: for 20 seconds she rides without spending Nightsoul and everyone on the map wears a ring. Each ring sends burning motorcycles into the enemies it hits.'],
+      };
+      return Array.from({ length: 31 }, (_, i) => {
+        const level = i + 1, latest = Math.max(...Object.keys(names).map(Number).filter(n => n <= level));
+        const [title, desc] = names[latest];
+        return {
+          level, name: 'Lv ' + level + ': ' + title, desc,
+          upgradeCost: i ? Math.round(5520 * 1.14 ** (i - 1) / 100) * 100 : 0,
+          damage: Math.round(38 + 5.6 * i + 0.14 * i * i),
+          maxHp: Math.round((1000 + 65 * i + 1.17 * i * i) / 10) * 10,
+          range: Math.round(50 + 0.5 * i), cooldown: 1,
+        };
+      });
+    })(),
+  },
+  // The Tsaritsa as a tower. Players see her as Anastasya, the boss keeps her title. The moves are in tsaritsa-tower.js, the design in docs/tsaritsa-tower.md.
+  // She lends her strength to the team (bow, Blessing of Love) or borrows theirs (spear, Blessing of Honor).
+  tsaritsa: {
+    id: 'tsaritsa', name: 'Anastasya', weapon: 'bow', spriteKey: 'tsaritsa_tower', spriteSize: 36, special: true,
+    cost: 30000, radius: 9, color: '#9fdcff', outline: '#182332', maxPlaced: 1,
+    element: 'cryo', attackType: 'snowbow', maxLevel: 31,
+    skillName: 'DIVINE JUDGMENT', skillCooldown: 24, // counts from the cast. T shares it
+    burstName: 'TO THE NEW WORLD', burstCost: 60, burstLevel: 7,
+    swapName: 'BLESSING OF HONOR', swapLevel: 10,
+    authorityLevel: 25,
+    energy: { shot: 2, spear: 1.2, crown: 1 },
+    // One attack after the other: how many arrows, and what each deals. `gold` ones look golden. `aim`: seconds until they fly, `spread`: px between them. `restart` seconds without one begin again.
+    bow: { arrows: [1, 1, 2, 3, 1], power: [1, 1, 0.6, 0.45, 1.6], gold: [true, true, true, true, true], aim: [0.2, 0.24, 0.36, 0.42, 0.55], spread: [0, 0, 26, 17, 0], speed: 620, restart: 2.5 },
+    // The Palestar Crown floats over a character. Arrows of frost, then `wave` seconds later a wave, `power` each.
+    crown: { lasts: 20, every: 2, power: 0.8, wave: 0.4, radius: 60 },
+    // More damage for everyone, added to other bonuses instead of multiplied. It grows from `from` to `to` until `fullLevel`.
+    accolades: { level: 4, lasts: 20, from: 0.08, to: 0.12, fullLevel: 28, full: 0.15 },
+    // She freezes herself. `least` seconds of ice stay, however many Stellar reactions melt `melt` each.
+    newWorld: { lasts: 14, least: 4, melt: 1, power: 6, radius: 80, times: 2, moreLevel: 16, more: 3 },
+    triumph: { power: 12, radius: 70, fall: 0.7, level: 31 },
+    honor: { lasts: 15, rest: 20, keenLevel: 22, keen: 1.3 },
+    spear: { hits: [1, 2, 1, 3], power: [1.2, 0.7, 1.6, 0.6], looks: ['one', 'sweep', 'flower', 'cross'], radius: 60, every: 0.6, aim: [0.14, 0.1, 0.16, 0.06, 0.42], gap: [0, 0.22, 0, 0.16],
+      arrow: 2.4, width: 9, alone: 1.4, extraLevel: 31, extra: 6 },
+    // The Evernight Yields to Dawn. Borrowed: `share` of what the frozen ones would have dealt in `lasts` seconds, at most `cap` times her damage.
+    evernight: { name: 'EVERNIGHT YIELDS TO DAWN', level: 13, fall: 0.9, power: 14, radius: 90, most: 3, lasts: 14, share: 0.5, moreLevel: 28, moreShare: 0.7, cap: 200, strokes: 20, melt: 0.25 },
+    doom: { cuts: 5, cut: 1, last: 4, gap: 0.12, shot: 8, width: 12 },
+    // A vortex stays where Anemo swirled Cryo: `power` of that hit, `add` more for each further Swirl.
+    whirl: { lasts: 3, radius: 36, power: 0.6, fullLevel: 19, full: 1, add: 0.2, max: 1.6 },
+    stellar: { conduct: 0.45, whirl: 1.4 }, // during To the New World
+    // Aether lends the arrow his light and is worn out afterwards. Pierro joins once he has a tower. The damage is fixed, nothing raises it.
+    descend: { name: 'DESCEND', level: 31, needs: ['aether'], draw: 2, flight: 0.18, main: 120000, rest: 40000, tired: 20, cooldown: 240 },
+    authority: { name: 'AUTHORITY OF LOVE', cooldown: 180, prayer: 1.6, shines: 10, heal: 0.25, dissolve: 0.5, less: 0.25 },
+    levels: (() => {
+      const names = {
+        1: ['Winter Has Come for You', 'Shoots across the whole map. R, then click a character: a crown of ice floats over them for 20 seconds and strikes everyone near. With her, Superconduct and Swirl on Cryo become stronger Stellar reactions.'],
+        4: ['Stand Tall, My Children', 'R and T make everyone deal more damage for 20 seconds: 8% now, more with every level.'],
+        7: ['I Will Bear the Cold', 'Q: a wave of frost, then she freezes herself for 14 seconds. Meanwhile everyone gets twice her bonus. When the ice breaks, a palace of ice falls on the enemy with the most HP. Stellar reactions melt the ice faster.'],
+        10: ['Kindness Has an Edge', 'T, Blessing of Honor: she fights with her spear for 15 seconds. It can\'t reach flyers, but every fifth attack is an arrow across the map. R and T share one cooldown.'],
+        13: ['Lend Me Your Strength', 'Q with the spear: click up to three teammates to freeze and press Q again. Swords fall on her enemies, and she fights with half of their strength until the ice breaks.'],
+        16: ['I Remember Every Name', 'Everyone gets three times her bonus while she is frozen, instead of twice.'],
+        19: ['No Tear Falls Unseen', 'The vortices of Stellar Swirl deal much more damage.'],
+        22: ['Taste the Winter', 'Everything she deals with the spear is 30% stronger. Borrowed strength isn\'t.'],
+        25: ['Is This Not Love?', 'Y, Authority of Love: for 10 seconds her star lifts every curse. Everyone is healed and nothing sticks to them, ordinary enemies stop attacking, and Hilichurls are set free.'],
+        28: ['Tyrants, Hear My Song', 'Her bonus for everyone is 15%, and she borrows 70% of her teammates\' strength.'],
+        31: ['A Dawn Without Stain', 'R also lets a palace of ice fall. With the spear, R shoots one more great arrow, once per blessing. U, Descend, while Aether is on the map: the great bow, 120,000 damage to the enemy with the most HP and 40,000 to everyone else. He is worn out for 20 seconds.'],
+      };
+      return Array.from({ length: 31 }, (_, i) => {
+        const level = i + 1, latest = Math.max(...Object.keys(names).map(Number).filter(n => n <= level));
+        const [title, desc] = names[latest];
+        return {
+          level, name: 'Lv ' + level + ': ' + title, desc,
+          upgradeCost: i ? Math.round(5520 * 1.14 ** (i - 1) / 100) * 100 : 0,
+          damage: Math.round(1.25 * (30 + 6 * i + 0.2 * i * i)),
+          maxHp: Math.round((800 + 60 * i + 0.7 * i * i) / 10) * 10,
+          range: 900, cooldown: 0.9,
         };
       });
     })(),
@@ -1097,11 +1413,11 @@ window.GTD.CHARACTERS = {
       blastRange: 44, blastArc: 0.42, splash: 0.3, inset: 34, patience: 3 },
     levels: (() => {
       const names = {
-        1: ['First Deposit', 'Earns Mora at the start of every wave.'],
-        5: ['Northland Bank', 'His Mora now goes into a vault that earns 10% interest every wave, up to its size. R collects it whenever you want. If he falls, the vault is lost. Selling him pays it out.'],
-        10: ['Force Majeure', 'Y folds out 4 guns at the edges of the map. They fire at the enemy he targets, wherever that is.'],
-        14: ['Emergency Loan', 'Q lends you 150,000 Mora, once every 5 waves. Half of everything you earn then goes back to him until it is paid, even if he is gone.'],
-        20: ['What Gold Cannot Touch', 'Q gives you 150,000 Mora every 5 waves and wants nothing back. Force Majeure has 6 guns.'],
+        1: ['A Small Investment', 'Earns Mora at the start of every wave.'],
+        5: ['Welcome, Valued Customer', 'His Mora now goes into a vault that earns 10% interest every wave, up to its size. R collects it whenever you want. If he falls, the vault is lost. Selling him pays it out.'],
+        10: ['Read the Fine Print', 'Y folds out 4 guns at the edges of the map. They fire at the enemy he targets, wherever that is.'],
+        14: ['Pay Me Back Later', 'Q lends you 150,000 Mora, once every 5 waves. Half of everything you earn then goes back to him until it is paid, even if he is gone.'],
+        20: ['Money Can\'t Buy This', 'Q gives you 150,000 Mora every 5 waves and wants nothing back. Force Majeure has 6 guns.'],
       };
       // What the level costs, what he earns in a wave and what the vault holds
       return [[0, 6000, 0], [8000, 7000, 0], [10000, 8000, 0], [12000, 9000, 0], [30000, 11000, 150000],
@@ -1120,7 +1436,7 @@ window.GTD.CHARACTERS = {
   sandrone: {
     id: 'sandrone', name: 'Sandrone', weapon: 'claymore', ranged: true, // Fagio shoots, so Arlecchino's reach rule counts for her too
     spriteKey: 'sandrone_tower', spriteSize: 36,
-    cost: 18000, radius: 10, color: '#8fe6ff', outline: '#1a1420', maxPlaced: 1,
+    cost: 60000, radius: 10, color: '#8fe6ff', outline: '#1a1420', maxPlaced: 1,
     element: 'cryo', attackType: 'fagio', maxLevel: 20, energyOnHit: 0.6,
     skillName: 'DIFFERENTIAL ANALYSIS', skillCooldown: 20,
     burstName: 'Q.E.D.', burstCost: 60, burstLevel: 4,
@@ -1142,9 +1458,9 @@ window.GTD.CHARACTERS = {
     lowHp: 0.3, voiced: [4, 7, 14, 20], // she speaks when her HP falls below this share, and when she reaches these levels
     levels: (() => {
       const names = {
-        1: ['Self-Evident Proposition', 'Fagio fires fast single shots, and every tenth is a laser pulse that goes through everyone. This heats him up until he has to rest. R lifts Sandrone into the air for 6 seconds: she fires Prism Shots and ground attacks miss her. For the first 2 seconds she cools Fagio and nothing can hurt or stun her, then he fires along with her. Superconduct becomes the stronger Stellar-Conduct.'],
-        4: ['Q.E.D.', 'Q sends drones around a group. They fire 30 bullets, then two lasers follow. Every 10 heat that R takes from Fagio makes the lasers 10% stronger, up to double.'],
-        7: ['Formule Phenomenale', 'While Fagio is overheated she swings her claymore at everyone close to her, with Cryo.'],
+        1: ['Obviously.', 'Fagio fires fast single shots, and every tenth is a laser pulse that goes through everyone. This heats him up until he has to rest. R lifts Sandrone into the air for 6 seconds: she fires Prism Shots and ground attacks miss her. For the first 2 seconds she cools Fagio and nothing can hurt or stun her, then he fires along with her. Superconduct becomes the stronger Stellar-Conduct.'],
+        4: ['As I Already Proved', 'Q sends drones around a group. They fire 30 bullets, then two lasers follow. Every 10 heat that R takes from Fagio makes the lasers 10% stronger, up to double.'],
+        7: ['Behold My Genius!', 'While Fagio is overheated she swings her claymore at everyone close to her, with Cryo.'],
       };
       const costs = [0, 5000, 5900, 6900, 8200, 9700, 11500, 13600, 16000, 19000, 22500, 26500, 31500, 37000, 44000, 52000, 61000, 72500, 85500, 101000];
       return costs.map((upgradeCost, i) => {
@@ -1894,6 +2210,7 @@ window.GTD = window.GTD || {};
     const stance = Object.keys(active.stances).find(key => active.stances[key].attacks.includes(id));
     if (stance) e.stance = stance;
     e.element = move.element;
+    if (id === 'tide') e.cutStep = ((e.cutStep ?? -1)+1)%6; // which of the tower's six cuts it looks like, see childe-vfx.js
     const duration = repeat ? Math.min(0.3,ability.windup) : ability.windup;
     const pathEnd = ability.distance ? Math.min(game.totalPathLength,e.distance+ability.distance) : null;
     const end = pathEnd !== null ? game.getPointAtDistance(pathEnd)
@@ -1937,7 +2254,7 @@ window.GTD = window.GTD || {};
       combat.areaHit(end,a.radius,a,e.typeId);
       // `childe`, `facing` and `turn` only pick the drawing in childe-whale.js.
       combat.zone(end,{radius:a.radius,life:0.32,element:a.element,color:color(a.element),
-        childe:a.id,facing:e.facing,turn:e.combo?.remaining%2 ? 1 : -1});
+        childe:a.id,facing:e.facing,turn:e.combo?.remaining%2 ? 1 : -1,step:e.cutStep});
     }
     if (detonate && victim) {
       combat.areaHit(end,23,{damage:scaled(e,11),element:a.element},e.typeId);
@@ -1952,7 +2269,7 @@ window.GTD = window.GTD || {};
   function tick(combat,e,dt) {
     if (e.transition) return tickTransition(combat,e,dt);
     const game = combat.game, active = form(e);
-    if (active.moves.whale && !e.whaleUsed && e.hp <= e.maxHp*active.moves.whale.threshold) beginWhale(combat,e);
+    if (active.moves.whale && e.cast?.ability.id !== 'whale' && (combat.ultAsked(e) || !e.whaleUsed && e.hp <= e.maxHp*active.moves.whale.threshold)) beginWhale(combat,e);
     if (e.dash) return 3.5;
     if (e.cast) {
       const cast = e.cast;
@@ -1988,6 +2305,7 @@ window.GTD = window.GTD || {};
       id = ['continuous','dash','charged'][e.phase];
     }
     const marked = game.towers.find(t => t.id === e.markId && distance(t,e) < 125);
+    if (marked && combat.ultAsked(e)) id = 'leap';
     if (id === 'airstrike' && !marked) id = 'shark';
     if (id === 'leap' && !marked) id = 'dash';
     aim(combat,e,id,['leap','airstrike'].includes(id) ? marked : target,false);
@@ -2391,7 +2709,14 @@ window.GTD = window.GTD || {};
   const HIT=0.32, FALL=0.16; // seconds
   const HITS = {
     flicker(c,z,tone,u) { for(const s of [-1,1]) { c.save(); cut(c,z,tone,s>0 ? clamp(u*1.25-0.25) : u,s); c.restore(); } },
-    tide(c,z,tone,u) { cut(c,z,tone,u,z.turn); },
+    // Raging Tide goes through the six cuts of his real blades, as large as the hit
+    tide(c,z,tone,u) {
+      const own=window.GTD.CHILDE_VFX;
+      if (!own) return cut(c,z,tone,u,z.turn);
+      const r=(z.radius+4)*1.5;
+      c.translate(-r*0.62,0); // what is bright in front of him lies on the one he hits
+      own.blow(c,r,z.step??0,u,z.maxLife,z.element==='electro' ? 'volt' : 'tide');
+    },
     twin(c,z,tone,u) { cut(c,z,tone,u,z.turn); },
     thrust(c,z,tone,u) { pierce(c,z,tone,u,0); },
     counter(c,z,tone,u) { pierce(c,z,tone,u,1); },
@@ -3284,7 +3609,7 @@ window.GTD = window.GTD || {};
       }
     }
     if (e.recoverUntil > now || e.staggerUntil > now || e.liftedTimer > 0) return 0;
-    if (e.phase && !e.tornadoUsed && e.hp <= e.maxHp * S.tornado.threshold) {
+    if (e.phase && (combat.ultAsked(e) || !e.tornadoUsed && e.hp <= e.maxHp * S.tornado.threshold)) {
       startTornado(combat, e);
       return 0;
     }
@@ -3673,8 +3998,8 @@ window.GTD = window.GTD || {};
     dive: { every: 14, range: 110, hold: 1.4, delay: 0.9, untouchable: 0.9, radius: 30, damage: 37, voice: 'dive', apart: { balemoon: 4 },
       slash: { delay: 1.15, radius: 38, damage: 21, bond: 300 } },
     wheel: { every: 9, first: 3, range: 110, hold: 0.9, scythes: 1, delay: 0.6, radius: 24, damage: 23 },
-    slash: { every: 2.4, range: 60, hold: 0.8, delay: 0.35, gap: 0.13, arc: 1.25, hits: [13, 13],
-      combo: { below: 0.7, hits: [13, 13, 13, 13, 13] } },
+    slash: { every: 2.4, range: 60, hold: 0.8, delay: 0.35, gap: 0.13, arc: 1.25, hits: [13, 13], chain: [1, 2], // `chain`: which of her tower's six normal attacks each hit looks and sounds like, counted from 0
+      combo: { below: 0.7, hits: [13, 13, 13, 13, 13], chain: [1, 2, 1, 3, 4] } },
   };
 
   const second = {
@@ -3696,7 +4021,7 @@ window.GTD = window.GTD || {};
       burns: { count: 2, every: 1, damage: 6 }, voice: 'beam' },
     wheel: { every: 8, first: 2.5, range: 110, hold: 1.2, untouchable: 0.95, scythes: 2, delay: 0.6, radius: 24, damage: 23,
       kick: { delay: 0.95, radius: 45, damage: 21, ground: true } },
-    slash: { every: 2.2, range: 65, hold: 0.85, delay: 0.3, gap: 0.14, arc: 1.35, hits: [13, 14, 15, 17] },
+    slash: { every: 2.2, range: 65, hold: 0.85, delay: 0.3, gap: 0.14, arc: 1.35, hits: [13, 14, 15, 17], chain: [1, 2, 3, 4] },
   };
 
   const arlecchino = {
@@ -3927,6 +4252,8 @@ window.GTD = window.GTD || {};
   // Swings hit everyone in front of her, not only the target.
   function swings(combat, e, target, move, hits, vfx, tone, sound) {
     const facing = angleTo(e, target);
+    const { chain } = move;
+    if (chain) e.cuts = { at: combat.game.time + move.delay, gap: move.gap, chain }; // only for her pictures, see `slashing` in hearth-vfx.js
     hits.forEach((damage, i) => {
       later(combat, e, move.delay + i * move.gap, i ? null : 'hearthArc',
         { followId: e.id, radius: move.range, angle: facing, arc: move.arc ?? Math.PI, tone }, () => {
@@ -3934,8 +4261,8 @@ window.GTD = window.GTD || {};
             const turn = angleTo(e, tower) - facing;
             if (Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) <= (move.arc ?? Math.PI)) hit(combat, e, tower, { damage, ground: true });
           }
-          zone(combat, point(e), vfx, 0.4, { radius: move.range, angle: facing, turn: i % 2 ? -1 : 1, tone });
-          if (i % 2 === 0) combat.emitSound(e, 'cast', sound);
+          zone(combat, point(e), vfx, 0.4, { radius: move.range, angle: facing, turn: i % 2 ? -1 : 1, tone, step: chain?.[i], mirrored: chain?.indexOf(chain[i]) < i });
+          if (i % 2 === 0) combat.emitSound(e, 'cast', chain ? sound + chain[i] : sound);
         });
     });
   }
@@ -4008,11 +4335,11 @@ window.GTD = window.GTD || {};
     const goal = game.towers.filter(t => t.hp > 0).reduce((best, t) => !best || left(t) < left(best) ? t : best, null);
     e.untouchableUntil = game.time + dive.warning;
     if (!goal) {
-      e.leap = { start: game.time, keys: [[0, sky.x, sky.y], [dive.warning, e.x, e.y]] };
+      e.leap = { start: game.time, keys: [[0, sky.x, sky.y, e.y - sky.y], [dive.warning, e.x, e.y]] };
       return;
     }
     const at = point(goal), land = dive.warning;
-    e.leap = { start: game.time, keys: [[0, sky.x, sky.y], [land * 0.45, at.x, Math.max(24, at.y - move.height * 0.8)], [land, at.x, at.y],
+    e.leap = { start: game.time, keys: [[0, sky.x, sky.y, e.y - sky.y], [land * 0.45, at.x, Math.max(24, at.y - move.height * 0.8), move.height * 0.8], [land, at.x, at.y],
       [land + 0.15, at.x, at.y], [move.hold - dive.delay, e.x, e.y]] };
     combat.emitSound(e, 'cast', 'ruinFall');
     later(combat, e, land, 'ruinDive', { ...at, radius: dive.radius, tone: 'blood' }, () => {
@@ -4054,8 +4381,8 @@ window.GTD = window.GTD || {};
 
     slash(combat, e, move, target) {
       const combo = move.combo && health(e) <= move.combo.below;
-      const hits = combo ? move.combo.hits : move.hits;
-      swings(combat, e, target, move, hits, 'scytheCut', 'blood', 'slash');
+      const { hits, chain } = combo ? move.combo : move;
+      swings(combat, e, target, { ...move, chain }, hits, 'scytheCut', 'blood', 'slash');
       return true;
     },
 
@@ -4178,7 +4505,7 @@ window.GTD = window.GTD || {};
       if (!goal) return false;
       const at = point(goal), sky = Math.max(24, e.y - move.height), above = Math.max(20, at.y - move.height);
       // Keys are [seconds from now, x, y]. She is drawn there, but stays on the lane for the rules.
-      e.leap = { start: combat.game.time, keys: [[0, e.x, e.y], [0.4, e.x, sky], [move.delay - 0.3, at.x, above], [move.delay, at.x, at.y],
+      e.leap = { start: combat.game.time, keys: [[0, e.x, e.y], [0.4, e.x, sky, e.y - sky], [move.delay - 0.3, at.x, above, at.y - above], [move.delay, at.x, at.y],
         [move.delay + 0.2, at.x, at.y], [move.hold, e.x, e.y]] };
       later(combat, e, move.delay, 'balemoon', { ...at, radius: move.radius, tone: 'blood' }, () => {
         burst(combat, e, at, move.radius, move);
@@ -4251,7 +4578,7 @@ window.GTD = window.GTD || {};
       const { shots, dive, orbs } = move, { game } = combat, now = game.time;
       const sky = { x: e.x, y: Math.max(26, e.y - move.height) };
       // Drawn in the air, but still on the lane for the rules. The dive replaces the last key.
-      e.leap = { start: now, keys: [[0, e.x, e.y], [move.rise, sky.x, sky.y], [move.hold, sky.x, sky.y]] };
+      e.leap = { start: now, keys: [[0, e.x, e.y], [move.rise, sky.x, sky.y, e.y - sky.y], [move.hold, sky.x, sky.y, e.y - sky.y]] };
       e.aloft = { start: now, until: now + dive.delay };
       zone(combat, point(e), 'bloodRing', 0.5, { radius: 34 });
       particles(game, e, 'blood', 18, { speed: 70, rise: 16 });
@@ -5065,7 +5392,7 @@ window.GTD = window.GTD || {};
         const up = t + (i ? move.gap - move.hang : move.jump), strike = up + move.hang;
         piece.until = game.time + up + 0.1;
         piece.claimed = true;
-        keys.push([up, top.x, top.y], [strike - 0.12, top.x, top.y], [strike, at.x, at.y]);
+        keys.push([up, top.x, top.y, PIECES.height], [strike - 0.12, top.x, top.y, PIECES.height], [strike, at.x, at.y]);
         later(combat, e, strike, 'iceRing', { ...at, radius: move.radius }, () => {
           burst(combat, e, at, move.radius, move);
           streak(combat, top, at, 0.35);
@@ -5299,13 +5626,13 @@ window.GTD = window.GTD || {};
 
   // ---- Every frame --------------------------------------------------------
 
-  // Runs outside tick, because a frozen enemy skips it and nothing may stop the curse.
+  // Runs outside tick, because a frozen enemy skips it. Only the star of Anastasya's Authority of Love holds the curse back.
   function update(combat, dt) {
     const { game } = combat, now = game.time, e = find(combat, 'capitano');
     if (!e) return;
     dropPieces(combat, e, now);
     const before = e.hp;
-    e.hp = Math.min(e.maxHp, e.hp + e.maxHp * CURSE.regen * dt);
+    if (!game.loveStar?.()) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * CURSE.regen * dt);
     e.regained = (e.regained ?? 0) + e.hp - before;
     e.regainAt ??= now + CURSE.show;
     if (now < e.regainAt) return;
@@ -5880,7 +6207,7 @@ window.GTD = window.GTD || {};
       if (e.noReversion) return false;
       const m = machineOf(combat, e);
       // Not while his own attack has him nearly overheated, or she would stop herself.
-      if (!m || m.hp > m.maxHp * REVERSION.at || m.overheated || m.hot || m.decoding || m.proof) return false;
+      if (!m || m.hp > m.maxHp * REVERSION.at && !e.ultAsked || m.overheated || m.hot || m.decoding || m.proof) return false;
       const targets = reversionTargets(combat, e);
       if (!targets.length) return false;
       const { game } = combat, until = game.time + move.delay;
@@ -6569,7 +6896,8 @@ window.GTD = window.GTD || {};
     pause: { share: 0.3, min: 0.8, max: 2 },
     titles: [{ name: 'Il Dottore', subtitle: 'Heretic of the False Moon' }],
     element: 'hydro', elementDefense: { body: 0.5 }, color: '#4fe0ff', radius: 13,
-    hp: 360000, might: 8, pay: 0.0813, speed: 6, exposed: 1.25, reward: 600, energyReward: 20,
+    hp: 600000, might: 8, pay: 0.0488, // 360,000 before, and the same Mora in all (the user). His second half melts, see `descent`
+    speed: 6, exposed: 1.25, reward: 600, energyReward: 20,
     owes: true, // what he takes back by rewinding time pays no Mora a second time
     spriteKey: 'heretic', spriteSize: 83,
   };
@@ -6597,11 +6925,14 @@ window.GTD = window.GTD || {};
     moves: { deluge: { ...moves.deluge, every: 14, first: 5 }, beams: { ...moves.beams, every: 3.4, first: 1.5 } },
   };
 
-  // Below `lastTheme` of his HP Columbina comes down, if the player didn't bring her. Until he falls, the team's Hydro reactions are Lunar ones,
-  // `lunar` stronger, and everyone attacks `rate` faster. Rules in columbina-tower.js.
-  const descent = { opening: 3, lunar: 0.5, rate: 0.25, leaves: 1.6, x: 312, y: 128 };
+  // Below `lastTheme` of his HP the real moon shines on him: whoever hits him does `melt` more damage, also with Columbina in the party.
+  // If the player didn't bring her, she comes down. Until he falls, the team's Hydro reactions are Lunar ones, `lunar` stronger, and everyone attacks `rate` faster. She attacks too, anywhere on the map,
+  // with the normal attacks she has as a tower at `level`.
+  // If she already stands on the map, she is the one who ascends: the same help and attacks, `own` stronger, flying `hover` px above her place (the user).
+  // Rules in columbina-tower.js.
+  const descent = { opening: 25.6, lunar: 1, rate: 0.5, melt: 3, level: 31, own: 0.15, hover: 20, leaves: 1.6, x: 312, y: 128 };
 
-  window.GTD.HERETIC = { descent, moves, laws, moonfall, rifts, surge, rewind, realm, arise, lastTheme: 0.25, lastLine: 0.12 };
+  window.GTD.HERETIC = { descent, moves, laws, moonfall, rifts, surge, rewind, realm, arise, lastTheme: 0.5, lastLine: 0.12 };
 })();
 
 ;
@@ -6990,7 +7321,7 @@ window.GTD = window.GTD || {};
     if (e.pose && now >= e.pose.until) e.pose = null;
     e.ready ??= Object.fromEntries(Object.entries(M).map(([name, move]) => [name, now + move.first]));
     if (e.moonfall || now < e.recoverUntil) return 0;
-    if (!e.fell && e.hp <= e.maxHp * moonfall.at) {
+    if (combat.ultAsked(e) || !e.fell && e.hp <= e.maxHp * moonfall.at) {
       startMoonfall(combat, e);
       return 0;
     }
@@ -8007,7 +8338,7 @@ window.GTD = window.GTD || {};
       if (!at) return false;
       const { rise, fall, delay, stay, home, shock } = move, sky = Math.max(16, at.y - 62);
       // Only his picture leaves the path, like Capitano's plunge, so everyone can still hit him.
-      e.leap = { start: combat.game.time, keys: [[0, e.x, e.y], [rise, at.x, sky], [delay - fall, at.x, sky], [delay, at.x, at.y], [delay + stay, at.x, at.y], [delay + stay + home, e.x, e.y]] };
+      e.leap = { start: combat.game.time, keys: [[0, e.x, e.y], [rise, at.x, sky, at.y - sky], [delay - fall, at.x, sky, at.y - sky], [delay, at.x, at.y], [delay + stay, at.x, at.y], [delay + stay + home, e.x, e.y]] };
       later(combat, e, delay, 'scaPlunge', { ...at, radius: move.radius, shock: shock.radius }, () => {
         const struck = new Set();
         area(combat, e, at, move.radius, move, struck, hit);
@@ -8074,7 +8405,7 @@ window.GTD = window.GTD || {};
     combat.startedMove(e);
     pose(combat, e, null, G.delay, G.hold);
     combat.emitSound(e, 'windup', 'gnosis', G.voice);
-    call(combat, e, 'Heart of the Sovereign', VIOLET);
+    call(combat, { x: e.x, y: Math.max(36, e.y - 28) }, 'Heart of the Sovereign', VIOLET); // above the Gnosis
   }
 
   const sparks = e => Array.from({ length: G.sparks.count }, (_, i) => ahead(e, e.gnosis.turn + i * TAU / G.sparks.count, G.sparks.radius));
@@ -8101,7 +8432,7 @@ window.GTD = window.GTD || {};
     if (e.leap && now >= e.leap.start + e.leap.keys.at(-1)[0]) e.leap = null;
     e.ready ??= Object.fromEntries(Object.entries(M).map(([name, move]) => [name, now + move.first]));
     if (now < e.recoverUntil) return 0;
-    if (!e.gnosisCast && !e.visit && e.hp <= e.maxHp * G.at) {
+    if (combat.ultAsked(e) || !e.gnosisCast && !e.visit && e.hp <= e.maxHp * G.at) {
       liftGnosis(combat, e);
       return 0;
     }
@@ -9059,6 +9390,7 @@ window.GTD = window.GTD || {};
     if (now(finale.lands)) combat.emitSound(e, 'cast', 'setsuna');
     if (now(finale.hits)) {
       zone(combat, point(e), 'proGod', 1.6, { radius: 300 });
+      game.quenchFlame?.(); // Mavuika's
       for (const tower of [...game.towers]) if (tower.hp > 0 && !tower.lotus) game.damageTower(tower, tower.maxHp * S.force, undefined, 1);
       particles(game, e, 'kami', 40, { speed: 160, ring: 16 });
     }
@@ -9109,7 +9441,7 @@ window.GTD = window.GTD || {};
       tickRun(combat, e, dt);
       return 0;
     }
-    if (!e.ultDone && e.hp <= e.maxHp * S.at) {
+    if (combat.ultAsked(e) || !e.ultDone && e.hp <= e.maxHp * S.at) {
       beginSetsuna(combat, e);
       return 0;
     }
@@ -9994,7 +10326,7 @@ window.GTD = window.GTD || {};
     guns: {
       first: 3.5, every: 10, count: 4, foreclosureCount: 6,
       fold: 0.45, aim: 1.5, shots: 32, gap: 0.055,
-      damage: 4, pierce: 0.5, speed: 780, hitRadius: 10,
+      damage: 2, pierce: 0.5, speed: 780, hitRadius: 10,
       spread: 0.12, blastRange: 44, blastArc: 0.42,
       breakShare: 0.08, voice: 'force',
     },
@@ -12586,9 +12918,9 @@ window.GTD = window.GTD || {};
       // Her arrows cross the whole map. Each bursts at its target and flies on, hitting everyone it touches once.
       kind: 'cryo_arrow', range: 600, radius: 28, cooldown: 2.4, windup: 0.62,
       damage: 40, effect: 'chill', projectileSpeed: 430,
-      // Five attacks with 1, 1, 2, 3 and 1 arrows, each at someone else if she can, and one after the other. The golden ones don't slow anyone.
+      // Five attacks with 1, 1, 2, 3 and 1 arrows, each at someone else if she can, and one after the other. The golden ones don't slow anyone. `spread`: px between them when they leave.
       arrowGap: 0.13,
-      chain: [{}, {}, { arrows: 2, damage: 23, gold: true, effect: null }, { arrows: 3, damage: 15, gold: true, effect: null },
+      chain: [{}, {}, { arrows: 2, spread: 34, damage: 23, gold: true, effect: null }, { arrows: 3, spread: 23, damage: 15, gold: true, effect: null },
         { damage: 60, gold: true, effect: null, finisher: true, sound: 'finalshot' }],
     },
     support: {
@@ -12606,7 +12938,7 @@ window.GTD = window.GTD || {};
     transition: {
       speech: {
         id: 'phase', phase: 1, sequence: true,
-        voices: ['hith_2', 'boss_phase', 'phase_1'].map(clip => `assets/voices/tsaritsa/tsaritsa_${clip}.ogg`),
+        voices: ['mm', 'very_well', 'march_forth'].map(clip => `assets/voices/tsaritsa/phase_${clip}.m4a`),
         durations: [1.93, 1.96, 1.57], duration: 5.46,
       },
       breaks: 0.8, gathers: 1.93, drawn: 3.89, lift: 24, rest: 0.4, // seconds, and pixels for the lift
@@ -12686,8 +13018,9 @@ window.GTD = window.GTD || {};
   const moves = {
     // A hole in the light of a snowflake: it takes everything meant for her and Pierro. Broken in time, she is stunned. Otherwise it bursts.
     star: { first: 18, every: 30, delay: 0.7, lasts: 7, radius: 110, damage: 110, hp: 20000, stunned: 3, voice: 'star' },
-    // She plants the spear. A ring with seven points opens, and seven columns of light fall one after the other, each with the element of its Gnosis.
-    ring: { first: 11, every: 20, delay: 1.1, gap: 0.35, count: 7, hold: 3.6, radius: 26, damage: 80, voice: 'ring' },
+    // She plants the spear. A ring with seven points opens, and on each of three places all seven Gnoses strike one after the other.
+    // The order is the user's combo: Geo, Dendro, Bloom, Hyperbloom, Cryo, Swirl, Melt. `damage` is one of the seven hits.
+    ring: { first: 11, every: 20, delay: 1.1, gap: 0.35, places: 3, combo: ['geo', 'dendro', 'hydro', 'electro', 'cryo', 'anemo', 'pyro'], hold: 3.6, radius: 26, damage: 21, voice: 'ring' },
     // Mistilteinn flies as a comet along a lane to the strongest character, bursts there, and comes back to her hand.
     comet: { first: 6, every: 13, delay: 1.2, flight: 0.22, hold: 1.9, width: 15, radius: 48, damage: 170, pierce: 0.5, voice: 'comet' },
     // Four attacks in turn with 1, 2, 1 and 3 hits
@@ -12699,10 +13032,10 @@ window.GTD = window.GTD || {};
   // The game runs at normal speed until `clear`, or voice and picture would come apart.
   const descend = {
     at: [0.6, 0.25], lit: 4.8, next: 1.12, gives: 21, front: 27.6, fly: 31.2, arrow: 36.1, hit: 38.2, clear: 43.4,
-    reach: 62, orbit: { x: 112, y: 78, edge: 10 }, // the middle of the bow in front of her, and how far the Gnoses circle around it
+    reach: 62, orbit: { x: 112, y: 78, edge: 19 }, // the middle of the bow in front of her, and how far the Gnoses circle around it
     gnosis: { hp: 15000, same: 0.5 }, // their own element does half
     force: 10, // full HP bars of each character
-    locked: 5, stunned: 8, rest: 1,
+    locked: 5, stunned: 8,
   };
   const elements = ['anemo', 'geo', 'electro', 'dendro', 'hydro', 'pyro', 'cryo'];
 
@@ -12731,7 +13064,7 @@ window.GTD = window.GTD || {};
   };
   const object = { ...unit, object: true, speed: 0, pay: 0.05, reward: 0, energyReward: 0 };
   ENEMIES.frost_star = { ...object, id: 'frost_star', name: 'Frost Star', focus: 2, element: 'cryo', color: '#bfe9ff', radius: 13, hp: moves.star.hp };
-  ENEMIES.gnosis = { ...object, pay: 0.02, id: 'gnosis', name: 'Gnosis', focus: 2, element: 'cryo', elementDefense: { body: descend.gnosis.same }, color: '#dff1ff', radius: 9, hp: descend.gnosis.hp };
+  ENEMIES.gnosis = { ...object, pay: 0.02, id: 'gnosis', name: 'Gnosis', ownBar: true, focus: 2, element: 'cryo', elementDefense: { body: descend.gnosis.same }, color: '#dff1ff', radius: 9, hp: descend.gnosis.hp };
 
   ENEMIES.tsaritsa.becomes = 'anastasya';
   ENEMIES.tsaritsa.descender = true; // Irminsul never recorded her, see `wisdom` in data.js
@@ -12791,16 +13124,24 @@ window.GTD = window.GTD || {};
       const { game } = combat, towers = living(game);
       if (!towers.length) return false;
       call(combat, e, 'Ring of the Gnoses', ICE);
-      const chosen = game.drawLots(towers, () => ({ damage: move.damage * ENEMIES.anastasya.might, element: 'cryo' }));
+      const { combo } = move, waves = combo.map(() => new Set()); // where two places overlap, a wave still hits only once
+      const places = game.drawLots(towers, () => ({ damage: move.damage * combo.length * ENEMIES.anastasya.might, element: 'cryo' })).slice(0, move.places).map(point);
       zone(combat, point(e), 'anaRing', move.hold, {});
-      for (let i = 0; i < move.count; i++) {
-        const at = point(chosen[i % chosen.length]), element = ELEMENTS[i];
-        later(combat, e, move.delay + i * move.gap, 'anaColumn', { ...at, radius: move.radius, element, seed: i }, () => {
-          area(combat, e, at, move.radius, { ...move, element }, new Set(), hit);
-          zone(combat, at, 'anaColumnHit', 0.8, { radius: move.radius, element, seed: i });
-          combat.emitSound(e, 'impact', 'ring');
+      places.forEach((at, place) => combo.forEach((element, i) => {
+        const seed = ELEMENTS.indexOf(element), wait = move.delay + i * move.gap;
+        later(combat, e, wait, 'anaColumn', { ...at, start: game.time + (i ? wait - move.gap : 0), radius: move.radius, element, seed }, () => {
+          const cold = living(game).filter(t => combat.elements.has(t, 'cryo'));
+          area(combat, e, at, move.radius, { ...move, element }, waves[i], hit);
+          // Two links the usual rules would break: the Electro goes into Hyperbloom, or Cryo would only make Superconduct,
+          // and the Swirl leaves the Cryo it spreads, or there would be nothing to melt.
+          for (const t of living(game)) if (waves[i].has(t.id)) {
+            if (element === 'electro') combat.elements.consume(t, 'electro');
+            if (element === 'anemo' && cold.includes(t)) combat.elements.mark(t, 'cryo');
+          }
+          zone(combat, at, 'anaColumnHit', 0.8, { radius: move.radius, element, seed });
+          if (!place) combat.emitSound(e, 'impact', 'ring');
         });
-      }
+      }));
       return null;
     },
 
@@ -12850,7 +13191,7 @@ window.GTD = window.GTD || {};
     cancel(combat, e);
     combat.elements.resetUnit(e);
     e.descents = (e.descents ?? 0) + 1;
-    Object.assign(e, { pose: null, exposedUntil: 0, stunnedUntil: 0, recoverUntil: 0, frozenUntil: 0, liftedTimer: 0, burnTimer: 0, overwhelmed: null, moveAt: null, walkLeft: 0, move: 'descend',
+    Object.assign(e, { pose: null, exposedUntil: 0, stunnedUntil: 0, recoverUntil: 0, frozenUntil: 0, liftedTimer: 0, burnTimer: 0, overwhelmed: null, moveAt: null, walkLeft: 0, brokenScreen: null, move: 'descend',
       transition: { kind: 'descend', elapsed: 0, ...aimOf(e) } });
     e.facing = e.transition.side > 0 ? 0 : Math.PI;
     ELEMENTS.forEach((element, slot) => {
@@ -12880,13 +13221,6 @@ window.GTD = window.GTD || {};
   function tickDescend(combat, e, dt) {
     const { game } = combat, state = e.transition;
     state.elapsed += dt;
-    if (state.elapsed >= D.hit) { // the game goes on under the broken screen
-      if (state.elapsed < D.clear) return;
-      e.transition = null;
-      game.steady = false;
-      e.recoverUntil = game.time + D.rest;
-      return;
-    }
     const left = gnosesOf(game, e);
     if (!left.length) return shatter(combat, e);
     if (state.elapsed < D.front) return;
@@ -12895,10 +13229,23 @@ window.GTD = window.GTD || {};
   }
 
   // Everyone on the map falls, through every shield but that of Zhongli's contract. Then the player can't place anyone for a while.
+  // Only the player is stunned: she walks and fights on under the broken screen.
   function strike(game, e) {
+    e.transition = null;
+    e.brokenScreen = { kind: 'descend', elapsed: D.hit, at: game.time };
+    game.quenchFlame?.(); // Mavuika's
     for (const tower of living(game)) game.damageTower(tower, tower.maxHp * D.force, undefined, 1);
     game.lockedUntil = game.time + D.locked;
     game.enemyCombat.emitSound(e, 'impact', 'descend');
+  }
+
+  // The screen heals by itself, whatever she does meanwhile. Its clock goes on from the cutscene's.
+  function tickScreen(game, e) {
+    const screen = e.brokenScreen;
+    screen.elapsed = D.hit + game.time - screen.at;
+    if (screen.elapsed < D.clear) return;
+    e.brokenScreen = null;
+    game.steady = false;
   }
 
   // ---- The scenes in which everything else stands still ------------------------
@@ -12923,7 +13270,6 @@ window.GTD = window.GTD || {};
     state.elapsed += dt;
     if (kind === 'descend') {
       if (state.elapsed < D.hit) return;
-      state.elapsed = D.hit;
       game.royalScene = null;
       strike(game, e);
       return;
@@ -13000,11 +13346,12 @@ window.GTD = window.GTD || {};
     const { game } = combat, now = game.time, state = e.transition;
     if (state?.kind === 'arise') { beginRevival(combat, e); return 0; }
     if (state) { tickDescend(combat, e, dt); return 0; }
+    if (e.brokenScreen) tickScreen(game, e);
     if (!e.helped) join(combat, e);
     if (e.pose && now >= e.pose.until) e.pose = null;
     e.ready ??= Object.fromEntries(Object.entries(M).map(([name, move]) => [name, now + move.first]));
     if (now < e.recoverUntil) return 0;
-    if (e.hp <= e.maxHp * (D.at[e.descents ?? 0] ?? -1)) { beginDescend(combat, e); return 0; }
+    if (combat.ultAsked(e) || e.hp <= e.maxHp * (D.at[e.descents ?? 0] ?? -1)) { beginDescend(combat, e); return 0; }
     if (combat.mustWalk(e, dt)) return 1;
     for (const [name, move] of Object.entries(M)) {
       if (now < e.ready[name]) continue;
@@ -13075,16 +13422,16 @@ window.GTD = window.GTD || {};
 
   const JOBS = {
     // Barbara and Ningguang reach flyers too, but do far too little damage to count.
-    air: { name: 'Hits flyers', who: ['childe', 'ganyu', 'chasca', 'kokomi', 'nahida', 'columbina', 'sandrone', 'skirk', 'klee', 'amber', 'aether'], only: { skirk: 'only with thrown spears and Havoc: Ruin', aether: 'not with Anemo, Geo or Pyro' } },
-    heal: { name: 'Healer', who: ['barbara', 'bennett', 'kokomi'] },
-    last: { name: 'Healer or shielder', who: ['barbara', 'bennett', 'kokomi', 'zhongli'] },
+    air: { name: 'Hits flyers', who: ['childe', 'ganyu', 'chasca', 'kokomi', 'nahida', 'columbina', 'sandrone', 'skirk', 'tsaritsa', 'mavuika', 'klee', 'amber', 'fischl', 'yae', 'aether'], only: { tsaritsa: 'with her bow', skirk: 'only with thrown spears and Havoc: Ruin', mavuika: 'only with her ring and her burst', aether: 'not with Anemo, Geo or Pyro' } },
+    heal: { name: 'Healer', who: ['barbara', 'bennett', 'jean', 'kokomi'] },
+    last: { name: 'Healer or shielder', who: ['barbara', 'bennett', 'jean', 'kokomi', 'zhongli'] },
     warm: { name: 'Pyro', who: ['klee', 'bennett', 'amber', 'aether'], only: { amber: 'from level 3', aether: 'with Pyro' } },
     cool: { name: 'Cryo', who: ['kaeya', 'aether'], only: { aether: 'with Cryo' } },
-    near: { name: 'Melee', who: ['keqing', 'skirk', 'zhongli', 'kaeya', 'bennett', 'childe', 'aether'] },
-    notCryo: { name: 'Damage other than Cryo', who: ['arlecchino', 'chasca', 'childe', 'columbina', 'keqing', 'klee', 'nahida', 'zhongli', 'aether'] },
-    heat: { name: 'Pyro damage', who: ['arlecchino', 'klee', 'amber', 'aether'] },
-    wind: { name: 'Anemo damage', who: ['chasca', 'aether'], only: { aether: 'with Anemo' } },
-    freeze: { name: 'Hydro and Cryo', all: [['barbara', 'childe', 'columbina', 'kokomi', 'aether'], ['kaeya', 'ganyu', 'sandrone', 'skirk', 'aether']], only: { skirk: 'in her stance and with Havoc: Ruin' } },
+    near: { name: 'Melee', who: ['keqing', 'hutao', 'flins', 'jean', 'skirk', 'mavuika', 'zhongli', 'kaeya', 'bennett', 'childe', 'aether'] },
+    notCryo: { name: 'Damage other than Cryo', who: ['arlecchino', 'chasca', 'childe', 'columbina', 'fischl', 'flins', 'hutao', 'keqing', 'klee', 'mavuika', 'nahida', 'yae', 'zhongli', 'aether'] },
+    heat: { name: 'Pyro damage', who: ['arlecchino', 'hutao', 'klee', 'mavuika', 'amber', 'aether'] },
+    wind: { name: 'Anemo damage', who: ['chasca', 'jean', 'aether'], only: { aether: 'with Anemo' } },
+    freeze: { name: 'Hydro and Cryo', all: [['barbara', 'childe', 'columbina', 'kokomi', 'aether'], ['kaeya', 'ganyu', 'sandrone', 'skirk', 'tsaritsa', 'aether']], only: { skirk: 'in her stance and with Havoc: Ruin' } },
   };
 
   // By the boss's id in ENEMIES, so it still fits when waves move. Bosses who are only stand-ins have no advice yet.
@@ -13209,6 +13556,11 @@ window.GTD = window.GTD || {};
   // Deep, full fire can't be cut as loud as the old clips, so these are turned up here.
   const SIGNORA_LOUDER = { cocoon: 1.3, 'whip-ring': 1.45, 'whip-slam': 1.55, wrath: 1.4, tornado: 1.2, 'heat-wave': 1.3 };
 
+  // Arlecchino's six normal attacks, each with its own real sound
+  const KNAVE_CUTS = {
+    plain: ['real-jab', 'real-cut-1', 'real-thrust', 'real-cut-2', 'real-stab', 'real-spin'],
+    masque: ['real-masque-thrust', 'real-masque-cut-1', 'real-masque-cut-2', 'real-masque-double', 'real-masque-stab', 'real-masque-spin'],
+  };
   for (const file of [
     'ash-cross', 'ash-spikes', 'ash-windup', 'balemoon-windup', 'banquet', 'beam-windup',
     'beam', 'blood-shot', 'collect', 'dance', 'dive-windup', 'domain-open', 'domain-snap', 'domain-strike',
@@ -13218,9 +13570,13 @@ window.GTD = window.GTD || {};
     'ash-burst', 'blood-cross', 'blood-pillar', 'blood-ring', 'blood-ring-last', 'glow', 'moonfall', 'orb-break', 'orb-burst',
     'phantom', 'reaper-dive', 'rings', 'ruin-fall', 'ruin-land', 'sunder-blast', 'whirl',
     // Her real sounds, cut from the user's recording (tools/build_arlecchino_real_sfx.py)
-    'real-thrust', 'real-cut-1', 'real-cut-2', 'real-spin', 'real-masque-thrust', 'real-masque-cut-1', 'real-masque-cut-2', 'real-masque-spin', 'real-wheel',
+    ...KNAVE_CUTS.plain, ...KNAVE_CUTS.masque, 'real-wheel',
     'real-ash-windup', 'real-ash-spikes', 'real-ash-cross', 'real-collect', 'real-wing', 'real-wing-break', 'real-plunge', 'real-domain-open', 'real-domain-strike',
-  ]) SAMPLE_FILES['arlecchino-' + file] = `assets/sfx/arlecchino/${file}.wav?v=3`;
+  ]) SAMPLE_FILES['arlecchino-' + file] = `assets/sfx/arlecchino/${file}.wav?v=4`;
+
+  // Mavuika's real sounds, cut from the user's recording (tools/build_mavuika_sfx.py)
+  for (const file of ['swing-1', 'swing-2', 'swing-3', 'swing-4', 'ring-cast', 'ring-blow', 'mount', 'home', 'blow-1', 'blow-2', 'blow-3', 'blow-4', 'blow-5',
+    'crash', 'dash', 'circle', 'slash', 'bike', 'sunfall', 'sunfell', 'war', 'kindle', 'unfettered']) SAMPLE_FILES['mavuika-' + file] = `assets/sfx/mavuika/${file}.wav`;
 
   // Skirk's real sounds, cut from the user's recordings (tools/build_skirk_sfx.py)
   for (const file of [
@@ -13249,6 +13605,9 @@ window.GTD = window.GTD || {};
   for (const file of [
     'passion-slash', 'voyage-land', 'voyage-leap',
   ]) SAMPLE_FILES['bennett-' + file] = `assets/sfx/bennett/${file}.wav`;
+
+  // One "tung", cut from his voice line
+  SAMPLE_FILES['sahur-tung'] = 'assets/sfx/sahur/tung.wav';
 
   // Layered from CC0 clips in this folder (tools/build_zhongli_sfx.py)
   for (const file of ['chamber-falls', 'chamber-lands']) SAMPLE_FILES['ningguang-' + file] = `assets/sfx/ningguang/${file}.wav`;
@@ -13288,6 +13647,21 @@ window.GTD = window.GTD || {};
   for (const file of ['feather-1', 'feather-2', 'feather-3', 'feather-4', 'takeoff', 'land', 'load', 'load-element', 'shot-1', 'shot-2', 'hit-anemo', 'hit-pyro', 'hit-hydro', 'hit-cryo', 'hit-electro', 'blast', 'charge', 'round', 'split', 'cover', 'nightsoul']) {
     SAMPLE_FILES['chasca-real-' + file] = `assets/sfx/chasca/real-${file}.wav?v=1`;
   }
+
+  // Hu Tao's real sounds, cut from the user's recordings (tools/build_hutao_sfx.py)
+  for (const file of ['skill', 'cut-1', 'cut-2', 'lunge', 'burst', 'blossom', 'bouquet-cast', 'bouquet-lands', 'bouquet-cast-uncut', 'bouquet-lands-uncut',
+    'hit-blossom',
+    'skill-voice-1', 'skill-voice-2', 'skill-voice-3', 'burst-voice-1', 'burst-voice-2', 'burst-voice-3']) SAMPLE_FILES['hutao-' + file] = `assets/sfx/hutao/${file}.wav`;
+
+  // Yae Miko's real sounds, cut from the user's recordings (tools/build_yae_sfx.py)
+  for (const file of ['burst', 'strike', 'totem', 'bolt-1', 'bolt-2', 'bolt-3', 'fox-1', 'fox-2', 'fox-3', 'lightning']) SAMPLE_FILES['yae-' + file] = `assets/sfx/yae/${file}.wav`;
+
+  // Flins's real sounds, cut from the user's recording (tools/build_flins_sfx.py)
+  for (const file of ['light', 'storm', 'vanish', 'thunder', 'night', 'blast', 'pillar', 'last', 'wave', 'lantern', ...[1, 2, 3, 4, 5].flatMap(i => ['cut-' + i, 'flame-' + i])]) SAMPLE_FILES['flins-' + file] = `assets/sfx/flins/${file}.wav`;
+  // Fischl's real sounds, cut from the user's recording (tools/build_fischl_sfx.py)
+  for (const file of ['arrives', 'move', 'leaves', 'strike', 'charged', 'burst', 'lands', 'shot', 'arrow-1', 'arrow-2', 'arrow-3', 'arrow-4']) SAMPLE_FILES['fischl-' + file] = `assets/sfx/fischl/${file}.wav`;
+  // Jean's real sounds, uncut from the user's recording (tools/build_jean_sfx.py)
+  for (const file of ['pull', 'release', 'burst', 'cut-1', 'cut-2', 'cut-3']) SAMPLE_FILES['jean-' + file] = `assets/sfx/jean/${file}.wav`;
 
   // Real blades, sparks and thunder from this folder, layered (tools/build_keqing_sfx.py)
   for (const file of ['cut-1', 'cut-2', 'cut-3', 'cut-4', 'cut-5', 'cut-6', 'volt', 'stiletto-throw', 'stiletto-land', 'blink', 'home', 'clap',
@@ -13536,6 +13910,18 @@ window.GTD = window.GTD || {};
     TSARITSA_CUES['windup:' + move] = ['lance-rise', 0.28, true];
     hits.forEach((clip, i) => TSARITSA_CUES['cast:' + move + (i ? i + 1 : '')] = ['real-spear-' + clip, 0.43]);
   }
+  // As a tower (Anastasya) she attacks all the time, so everything is quieter. [clip or clips in turn, volume, seconds until it may play again]
+  // `real-doom` is what the ice palace of Triumph really sounds like when it lands (second 75.6 of the recording).
+  const HER_TOWER_CUES = {
+    draw: ['real-draw', 0.07, 0.3], loose: [['real-loose-1', 'real-loose-2'], 0.17, 0.1], lastDraw: ['real-final-draw', 0.13, 0.3], lastLoose: ['real-final-loose', 0.22, 0.1],
+    hit: ['frost-hit', 0.12, 0.08], goldHit: ['gold-hit', 0.12, 0.08], lastHit: ['real-final-hit', 0.2, 0.1],
+    spear: [['real-spear-cut', 'real-spear-sweep-1', 'real-spear-flower', 'real-spear-flurry-1'], 0.22, 0.1], spearAgain: ['real-spear-sweep-2', 0.18, 0.1], flurry: ['real-spear-flurry-3', 0.2, 0.1],
+    spearDraw: ['real-spear-draw', 0.15, 0.3], lance: ['real-spear-loose', 0.34, 0.1],
+    rise: ['real-polestar-rise', 0.32, 0.2], rain: ['real-polestar-rain', 0.18, 0.2], wave: ['real-polestar-wave', 0.18, 0.2],
+    loveRise: ['real-love-rise', 0.2, 0.2], loveBloom: ['real-love-bloom', 0.3, 0.2], prayer: ['real-love-bloom', 0.2, 0.2], honor: ['real-honor-dawn', 0.42, 0.2],
+    gather: ['real-evernight-gather', 0.34, 0.2], crash: ['real-evernight-crash', 0.55, 0.2], freeze: ['seal-close', 0.34, 0.2], thaw: ['seal-break', 0.34, 0.2],
+    doomRise: ['lance-rise', 0.3, 0.2], greatDraw: ['real-evernight-gather', 0.5, 0.2], greatLoose: ['real-spear-loose', 0.6, 0.2], greatHit: ['real-doom', 0.85, 0.2], triumph: ['real-doom', 0.5, 0.2], falls: ['real-evernight-gather', 0.2, 0.2], whirl: ['thaw', 0.1, 0.4],
+  };
   const TSARITSA_LOUD = new Set(['real-evernight-crash', 'real-doom', 'real-ascend', 'real-honor-dawn']); // everything else steps back for a moment
 
   const SOUNDS_AT_ONCE = 6;
@@ -13599,7 +13985,7 @@ window.GTD = window.GTD || {};
 
     // The whole sound of a scene in one clip. It follows the clock of the picture, stops with the pause, and fades out when the scene ends early.
     _scene(kind) {
-      this._clip(`assets/sfx/tsaritsa/${kind === 'arise' ? 'revival' : 'descend'}-scene.m4a`, 1, 1, null, true);
+      this._clip(`assets/sfx/${kind === 'moon' ? 'columbina/descent' : kind === 'arise' ? 'tsaritsa/revival' : 'tsaritsa/descend'}-scene.m4a?v=2`, 1, 1, null, true);
       const clip = [...this.activeClips].pop();
       if (!clip) return;
       clip.scene = kind;
@@ -13608,7 +13994,20 @@ window.GTD = window.GTD || {};
     }
 
     _keepUp(clip, game) {
-      const { player } = clip, state = game.state === 'playing' && game.enemies.find(e => e.typeId === 'anastasya')?.transition;
+      const { player } = clip, moon = game.moonrise?.kind === 'descent' && { kind: 'moon', elapsed: game.moonrise.t };
+      const her = clip.scene !== 'moon' && game.enemies.find(e => e.typeId === 'anastasya');
+      const state = game.state === 'playing' && (clip.scene === 'moon' ? moon : her?.transition ?? her?.brokenScreen); // the sound of Descend goes on under the broken screen
+      // The scene is over, but its sound isn't: it plays to its end while the fight goes on. After a skip it fades out.
+      const { HERETIC, ANASTASYA } = window.GTD, over = clip.scene === 'moon' ? HERETIC.descent.opening : clip.scene === 'arise' ? ANASTASYA.revival.duration : ANASTASYA.descend.clear;
+      const rings = state?.kind !== clip.scene && game.state === 'playing' && player.currentTime > over - 0.5;
+      if (rings) {
+        if (player.playbackRate !== 1) player.playbackRate = 1;
+        if (game.paused === !!clip.held) return;
+        clip.held = game.paused;
+        if (clip.held) player.pause();
+        else player.play().catch(() => this.activeClips.delete(clip));
+        return;
+      }
       if (state?.kind !== clip.scene) {
         player.volume = Math.max(0, player.volume - 0.02);
         if (player.volume > 0 && !game.paused) return;
@@ -13634,6 +14033,14 @@ window.GTD = window.GTD || {};
       else if (move) this._tsaritsa(cue, move); // whatever has no sound of its own is part of a scene
       else return false;
       return true;
+    }
+
+    _herTower(name) {
+      const [clips, volume, gap] = HER_TOWER_CUES[name];
+      if (!this._canPlayThrottled('tsaritsa-tower-' + name, gap)) return;
+      const turn = this.tsaritsaTurns['tower-' + name] ?? 0;
+      this.tsaritsaTurns['tower-' + name] = turn + 1;
+      this._clip('assets/sfx/tsaritsa/' + (Array.isArray(clips) ? clips[turn % clips.length] : clips) + '.wav', volume, 1, null);
     }
 
     _tsaritsa(cue, move) {
@@ -14099,7 +14506,8 @@ window.GTD = window.GTD || {};
       switch (move) {
         // ---- Swings: heard as the weapon moves, not while it is raised ----
         case 'slash':
-          return windup || arle(Math.random() < 0.5 ? 'real-masque-cut-1' : 'real-masque-cut-2', 0.42, 0.96 + Math.random() * 0.1, 0.07);
+        case 'slash1': case 'slash2': case 'slash3': case 'slash4': // the number is the tower's attack this hit looks like
+          return windup || arle(KNAVE_CUTS.masque[move.slice(5) || 1], 0.42, 0.97 + Math.random() * 0.06, 0.07);
         case 'whirl': return arle('real-masque-spin', 0.36, 0.96 + Math.random() * 0.08, 0.1);
         case 'phantom': return arle('phantom', 0.56, 0.95 + Math.random() * 0.1, 0.1);
         case 'jab': return windup || play(['jab', 0.26, 1.25]);
@@ -14886,7 +15294,7 @@ window.GTD = window.GTD || {};
       this._osc('triangle', 587, 880, 0.4, 0.06, 0.06);
     }
 
-    play(eventType, payload) {
+    play(eventType, payload, take = 0) {
       if (this.muted) return;
       if (eventType.startsWith('enemy_') && this._playTrialEnemy(eventType, payload)) return;
       switch (eventType) {
@@ -14953,6 +15361,78 @@ window.GTD = window.GTD || {};
             this._trialSample(`klee-real-throw-${turn + 1}`, 0.28, 0.95 + Math.random() * 0.1, 0.06);
           }
           break;
+        // Hu Tao. Without her skill the spear sounds like Arlecchino's plain polearm, only lighter.
+        // In Paramita they are the filtered cuts. The user tried the uncut ones, `hit-1` to `hit-5` and `hit-lunge`, and went back.
+        case 'jean_cut': // five every 2.5 seconds, the last one is the heaviest
+          this._trialSample('jean-cut-' + (payload.step % 3 + 1), payload.step === 4 ? 0.3 : 0.23, (payload.step === 4 ? 0.88 : 0.97) + Math.random() * 0.06, 0.06);
+          break;
+        case 'yae_fox': this._trialSample('yae-fox-' + (payload.step + 1), payload.step === 2 ? 0.3 : 0.24, 0.96 + Math.random() * 0.08, 0.06); break;
+        case 'sakura_bolt': this._trialSample('yae-lightning', payload.blessed ? 0.3 : 0.2, (payload.blessed ? 0.92 : 1.12) + Math.random() * 0.12, 0.09); break;
+        case 'tenko_bolt': this._trialSample(payload.first ? 'yae-strike' : 'yae-bolt-' + ((payload.nth - 1) % 3 + 1), payload.first ? 0.72 : 0.6, 1, 0.05); break;
+        case 'flins_cut':
+          this._trialSample((payload.state ? 'flins-flame-' : 'flins-cut-') + (payload.step + 1), payload.step === 4 ? 0.3 : 0.24, 0.96 + Math.random() * 0.08, 0.06);
+          break;
+        // Oz's shot already holds the hit, so `oz_hit` and `downfall_hit` stay silent.
+        case 'oz_shot': this._trialSample('fischl-shot', payload.joint ? 0.1 : 0.2, (payload.joint ? 1.12 : 0.96) + Math.random() * 0.08, 0.06); break;
+        case 'oz_moves': this._trialSample('fischl-move', 0.6, 1, 0.1); break;
+        case 'oz_leaves': this._trialSample('fischl-leaves', 0.5, 1, 0.1); break;
+        case 'retribution': this._trialSample('fischl-strike', 0.9, 1.06 + Math.random() * 0.06, 0.08); break;
+        case 'sinful_hex': this._trialSample('fischl-shot', 0.2, 0.8 + Math.random() * 0.05, 0.08); break;
+        case 'raven_bolt': this._trialSample('fischl-strike', 0.8, 1.16 + Math.random() * 0.1, 0.07); break;
+        case 'raven_lands': this._trialSample('fischl-lands', 0.62, 1, 0.1); break;
+        case 'flins_storm': this._trialSample('flins-storm', 0.55, 1, 0.1); break;
+        case 'flins_wave': this._trialSample('flins-wave', 0.4, 1, 0.1); break;
+        case 'flins_lantern': this._trialSample('flins-lantern', 0.6, 1.06, 0.1); break;
+        case 'flins_blow':
+          if (payload.kind === 'symphony') this._trialSample('flins-thunder', payload.look === 'second' ? 0.7 : 0.6, payload.look === 'second' ? 0.92 : 1, 0.05);
+          else this._trialSample({ first: 'flins-blast', small: 'flins-pillar', last: 'flins-last' }[payload.look], payload.look === 'small' ? 0.46 : 0.62, payload.look === 'small' ? 0.96 + Math.random() * 0.08 : 1, 0.05);
+          break;
+        case 'jean_release':
+          this._trialSample('jean-release', 0.72, 1, 0.1);
+          break;
+        // jean_field has no sound of its own: the recording of her burst already holds the flash.
+        case 'hutao_cut': {
+          const wobble = 0.96 + Math.random() * 0.08;
+          if (payload.state) this._trialSample('hutao-cut-' + (payload.step % 2 + 1), 0.27, wobble, 0.06);
+          else this._trialSample(payload.step ? 'arlecchino-real-cut-1' : 'arlecchino-real-thrust', 0.16, 1.16 * wobble, 0.06);
+          break;
+        }
+        case 'hutao_lunge':
+          if (payload.state) this._trialSample('hutao-lunge', 0.38, 0.97 + Math.random() * 0.06, 0.08);
+          else this._trialSample('arlecchino-real-thrust', 0.22, 1.02, 0.08);
+          break;
+        case 'hutao_blossom':
+          this._trialSample('hutao-hit-blossom', 0.13, 0.94 + Math.random() * 0.12, 0.12);
+          break;
+        // hutao_soothe has no sound of its own: the recording of her burst already holds the fire.
+        case 'bouquet_cast':
+          // Uncut with the music of the cutscene, on trial. Without `-uncut` the music is filtered out.
+          this._trialSample('hutao-bouquet-cast-uncut', 0.6, 1, 0.2);
+          break;
+        case 'bouquet_lands':
+          this._trialSample('hutao-bouquet-lands-uncut', 0.95, 1, 0.2);
+          break;
+        case 'mavuika_swing':
+          this._trialSample('mavuika-swing-' + (payload.step + 1), 0.24, 0.97 + Math.random() * 0.06, 0.08);
+          break;
+        case 'mavuika_blow':
+          this._trialSample('mavuika-blow-' + (payload.step + 1), payload.step === 4 ? 0.36 : 0.24, 0.97 + Math.random() * 0.06, 0.08);
+          break;
+        case 'mavuika_ring': // during Unfettered everyone's ring strikes, one after the other
+          this._trialSample('mavuika-ring-blow', payload.tower.unfettered > 0 ? 0.12 : 0.2, 0.96 + Math.random() * 0.08, 0.2);
+          break;
+        case 'mavuika_crash': this._trialSample('mavuika-crash', 0.24, 0.95 + Math.random() * 0.1, 0.12); break;
+        case 'mavuika_bike': this._trialSample('mavuika-bike', 0.2, 0.94 + Math.random() * 0.12, 0.12); break;
+        case 'mavuika_dash': this._trialSample('mavuika-dash', 0.46, 1, 0.1); break;
+        case 'mavuika_circle': this._trialSample('mavuika-circle', 0.32, 1, 0.3); break;
+        case 'mavuika_slash': this._trialSample('mavuika-slash', 0.42, 1, 0.2); break;
+        case 'mavuika_home': this._trialSample('mavuika-home', 0.26, 1, 0.2); break;
+        case 'mavuika_sunfell': this._trialSample('mavuika-sunfell', 0.85, 1, 0.2); break;
+        case 'mavuika_unfettered': this._trialSample('mavuika-unfettered', 0.62, 1, 0.2); break;
+        case 'mavuika_war': // whoever stands up again gets the song, see royal-music.js
+          if (payload.part === 'begin') this._trialSample('mavuika-war', 0.75, 1, 0.2);
+          if (payload.part === 'kindle') this._trialSample('mavuika-kindle', 0.45, 1, 0.1);
+          break;
         case 'skirk_cut': {
           // One every 0.45 s, so they stay moderate. Her crystal cuts are a bit louder, the last of each five too.
           const volume = payload.flash ? [0.3, 0.36, 0.3, 0.3, 0.36] : [0.22, 0.22, 0.22, 0.22, 0.27];
@@ -14990,7 +15470,28 @@ window.GTD = window.GTD || {};
         case 'skirk_disciple':
           this._trialSample('skirk-disciple', 0.35, 1, 0.2);
           break;
+        case 'tsaritsa_draw': this._herTower(payload.step === 4 ? 'lastDraw' : 'draw'); break;
+        case 'tsaritsa_loose': this._herTower(payload.step === 4 ? 'lastLoose' : 'loose'); break;
+        case 'tsaritsa_hit': this._herTower(payload.last ? 'lastHit' : payload.gold ? 'goldHit' : 'hit'); break;
+        case 'tsaritsa_spear': if (payload.step === 4) this._herTower('spearDraw'); break;
+        case 'tsaritsa_cut': // each of the four attacks has its own clip, and its last hit too
+          if (!payload.hit) { this.tsaritsaTurns['tower-spear'] = payload.step; this._herTower('spear'); }
+          else if (payload.step === 1) this._herTower('spearAgain');
+          else if (payload.hit === 2) this._herTower('flurry');
+          break;
+        case 'tsaritsa_lance': this._herTower('lance'); break;
+        case 'tsaritsa_crown': this._herTower(payload.wave ? 'wave' : 'rain'); break;
+        case 'tsaritsa_honor': this._herTower('honor'); break;
+        case 'tsaritsa_night': this._herTower('crash'); break;
+        case 'tsaritsa_thaw': this._herTower('thaw'); break;
+        case 'tsaritsa_triumph': this._herTower(payload.falls ? 'falls' : 'triumph'); break;
+        case 'tsaritsa_doom': this._herTower(payload.begins ? 'doomRise' : 'triumph'); break;
+        case 'tsaritsa_descend': this._herTower({ draw: 'greatDraw', loose: 'greatLoose', lands: 'greatHit' }[payload.part]); break;
+        case 'tsaritsa_whirl': if (payload.bursts) this._herTower('whirl'); break;
+        case 'tsaritsa_love': this._herTower('loveRise'); break;
+        case 'tsaritsa_star': this._herTower('prayer'); break;
         case 'skill_cast':
+          if (payload?.charId === 'tsaritsa') { this._herTower(payload.honorUntil > 0 ? 'spearDraw' : 'rise'); break; }
           if (payload?.charId === 'amber') {
             this._osc('sine', 280, 660, 0.12, 0.09);
             this._osc('triangle', 880, 620, 0.09, 0.06, 0.1);
@@ -15002,10 +15503,23 @@ window.GTD = window.GTD || {};
             // her camera has its own sound
           } else if (payload?.charId === 'skirk') {
             this._trialSample('skirk-warp', 0.7, 1, 0.2);
+          } else if (payload?.charId === 'mavuika') {
+            this._trialSample(payload.soulMode === 'ring' ? 'mavuika-ring-cast' : 'mavuika-mount', 0.6, 1, 0.2);
           } else if (payload?.charId === 'columbina') {
             this._trialSample('columbina-tides', 0.5, 1, 0.1);
           } else if (payload?.charId === 'keqing') {
             this._trialSample('keqing-stiletto-throw', 0.4, 1, 0.1);
+          } else if (payload?.charId === 'hutao') {
+            // `take` is the recording with her voice in it, see `takeTurn`
+            this._trialSample(take ? 'hutao-skill-voice-' + take : 'hutao-skill', take ? 1 : 0.52, 1, 0.1);
+          } else if (payload?.charId === 'flins') {
+            this._trialSample('flins-light', 0.6, 1, 0.1);
+          } else if (payload?.charId === 'yae') {
+            this._trialSample('yae-totem', 0.46, 1, 0.1);
+          } else if (payload?.charId === 'fischl') {
+            this._trialSample('fischl-arrives', 0.72, 1, 0.1);
+          } else if (payload?.charId === 'jean') {
+            this._trialSample('jean-pull', 0.72, 1, 0.1);
           } else if (payload?.charId === 'chasca') {
             this._trialSample('chasca-real-takeoff', 0.56, 1, 0.1);
           } else if (payload?.charId === 'pantalone') {
@@ -15041,6 +15555,11 @@ window.GTD = window.GTD || {};
           if (payload === 'crystal') this._osc('sine', 1760, 1650, 0.23, 0.047);
           break;
         case 'burst_cast':
+          if (payload?.charId === 'tsaritsa') {
+            this._herTower(payload.honorUntil > 0 ? 'gather' : 'loveBloom');
+            this._herTower('freeze');
+            break;
+          }
           if (payload && payload.charId === 'amber') {
             // Fiery Rain volley whoosh
             this._noise('bandpass', 900, 2600, 1.4, 0.4, 0.16, 0);
@@ -15051,10 +15570,22 @@ window.GTD = window.GTD || {};
             this._trialSample('nahida-real-shrine', 0.52, 1, 0.2);
           } else if (payload?.charId === 'skirk') {
             this._trialSample('skirk-ruin-cutin', 0.65, 1, 0.2);
+          } else if (payload?.charId === 'mavuika') {
+            this._trialSample('mavuika-sunfall', 0.65, 1, 0.2);
           } else if (payload?.charId === 'columbina') {
             this._trialSample('columbina-burst', 0.56, 1, 0.2);
           } else if (payload?.charId === 'keqing') {
             this._trialSample('keqing-starward', 0.6, 1, 0.2);
+          } else if (payload?.charId === 'hutao') {
+            this._trialSample(take ? 'hutao-burst-voice-' + take : 'hutao-burst', take ? 1 : 0.6, 1, 0.1);
+          } else if (payload?.charId === 'flins') {
+            this._trialSample(payload.rite?.kind === 'symphony' ? 'flins-vanish' : 'flins-night', 0.6, 1, 0.1);
+          } else if (payload?.charId === 'fischl') {
+            this._trialSample('fischl-burst', 0.62, 1, 0.1);
+          } else if (payload?.charId === 'jean') {
+            this._trialSample('jean-burst', 0.72, 1, 0.1);
+          } else if (payload?.charId === 'yae') {
+            this._trialSample('yae-burst', 0.72, 1, 0.1);
           } else if (payload?.charId === 'chasca') {
             this._trialSample('chasca-real-charge', 0.52, 1, 0.2);
           } else if (payload?.charId === 'pantalone') {
@@ -15092,6 +15623,10 @@ window.GTD = window.GTD || {};
           this._childeTower('riptide');
           break;
         case 'slash':
+          if (payload?.charId === 'tung_tung_tung_sahur' && payload.struck) {
+            this._trialSample('sahur-tung', 0.6, 0.96 + Math.random() * 0.08, 0.08);
+            break;
+          }
           if (payload?.childe && this._childeTower(payload.element === 'electro' ? 'delusion' : 'blades')) break;
           if (payload?.light) {
             this._trialSample('aether-light-slash', 0.5, 0.96 + Math.random() * 0.08, 0.08);
@@ -15113,7 +15648,10 @@ window.GTD = window.GTD || {};
           }
           break;
         case 'arrow':
-          if (payload?.charId === 'chasca') {
+          if (payload?.charId === 'fischl') {
+            if (payload.charged) this._trialSample('fischl-charged', 0.28, 0.97 + Math.random() * 0.06, 0.06);
+            else this._trialSample('fischl-arrow-' + (payload.step ?? 1), 0.2, 0.96 + Math.random() * 0.08, 0.06);
+          } else if (payload?.charId === 'chasca') {
             const step = (this._chascaArrow = ((this._chascaArrow ?? 0) % 4) + 1);
             this._trialSample('chasca-real-feather-' + step, 0.28, 0.96 + Math.random() * 0.08, 0.05);
           } else this._bowShot(payload && payload.isPyro);
@@ -15164,11 +15702,8 @@ window.GTD = window.GTD || {};
           this._osc('sine', 1319, 1760, 0.36, 0.03, 0.12);
           break;
         case 'knave_slash':
-          // Her combo: a thrust, four cuts, a spin. Plain cuts are lighter. In the Masque every cut burns.
-          {
-            const cut = payload.last ? 'spin' : payload.thrust ? 'thrust' : Math.random() < 0.5 ? 'cut-1' : 'cut-2';
-            this._trialSample(`arlecchino-real-${payload.masked ? 'masque-' : ''}${cut}`, (payload.masked ? 0.36 : 0.22) * (payload.last ? 1.2 : 1), 0.96 + Math.random() * 0.08, 0.07);
-          }
+          // Each of her six attacks has its own real sound. In the Masque every cut burns.
+          this._trialSample('arlecchino-' + KNAVE_CUTS[payload.masked ? 'masque' : 'plain'][payload.step], (payload.masked ? 0.36 : 0.22) * (payload.step === 5 ? 1.2 : 1), 0.98 + Math.random() * 0.04, 0.07);
           break;
         case 'blood_debt':
           this._trialSample('arlecchino-real-collect', 0.48, 1, 0.1);
@@ -15229,7 +15764,10 @@ window.GTD = window.GTD || {};
         case 'moon_gate_closes':
           this._trialSample('columbina-gate-close', 0.44, 1, 0.5);
           break;
-        case 'trilune': case 'moon_descends':
+        case 'moon_descends':
+          this._scene('moon');
+          break;
+        case 'trilune':
           this._trialSample('columbina-trilune', 0.66, 1, 0.5);
           break;
         case 'trilune_finale':
@@ -15345,7 +15883,7 @@ window.GTD = window.GTD || {};
           this._trialSample('keqing-starward-last', 0.62, 1, 0.1);
           break;
         case 'kurage_beat':
-          this._trialSample('kokomi-kurage-beat', 0.18, 0.97 + Math.random() * 0.06, 0.3);
+          this._trialSample('kokomi-kurage-beat', 0.13, 0.97 + Math.random() * 0.06, 0.3);
           break;
         case 'fish_thrown':
           this._trialSample(payload?.big ? 'kokomi-fish-throw-big' : 'kokomi-fish-throw', payload?.big ? 0.3 : 0.26, 0.94 + Math.random() * 0.12, 0.1);
@@ -15418,8 +15956,18 @@ window.GTD = window.GTD || {};
   const gasps = ['hith_1.ogg', 'hith_2.ogg', 'hith_3.ogg']; // Scaramouche's, in all his forms
 
   // Who speaks with whose files
-  const BORROWED_VOICES = { oprichniki_engineer: 'oprichniki_medic', arlecchino_tower: 'arlecchino', sandrone_tower: 'sandrone', pantalone_tower: 'pantalone', dottore: 'dottore_clone', exalted_master: 'exalted', shade_frost: 'heretic', shade_iridescent: 'heretic', shade_eternal: 'heretic', wild_exile: 'wild_hunt', wild_hunter: 'wild_hunt', regrator: 'pantalone', anastasya: 'tsaritsa', pierro_aide: 'pierro' };
+  const BORROWED_VOICES = { oprichniki_engineer: 'oprichniki_medic', arlecchino_tower: 'arlecchino', tsaritsa_tower: 'tsaritsa', sandrone_tower: 'sandrone', pantalone_tower: 'pantalone', dottore: 'dottore_clone', exalted_master: 'exalted', shade_frost: 'heretic', shade_iridescent: 'heretic', shade_eternal: 'heretic', wild_exile: 'wild_hunt', wild_hunter: 'wild_hunt', regrator: 'pantalone', anastasya: 'tsaritsa', pierro_aide: 'pierro' };
 
+  // The Tsaritsa's lines by what they belong to in the real game, cut by tools/build_tsaritsa_battle_voices.py
+  const HER_LINES = {
+    entrance: ['winter_is_here'], join: ['lets_go', 'if_need_be', 'as_you_wish'],
+    tap: ['softly_snow', 'winter_is_here', 'all_falls_quiet'], hold: ['march_forth', 'bring_the_blizzard', 'day_draws_near'],
+    world: ['onwards', 'fear_not', 'suffer_not'], evernight: ['sleep_soundly', 'wrath_and_blood', 'carry_my_guilt'],
+    triumph: ['do_not_forget', 'at_long_last', 'shall_not_forgive'], doom: ['dawn_kneel', 'darkness_perish', 'dawnstar_sing'],
+    low: ['not_flee', 'people_suffered', 'pain_familiar'], ally: ['live_on', 'labor_no_longer'], light: ['mm', 'no_matter'], heavy: ['very_well', 'burden_to_bear'],
+    fallen: ['dream_of_peace', 'forgive_me_all', 'spring_endures'],
+  };
+  const herLines = moves => Object.fromEntries(Object.entries(moves).map(([category, lines]) => [category, HER_LINES[lines].map(line => line + '.m4a')]));
   const VOICE_VARIANTS = {
     lyney: { ...childLines('Lyney'), hith: heavyHits('Lyney') },
     lynette: { ...childLines('Lynette'), hith: heavyHits('Lynette') },
@@ -15435,6 +15983,11 @@ window.GTD = window.GTD || {};
       ...childLines('Arlecchino'),
       hitl: [1, 2, 3].map(i => `VO_Arlecchino_Light_Hit_Taken_0${i}.ogg`),
       hith: [1, 2, 3].map(i => `VO_Arlecchino_Heavy_Hit_Taken_0${i}.ogg`),
+    },
+    tsaritsa_tower: { // Anastasya, `honor` is her blessing here
+      ...herLines({ join: 'join', skill: 'tap', honor: 'hold', burst: 'world', evernight: 'evernight', triumph: 'triumph', doom: 'doom',
+        low: 'low', ally_low: 'ally', hitl: 'light', hith: 'heavy', fallen: 'fallen' }),
+      descend: ['descend.m4a'],
     },
     sandrone_tower: { // Also apart from her boss fight. `low` is for low HP, `rise` for some upgrades, in this order (sandroneRank).
       ...childLines('Sandrone', 6),
@@ -15456,7 +16009,14 @@ window.GTD = window.GTD || {};
     klee: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
     chasca: Object.fromEntries(Object.entries({ join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3, cover: 1 }) // tools/fetch_chasca_voices.py
       .map(([kind, count]) => [kind, Array.from({ length: count }, (_, i) => `chasca_${kind}_${i + 1}.m4a`)])),
+    tung_tung_tung_sahur: { join: ['sahur_join.m4a'] },
     ganyu: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    hutao: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    mavuika: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    fischl: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    yae: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    flins: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
+    jean: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
     keqing: { join: 3, fallen: 3, skill: 3, blink: 1, burst: 3, hitl: 3, hith: 3 },
     kokomi: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
     nahida: { join: 3, fallen: 3, skill: 3, burst: 3, hitl: 3, hith: 3 },
@@ -15607,9 +16167,9 @@ window.GTD = window.GTD || {};
     },
     danica: { join: 3, skill: 3, burst: 3, hith: 3, fallen: 2 },
     vesna: { join: 3, skill: 3, burst: 2, hith: 3, fallen: 2 },
-    tsaritsa: { join: 3, skill: 3, burst: 3, phase: 2, honor: 3, doom: 2, hith: 2, fallen: 3 },
-    anastasya: Object.fromEntries(Object.entries({ star: ['burst_1', 'burst_2', 'burst_3'], ring: ['honor_1', 'honor_2', 'honor_3'], comet: ['skill_1', 'skill_2', 'skill_3'], hith: ['hith_1', 'hith_2'], fallen: ['boss_fallen'] })
-      .map(([category, takes]) => [category, takes.map(take => `tsaritsa_${take}.ogg`)])),
+    // The Tsaritsa in phase 1 and 2: `honor` is Evernight. Which line belongs to which move is in HER_LINES.
+    tsaritsa: herLines({ join: 'entrance', skill: 'tap', burst: 'world', phase: 'hold', honor: 'evernight', doom: 'doom', hith: 'heavy', fallen: 'fallen' }),
+    anastasya: herLines({ star: 'world', ring: 'evernight', comet: 'triumph', hith: 'heavy', fallen: 'fallen' }),
     pierro_aide: { hith: ['look_at_me.m4a', 'never_to_die.m4a'] },
     mage_pyro: { join: 1, skill: 1 },
     mage_cryo: { join: 1 },
@@ -15705,14 +16265,14 @@ window.GTD = window.GTD || {};
     danica: { join: 'danica_join_2.ogg' },
     vesna: { join: 'vesna_boss_join.ogg' },
     tsaritsa: {
-      join: 'tsaritsa_boss_join.ogg',
-      phase: 'tsaritsa_boss_phase.ogg',
-      fallen: 'tsaritsa_boss_fallen.ogg',
+      join: 'winter_is_here.m4a',
+      phase: 'march_forth.m4a',
+      fallen: 'dream_of_peace.m4a',
     },
   };
   // Higher priority lines interrupt lower ones; lower ones are skipped while a higher one plays
   const VOICE_PRIORITY = {
-    hitl: 1, cover: 1, low: 3, columbina: 4, guns: 3, hith: 2, skill: 2, blink: 2, burst: 3, join: 3, rise: 3, honor: 3, doom: 3, star: 3, phase: 4, fallen: 4, regain: 3, paralyzed: 4, fall: 4, arise: 4, moonfall: 3, musou: 3, stunned: 3, balance: 3, decoy: 3, great: 3, last: 4, end: 4, ally_low: 2,
+    hitl: 1, cover: 1, descend: 4, evernight: 3, triumph: 3, low: 3, columbina: 4, guns: 3, hith: 2, skill: 2, blink: 2, burst: 3, join: 3, rise: 3, honor: 3, doom: 3, star: 3, phase: 4, fallen: 4, regain: 3, paralyzed: 4, fall: 4, arise: 4, moonfall: 3, musou: 3, stunned: 3, balance: 3, decoy: 3, great: 3, last: 4, end: 4, ally_low: 2,
   };
   // Minimum seconds between lines of the same category per character (prevents spam)
   const VOICE_COOLDOWN = { hitl: 3.0, cover: 45, ally_low: 30, hith: 1.5, skill: 7.0, burst: 0, join: 0, fallen: 0 };
@@ -15736,6 +16296,9 @@ window.GTD = window.GTD || {};
       }
       const variants = VOICE_VARIANTS[charId];
       if (!variants || !variants[category]) return;
+
+      // His sentences are long: as a tower he finishes one before he starts the next.
+      if (charId === 'pantalone_tower' && category !== 'fallen' && this.talks(charId)) return;
 
       const key = `${charId}_${category}`;
       const elemental = charId === 'aether' && window.GTD.TRAVELER_ELEMENTS[element]?.[category];
@@ -15796,13 +16359,41 @@ window.GTD = window.GTD || {};
         clip = Array.isArray(takes) ? takes[idx - 1] : `${variantKey}_${idx}.ogg`;
       }
 
-      const revision = isTsaritsaDefeat || (knight && entrance) || charId === 'pierro' ? '?v=2' : '';
+      const revision = isTsaritsaDefeat || (knight && entrance) || charId === 'pierro' || (BORROWED_VOICES[charId] ?? charId) === 'pantalone' ? '?v=2' : '';
       const volume = BOSS_VOICES[charId] ? 1 : enemy ? 0.58 : this.volume;
       const source = `assets/voices/${BORROWED_VOICES[charId] ?? charId}/${clip}${revision}`;
       if (this._playFile(source, prio, volume, charId, entrance, unit)) {
         this.lastPlayed[key] = now;
       }
     }
+
+    // Hu Tao's hilichurl rhyme and Fischl's declaration. `dance` is when it began on the map, or null: then it is over, or something cut it off.
+    sing(dance, who = 'hutao') {
+      if (dance === (this.dance ?? null)) return;
+      this.dance = dance;
+      if (this.song) { this.song.pause(); this._finish(this.song); } // only the song: a cry of hers goes on
+      this.song = null;
+      if (dance === null || this.muted) return;
+      if (this._playFile(`assets/voices/${who}/${who}_idle.m4a`, 1, 0.8, who)) this.song = this.active.at(-1);
+    }
+
+    // A boss is in the middle of a line.
+    get bossTalks() { return this.active.some(a => a._royal && !a.paused && !a.ended); }
+
+    // For moves whose recording already holds the voice: which take it is, or 0 if they are muted or have only just spoken.
+    takeTurn(charId, category) {
+      const key = `${charId}_${category}`, now = performance.now() / 1000;
+      if (this.muted || now - (this.lastPlayed[key] ?? -Infinity) < (VOICE_COOLDOWN[category] || 0)) return 0;
+      this.hush(charId, category);
+      this.lastPlayed[key] = now;
+      const count = VOICE_VARIANTS[charId][category];
+      let take = 1 + Math.floor(Math.random() * count);
+      if (count > 1 && take === this.lastVariant[key]) take = (take % count) + 1;
+      return this.lastVariant[key] = take;
+    }
+
+    // Whether they are in the middle of a line
+    talks(speaker) { return this.active.some(a => a._speaker === speaker && !a.paused && !a.ended); }
 
     // Cuts off what they were saying, so that a heavy hit can be heard. Speeches that hold up the fight go on.
     hush(speaker, category) {
@@ -15963,7 +16554,7 @@ window.GTD = window.GTD || {};
     burnInterval: 0.5, burnTicks: 10,
     // Seconds after a Freeze ends before the same target can be frozen again.
     freezeCooldown: 3,
-    // Seconds until an elemental shield puts its element back on the enemy after a reaction has used it up.
+    // Seconds until a shield or a slime's body has its element again after a reaction has used it up.
     wardReapply: 1,
   };
 
@@ -16012,6 +16603,14 @@ window.GTD = window.GTD || {};
       return unit.element ?? ENEMIES[unit.typeId]?.element;
     }
 
+    // A slime is made of its element and carries it on its body, without a shield too. Water puts a Pyro slime out.
+    bodyAura(unit) {
+      const def = unit.typeId && ENEMIES[unit.typeId];
+      if (def?.shape !== 'slime' || unit.shield > 0 || unit.wardReadyAt > this.game.time) return null;
+      const element = unit.element ?? def.element;
+      return element === 'pyro' && unit.extinguishedUntil > this.game.time ? null : element;
+    }
+
     // While the shield holds, only its own element can react, not what was on the enemy before.
     matchWard(unit, element) {
       const ward = this.wardAura(unit);
@@ -16029,7 +16628,7 @@ window.GTD = window.GTD || {};
     }
 
     has(unit, aura) {
-      if (this.wardAura(unit) === aura) return true;
+      if (this.wardAura(unit) === aura || this.bodyAura(unit) === aura) return true;
       if (aura === 'hydro') return unit.wetUntil > this.game.time;
       if (aura === 'cryo' && unit.frozenUntil > this.game.time) return true;
       if (aura === 'dendro' && unit.quickened) return true;
@@ -16042,6 +16641,9 @@ window.GTD = window.GTD || {};
       // Light waits for its pulse, and never thaws an enemy the team has frozen.
       if (element === 'light' && (!tower || tower.lightReadyAt > this.game.time || unit.frozenUntil > this.game.time)) return;
       if (unit.shield > 0) return this.matchWard(unit, element);
+      // Wind and stone slimes react with whatever hits them, like shields of theirs.
+      const body = this.bodyAura(unit);
+      if ((body === 'anemo' || body === 'geo') && pairs[body][element]) return { kind: pairs[body][element], aura: element, body, scale: 1 };
       if (unit.quickened && (element === 'electro' || element === 'dendro')) {
         return { kind: element === 'electro' ? 'aggravate' : 'spread', scale: element === 'electro' ? 1.15 : 1.25 };
       }
@@ -16067,6 +16669,7 @@ window.GTD = window.GTD || {};
 
     consume(unit, aura) {
       if (!aura) return;
+      if (this.bodyAura(unit) === aura) unit.wardReadyAt = this.game.time + tuning.wardReapply;
       unit.appliedElements?.delete(aura);
       if (aura === 'hydro') unit.wetUntil = 0;
       if (aura === 'dendro') unit.quickened = false;
@@ -16087,12 +16690,12 @@ window.GTD = window.GTD || {};
 
     resistance(unit, element, scale = 1) {
       if (unit.superconductUntil > this.game.time && scale > 0 &&
-          (!element || ['physical', 'none', 'light', 'cryo', 'electro'].includes(element))) return scale + (this.isStellar(unit) ? CHARACTERS.sandrone.stellar : tuning.superconduct);
+          (!element || ['physical', 'none', 'light', 'cryo', 'electro'].includes(element))) return scale + (this.isStellar(unit) ? this.game.stellarConduct?.() ?? CHARACTERS.sandrone.stellar : tuning.superconduct);
       return scale;
     }
 
-    // While Sandrone stands on the map as a tower, Superconduct on enemies is Stellar-Conduct.
-    isStellar(unit) { return !!unit.typeId && this.game.towers.some(t => t.charId === 'sandrone' && t.hp > 0); }
+    // While Sandrone or Anastasya stands on the map as a tower, Superconduct on enemies is Stellar-Conduct.
+    isStellar(unit) { return !!unit.typeId && this.game.towers.some(t => (t.charId === 'sandrone' || t.charId === 'tsaritsa') && t.hp > 0); }
 
     // `lunar` is the kind of a Lunar reaction, whose name has a look of its own (lunar-vfx.js)
     announce(unit, name, color, lunar = null) {
@@ -16126,9 +16729,9 @@ window.GTD = window.GTD || {};
         return;
       }
       if (reaction.ward) unit.wardReadyAt = this.game.time + tuning.wardReapply;
-      this.consume(unit, reaction.ward ?? aura);
+      this.consume(unit, reaction.body ?? reaction.ward ?? aura);
       if (vsTowers && this.combat.reactions.upgrade(unit, kind, aura, element, source, attack)) return;
-      const lunar = !vsTowers && tower && !!this.game.moonShines?.(); // Columbina turns the team's Hydro reactions into Lunar ones
+      const lunar = !vsTowers && tower && !!this.game.turnsLunar?.(kind); // Columbina turns the team's Hydro reactions into Lunar ones, Flins only Electro-Charged
       if (kind !== 'crystallize' && kind !== 'purify') this.cue(unit, kind, aura, lunar && (kind === 'charged' || kind === 'bloom'));
       switch (kind) {
         case 'melt':
@@ -16145,7 +16748,8 @@ window.GTD = window.GTD || {};
           this.announce(unit, 'FROZEN', '#9ae5ff');
           break;
         case 'swirl':
-          this.announce(unit, 'SWIRL', colors.anemo);
+          if (!vsTowers && aura === 'cryo' && this.game._stellarSwirl?.(unit, damage, tower)) this.announce(unit, 'STELLAR SWIRL', '#babdff');
+          else this.announce(unit, 'SWIRL', colors.anemo);
           this.splash(unit, vsTowers, damage * tuning.swirl, aura, tower, kind);
           break;
         case 'overloaded':
@@ -16162,6 +16766,8 @@ window.GTD = window.GTD || {};
         case 'superconduct':
           unit.superconductUntil = this.game.time + tuning.superconductSeconds;
           this.announce(unit, this.isStellar(unit) ? 'STELLAR-CONDUCT' : 'SUPERCONDUCT', '#babdff');
+          if (this.isStellar(unit)) this.game._stellarMelts?.();
+          if (!vsTowers) this.game._edictOfCleansing?.(unit);
           break;
         case 'burning':
           this.burn(unit, damage / tuning.burnTicks, tower);
@@ -16358,8 +16964,18 @@ window.GTD = window.GTD || {};
       (unit.burning ??= []).push({ damage, tower, left: tuning.burnTicks, next: this.game.time + tuning.burnInterval });
     }
 
+    // Hydro and Cryo side by side: they came during the Freeze cooldown, or Swirl spread one onto the other.
+    // They don't wait for another hit, but freeze as soon as this target can be frozen.
+    freezeLate(unit) {
+      if (!this.has(unit, 'hydro') || !this.has(unit, 'cryo') || unit.freezeReadyAt > this.game.time || unit.hp <= 0 || unit.shield > 0) return;
+      if (unit.typeId && (ENEMIES[unit.typeId].object || unit.transition || unit.moonTrip || this.combat.isInvulnerable(unit))) return;
+      this.consume(unit, 'cryo');
+      this.apply(unit, 'cryo', 0, { kind: 'freeze', aura: 'hydro' });
+    }
+
     tickUnit(unit) {
       if (unit.conditionalAuras) this.expireMarks(unit);
+      this.freezeLate(unit);
       if (unit.crystalShield && unit.crystalUntil <= this.game.time) unit.crystalShield = 0;
       if (unit.lifeBond > 0 && unit.lifeBondUntil <= this.game.time) delete unit.lifeBond;
       if (!unit.burning) return;
@@ -16748,7 +17364,7 @@ window.GTD = window.GTD || {};
       // entered sight, landing short of even the closest legal placements.
       const landing = ability.landingOnly && EnemyCombat.stellarReaction(ENEMIES[enemy.typeId], enemy.element)
         ? this.game.getPointAtDistance(enemy.distance + ability.distance) : null;
-      let inRange = this.game.towers.filter(tower => tower.hp > 0 && !(tower.teleport && this.game.skirkGone(tower)) && distance(enemy, tower) <= ability.range &&
+      let inRange = this.game.towers.filter(tower => tower.hp > 0 && !tower.fightsOn && !(tower.teleport && this.game.skirkGone(tower)) && distance(enemy, tower) <= ability.range &&
         (!landing || this.inBlast(landing, tower, ability.radius)));
       if (inRange.some(t => t.aloft) && this.isGround(ability, enemy.typeId)) inRange = this.grounded(inRange);
       if (ability.targetEnergy) {
@@ -16763,7 +17379,7 @@ window.GTD = window.GTD || {};
       let best = null;
       for (const tower of towers) {
         // Re-evaluate reach at cast time. Old damage does not make a distant tower eligible.
-        if (!this.game.inAttackRange(tower, enemy) || tower.teleport && this.game.skirkGone(tower)) continue;
+        if (!this.game.inAttackRange(tower, enemy) || tower.fightsOn || tower.teleport && this.game.skirkGone(tower)) continue;
         // Count exactly the other towers that a blast centered here would hit.
         const neighbors = towers.filter(other => other !== tower && this.inBlast(tower, other, ability.radius));
         const count = neighbors.length >= ability.groupThreshold ? neighbors.length : 0;
@@ -17241,6 +17857,7 @@ window.GTD = window.GTD || {};
       }
       // She turns every Bond that enemies give her into her own, so they can't take it back.
       if (tower.charId === 'arlecchino') return this.game._gainBond(tower, amount / tower.maxHp);
+      if (tower.lanternUntil > this.game.time) return;
       // Never shrink a larger Bond that another enemy left.
       const bond = tower.lifeBond ?? 0;
       if (bond <= max) {
@@ -17267,8 +17884,16 @@ window.GTD = window.GTD || {};
       return true;
     }
 
+    // BOSS ULT in the TEST drawer: true once, for a move that otherwise waits for low HP. See boss-ult.js.
+    ultAsked(enemy) {
+      const asked = !!enemy.ultAsked;
+      enemy.ultAsked = null;
+      return asked;
+    }
+
     tick(enemy, def, dt) {
       const game = this.game;
+      if (enemy.ultAsked) window.GTD.BOSS_ULT.push(this, enemy);
       if (def.shape === 'childe') return window.GTD.CHILDE.combat.tick(this, enemy, dt);
       if (def.troupe) return troupeOf(def).tick(this, enemy, def, dt);
       if (def.huntDown) return this.tickOperative(enemy, def, dt);
@@ -17411,7 +18036,10 @@ window.GTD = window.GTD || {};
       enemy.cast = { ability, end, pathEnd, partnerId, targetId: target.id, round: def.round, fired: 0,
         remaining: ability.windup, duration: ability.windup };
       if (ability.kind === 'cryo_arrow') enemy.cast.goals = this.arrowGoals(ability, target);
-      if (form.ability.chain) enemy.chainAt = ((enemy.chainAt ?? 0) + 1) % form.ability.chain.length;
+      if (form.ability.chain) {
+        enemy.cast.step = enemy.chainAt ?? 0;
+        enemy.chainAt = (enemy.cast.step + 1) % form.ability.chain.length;
+      }
       enemy.abilityCooldown = ability.cooldown;
       enemy.facing = Math.atan2(target.y - enemy.y, target.x - enemy.x);
       this.emitWindup(enemy, ability, target);
@@ -17434,20 +18062,19 @@ window.GTD = window.GTD || {};
     }
 
     shootArrows(enemy, ability, goals) {
-      const { game } = this, sent = {};
+      const { game } = this, { facing } = enemy, step = enemy.danced?.step;
       for (const [i, goal] of goals.entries()) {
         const target = game.attackTarget(goal.id);
         if (!target) continue;
         game.fireEnemyProjectile(enemy, ability, target);
         const arrow = game.enemyProjectiles.at(-1);
         Object.assign(arrow, { delay: i * (ability.arrowGap ?? 0), gold: ability.gold, finisher: ability.finisher, sound: ability.sound });
-        // Arrows at the same character fly side by side.
-        const side = (sent[goal.id] = (sent[goal.id] ?? -1) + 1);
-        if (!side) continue;
-        const a = Math.atan2(target.y - enemy.y, target.x - enemy.x), off = side % 2 ? 9 : -9;
-        arrow.x = arrow.startX -= Math.sin(a) * off;
-        arrow.y = arrow.startY += Math.cos(a) * off;
+        // Several arrows leave side by side, each out of its own ball of light.
+        const off = (i - (goals.length - 1) / 2) * (ability.spread ?? 0);
+        arrow.x = arrow.startX -= Math.sin(facing) * off;
+        arrow.y = arrow.startY += Math.cos(facing) * off;
       }
+      this.zone(enemy, { life: 0.45, masque: true, vfx: 'nastyaShot', boss: true, step, spear: !!enemy.phase, angle: facing, gap: ability.arrowGap });
     }
 
     // The further hits of one spear attack. They stay where the first one landed.
@@ -17462,13 +18089,13 @@ window.GTD = window.GTD || {};
     }
 
     spearMark(enemy, { center, ability, hit }) {
-      this.zone(center, { life: 0.5, radius: ability.radius, masque: true, vfx: 'royalSpear', look: ability.cut, hit, turn: enemy.facing });
+      this.zone(center, { life: ability.cut === 'flower' ? 0.6 : 0.45, radius: ability.radius, masque: true, vfx: 'nastyaCut', boss: true, look: ability.cut, hit, turn: enemy.facing });
     }
 
     // The ice closes over the characters in the blast who hurt her most.
     sealTowers(enemy, center, { radius, seal }) {
       const { game } = this;
-      const caught = game.towers.filter(t => t.hp > 0 && !(t.sealedUntil > game.time) && this.inBlast(center, t, radius) && !game.getTowerStats(t).stunImmune)
+      const caught = game.towers.filter(t => t.hp > 0 && !(t.sealedUntil > game.time) && this.inBlast(center, t, radius) && !game.getTowerStats(t).stunImmune && !(t.lanternUntil > game.time) && !(t.starUntil > game.time) && !(t.iceUntil > game.time))
         .sort((a, b) => (enemy.damageByTower.get(b.id) ?? 0) - (enemy.damageByTower.get(a.id) ?? 0)).slice(0, seal.count);
       for (const tower of caught) {
         tower.sealedUntil = game.time + seal.duration;
@@ -17616,6 +18243,7 @@ window.GTD = window.GTD || {};
     finishCast(enemy, cast) {
       const { ability, end, targetId } = cast;
       const game = this.game;
+      if (cast.step != null) enemy.danced = { step: cast.step, end, at: game.time, spear: !!enemy.phase }; // for her pose in tsaritsa-tower-vfx.js
       if (ability.hitFrame == null) {
         enemy.attackAnim = 1;
         enemy.attackSpriteKey = ability.spriteKey;
@@ -17924,6 +18552,7 @@ window.GTD = window.GTD || {};
       const might = game.enemies.find(e => e.typeId === sourceTypeId && e.might)?.might // their squad sets it
         ?? (visit && game.enemies.some(e => e.typeId === sourceTypeId && e.visit) ? visit : ENEMIES[sourceTypeId])?.might ?? 1;
       damage *= might;
+      if (ENEMIES[sourceTypeId]?.bossBar && game.loveStar?.()) damage *= 1 - CHARACTERS.tsaritsa.authority.less; // in the light of Anastasya's star
       // Snow Swan's Dream strengthens every enemy on the map.
       if (game.swanUntil > time) damage = Math.round(damage * window.GTD.MASQUE.combat.damageBonus(game) * 10) / 10;
       // Danica's Rite to Cleanse the World strengthens every enemy who received her buff (smaller bonus for the Tsaritsa).
@@ -17937,13 +18566,14 @@ window.GTD = window.GTD || {};
       // Pair them before considering an unrelated pre-existing aura.
       // `repeat` hits keep hurting someone their element already reached, without applying it again.
       // `volley` hits come many times a second: they share one damage number and don't charge a Polestar Field.
-      const reaction = ability.repeat ? null : sourceTypeId === 'childe' && ability.dual
+      const lit = tower.lanternUntil > time || tower.starUntil > time; // in the light of Flins's lantern: it hurts, but no element and nothing else stays
+      const reaction = ability.repeat || lit ? null : sourceTypeId === 'childe' && ability.dual
         ? { kind: 'charged', aura: 'hydro', scale: 1 } : this.elements.match(tower, element);
       game.damageTower(tower, Math.min((ability.cap ?? Infinity) * might,
         base * (reaction?.scale ?? 1) * this.elements.resistance(tower, element)), ability.tick ?? (ability.volley && 'volley'), ability.pierce);
       if (tower.hp > 0 && reaction?.kind !== 'freeze') this.reactions.spendDew(tower, source);
-      if (!ability.repeat) this.elements.apply(tower, element, base, reaction, null, source, ability);
-      if (tower.hp <= 0) return;
+      if (!ability.repeat && !lit) this.elements.apply(tower, element, base, reaction, null, source, ability);
+      if (tower.hp <= 0 || lit) return;
       switch (ability.effect) {
         case 'wet':
           if (element !== 'hydro') tower.wetUntil = Infinity;
@@ -18045,7 +18675,10 @@ window.GTD = window.GTD || {};
     isOverwhelmed(enemy) { return enemy.overwhelmed?.until > this.game.time && !this.isInvulnerable(enemy); }
 
     // Frozen or overwhelmed: nothing this enemy does by itself goes on.
-    isHeld(enemy) { return !!enemy.moonTrip || enemy.frozenUntil > this.game.time || this.isOverwhelmed(enemy); }
+    isHeld(enemy) { return !!enemy.moonTrip || enemy.frozenUntil > this.game.time || this.isOverwhelmed(enemy) || this.isDazzled(enemy); }
+
+    // The Wild Hunt in the light of Flins's lantern
+    isDazzled(enemy) { return enemy.dazzledUntil > this.game.time && !this.isInvulnerable(enemy); }
 
     // Stops whatever this enemy is preparing. Moves that keep their own state clean it up in `interrupt` of their troupe.
     interrupt(enemy) {
@@ -18125,10 +18758,13 @@ window.GTD = window.GTD || {};
       amount *= window.GTD.DOTTORE_WAVES?.scale(this.game, enemy) ?? 1;
       amount *= window.GTD.PULCINELLA?.combat?.scaleAll(this.game, enemy) ?? 1;
       // Mora follows the damage dealt, so Defense makes soldiers tougher without paying more.
-      if (enemy.defense) amount *= 1 - enemy.defense;
+      const ignored = this.game.defenseIgnored ?? 0; // only for this hit, not for what it sets off
+      this.game.defenseIgnored = 0;
+      if (enemy.defense) amount *= 1 - enemy.defense * (1 - ignored);
       const troupe = ENEMIES[enemy.typeId].troupe && troupeOf(ENEMIES[enemy.typeId]);
       if (troupe?.scale) amount *= troupe.scale(enemy, element, this.game.time, tower);
       if (enemy.exposedUntil > this.game.time) amount *= ENEMIES[enemy.typeId].exposed ?? window.GTD.MASQUE.signora.tornado.finish.exposed;
+      if (enemy.moonlit) amount *= enemy.moonlit; // the real moon shines on the Heretic, see `melt` in heretic-data.js
       if (enemy.crystalShield > 0 && !this.getElementMultiplier(enemy, element, isArrow)) return 0;
       // Damage absorbed by a crystal earns Mora. Only overflow reaches the ward and HP.
       const remaining = this.elements.absorb(enemy, amount);
@@ -18466,6 +19102,165 @@ window.GTD = window.GTD || {};
 })();
 
 ;
+// src/boss-ult.js
+// BOSS ULT in the TEST drawer: every boss on the map uses their strongest move as soon as they are free.
+// Three kinds of ults exist, and each boss's own code still decides whom it hits:
+//   ready: a move with a cooldown. It becomes ready, the others wait. A list has one name per phase.
+//   field: like it, but with a clock of its own on the boss. `also` sets whatever else the move needs.
+//   once: a move that normally waits for a share of the boss's HP. Their tick asks `combat.ultAsked`.
+(function () {
+  const { ENEMIES, MASQUE, HEARTH, SANDRONE } = window.GTD;
+  const PATIENCE = 15; // seconds until a boss gives up, for example because nobody is in reach
+
+  const ULTS = {
+    childe: [{ once: true }, { once: true, also: markNearest }, { once: true }],
+    signora: [{ field: 'nextAt', also: (combat, e) => { e.rotation = MASQUE.signora.rotations[0].indexOf('spear'); } }, { once: true }],
+    odette: { field: 'prestoAt' },
+    scaramouche: { once: true },
+    shouki_no_kami: { ready: 'command' },
+    prodigal: { once: true },
+    dottore_clone: { ready: 'akasha' },
+    dottore: { ready: 'akasha' },
+    heretic: { once: true },
+    exalted_master: [{ ready: 'cubes' }, { ready: 'blast' }],
+    arlecchino: [{ ready: 'balemoon', also: land }, { ready: 'ruin', also: land }],
+    lyney: { ready: 'cat', also: open },
+    lynette: { ready: 'box', also: open },
+    freminet: { ready: 'tide', also: open },
+    capitano: [{ ready: 'giant' }, { ready: 'giga' }],
+    ororon: { ready: 'eye' },
+    sandrone: [null, { ready: 'reversion' }],
+    pulonia: { ready: 'laser' },
+    fagio: { ready: 'qed' },
+    rerir: [{ ready: 'fog' }, { ready: 'blast' }],
+    regrator: { ready: 'guns' },
+    pulcinella: { ready: 'martial' },
+    pierro: [{ ready: 'spear' }, { ready: 'great' }],
+    anastasya: { once: true },
+  };
+
+  // Dark Leap needs a character with his mark.
+  function markNearest(combat, e) {
+    e.abilityCooldown = 0;
+    e.markId = combat.findTarget(e, { range: 110 })?.id ?? e.markId;
+  }
+
+  // The House of the Hearth keeps its strongest moves for low HP. An opener doesn't wait for that.
+  function open(combat, e, { ready }) { Object.assign(e, { opener: ready, openBy: 0 }); }
+
+  // She doesn't fight while she glides on her wing.
+  function land(combat, e, ult) {
+    if (e.wingUntil > combat.game.time) Object.assign(e, { wingUntil: 0, wingAt: combat.game.time + HEARTH.arlecchino.wing.every });
+    open(combat, e, ult);
+  }
+
+  // Reversion comes once per fight. After it, or without anyone to take, Fagio's Q.E.D. is the ult.
+  const reverts = (combat, e) => !!e.phase && !e.noReversion && e.ready?.reversion !== Infinity && SANDRONE.combat.reversionTargets(combat, e).length > 0;
+
+  function ultOf(combat, e) {
+    const def = ENEMIES[e.typeId];
+    if (e.hp <= 0 || e.visit) return null; // a Harbinger who only passes through has none
+    if (e.typeId === 'sandrone' && !reverts(combat, e)) return null;
+    if (e.typeId === 'fagio' && combat.game.enemies.some(o => o.typeId === 'sandrone' && o.hp > 0 && reverts(combat, o))) return null;
+    const entry = ULTS[e.typeId], ult = Array.isArray(entry) ? entry[e.phase || 0] : entry;
+    if (ult) return ult;
+    return def.bossBar && (e.phase && def.secondForm || def).special ? { field: 'specialReadyAt' } : null;
+  }
+
+  // Returns how many bosses were asked.
+  function ask(combat) {
+    const bosses = combat.game.enemies.filter(e => ultOf(combat, e));
+    for (const e of bosses) e.ultAsked = { until: combat.game.time + PATIENCE, armed: null };
+    return bosses.length;
+  }
+
+  // Before each tick of a boss who was asked
+  function push(combat, e) {
+    const now = combat.game.time, asked = e.ultAsked, ult = ultOf(combat, e);
+    const clock = ult?.field ? e : e.ready, key = ult?.field ?? ult?.ready;
+    const begun = key && asked.armed === key && clock?.[key] > now;
+    if (!ult || begun || now >= asked.until) {
+      if (!begun && ult?.also && ult.ready && e.opener === key) e.opener = null;
+      e.ultAsked = null;
+      return;
+    }
+    e.moveAt = null; // no walk before it
+    e.walkLeft = 0;
+    if (ult.ready) {
+      if (!clock) return; // they have only just appeared, their first tick makes the list
+      for (const name in clock) if (name !== key) clock[name] = Math.max(clock[name], now + 0.5);
+    }
+    if (key) {
+      clock[key] = 0;
+      asked.armed = key;
+    }
+    ult.also?.(combat, e, ult);
+  }
+
+  window.GTD.BOSS_ULT = { ULTS, ask, push, ultOf };
+})();
+
+;
+// src/boss-phase.js
+// NEXT PHASE in the TEST drawer: every boss on the map takes exactly the damage that is left until their next phase.
+// It goes through shields and helpers, pays the usual Mora, and the boss changes with their own scene, as in a real fight.
+// Nothing happens to bosses with one phase, in their last phase, or in the middle of a change.
+(function () {
+  const { ENEMIES, CHILDE, CAPITANO, HERETIC, SANDRONE } = window.GTD;
+
+  // HP at which the next phase of this boss begins, or null if there is none.
+  function nextAt(e) {
+    const def = ENEMIES[e.typeId];
+    if (!def.bossBar || e.hp <= 0 || e.visit || e.transition) return null; // a Harbinger who only passes through never changes
+    if (def.shape === 'childe') return e.phase < CHILDE.forms.length - 1 ? 0 : null;
+    if (e.typeId === 'capitano') return e.phase ? null : Math.floor(e.maxHp * CAPITANO.capitano.transition.at);
+    if (e.typeId === 'heretic') { // Columbina's Poem counts as a phase of its own (the user)
+      const poem = Math.ceil(e.maxHp * HERETIC.lastTheme) - 1;
+      return e.hp > poem ? poem : null;
+    }
+    return def.secondForm && !e.phase || def.becomes ? 0 : null;
+  }
+
+  // Returns how many bosses were asked.
+  function ask(game) {
+    const bosses = game.enemies.filter(e => nextAt(e) !== null);
+    for (const e of bosses) e.phaseAsked = true;
+    return bosses.length;
+  }
+
+  // Each step until they can be hurt: a boss in the air, or Childe's whale, finishes first.
+  function tick(game) {
+    const combat = game.enemyCombat;
+    for (const e of game.enemies.filter(o => o.phaseAsked)) {
+      const goal = nextAt(e);
+      if (goal === null) { e.phaseAsked = false; continue; }
+      if (combat.isInvulnerable(e)) continue;
+      if (e.typeId === 'sandrone') { // her health is that of her machines, and Pulonia's fall changes the phase
+        const machine = SANDRONE.combat.machineOf(combat, e);
+        if (!machine || combat.isInvulnerable(machine)) continue;
+        e.phaseAsked = false;
+        strike(game, machine, 0);
+        continue;
+      }
+      e.phaseAsked = false;
+      // In a real fight Danica has to fall before anyone can hurt the Tsaritsa.
+      for (let guard; (guard = combat.getGuard(e.typeId));) strike(game, guard, 0);
+      strike(game, e, goal);
+    }
+  }
+
+  function strike(game, e, goal) {
+    e.shield = e.crystalShield = 0;
+    if (ENEMIES[e.typeId].shape === 'childe') e.whaleUsed = true; // otherwise he would cast it first instead of changing
+    e.hitFlash = 0.1;
+    game._creditDamageMora(game.enemyCombat.hurtBody(e, e.hp - goal), null, e);
+    if (e.hp <= 0) game._handleEnemyDeath(game.enemies.indexOf(e), null);
+  }
+
+  window.GTD.BOSS_PHASE = { nextAt, ask, tick };
+})();
+
+;
 // src/flight.js
 // Characters who fly. Attacks that run along the ground or need to be close miss them, everything that flies or falls still hits.
 //   ground: true / false   on a move in the data files says it outright
@@ -18625,7 +19420,12 @@ window.GTD = window.GTD || {};
       this.frostFlakes = []; // Ganyu's, from her Frostflake Arrows, see ganyu-tower.js
       this.stoneSpears = []; // Zhongli's, see zhongli-tower.js
       this.kurages = []; // Kokomi's, see kokomi-tower.js
+      this.sakuras = []; // Yae Miko's totems, see yae-tower.js
+      this.ozes = []; // Fischl's ravens, see fischl-tower.js
       this.jadeChambers = []; // Ningguang's, see ningguang-tower.js
+      this.bouquets = []; // Hu Tao's rituals, see hutao-tower.js
+      this.sacredFlame = this.kiongozi = null; // Mavuika's, see mavuika-tower.js
+      this.hutaoBackAt = 0; // the time from which a Hu Tao can be placed again after her Crimson Bouquet
       this.bankShots = []; // from Pantalone's guns, see pantalone-tower.js
       this.aimingId = null; // her id while the player picks a spot for one
       this.contract = null; // the one Zhongli has signed
@@ -18651,6 +19451,7 @@ window.GTD = window.GTD || {};
       this.catEars = Math.random() < CAT_EARS_CHANCE;
       this.mora = this.waves[0]?.startingMora ?? CONFIG.STARTING_MORA;
       this.chamberReadyWave = 0; // the wave from which a Jade Chamber can fall again
+      this.bouquetReadyWave = 0;
       this.bankReadyWave = 0; // the same for Pantalone's loan
       this.bankDebt = null; // what the player owes him, whether he is there or not
       this.contractWave = null; // the wave in which Zhongli's contract was last signed
@@ -18661,6 +19462,7 @@ window.GTD = window.GTD || {};
       this.infiniteBaseHp = false;
       this.infiniteMora = false;
       this.paidWaves = new Set();
+      this.risenAt = undefined; // when Mavuika's flame last brought someone back, starts her song
       this.waveIndex = 0;
       this._drawRoamer();
       this._drawHunts();
@@ -18761,6 +19563,7 @@ window.GTD = window.GTD || {};
         return `Tower limit reached (${CONFIG.MAX_TOWERS}/${CONFIG.MAX_TOWERS})`;
       }
       const def = CHARACTERS[charId];
+      if (charId === 'columbina' && this.moonHelper?.()) return 'Columbina is already here';
       if (def?.maxPlaced != null && this.getPlacedCount(charId) >= def.maxPlaced) {
         return `${def.name} limit reached (${def.maxPlaced}/${def.maxPlaced})`;
       }
@@ -18775,6 +19578,7 @@ window.GTD = window.GTD || {};
       if (limitReason) return { ok: false, reason: limitReason };
       if (this.royalScene) return { ok: false, reason: 'Not now' }; // the arrow is on its way, or the revival
       if (this.lockedUntil > this.time) return { ok: false, reason: 'Your screen is broken' };
+      if (charId === 'hutao' && this.hutaoBackAt > this.time) return { ok: false, reason: `Hu Tao returns in ${Math.ceil(this.hutaoBackAt - this.time)}s` };
       if (!this.canAfford(def.cost)) {
         return { ok: false, reason: 'Not enough Mora' };
       }
@@ -18795,8 +19599,8 @@ window.GTD = window.GTD || {};
 
       for (const t of this.towers) {
         if (t === self) continue;
-        // Keqing comes back to her own spot, and Skirk has already chosen where she steps out.
-        for (const at of [t.blink?.home ?? t, t.teleport?.to]) {
+        // Keqing and Mavuika come back to their own spot, and Skirk has already chosen where she steps out.
+        for (const at of [t.blink?.home ?? t.ride?.home ?? t.sunfall?.from ?? t, t.teleport?.to]) {
           if (at && dist(x, y, at.x, at.y) < radius + t.radius + 4) return 'Overlaps character';
         }
       }
@@ -18836,7 +19640,7 @@ window.GTD = window.GTD || {};
         appliedElements: new Set(),
         maxEnergy: def.burstCost ?? 60,
         skillCooldownTimer: 0,
-        skillCharges: def.skillChargeLevel ? 1 : def.skillCharges,
+        skillCharges: def.skillChargeLevel ? def.firstCharges ?? 1 : def.skillCharges,
         incomeEarned: 0,
         element: def.element ?? 'none',
         elementReadyAt: null, // No manual choice yet. Upgrades can still apply the default resonance.
@@ -18894,10 +19698,16 @@ window.GTD = window.GTD || {};
       tower.delusionUntil &&= this.time;
       tower.garmentUntil &&= this.time;
       tower.shrine = tower.oblivion = null;
+      if (tower.charId === 'jean') this._removeJean(tower);
+      if (tower.charId === 'flins') this._removeFlins(tower);
+      if (tower.charId === 'fischl') this._removeFischl(tower);
+      if (tower.charId === 'yae') this._removeYae(tower);
       tower.bond = 0;
       if (tower.archonUntil > this.time) this._endArchon(tower);
       if (tower.charId === 'columbina') this._dimMoon(tower);
       if (tower.charId === 'skirk') this._calmSkirk(tower);
+      if (tower.charId === 'mavuika') this._removeMavuika(tower);
+      if (tower.charId === 'tsaritsa') this._removeAnastasya(tower);
       tower.revertedUntil = this.time + lock;
       this.travelerFields = this.travelerFields.filter(f => f.tower !== tower);
       this.spawnFloatingText(tower.x, tower.y - 14, `LV 1 · −${lost.toLocaleString('en-US')} MORA`, '#ff8a8a');
@@ -18916,10 +19726,13 @@ window.GTD = window.GTD || {};
       const stats = def.levels[level - 1];
       if (tower.archonUntil > this.time) return this._archonStats(stats, def.archon);
       if (tower.trilune?.until > this.time) return this._triluneStats(tower, stats);
+      if (tower.aloft && tower.charId === 'columbina') return this._ascendedStats(stats);
       if (stats.unbowed && this.isMasked(tower)) return { ...stats, stunImmune: true };
       if (tower.garmentUntil > this.time) return this._kokomiStats(stats);
       if (tower.flash) return this._flashStats(stats); // Skirk in her combat stance
-      if (tower.starward) return { ...stats, stunImmune: true };
+      if (tower.honorUntil > this.time) return { ...stats, cooldown: def.spear.every }; // Anastasya with her spear
+      if (tower.crucible) return { ...stats, stunImmune: true }; // Mavuika after her fall from the sun
+      if (tower.starward || tower.flameUntil > this.time) return { ...stats, stunImmune: true }; // Keqing's burst, Flins's Manifest Flame
       if (tower.aloft && def.flight) return { ...stats, range: stats.range + def.flight.reach };
       if (tower.melee && stats.blades) {
         const { damage, haste } = tower.delusionUntil > this.time ? def.delusion : { damage: 1, haste: 1 };
@@ -18963,6 +19776,7 @@ window.GTD = window.GTD || {};
     }
 
     getNormalAttackDamage(stats, element) {
+      if (stats.isOriginalForm && element === 'none') return Math.round(stats.damage * window.GTD.LIGHT.power);
       if (stats.canSwitchElement && element === 'anemo') {
         return PALM_VORTEX_TICKS * stats.vortexTickDamage + stats.vortexFinalDamage;
       }
@@ -19442,7 +20256,11 @@ window.GTD = window.GTD || {};
           const from = f.lastUpdate ?? f.started, restored = Math.max(0, Math.min(this.time, f.tower.nightsoulUntil ?? 0) - from);
           f.until += restored * 0.7;
           f.lastUpdate = this.time;
-          if (f.tower.nightsoul) f.tower.nightsoul.points = Math.max(0, f.until - this.time) * f.tower.nightsoul.drain;
+          if (f.tower.nightsoul) {
+            const before = f.tower.nightsoul.points;
+            f.tower.nightsoul.points = Math.max(0, f.until - this.time) * f.tower.nightsoul.drain;
+            this._spiritFromSoul?.(before - f.tower.nightsoul.points);
+          }
         }
         // Coordinated effects wait for a hit instead of counting down to an automatic pulse.
         if (f.followUp) continue;
@@ -19514,8 +20332,12 @@ window.GTD = window.GTD || {};
 
     hasSkillCharge(t) {
       if (t.charId === 'pantalone') return t.vault > 0;
-      if (t.aloft) return false; // Chasca flies until her Nightsoul is gone, Sandrone for 6 seconds
+      if (t.aloft && t.charId !== 'columbina') return false; // Chasca flies until her Nightsoul is gone, Sandrone for 6 seconds
+      if (t.charId === 'fischl' && this.ozOf(t)) return true; // R moves him while he is out
+      if (t.charId === 'mavuika') return this.canRide(t);
       if (t.stiletto) return this.canBlink(t); // Keqing's R teleports while her mark is out
+      if (t.charId === 'flins' && this.inFlame(t)) return this.canSpearstorm(t);
+      if (t.charId === 'tsaritsa' && this.inHonor(t)) return this.canExtraLance(t);
       return t.skillCharges != null ? t.skillCharges > 0 : t.skillCooldownTimer <= 0;
     }
 
@@ -19646,7 +20468,7 @@ window.GTD = window.GTD || {};
         const { damage, element } = blow(t);
         return this.enemyCombat.expectedDamage(t, damage, element) >= t.hp + this.enemyCombat.elements.shieldLeft(t);
       };
-      const here = towers.filter(t => !t.teleport || !this.skirkGone(t));
+      const here = towers.filter(t => !t.fightsOn && (!t.teleport || !this.skirkGone(t)));
       return (here.length ? here : towers).map(tower => ({ tower, roll: Math.random() - (CHARACTERS[tower.charId].unlucky && !doomed(tower) ? 1 : 0) }))
         .sort((a, b) => a.roll - b.roll).map(entry => entry.tower);
     }
@@ -19869,9 +20691,9 @@ window.GTD = window.GTD || {};
 
     // A special character who dies keeps their cooldowns, so dying and returning never makes an ability ready early.
     _restCooldowns(tower) {
-      this.restingCooldowns[tower.charId] = { at: this.time, swap: tower.swapCooldownTimer ?? 0, contract: tower.contractTimer ?? 0, wisdom: tower.wisdomTimer ?? 0, trilune: tower.triluneTimer ?? 0,
-        // Skirk's rest only starts when her stance ends, and dying ends it.
-        skill: Math.max(tower.skillCooldownTimer, tower.mortalSkillTimer ?? 0, tower.flash ? CHARACTERS[tower.charId].skillCooldown : 0) };
+      this.restingCooldowns[tower.charId] = { at: this.time, swap: tower.swapCooldownTimer ?? 0, contract: tower.contractTimer ?? 0, wisdom: tower.wisdomTimer ?? 0, trilune: tower.triluneTimer ?? 0, star: tower.starTimer ?? 0, descend: tower.descendTimer ?? 0, war: tower.warTimer ?? 0, unfettered: tower.unfetteredTimer ?? 0,
+        // Skirk's rest only starts when her stance ends, Mavuika's when her Nightsoul does, and dying ends it.
+        skill: Math.max(tower.skillCooldownTimer, tower.mortalSkillTimer ?? 0, tower.flash || tower.soulMode ? CHARACTERS[tower.charId].skillCooldown : 0, tower.honorUntil > this.time ? CHARACTERS[tower.charId].honor.rest : 0) };
     }
 
     _resumeCooldowns(tower) {
@@ -19883,6 +20705,10 @@ window.GTD = window.GTD || {};
       if (resting.contract) tower.contractTimer = left(resting.contract);
       if (resting.wisdom) tower.wisdomTimer = left(resting.wisdom);
       if (resting.trilune) tower.triluneTimer = left(resting.trilune);
+      if (resting.star) tower.starTimer = left(resting.star);
+      if (resting.descend) tower.descendTimer = left(resting.descend);
+      if (resting.war) tower.warTimer = left(resting.war);
+      if (resting.unfettered) tower.unfetteredTimer = left(resting.unfettered);
     }
 
     _removeTeamEffects(tower) {
@@ -19901,11 +20727,18 @@ window.GTD = window.GTD || {};
       if (tower.charId === 'arlecchino') this._removeArlecchino(tower);
       if (tower.charId === 'kokomi') this._removeKokomi(tower);
       if (tower.charId === 'keqing') this._removeKeqing(tower);
+      if (tower.charId === 'hutao') this._removeHutao(tower);
+      if (tower.charId === 'jean') this._removeJean(tower);
+      if (tower.charId === 'flins') this._removeFlins(tower);
+      if (tower.charId === 'fischl') this._removeFischl(tower);
+      if (tower.charId === 'yae') this._removeYae(tower);
       if (tower.charId === 'nahida') this._removeNahida(tower);
       if (tower.charId === 'columbina') this._dimMoon(tower);
       if (tower.charId === 'chasca') this._removeChasca(tower);
       if (tower.charId === 'sandrone') this._removeSandrone(tower);
+      if (tower.charId === 'mavuika') this._removeMavuika(tower);
       this._leaveSkirk?.(tower);
+      this._leaveAnastasya?.(tower);
       this.teamShots = this.teamShots.filter(p => p.tower !== tower);
       this.mines = this.mines.filter(m => m.tower !== tower);
     }
@@ -19963,7 +20796,11 @@ window.GTD = window.GTD || {};
       if (tower.charId === 'childe') return this._childeSkill(tower);
       if (tower.charId === 'ganyu') return this._placeLotus(tower);
       if (tower.charId === 'kokomi') return auto ? this._autoAim(tower) : this._startKurage(tower);
+      if (def.aimedSkill) return auto ? this._autoAim(tower) : this._startKurage(tower); // a click in their range, see `aimedSkill` in data.js
       if (tower.charId === 'keqing') return auto && !this.hasMark(tower) ? this._autoAim(tower) : this._stellarRestoration(tower);
+      if (tower.charId === 'hutao') return this._guideToAfterlife(tower);
+      if (tower.charId === 'jean') return this._galeBlade(tower, stats);
+      if (tower.charId === 'flins') return this._flinsSkill(tower, stats);
       if (tower.charId === 'nahida') return this._openCamera(tower);
       if (tower.charId === 'columbina') {
         if (!auto) return this._aimMoon(tower, 'ripple');
@@ -19975,6 +20812,8 @@ window.GTD = window.GTD || {};
       if (tower.charId === 'zhongli') return this._zhongliSkill(tower, stats);
       if (tower.charId === 'arlecchino') return this._allIsAsh(tower, stats);
       if (tower.charId === 'skirk') return this._skirkSkill(tower);
+      if (tower.charId === 'mavuika') return this._mavuikaSkill(tower);
+      if (tower.charId === 'tsaritsa') return this._judgment(tower, auto);
       if (['ningguang', 'kaeya', 'klee', 'bennett'].includes(tower.charId)) return this._teamSkill(tower, stats, def);
       if (tower.charId === 'barbara') {
         tower.skillCooldownTimer = def.skillCooldown;
@@ -20026,6 +20865,9 @@ window.GTD = window.GTD || {};
       const tower = this.towers.find((t) => t.id === towerId);
       if (this.paused || !tower || tower.stunTimer > 0 || tower.mind) return false;
       if (tower.charId === 'skirk') return this._skirkBurst(tower);
+      if (tower.charId === 'mavuika') return this._mavuikaBurst(tower);
+      if (tower.charId === 'flins') return this._flinsBurst(tower);
+      if (tower.charId === 'tsaritsa') return this._herBurst(tower);
       if (tower.energy < tower.maxEnergy || tower.level < (CHARACTERS[tower.charId].burstLevel ?? 1)) return false;
 
       const travelerBurst = this.getTravelerAbility(tower, 'burst');
@@ -20041,6 +20883,10 @@ window.GTD = window.GTD || {};
       if (tower.charId === 'ganyu') return this._castPearl(tower, stats);
       if (tower.charId === 'kokomi') return this._nereidsAscension(tower, stats);
       if (tower.charId === 'keqing') return this._starwardSword(tower, stats);
+      if (tower.charId === 'hutao') return this._spiritSoother(tower, stats);
+      if (tower.charId === 'jean') return this._dandelionBreeze(tower);
+      if (tower.charId === 'yae') return this._tenkoKenshin(tower, stats);
+      if (tower.charId === 'fischl') return this._midnightPhantasmagoria(tower);
       if (tower.charId === 'zhongli') return this._planetBefall(tower);
       if (tower.charId === 'nahida') return this._illusoryHeart(tower, stats);
       if (tower.charId === 'columbina') return this._moonlitMelancholy(tower);
@@ -20158,11 +21004,13 @@ window.GTD = window.GTD || {};
 
     // With no enemy in range Kokomi's jellyfish goes where it heals the most characters.
     _autoAim(t) {
-      const spot = this.autoSpot(t) ?? (t.charId === 'kokomi' ? this._healingSpot(t) : null);
+      const { aimedSkill } = CHARACTERS[t.charId];
+      const spot = (aimedSkill?.spot ? this[aimedSkill.spot](t) : this.autoSpot(t)) ?? (t.charId === 'kokomi' ? this._healingSpot(t) : null);
       if (!spot) {
         this.spawnFloatingText(t.x, t.y - 22, 'NO ENEMY IN RANGE', '#ff8a8a');
         return false;
       }
+      if (aimedSkill) return this[aimedSkill.place](spot.x, spot.y, t.id);
       return t.charId === 'keqing' ? this.throwStiletto(spot.x, spot.y, t.id) : this.placeKurage(spot.x, spot.y, t.id);
     }
 
@@ -20180,7 +21028,7 @@ window.GTD = window.GTD || {};
 
     // Archons, the Traveler and others like them stay once placed. Only the swap after every tenth wave takes them away.
     // Nobody sells their way out of a contract either.
-    canSell(tower) { return !CHARACTERS[tower.charId].special && !this.skirkKeeps?.(tower) && this.contract?.tower !== tower && !(tower.stoneUntil > this.time); }
+    canSell(tower) { return !CHARACTERS[tower.charId].special && !this.skirkKeeps?.(tower) && this.contract?.tower !== tower && !(tower.stoneUntil > this.time) && !tower.fightsOn; }
 
     // Pantalone's bank takes what is left of a loan out of the price.
     sellValue(tower) {
@@ -20221,7 +21069,7 @@ window.GTD = window.GTD || {};
     stunTower(tower, duration) {
       if (!tower || tower.lotus) return;
       const stats = this.getTowerStats(tower);
-      if (stats.stunImmune || tower.steadyUntil > this.time) {
+      if (stats.stunImmune || tower.steadyUntil > this.time || tower.lanternUntil > this.time || tower.starUntil > this.time) {
         this.spawnFloatingText(tower.x, tower.y - 16, 'IMMUNE!', '#fff099');
         return;
       }
@@ -20235,8 +21083,9 @@ window.GTD = window.GTD || {};
     // A `tick` is repeating damage with its own label. It stays quiet and never joins another number.
     // `pierce` is the share that goes through shields: 1 ignores them. Nothing gets through the shield of Zhongli's contract.
     damageTower(tower, amount, tick, pierce = 0) {
-      if (!tower || amount <= 0 || tower.evadeUntil > this.time) return;
+      if (!tower || amount <= 0 || tower.evadeUntil > this.time || tower.fightsOn) return;
       if (tower.charId === 'arlecchino') amount *= this._knaveGuard(tower);
+      if (this.getPlacedCount('jean')) amount *= this.dandelionGuard(tower); // Lion's Fang
       const { elements } = this.enemyCombat, shield = pierce ? elements.shieldLeft(tower) : 0;
       const through = shield > 0 && shield < Infinity ? amount * pierce : 0;
       if (through && !(tower.pierceTextAt > this.time)) {
@@ -20288,7 +21137,7 @@ window.GTD = window.GTD || {};
 
     // Restore HP to a living tower, limited by its maximum HP.
     healTower(tower, amount, own = false) {
-      if (!tower || tower.hp <= 0 || amount <= 0) return;
+      if (!tower || tower.hp <= 0 || amount <= 0 || tower.fightsOn) return;
       tower.wounds = 0; // Signora's wounds last until the next heal, even a blocked one.
       if (tower.wrath) tower.wrath.anger = Math.floor(tower.wrath.anger / 2);
       // Only Arlecchino's own burst can heal her.
@@ -20316,7 +21165,7 @@ window.GTD = window.GTD || {};
       }
     }
 
-    // Four-star Knights of Favonius carry a Favonius weapon at their last level.
+    // Four-star Knights of Favonius and Jean carry a Favonius weapon at their last level.
     hasFavonius(tower) {
       const def = CHARACTERS[tower.charId];
       return !!def.favonius && tower.level >= def.maxLevel;
@@ -20327,7 +21176,7 @@ window.GTD = window.GTD || {};
     _shareEnergy(tower, from) {
       if (!this.hasFavonius(tower) || tower.favoniusReadyAt > this.time) return;
       const share = t => t.energy / t.maxEnergy;
-      const needy = this.towers.filter(t => t !== tower && !CHARACTERS[t.charId].subtlety && t.energy < t.maxEnergy && t.level >= (CHARACTERS[t.charId].burstLevel ?? 1) &&
+      const needy = this.towers.filter(t => t !== tower && !CHARACTERS[t.charId].subtlety && !CHARACTERS[t.charId].spirit && t.energy < t.maxEnergy && t.level >= (CHARACTERS[t.charId].burstLevel ?? 1) &&
         !(t.orbReadyAt > this.time) && dist(t.x, t.y, tower.x, tower.y) <= FAVONIUS.range)
         .sort((a, b) => share(a) - share(b)).slice(0, FAVONIUS.orbs);
       if (!needy.length) return;
@@ -20353,13 +21202,14 @@ window.GTD = window.GTD || {};
         o.y = o.sy + dy * ease + dx / length * arc;
         if (p < 1) return true;
         this._gainTowerEnergy(target, FAVONIUS.energy);
+        if (target.charId === 'jean') this._peoplesAegis(target);
         this.spawnBurst(target.x, target.y, '#8ff0dc', 5);
         return false;
       });
     }
 
     _gainTowerEnergy(tower, gain) {
-      if (tower.level < (CHARACTERS[tower.charId].burstLevel ?? 1) || CHARACTERS[tower.charId].subtlety) return; // Skirk has something else
+      if (tower.level < (CHARACTERS[tower.charId].burstLevel ?? 1) || CHARACTERS[tower.charId].subtlety || CHARACTERS[tower.charId].spirit) return; // Skirk and Mavuika have something else
       if (tower.shrine?.until > this.time || tower.lunarDomain?.until > this.time) return; // none while the Shrine of Maya or the Lunar Domain is open
       const wasReady = tower.energy >= tower.maxEnergy;
       if (tower.rechargeUntil > this.time) gain *= 1.2;
@@ -20373,7 +21223,8 @@ window.GTD = window.GTD || {};
       if (!tower || CHARACTERS[tower.charId]?.endless) return;
       const idx = this.towers.findIndex((t) => t.id === tower.id);
       if (idx === -1) return;
-      if (this._lunarVigil?.(tower)) return; // Columbina brings one back per wave
+      if (!tower.sacrificed && this._lunarVigil?.(tower)) return; // Columbina brings one back per wave
+      if (!tower.sacrificed && this._burnOn?.(tower)) return; // Mavuika's Authority of War
       this._removeTeamEffects(tower);
       this.towers.splice(idx, 1);
       this.towersLost += 1;
@@ -20401,6 +21252,7 @@ window.GTD = window.GTD || {};
       else this.huntWaves.delete(index);
       this.waveIndex = index;
       this.chamberReadyWave = 0; // a test can always use it
+      this.bouquetReadyWave = this.hutaoBackAt = 0;
       // A loan is money, so the same wave again never gives another one. Only a jump back shortens the wait.
       this.bankReadyWave = Math.min(this.bankReadyWave, index + CHARACTERS.pantalone.loan.rest);
       // Pantalone's loans need a past, also in a test that starts here.
@@ -20428,11 +21280,25 @@ window.GTD = window.GTD || {};
         tower.crystalShield = tower.crystalUntil = 0;
         tower.garmentUntil = tower.sangoUntil = 0;
         tower.jade = null;
+        tower.aegisUntil = 0;
+        tower.lanternUntil = tower.starUntil = tower.tiredUntil = 0;
+        if (tower.charId === 'tsaritsa') this._removeAnastasya(tower);
+        if (tower.charId === 'jean') this._removeJean(tower);
+        if (tower.charId === 'flins') this._removeFlins(tower);
+        if (tower.charId === 'fischl') this._removeFischl(tower);
+        if (tower.charId === 'yae') this._removeYae(tower);
+        tower.electroBoost = null;
         tower.loan = null;
         tower.guns = null; // Pantalone's. His vault and the player's debt stay
         if (tower.charId === 'chasca') this._removeChasca(tower);
         if (tower.charId === 'sandrone') this._removeSandrone(tower);
         if (tower.charId === 'skirk') this._calmSkirk(tower);
+        if (tower.charId === 'mavuika') this._removeMavuika(tower);
+        if (tower.fightsOn) {
+          tower.fightsOn = false;
+          tower.evadeUntil = tower.steadyUntil = 0;
+          tower.hp = Math.round(tower.maxHp * CHARACTERS.mavuika.war.hp);
+        }
         tower.nightsoul = null;
         tower.rechargeUntil = tower.frostglow = tower.thornReadyAt = tower.nightsoulUntil = tower.revertedUntil = 0;
       }
@@ -20656,10 +21522,19 @@ window.GTD = window.GTD || {};
 
     update(rawDt) {
       if (this.paused || this.state !== 'playing') return;
+      // Scenes with their own sound keep real time, also when the pictures come slowly. Otherwise the sound has to stop and wait for them.
+      if (this.royalScene) { this.clock += Math.min(rawDt, 2); return window.GTD.ANASTASYA.combat.tickScene(this, Math.min(rawDt, 2)); } // everything else stands still
+      for (; this.steady && rawDt > 0.05; rawDt = Math.min(rawDt, 2) - 0.05) this._step(0.05);
+      this._step(rawDt);
+    }
+
+    _step(rawDt) {
+      if (this.state !== 'playing') return;
       const dt = Math.min(rawDt, 0.05) * (this.steady ? 1 : this.speed); // the Tsaritsa's Descend runs at normal speed
       this.clock += dt; // always runs, for pictures
-      if (this.royalScene) return window.GTD.ANASTASYA.combat.tickScene(this, Math.min(rawDt, 0.05)); // everything else stands still
+      if (this.royalScene) return window.GTD.ANASTASYA.combat.tickScene(this, rawDt); // it began within this picture
       if (this.dream) return this._updateDream(dt); // Samsara: everything else waits
+      if (this.isSealing?.()) return this._updateEffects(dt); // Anastasya asks who lends her their strength
       if (this.moonrise) return this._updateMoonrise(dt); // the same for Columbina's gate and awakening
       if (this._isResting()) {
         // Short pictures that were just fading must not hang there.
@@ -20722,17 +21597,23 @@ window.GTD = window.GTD || {};
         }
       } else this._updateAutoWave(dt);
 
+      if (this.enemies.some(e => e.phaseAsked)) window.GTD.BOSS_PHASE.tick(this); // NEXT PHASE in the TEST drawer
       this._updateEnemies(dt);
       this._updateTowers(dt);
       this._updateBaronBunnies(dt);
       if (this.iceLotuses.length || this.cryoPearls.length || this.frostFlakes.length) this._updateGanyu(dt);
       if (this.kurages.length) this._updateKurages();
+      if (this.sakuras.length) this._updateSakuras();
+      if (this.ozes.length) this._updateOzes();
       this._hearPoem?.();
       if (this.moon) this._updateMoon(dt);
       if (this.jadeChambers.length) this._updateJadeChambers();
+      if (this.bouquets.length) this._updateBouquets();
       if (this.bankShots.length) this._updateBankShots(dt);
       if (this.stoneSpears.length) this._updateStoneSpears();
       if (this.contract) this._updateContract();
+      if (this.sacredFlame) this._updateFlame(dt);
+      if (this.kiongozi && (this.kiongozi.left -= dt) <= 0) this.kiongozi = null;
       this._updateFavoniusOrbs(dt);
       this._updateFieryRains(dt);
       this._updateTravelerFields();
@@ -20755,11 +21636,12 @@ window.GTD = window.GTD || {};
     _isResting() {
       const calm = !this.waveActive && !this.enemies.length && !this.sandboxQueue.length;
       const cast = [...this.towers.map(t => [t.id, t.casts, t.stance, t.element].join()),
-        this.kurages.length, this.iceLotuses.length, this.stoneSpears.length, this.jadeChambers.length, !!this.contract].join('|');
+        this.kurages.length, this.sakuras.length, this.ozes.length, this.iceLotuses.length, this.stoneSpears.length, this.jadeChambers.length, this.bouquets.length, !!this.contract].join('|');
       if (!calm || cast !== this.lastCast) this.settledAt = this.clock + CONFIG.SETTLE;
       this.lastCast = cast;
       // Nobody and no Jade Chamber hangs in the air, Keqing comes home first, and Aether's short wait before another element runs out.
-      return calm && this.clock >= this.settledAt && !this.jadeChambers.length && !this.towers.some(t => t.attackAnim > 0 || t.shells?.length || t.qed || t.prisms?.length || t.teleport || t.leap?.land > this.time || t.blink || t.elementReadyAt > this.time);
+      return calm && this.clock >= this.settledAt && !this.jadeChambers.length && !this.bouquets.length && !this.towers.some(t => t.attackAnim > 0 || t.shells?.length || t.qed || t.prisms?.length || t.teleport || t.raven || t.kenshin || t.leap?.land > this.time || t.blink || t.elementReadyAt > this.time ||
+        t.charId === 'mavuika' && this.mavuikaBusy(t) || t.star || t.descend || t.doom || t.night || t.triumphs?.length || t.whirls?.length); // Anastasya's great casts play to their end
     }
 
     // A guard with `escort: { type, ahead }` walks up to that many pixels in front of its leader and waits there,
@@ -20824,10 +21706,12 @@ window.GTD = window.GTD || {};
 
         e.laneSpeed = 0;
         if (e.moonTrip) continue; // behind Columbina's Moon Gate
-        if (this.enemyCombat.isPetrified(e) || this.enemyCombat.isOverwhelmed(e) || window.GTD.DOTTORE_WAVES?.isStunned(this, e)) continue;
+        if (this.enemyCombat.isPetrified(e) || this.enemyCombat.isOverwhelmed(e) || this.enemyCombat.isDazzled(e) || window.GTD.DOTTORE_WAVES?.isStunned(this, e)) continue;
         if (e.frozenUntil > this.time && !e.polarized && !this.enemyCombat.isInvulnerable(e) && !(def.knifeSpin && e.cast?.ability === def.knifeSpin)) continue;
         let movementMultiplier = 1;
-        if (def.shape) {
+        if (this.isDisarmed?.(e)) {
+          movementMultiplier = this.formationPace(e); // in the light of Anastasya's star they walk on and don't attack
+        } else if (def.shape) {
           movementMultiplier = this.enemyCombat.tick(e, def, dt);
           if (movementMultiplier === null) continue;
           movementMultiplier *= this.formationPace(e);
@@ -20955,7 +21839,7 @@ window.GTD = window.GTD || {};
 
     // Characters and Ice Lotuses: everything an enemy attack can hit.
     attackable() {
-      const here = this.towers.filter(t => !t.teleport || !this.skirkGone(t));
+      const here = this.towers.filter(t => !t.fightsOn && (!t.teleport || !this.skirkGone(t)));
       return this.iceLotuses.length ? [...here, ...this.iceLotuses] : here;
     }
 
@@ -20967,7 +21851,7 @@ window.GTD = window.GTD || {};
       let best = null;
       let bestScore = Infinity;
       for (const t of this.towers) {
-        if (t.teleport && this.skirkGone(t)) continue;
+        if (t.fightsOn || t.teleport && this.skirkGone(t)) continue;
         const d = dist(x, y, t.x, t.y);
         if (d <= range) {
           const score = abilityType === 'throw_rock_stun' && t.stunTimer > 0 || abilityType === 'melee_hit' && t.aloft ? d + 50 : d;
@@ -21009,6 +21893,12 @@ window.GTD = window.GTD || {};
       for (const t of [...this.towers]) {
         this.enemyCombat.elements.tickUnit(t);
         if (t.hp <= 0) continue;
+        if (t.charId === 'tsaritsa') this._updateAnastasya(t, dt);
+        if (t.iceUntil > this.time) { // frozen by her
+          this._holdIced(t, dt);
+          continue;
+        }
+        if (t.tiredUntil > this.time) t.stunTimer = Math.max(t.stunTimer, t.tiredUntil - this.time); // he gave his light for Descend: no cure helps
         if (t.glassCage && !this.isTowerCaged(t)) this.enemyCombat.clearGlassCage(t);
         if (t.refractedUntil <= this.time) delete t.refractedUntil;
         if (t.scorchUntil > this.time && this.time >= t.scorchTickAt) {
@@ -21029,18 +21919,25 @@ window.GTD = window.GTD || {};
         if (t.charId === 'arlecchino') this._updateArlecchino(t, dt);
         if (t.charId === 'kokomi') this._updateKokomi(t, dt);
         if (t.charId === 'keqing') this._updateKeqing(t);
+        if (t.charId === 'hutao') this._updateHutao(t);
+        if (t.charId === 'jean') this._updateJean(t, dt);
+        if (t.charId === 'flins') this._updateFlins(t, dt);
+        if (t.charId === 'yae') this._updateYae(t);
+        if (t.charId === 'fischl') this._updateFischl(t);
+        if (t.lanternUntil > this.time) this._keepClean(t);
         if (t.charId === 'nahida') this._updateNahida(t, dt);
         if (t.charId === 'columbina') this._updateColumbina(t, dt);
         if (t.charId === 'chasca') this._updateChasca(t, dt);
         if (t.charId === 'sandrone') this._updateSandrone(t, dt);
         if (t.charId === 'skirk') this._updateSkirk(t, dt);
+        if (t.charId === 'mavuika') this._updateMavuika(t, dt);
         if (t.charId === 'pantalone') this._updatePantalone?.(t, dt);
         if (t.surge) this._updateSurge(t);
         if (t.skillCooldownTimer > 0) {
           t.skillCooldownTimer = Math.max(0, t.skillCooldownTimer - dt);
           if (!t.skillCooldownTimer && t.skillCharges != null) {
             const def = CHARACTERS[t.charId];
-            if (++t.skillCharges < (t.level >= (def.skillChargeLevel ?? 1) ? def.skillCharges : 1)) t.skillCooldownTimer = def.skillCooldown;
+            if (++t.skillCharges < (t.level >= (def.skillChargeLevel ?? 1) ? def.skillCharges : def.firstCharges ?? 1)) t.skillCooldownTimer = def.skillCooldown;
           }
         }
         if (t.melodyUntil > this.time && this.time >= t.melodyNextPulse) {
@@ -21070,7 +21967,7 @@ window.GTD = window.GTD || {};
         }
 
         if (t.cooldownTimer > 0) {
-          t.cooldownTimer -= dt * (t.chillUntil > this.time ? 0.6 : 1) * (this.moon?.guest ? this.guestHaste() : 1);
+          t.cooldownTimer -= dt * (t.chillUntil > this.time ? 0.6 : 1) * (t.aegisUntil > this.time ? CHARACTERS.jean.aegis.haste : 1) * (this.moon?.guest ? this.guestHaste() : 1) * (t.fightsOn ? CHARACTERS.mavuika.war.haste : 1);
         }
         if (t.windup) {
           // A skill or burst has taken over the animation.
@@ -21091,8 +21988,10 @@ window.GTD = window.GTD || {};
     _startAttack(t) {
       if (t.charId === 'pantalone') return; // he has others who do that
       // Chasca's shells and Sandrone's Prism Shots have a rhythm of their own. Fagio joins in once she has cooled him.
-      if (t.aloft && (t.charId !== 'sandrone' || this.fagioCooling(t))) return;
+      if (t.aloft && t.charId !== 'columbina' && (t.charId !== 'sandrone' || this.fagioCooling(t))) return;
+      if (t.ride) return; // Mavuika on her motorcycle
       if (t.charId === 'sandrone') return this._sandroneAttack(t);
+      if (t.charId === 'tsaritsa') return this._anastasyaAttack(t);
       if (t.charId === 'skirk' && !this._skirkMayCut(t)) return;
       const stats = this.getTowerStats(t);
       const target = this._selectTarget(t, stats.range, this._hitsGroundOnly(t, stats));
@@ -21105,10 +22004,14 @@ window.GTD = window.GTD || {};
         // After a pause her combo starts again with the thrust
         if (!(this.time - t.lastCut < 1.5)) t.comboStep = 0;
         t.lastCut = this.time;
-        t.thrusting = (t.comboStep ?? 0) === 0;
+        t.cutStep = t.comboStep ?? 0; // which of her six attacks is drawn
       }
+      if (t.charId === 'childe') this._poseChilde(t);
       if (t.charId === 'keqing') this._poseCut(t);
+      if (t.charId === 'yae') this._poseYae(t);
       if (t.charId === 'skirk') this._poseSkirk(t);
+      if (t.charId === 'mavuika') this._poseMavuika(t);
+      if (t.charId === 'flins') Object.assign(t, { cutAt: this.time, cutStep: t.comboStep ?? 0, cutCast: t.casts }); // which of his five hits is drawn
       if (t.charId === 'nahida') this._poseHop(t);
       t.windup = { target, hitAt, cast: t.casts };
     }
@@ -21116,7 +22019,7 @@ window.GTD = window.GTD || {};
     _hitsGroundOnly(t, stats) {
       if (t.melee) return true;
       return stats.autoSkill ? stats.autoSkill.groundOnly
-        : !stats.archon && ['cone_melee', 'frost_blade', 'fire_blade', 'stone_spear', 'knave', 'yunlai', 'skirk'].includes(CHARACTERS[t.charId].attackType);
+        : !stats.archon && ['cone_melee', 'frost_blade', 'fire_blade', 'stone_spear', 'knave', 'yunlai', 'skirk', 'wangsheng', 'bladework', 'demonspear', 'flamesWeave'].includes(CHARACTERS[t.charId].attackType);
     }
 
     // Attack sheets have eight frames. Blades and thrown shots connect on frame 4,
@@ -21127,12 +22030,16 @@ window.GTD = window.GTD || {};
       if (stats.archon) return { duration: 0.7, hitAt: 0.45 };
       if (t.melee) return { duration: Math.min(0.36, stats.cooldown), hitAt: 0.45 };
       if (attackType === 'arrow' || attackType === 'childe' || attackType === 'feathers') return { duration: 0.32, hitAt: 0.5 };
+      if (attackType === 'downfall') return this._downfallTiming(t);
       if (attackType === 'hydro_orb' || attackType === 'water_fish') return { duration: 0.32, hitAt: 0.45 };
       // She draws the arrow to full charge first. After her skill at level 10 she skips that.
       if (attackType === 'frostflake') return t.quickArrow ? { duration: 0.3, hitAt: 0.5 } : { duration: 1.4, hitAt: 0.5 };
       if (attackType === 'knave') return { duration: 0.36, hitAt: 0.4 };
+      if (attackType === 'spiritfox') return { duration: 0.62, hitAt: 0.2 };
       if (attackType === 'yunlai') return { duration: 0.34, hitAt: 0.4 };
+      if (attackType === 'wangsheng' || attackType === 'bladework' || attackType === 'demonspear') return { duration: 0.36, hitAt: 0.4 };
       if (attackType === 'skirk') return { duration: 0.4, hitAt: 0.3 };
+      if (attackType === 'flamesWeave') return this._weaveTiming(t, stats);
       if (attackType === 'akara') return this._hopTiming(t);
       if (attackType === 'moonlight') return this._moonTiming(t, stats);
       if (attackType !== 'cone_melee') return { duration: 0.42, hitAt: 0.45 };
@@ -21182,12 +22089,24 @@ window.GTD = window.GTD || {};
         this._columbinaAttack(t, stats, target);
       } else if (def.attackType === 'yunlai') {
         this._keqingAttack(t, stats, target);
+      } else if (def.attackType === 'wangsheng') {
+        this._hutaoAttack(t, stats, target);
+      } else if (def.attackType === 'bladework') {
+        this._jeanAttack(t, stats, target);
+      } else if (def.attackType === 'demonspear') {
+        this._flinsAttack(t, stats, target);
+      } else if (def.attackType === 'spiritfox') {
+        this._yaeAttack(t, stats, target);
+      } else if (def.attackType === 'downfall') {
+        this._fischlAttack(t, stats, target);
       } else if (def.attackType === 'feathers') {
         this._featherFlurry(t, stats, target);
       } else if (def.attackType === 'knave') {
         this._arlecchinoAttack(t, stats, target);
       } else if (def.attackType === 'skirk') {
         this._skirkAttack(t, stats, target);
+      } else if (def.attackType === 'flamesWeave') {
+        this._mavuikaAttack(t, stats, target);
       } else if (def.attackType === 'frost_blade') {
         this._frostSlash(t, stats, false);
       } else if (def.attackType === 'fire_blade') {
@@ -21333,11 +22252,11 @@ window.GTD = window.GTD || {};
           }
           struck++;
           if (isOriginal) this.enemyCombat.zone(e, { life: 0.42, radius: e.radius, vfx: 'aetherPrism', angle: angToEnemy, swing: tower.swingDir });
-          this._damageEnemy(this.enemies.indexOf(e), stats.damage, tower, isOriginal ? '#ffe46b' : '#ffffff', isOriginal ? 'light' : null, false, true);
+          this._damageEnemy(this.enemies.indexOf(e), isOriginal ? this.getNormalAttackDamage(stats, 'none') : stats.damage, tower, isOriginal ? '#ffe46b' : '#ffffff', isOriginal ? 'light' : null, false, true);
         }
       }
 
-      this.emit('slash', { isAnemo: false, isOriginal, light: isOriginal, struck });
+      this.emit('slash', { isAnemo: false, isOriginal, light: isOriginal, struck, charId: tower.charId });
     }
 
     _fireProjectile(tower, stats, target, innateElement) {
@@ -21366,7 +22285,7 @@ window.GTD = window.GTD || {};
         life: 1.4,
         isPyro, element,
       });
-      this.emit(element === 'hydro' ? 'hydro_shot' : 'arrow', { isPyro, charId: tower.charId, charged: stats.charged });
+      this.emit(element === 'hydro' ? 'hydro_shot' : 'arrow', { isPyro, charId: tower.charId, charged: stats.charged, step: stats.step });
     }
 
     _updateProjectiles(dt) {
@@ -21377,6 +22296,13 @@ window.GTD = window.GTD || {};
           continue;
         }
         const start = { x: p.x, y: p.y };
+        const prey = p.chases && this.enemies.find(e => e.id === p.chases && !e.hidden);
+        if (prey) { // it turns after its target. Without one it flies straight on
+          const speed = Math.hypot(p.vx, p.vy);
+          p.angle = Math.atan2(prey.y - p.y, prey.x - p.x);
+          p.vx = Math.cos(p.angle) * speed;
+          p.vy = Math.sin(p.angle) * speed;
+        }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         const contact = this._shotContacts(start, p)[0];
@@ -21433,7 +22359,8 @@ window.GTD = window.GTD || {};
             const hydro = p.element === 'hydro';
             const color = hydro ? '#90deff' : p.isPyro ? '#ff8533' : '#ffd2a6';
             const marked = e.riptide?.until > this.time;
-            const damage = this._damageEnemy(hitIdx, p.damage, tower, color, p.element, !hydro, 'normal');
+            const damage = this._damageEnemy(hitIdx, p.damage, tower, color, p.element, !hydro && !p.fox, p.attack ?? 'normal');
+            if (p.fox && tower && damage > 0) this._foxLanded(tower, e, p);
             if (p.arrow === 'frostflake') {
               if (tower) {
                 p.landed = damage > 0;
@@ -21441,6 +22368,7 @@ window.GTD = window.GTD || {};
                 this._frostflakeBloom(tower, p);
               }
             } else if (p.arrow && tower && damage > 0) this._childeArrow(tower, e, p, marked);
+            if ((p.downfall || p.oz) && tower && damage > 0) this._downfallLanded(tower, e, p);
             if (p.charId === 'barbara') this.enemyCombat.zone({ x: (p.x + e.x) / 2, y: (p.y + e.y) / 2 }, { life: 0.42, radius: 13, vfx: 'barbaraSplash' });
             const energyOnHit = tower && CHARACTERS[tower.charId].energyOnHit;
             if (hydro && energyOnHit && damage > 0) {
@@ -21578,9 +22506,8 @@ window.GTD = window.GTD || {};
     }
 
     _hasPyroAura(enemy) {
-      return enemy.appliedElements.has('pyro') || this.enemyCombat.elements.wardAura(enemy) === 'pyro' ||
-        (enemy.element === 'pyro' && ENEMIES[enemy.typeId].shape === 'slime' &&
-          !(enemy.extinguishedUntil > this.time));
+      const elements = this.enemyCombat.elements;
+      return enemy.appliedElements.has('pyro') || elements.wardAura(enemy) === 'pyro' || elements.bodyAura(enemy) === 'pyro';
     }
 
 
@@ -21643,6 +22570,8 @@ window.GTD = window.GTD || {};
         }
         return 0;
       }
+      const borrowed = attack === 'borrowed', plain = amount; // strength Anastasya borrowed: like a reaction, but nothing raises it
+      if (borrowed) attack = 'reaction';
       // Childe teaches everyone else's normal attacks. Plain sword swings pass `true`.
       if ((attack === 'normal' || attack === true) && tower && tower.charId !== 'childe' && this.getPlacedCount('childe')) {
         amount *= CHARACTERS.childe.teamNormal;
@@ -21651,12 +22580,18 @@ window.GTD = window.GTD || {};
       if (tower && attack !== 'reaction' && this.contract?.tower === tower) amount *= 1 + CHARACTERS.zhongli.contract.boost;
       const lesson = tower?.discipleBonus > 0 && attack !== 'reaction' ? this.discipleBoost(tower) : 0; // from Skirk
       if (lesson) amount *= 1 + lesson;
+      if (tower?.charId === 'skirk' && attack !== 'reaction' && e.frozenUntil > this.time) amount *= 1 + CHARACTERS.skirk.frozen;
       if (tower && attack !== 'reaction' && (this.cryoPearls.length || e.dewUntil || e.westwardUntil)) amount *= this.ganyuBoost(tower, e, element);
       if (tower && attack !== 'reaction' && this.towers.some(t => t.jade)) amount *= this.jadeShred(e);
       if (tower && attack !== 'reaction' && this.moon) amount *= this._moonBoost(tower, e, element);
       if (attack !== 'reaction' && e.rootedUntil) amount *= this._fullness(e);
       if (attack !== 'reaction' && e.overwhelmed?.until > this.time) amount *= 1 + e.overwhelmed.damage;
+      if (element === 'anemo' && this.getPlacedCount('jean')) amount *= this.dandelionAnemo(e); // Lands of Dandelion
+      if (element === 'electro' && e.wallUntil > this.time) amount *= 1 + CHARACTERS.flins.wall.electro; // The Devil's Wall
+      if (element === 'electro' && attack !== 'reaction' && tower?.electroBoost?.until > this.time) amount *= 1 + tower.electroBoost.by; // Yae Miko's Sakura Channeling
       if (tower && attack !== 'reaction' && e.fragUntil > this.time) amount *= 1 + CHARACTERS.klee.frag.boost; // from Klee's mines
+      if (tower && attack !== 'reaction' && e.radiantUntil > this.time) amount *= 1 + CHARACTERS.mavuika.ring.expose; // from Mavuika's ring
+      if (tower && attack !== 'reaction') amount += plain * ((this.accolades?.(tower) ?? 0) + (this.kiongozi ? this.leadBoost() : 0)); // Anastasya's Accolades and Mavuika's lead add to other bonuses
       const elements = this.enemyCombat.elements;
       const direct = attack !== 'reaction' && attack !== 'lunar' && !ENEMIES[e.typeId].object;
       const exposed = direct && !(e.shield > 0);
@@ -21665,7 +22600,7 @@ window.GTD = window.GTD || {};
       // Keqing's Elemental Mastery, and what Nahida adds
       let mastery = tower?.charId === 'keqing' && tower.level >= CHARACTERS.keqing.dignity.level ? CHARACTERS.keqing.dignity.reactions : 1;
       if (e.seed || tower && this.shrineOpen?.()) mastery = this._wisdom(mastery, tower, e, reaction?.kind, element);
-      if (attack === 'reaction') amount *= mastery;
+      if (attack === 'reaction' && !borrowed) amount *= mastery;
       const damage = this.enemyCombat.takeHit(e, amount * (1 + (this.enemyCombat.reactionScale(e, reaction, element, tower, isArrow) - 1) * mastery), element, tower, isArrow);
       if (this.enemyCombat.wardHolds(e, reaction)) reaction = undefined;
       this._creditDamageMora(damage, tower, e);
@@ -21674,6 +22609,8 @@ window.GTD = window.GTD || {};
       if (ENEMIES[e.typeId].endless) e.hp = e.maxHp; // the Unusual Hilichurl of TEST mode
       if (tower) tower.damageDealt += damage;
       if (tower && damage > 0 && attack !== 'reaction') this._shareEnergy(tower, e);
+      if (tower && damage > 0 && (attack === 'normal' || attack === true)) this._spiritFromHit?.(tower);
+      if (this.sacredFlame && damage > 0) this._warHurt(e, damage);
       this.spawnBurst(e.x, e.y, particleColor, 4);
 
       if (e.hp <= 0) {
@@ -21690,6 +22627,7 @@ window.GTD = window.GTD || {};
         if (reaction && element === 'electro' && tower?.charId === 'keqing') this._attune(tower);
         if (reaction?.ward || exposed && !(e.shield > 0)) elements.apply(e, element, amount * (this.karmaShare ?? 1) * (reaction?.kind === 'burning' ? mastery : 1), reaction, tower);
         else elements.triggerBuds(e, element, false);
+        if (reaction && this.ozes.length && (element === 'electro' || reaction.aura === 'electro')) this._sinfulHex(e);
         if (tower && this.travelerFields.length) this._onTravelerFieldHit(tower, e, element, attack);
         if (tower && this._nightsoulBurst) this._nightsoulBurst(e, tower, element);
         this._skirkSees?.(e, tower, element, reaction);
@@ -21894,6 +22832,7 @@ window.GTD = window.GTD || {};
       window.GTD.DOTTORE_WAVES?.onDeath(this, e);
       if (e.riptide) this._riptideDeath(e);
       if (this._trueMeaning) this._trueMeaning(e);
+      if (this.sacredFlame) this._warKill(e);
       if (e.bloodDebt) this._bloodDebtDeath(e);
       if (def.object || e.summoned) {
         this.spawnBurst(e.x, e.y, def.color, 8);
@@ -22020,6 +22959,7 @@ window.GTD = window.GTD || {};
 (function () {
   const { CHARACTERS, ENEMIES, GameEngine } = window.GTD;
   const SEA = '#57d6ff', VOLT = '#be7bff';
+  const LASTS = [0.3, 0.32, 0.3, 0.34, 0.36, 0.44]; // seconds each of his six cuts with the blades is seen
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
   Object.assign(GameEngine.prototype, {
@@ -22031,7 +22971,11 @@ window.GTD = window.GTD || {};
       if (t.charId === 'columbina') return this._aimMoon(t, 'gate');
       if (t.charId === 'arlecchino') return this._collect(t);
       if (t.charId === 'keqing') return this._thunderclap(t);
+      if (t.charId === 'hutao') return this._aimBouquet(t);
       if (t.charId === 'skirk') return this._voidAbsorption(t);
+      if (t.charId === 'flins') return this._raiseLantern(t);
+      if (t.charId === 'tsaritsa') return this._blessHonor(t);
+      if (t.charId === 'mavuika') return this.wearRings(t.id);
       if (t.charId === 'ningguang') return this._aimChamber(t);
       if (t.stance === 'blades') this._sheatheBlades(t, false);
       else this._drawBlades(t);
@@ -22044,7 +22988,11 @@ window.GTD = window.GTD || {};
       if (t.charId === 'columbina') return this.canOpenGate(t);
       if (t.charId === 'arlecchino') return this.canCollect(t);
       if (t.charId === 'skirk') return this.canAbsorb(t);
+      if (t.charId === 'flins') return this.canRaiseLantern(t);
+      if (t.charId === 'tsaritsa') return this.canHonor(t);
+      if (t.charId === 'mavuika') return this.canRing(t);
       if (t.charId === 'keqing') return t.stunTimer <= 0 && this.canBlink(t);
+      if (t.charId === 'hutao') return this.canBouquet(t);
       if (t.charId === 'ningguang') return this.canDropChamber(t);
       return !!CHARACTERS[t.charId].tide && t.stunTimer <= 0 && !(t.delusionUntil > this.time) &&
         (t.stance === 'blades' || !(t.swapCooldownTimer > 0));
@@ -22157,6 +23105,17 @@ window.GTD = window.GTD || {};
       return true;
     },
 
+    // Which of his real attacks is drawn: five plain shots in turn, the sixth for a charged arrow, or six cuts with the blades.
+    // It is only for the eye. Damage, reach and speed are the same for all of them.
+    _poseChilde(t) {
+      if (!(this.time - t.lastCut < 1.5) || t.cutsClose !== t.melee) t.comboStep = 0;
+      t.lastCut = this.time;
+      t.cutsClose = t.melee;
+      const step = t.comboStep ?? 0, charged = !t.melee && ((t.shots ?? 0) + 1) % CHARACTERS[t.charId].charged.every === 0;
+      t.cutStep = charged ? 5 : step;
+      if (!charged) t.comboStep = (step + 1) % (t.melee ? 6 : 5);
+    },
+
     _childeAttack(t, stats, target) {
       if (!t.melee) {
         const { charged } = CHARACTERS[t.charId];
@@ -22164,7 +23123,7 @@ window.GTD = window.GTD || {};
         const full = t.shots % charged.every === 0;
         this._fireProjectile(t, full ? { ...stats, damage: stats.damage * charged.power, charged: true } : stats, target, 'hydro');
         this.projectiles.at(-1).arrow = full ? 'charged' : 'plain';
-        this.enemyCombat.zone({ x: t.x + 11 * Math.cos(t.facing), y: t.y + 11 * Math.sin(t.facing) }, { life: full ? 0.34 : 0.2, radius: 10, angle: t.facing, full, vfx: 'childe_release' });
+        this.enemyCombat.zone({ x: t.x + 11 * Math.cos(t.facing), y: t.y + 11 * Math.sin(t.facing) }, { life: full ? 0.42 : 0.26, radius: 10, angle: t.facing, full, plain: !full, vfx: 'childe_release' });
         return;
       }
       const electro = this.childeForm(t) === 'delusion';
@@ -22213,7 +23172,7 @@ window.GTD = window.GTD || {};
 
     _childeSweep(t, range, color, coneAngle) {
       this.slashes.push({ x: t.x, y: t.y, angle: t.facing, coneAngle, range, swingDir: t.swingDir,
-        color, accent: '#f0fdff', life: 0.3, maxLife: 0.3, childe: true });
+        color, accent: '#f0fdff', life: LASTS[t.cutStep ?? 0], maxLife: LASTS[t.cutStep ?? 0], childe: true, step: t.cutStep ?? 0 });
     },
 
     hasRiptide(e) {
@@ -22909,7 +23868,7 @@ window.GTD = window.GTD || {};
 ;
 // src/arlecchino-tower.js
 // Arlecchino as a tower, after her playable kit. Her boss fight lives in hearth-data.js and hearth-combat.js.
-//   Normal  Invitation to a Beheading: a thrust, four outward cuts and a spin. With enough Bond of Life they turn Pyro and grow with it
+//   Normal  Invitation to a Beheading: a thrust, a cut from above, a low one back, a double whirl in the air, a stab from above and a spin. With enough Bond of Life they turn Pyro and grow with it
 //   R  All Is Ash: spikes strike the area in front of her and leave a Blood-Debt on everyone in it, a thin X that ripens into a glowing one
 //   T  Blood-Debt Due: collects every Blood-Debt in reach and turns it into Bond of Life
 //   Q  Balemoon Rising: collects them too, spends her whole Bond on one blast, heals her and readies R
@@ -22919,6 +23878,7 @@ window.GTD = window.GTD || {};
   const def = CHARACTERS.arlecchino;
   const { bond: BOND, debt: DEBT, ash: ASH, moon: MOON, combo: COMBO } = def;
   const BLOOD = '#ff3949', STEEL = '#d8cdd6';
+  const LASTS = { plain: [0.3, 0.32, 0.3, 0.4, 0.44, 0.44], masque: [0.36, 0.42, 0.38, 0.5, 0.5, 0.52] }; // seconds each of her six attacks is seen
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const solid = e => !e.hidden && !e.spent && e.hp > 0 && !e.airborne && !ENEMIES[e.typeId].object;
 
@@ -23042,13 +24002,7 @@ window.GTD = window.GTD || {};
       const coneAngle = thrust ? def.thrust.cone : last ? Math.PI * 2 : stats.coneAngle;
       const range = stats.range + (thrust ? def.thrust.reach : 0);
       const damage = stats.damage * COMBO[step] + (masked ? stats.masque * t.bond : 0);
-      const at = { x: t.x, y: t.y };
-      if (thrust) {
-        show(this, at, masked ? 'scytheThrust' : 'goldThrust', masked ? 0.36 : 0.3, { radius: range, angle: t.facing });
-      } else {
-        const vfx = masked ? ['scytheOut', 'scytheSpin'] : ['goldCut', 'goldSpin'];
-        show(this, at, vfx[+last], masked ? 0.42 : 0.28, { radius: range, angle: t.facing, step });
-      }
+      show(this, { x: t.x, y: t.y }, masked ? 'scytheCombo' : 'goldCombo', LASTS[masked ? 'masque' : 'plain'][step], { radius: range, angle: t.facing, step });
       let hits = 0;
       for (const e of [...this.enemies]) {
         if (e.hidden || e.spent || e.airborne || !this.enemies.includes(e) || !this.inAttackRange(t, e, range)) continue;
@@ -23061,7 +24015,7 @@ window.GTD = window.GTD || {};
         this._gainTowerEnergy(t, 2);
         if (masked) t.bond *= 1 - BOND.spend;
       }
-      this.emit('knave_slash', { masked, last, thrust });
+      this.emit('knave_slash', { masked, step });
     },
 
     // Where All Is Ash lands: in front of her, on the side with the most HP to hit. The X at its center counts for more.
@@ -23440,8 +24394,13 @@ window.GTD = window.GTD || {};
     // A click on the map while someone waits for one: Kokomi's jellyfish or Keqing's Stiletto.
     placeAimed(x, y) {
       const t = this.towers.find(o => o.id === this.aimingId);
+      const { aimedSkill } = CHARACTERS[t?.charId] ?? {};
+      if (aimedSkill) return this[aimedSkill.place](x, y);
       if (t?.charId === 'ningguang') return this.dropChamber(x, y);
+      if (t?.charId === 'hutao') return this.startBouquet(x, y);
       if (t?.charId === 'skirk') return this.placeSkirkAim(x, y);
+      if (t?.charId === 'mavuika') return this.placeMavuikaAim(x, y);
+      if (t?.charId === 'tsaritsa') return this.placeHerAim(x, y);
       if (t?.charId === 'nahida') return t.feeding ? this.feedCapsule(x, y) : this.takePicture(x, y);
       if (t?.charId === 'columbina') return t.aims === 'gate' ? this.openMoonGate(x, y) : this.placeRipple(x, y);
       return t?.charId === 'keqing' ? this.throwStiletto(x, y) : this.placeKurage(x, y);
@@ -23760,6 +24719,1323 @@ window.GTD = window.GTD || {};
       t.infusedUntil = t.dignityUntil = t.attunedUntil = t.evadeUntil = 0;
     },
   });
+})();
+
+;
+// src/hutao-tower.js
+// Hu Tao as a tower, after her playable kit, the beta version of her 7.4 buffs and the user's own ultimate.
+//   –  Secret Spear of Wangsheng: two thrusts, then a charged lunge through everyone in a line
+//   R  Guide to Afterlife: she pays HP and enters Paramita Papilio. Pyro, much stronger, and her lunge leaves Blood Blossoms
+//   Q  Spirit Soother: a fire spirit bursts around her and heals her
+//   T  Crimson Bouquet: a ritual anywhere on the map. Fire rains everywhere, the team is healed and shielded, and she dies
+//   Passive  Sanguine Rouge: more Pyro damage the lower her HP is
+(function () {
+  const { CHARACTERS, ENEMIES, CONFIG, GameEngine } = window.GTD;
+  const def = CHARACTERS.hutao;
+  const { combo: COMBO, charged: CHARGED, paramita: PARAMITA, blossom: BLOSSOM, soother: SOOTHER, rouge: ROUGE,
+    accord: ACCORD, bouquet: BOUQUET } = def;
+  const FIRE = '#ff7a3c', STEEL = '#f2dfc4';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: FIRE, ...more });
+
+  Object.assign(GameEngine.prototype, {
+    inParamita(t) { return t.paramitaUntil > this.time; },
+
+    // Sanguine Rouge: 33% below three quarters of her HP, 44% below half. The higher one stays for a while after a heal.
+    rougeBonus(t) {
+      if (t.level < ROUGE.level) return 0;
+      const share = t.hp / t.maxHp;
+      if (share < ROUGE.half || t.rougeUntil > this.time) return ROUGE.low;
+      return share < ROUGE.high ? ROUGE.some : 0;
+    },
+
+    hasHutaoAccord() { return ACCORD.liyue.filter(id => this.getPlacedCount(id)).length >= ACCORD.others; },
+
+    // `normal` is her spear, everything else her skill and burst. Paramita adds part of her max HP to each.
+    hutaoDamage(t, normal = true) {
+      const stats = this.getTowerStats(t), inState = this.inParamita(t);
+      let damage = stats.damage + (inState ? stats.maxHp * PARAMITA.hpShare : 0);
+      if (inState) damage *= 1 + this.rougeBonus(t);
+      if (this.hasHutaoAccord()) damage *= normal ? ACCORD.cuts : ACCORD.skills;
+      return damage;
+    },
+
+    _hutaoHit(t, e, damage, attack, element = 'pyro') {
+      return this._damageEnemy(this.enemies.indexOf(e), Math.round(damage), t, element === 'pyro' ? FIRE : STEEL, element, false, attack) > 0;
+    },
+
+    // ---- Secret Spear of Wangsheng -----------------------------------------
+
+    _hutaoAttack(t, stats, target) {
+      const step = t.comboStep ?? 0;
+      t.comboStep = (step + 1) % (COMBO.length + 1);
+      if (step === COMBO.length) return this._hutaoLunge(t, stats, target);
+      const state = this.inParamita(t), element = state ? 'pyro' : 'physical';
+      show(this, t, 'hutaoThrust', 0.22, { radius: stats.range, angle: t.facing, step, state });
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || e.airborne || !this.enemies.includes(e) || !this.inAttackRange(t, e, stats.range)) continue;
+        const off = Math.atan2(e.y - t.y, e.x - t.x) - t.facing;
+        if (Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) > stats.coneAngle / 2 && dist(t, e) > e.radius + 6) continue;
+        if (this._hutaoHit(t, e, this.hutaoDamage(t) * COMBO[step] * (e === target ? 1 : def.graze), 'normal', element)) hits++;
+      }
+      if (hits) this._gainTowerEnergy(t, def.energyOnHit);
+      this.emit('hutao_cut', { step, state });
+    },
+
+    // The charged attack: a lunge that hits everyone along it. In Paramita each of them gets a Blood Blossom.
+    _hutaoLunge(t, stats, target) {
+      const state = this.inParamita(t), element = state ? 'pyro' : 'physical';
+      const long = stats.lunge, dx = Math.cos(t.facing), dy = Math.sin(t.facing);
+      show(this, t, 'hutaoLunge', 0.34, { radius: long, angle: t.facing, state });
+      const caught = this.enemies.filter(e => {
+        if (e.hidden || e.spent || e.airborne) return false;
+        const along = (e.x - t.x) * dx + (e.y - t.y) * dy, off = Math.abs((e.x - t.x) * dy - (e.y - t.y) * dx);
+        return along >= -e.radius && along <= long + e.radius && off <= CHARGED.width + e.radius;
+      });
+      let hits = 0;
+      for (const e of caught) {
+        if (!this.enemies.includes(e) || !this._hutaoHit(t, e, this.hutaoDamage(t) * CHARGED.power * (e === target ? 1 : CHARGED.graze), 'normal', element)) continue;
+        hits++;
+        if (state) this._leaveBlossom(t, e);
+      }
+      if (hits) this._gainTowerEnergy(t, def.energyOnHit);
+      this.emit('hutao_lunge', { state });
+    },
+
+    // ---- Blood Blossom ------------------------------------------------------
+
+    hasBlossom(e) { return e.blossom?.until > this.time; },
+
+    _leaveBlossom(t, e) {
+      if (e.hp <= 0 || ENEMIES[e.typeId].object || !this.enemies.includes(e)) return;
+      e.blossom = { tower: t, until: this.time + BLOSSOM.duration, next: this.hasBlossom(e) ? e.blossom.next : this.time + BLOSSOM.every };
+    },
+
+    _tickBlossoms(t) {
+      for (const e of [...this.enemies]) {
+        const b = e.blossom;
+        if (b?.tower !== t) continue;
+        if (b.next > b.until + 1e-8) { delete e.blossom; continue; }
+        if (b.next > this.time || e.hidden || e.spent || !this.enemies.includes(e)) continue;
+        b.next += BLOSSOM.every;
+        const stats = this.getTowerStats(t);
+        show(this, e, 'hutaoBlossom', 0.4, { radius: e.radius + 6 });
+        this._hutaoHit(t, e, this.hutaoDamage(t, false) * stats.blossom, 'skill');
+        this.emit('hutao_blossom', t);
+      }
+    },
+
+    // ---- Guide to Afterlife --------------------------------------------------
+
+    _guideToAfterlife(t) {
+      if (t.ritual || this.inParamita(t) || t.skillCooldownTimer > 0) return false;
+      const stats = this.getTowerStats(t);
+      t.hp = Math.max(1, t.hp - Math.floor(t.hp * PARAMITA.hpCost));
+      t.paramitaUntil = this.time + PARAMITA.duration;
+      t.skillCooldownTimer = stats.skillCooldown;
+      this._animateTower(t, 'skill', 0.56);
+      show(this, t, 'hutaoEnter', 0.7, { radius: 24 });
+      this.spawnFloatingText(t.x, t.y - 20, def.skillName, FIRE);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    // ---- Spirit Soother -----------------------------------------------------------
+
+    _spiritSoother(t, stats) {
+      if (t.ritual) return false;
+      const near = this.enemies.filter(e => !e.hidden && !e.spent && dist(t, e) <= stats.sootherRadius + e.radius);
+      if (!near.length) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO TARGET', '#ffd489');
+        return false;
+      }
+      t.energy = 0;
+      this._cancelAttack(t);
+      const low = t.hp / t.maxHp <= ROUGE.half, boost = low ? SOOTHER.lowBoost : 1;
+      this._animateTower(t, 'burst', 0.8);
+      t.cooldownTimer = 0.6;
+      t.soothe = { at: this.time + SOOTHER.delay, boost };
+      show(this, t, 'hutaoSpirit', 1.2, { radius: stats.sootherRadius, angle: t.facing, low });
+      this.spawnFloatingText(t.x, t.y - 20, def.burstName, FIRE);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    _sootheNow(t) {
+      const { boost } = t.soothe, stats = this.getTowerStats(t);
+      t.soothe = null;
+      this.enemyCombat.elements.triggerBuds(t, 'pyro', false, stats.sootherRadius);
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || !this.enemies.includes(e) || dist(t, e) > stats.sootherRadius + e.radius) continue;
+        if (!this._hutaoHit(t, e, this.hutaoDamage(t, false) * stats.sootherPower * boost, 'burst')) continue;
+        hits++;
+        if (t.level >= SOOTHER.blossomLevel) this._leaveBlossom(t, e);
+      }
+      // One lone enemy heals her twice as much.
+      const heals = hits === 1 ? 2 : Math.min(SOOTHER.most, hits);
+      if (heals) this.healTower(t, Math.round(t.maxHp * SOOTHER.heal * heals * boost));
+      this.emit('hutao_soothe', t);
+    },
+
+    // ---- Crimson Bouquet ----------------------------------------------------------
+
+    // How many waves the ritual still needs. All Hu Taos share it.
+    bouquetWait() { return Math.max(0, this.bouquetReadyWave - this.waveIndex); },
+
+    // Seconds until another Hu Tao can be placed.
+    hutaoReturnsIn() { return Math.max(0, this.hutaoBackAt - this.time); },
+
+    canBouquet(t) {
+      return t.level >= def.swapLevel && !t.ritual && t.stunTimer <= 0 && !t.mind && !this.bouquetWait();
+    },
+
+    // T first asks where. Pressing it again cancels.
+    _aimBouquet(t) {
+      if (this.aimingId) { this.aimingId = null; return false; }
+      this.placingCharId = null;
+      this.signingId = null;
+      this.selectedTowerId = null; // her menu would cover part of the map
+      this.aimingId = t.id;
+      return true;
+    },
+
+    startBouquet(x, y, id = this.aimingId) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || !t || t.charId !== 'hutao' || !this.canBouquet(t)) {
+        this.aimingId = null;
+        return false;
+      }
+      // A stray click between waves would waste her, so she keeps aiming.
+      if (!this.enemies.length) {
+        this.spawnFloatingText(x, y - 12, 'NO ENEMIES', '#ff8a8a');
+        return false;
+      }
+      this.aimingId = null;
+      this.bouquetReadyWave = this.waveIndex + BOUQUET.rest;
+      const spot = { x: Math.round(Math.min(CONFIG.WIDTH - 12, Math.max(12, x))), y: Math.round(Math.min(CONFIG.HEIGHT - 12, Math.max(12, y))) };
+      this._cancelAttack(t);
+      t.ritual = true;
+      t.facing = Math.atan2(spot.y - t.y, spot.x - t.x);
+      t.evadeUntil = this.time + BOUQUET.fall;
+      t.cooldownTimer = BOUQUET.fall;
+      this._animateTower(t, 'burst', BOUQUET.fall);
+      this.bouquets.push({ ...spot, tower: t, radius: BOUQUET.radius, born: this.time, lands: this.time + BOUQUET.fall, landed: false,
+        until: this.time + BOUQUET.fall + BOUQUET.lingers });
+      this.spawnFloatingText(t.x, t.y - 20, def.swapName, FIRE);
+      this.emit('bouquet_cast', t);
+      return true;
+    },
+
+    // The ritual is lit, so it burns even if she has fallen or was sold meanwhile.
+    _updateBouquets() {
+      for (const b of this.bouquets) if (!b.landed && this.time >= b.lands) this._bouquetLands(b);
+      this.bouquets = this.bouquets.filter(b => this.time < b.until);
+    },
+
+    _bouquetLands(b) {
+      b.landed = true;
+      this.emit('bouquet_lands', b);
+      const combat = this.enemyCombat, hit = new Set(), kills = this.kills, t = b.tower;
+      for (const e of this.enemies) {
+        if (e.hidden && !e.stealthUntil) continue;
+        // Sandrone and her machine share their health, so together they take it once.
+        const guard = combat.getGuard(e.typeId);
+        hit.add(combat.isGuardOpen(guard) ? guard : e);
+      }
+      b.struck = [...hit].map(e => ({ x: e.x, y: e.y })); // where the pillars of fire come down
+      for (const e of hit) {
+        if (!this.enemies.includes(e)) continue; // gone with someone else
+        const near = dist(e, b) <= b.radius + e.radius;
+        const damage = combat.fixedHit(e, BOUQUET.damage * (near ? BOUQUET.near : 1), 'pyro', t);
+        if (!damage) {
+          this.spawnFloatingText(e.x, e.y - 16, combat.getGuard(e.typeId) ? 'SHIELDED' : 'DODGED', '#ff8a94');
+          continue;
+        }
+        e.hitFlash = 0.1;
+        t.damageDealt += damage;
+        this._afterLoan(t, damage); // it earns no Mora, but Pantalone's bank counts it
+        this.spawnFloatingText(e.x, e.y - 20, Math.round(damage).toLocaleString('en-US'), '#ffb36b');
+        // Nobody is named as the killer, so the reward doesn't pay off a contract.
+        if (e.hp <= 0) this._handleEnemyDeath(this.enemies.indexOf(e), null);
+      }
+      t.kills += this.kills - kills;
+      // Her own life is the price. The others are healed and get a small shield.
+      this.hutaoBackAt = this.time + BOUQUET.back;
+      if (this.towers.includes(t)) {
+        t.sacrificed = true; // Columbina can't call her back
+        this.killTower(t, 'FAREWELL!');
+      }
+      for (const ally of this.towers) {
+        this.healTower(ally, Math.round(ally.maxHp * BOUQUET.heal));
+        const shield = Math.round(ally.maxHp * BOUQUET.shield);
+        ally.crystalShield = Math.max(ally.crystalUntil > this.time ? ally.crystalShield : 0, shield);
+        ally.crystalUntil = Math.max(ally.crystalUntil || 0, this.time + BOUQUET.shieldLasts);
+      }
+    },
+
+    // ---- Every frame --------------------------------------------------------------
+
+    _updateHutao(t) {
+      if (t.hp / t.maxHp < ROUGE.half && t.level >= ROUGE.level) t.rougeUntil = this.time + ROUGE.lingers;
+      if (t.soothe && t.soothe.at <= this.time) this._sootheNow(t);
+      this._tickBlossoms(t);
+    },
+
+    _removeHutao(t) {
+      if (this.aimingId === t.id) this.aimingId = null;
+      for (const e of this.enemies) if (e.blossom?.tower === t) delete e.blossom;
+      t.soothe = null;
+      t.paramitaUntil = t.rougeUntil = 0;
+    },
+  });
+})();
+
+;
+// src/jean-tower.js
+// Jean as a tower, after her playable kit. Details in docs/jean.md.
+//   –  Favonius Bladework: five sword cuts. Every second cut that hits heals the whole team a little (Wind Companion)
+//   R  Gale Blade: a storm at her sword pulls in everyone in front of her, then throws them back along the path
+//   Q  Dandelion Breeze: heals the whole team, and a field of dandelions heals and cleanses everyone inside
+//   Passives  Let the Wind Lead, Spiraling Tempest, People's Aegis, Lands of Dandelion, Lion's Fang
+(function () {
+  const { CHARACTERS, ENEMIES, GameEngine } = window.GTD;
+  const def = CHARACTERS.jean;
+  const { combo: COMBO, companion: COMPANION, gale: GALE, dandelion: FIELD, aegis: AEGIS } = def;
+  const WIND = '#7ff0d4', STEEL = '#e6f2f5';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: WIND, ...more });
+  const off = (t, e) => { const a = Math.atan2(e.y - t.y, e.x - t.x) - t.facing; return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); };
+
+  Object.assign(GameEngine.prototype, {
+    _jeanHit(t, e, damage, attack, element = 'anemo') {
+      return this._damageEnemy(this.enemies.indexOf(e), Math.round(damage), t, element === 'anemo' ? WIND : STEEL, element, false, attack) > 0;
+    },
+
+    // ---- Favonius Bladework --------------------------------------------------
+
+    _jeanAttack(t, stats, target) {
+      const step = t.comboStep ?? 0;
+      t.comboStep = (step + 1) % COMBO.length;
+      show(this, t, 'jeanCut', 0.24, { radius: stats.range, angle: t.facing, step });
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || e.airborne || !this.enemies.includes(e) || !this.inAttackRange(t, e, stats.range)) continue;
+        if (off(t, e) > stats.coneAngle / 2 && dist(t, e) > e.radius + 6) continue;
+        if (this._jeanHit(t, e, stats.damage * COMBO[step] * (e === target ? 1 : def.graze), 'normal', 'physical')) hits++;
+      }
+      if (hits) {
+        this._gainTowerEnergy(t, def.energyOnHit);
+        t.companion = (t.companion ?? 0) + 1;
+        if (t.companion % COMPANION.every === 0) for (const ally of [...this.towers]) this.healTower(ally, stats.cutHeal);
+      }
+      this.emit('jean_cut', { step });
+    },
+
+    // ---- Gale Blade ------------------------------------------------------------
+
+    // Who the wind can lift. Everyone else only takes the damage.
+    canBlowAway(e) {
+      const d = ENEMIES[e.typeId];
+      return e.hp > 0 && !d.object && !d.bossBar && !d.robot && !e.airborne && !e.polarized && !e.dash && !e.moonTrip && !(e.shield > 0) && !(e.galeUntil > this.time);
+    },
+
+    _inGale(t, e) {
+      if (e.hidden || e.spent || ENEMIES[e.typeId].object) return false;
+      const d = dist(t, e);
+      return d <= t.gale.reach + e.radius && (off(t, e) <= GALE.angle / 2 || d <= e.radius + 14);
+    },
+
+    _galeBlade(t, stats) {
+      if (t.gale || t.skillCooldownTimer > 0) return false;
+      const target = this._selectTarget(t, stats.galeReach, false);
+      if (!target) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO ENEMY IN REACH', '#c9d6dc');
+        return false;
+      }
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      t.gale = { from: this.time, until: this.time + GALE.pull, reach: stats.galeReach, held: new Set() };
+      t.skillCooldownTimer = stats.skillCooldown;
+      this._animateTower(t, 'skill', GALE.pull + GALE.after);
+      t.cooldownTimer = Math.max(t.cooldownTimer, GALE.pull + GALE.after);
+      show(this, t, 'jeanPull', GALE.pull, { radius: stats.galeReach, angle: t.facing });
+      this.spawnFloatingText(t.x, t.y - 18, def.skillName, WIND);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    // While she holds the storm, everyone it catches slides along the path to the point right before her sword.
+    _pullGale(t, dt) {
+      const { gale } = t, tip = this.getNearestPathPoint(t.x + Math.cos(t.facing) * GALE.tip, t.y + Math.sin(t.facing) * GALE.tip);
+      for (const e of this.enemies) {
+        if (!gale.held.has(e) && !this._inGale(t, e) || !this.canBlowAway(e)) continue;
+        if (!gale.held.has(e)) { gale.held.add(e); e.floatFrom = this.time; e.landsAt = 0; } // galeLift in jean-vfx.js shows how high
+        e.liftedTimer = Math.max(e.liftedTimer || 0, 0.12);
+        // A little apart, so a group stays a group
+        const way = tip.distance + (e.id % 5 - 2) * 4 - e.distance, step = Math.min(Math.abs(way), GALE.speed * dt);
+        e.distance = Math.max(0, e.distance + Math.sign(way) * step);
+        Object.assign(e, this.getPointAtDistance(e.distance));
+      }
+    },
+
+    _releaseGale(t) {
+      const { gale } = t, stats = this.getTowerStats(t);
+      const caught = this.enemies.filter(e => gale.held.has(e) || this._inGale(t, e));
+      // She swings the way they fly. Against someone who stays where they are, straight ahead.
+      const flying = caught.find(e => this.canBlowAway(e));
+      let from = t;
+      if (flying) {
+        const back = this.getPointAtDistance(Math.max(0, flying.distance - stats.throwFar));
+        t.facing = Math.atan2(back.y - flying.y, back.x - flying.x);
+        from = { x: flying.x - Math.cos(t.facing) * GALE.tip, y: flying.y - Math.sin(t.facing) * GALE.tip };
+      }
+      show(this, from, 'jeanRelease', 0.5, { radius: gale.reach * 1.2, angle: t.facing });
+      let hits = 0;
+      for (const e of caught) {
+        if (!this.enemies.includes(e) || e.hidden || e.spent) continue;
+        const flies = this.canBlowAway(e);
+        if (this._jeanHit(t, e, stats.damage * stats.galePower, 'skill')) hits++;
+        if (!flies || !this.enemies.includes(e) || !this.canBlowAway(e)) continue;
+        e.galeUntil = this.time + GALE.immune;
+        e.floatFrom ??= this.time;
+        e.landsAt = this.time + GALE.flight;
+        (t.blown ??= []).push({ e, left: stats.throwFar, speed: stats.throwFar / GALE.flight });
+      }
+      t.gale = null;
+      if (hits) {
+        const at = caught[0];
+        this.favoniusOrbs.push({ target: t, sx: at.x, sy: at.y, x: at.x, y: at.y, start: this.time, bend: 16 });
+      }
+      this.emit('jean_release', t);
+    },
+
+    _flyBlown(t, dt) {
+      if (!t.blown?.length) return;
+      t.blown = t.blown.filter(b => {
+        const { e } = b;
+        if (!this.enemies.includes(e) || e.moonTrip) return false;
+        const step = Math.min(b.left, b.speed * dt);
+        b.left -= step;
+        e.liftedTimer = Math.max(e.liftedTimer || 0, 0.06);
+        e.distance = Math.max(0, e.distance - step);
+        Object.assign(e, this.getPointAtDistance(e.distance));
+        if (b.left > 0 && e.distance > 0) return true;
+        e.floatFrom = null;
+        return false;
+      });
+    },
+
+    // ---- Dandelion Breeze --------------------------------------------------------
+
+    _dandelionBreeze(t) {
+      if (t.dandelion) return false;
+      if (t.gale) this._releaseGale(t);
+      const stats = this.getTowerStats(t);
+      t.energy = 0;
+      this._animateTower(t, 'burst', FIELD.animation);
+      t.cooldownTimer = Math.max(t.cooldownTimer, FIELD.animation);
+      t.dandelion = { from: this.time, opensAt: this.time + FIELD.opens, until: this.time + FIELD.opens + FIELD.duration, radius: stats.fieldRadius,
+        nextHeal: this.time + FIELD.opens + 1, inside: new Set(), crossed: new Map() };
+      show(this, t, 'jeanRaise', FIELD.opens, { radius: stats.fieldRadius });
+      this.spawnFloatingText(t.x, t.y - 18, def.burstName, WIND);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    dandelionOpen(t) { return !!t.dandelion?.open && t.dandelion.until > this.time; },
+
+    // Fields don't add up. The highest level counts.
+    dandelionAt(unit) {
+      let best = null;
+      for (const t of this.towers) {
+        if (t.dandelion && this.dandelionOpen(t) && dist(t, unit) <= t.dandelion.radius && (!best || t.level > best.level)) best = t;
+      }
+      return best;
+    },
+
+    // Lands of Dandelion: more Anemo damage. Lion's Fang: less damage taken.
+    dandelionAnemo(e) { return this.dandelionAt(e)?.level >= FIELD.lands.level ? 1 + FIELD.lands.anemo : 1; },
+    dandelionGuard(tower) { return this.dandelionAt(tower)?.level >= FIELD.fang.level ? 1 - FIELD.fang.less : 1; },
+
+    // What the wind takes off a character. Bonds of Life, seals and the stone of a broken contract stay.
+    _dandelionCleanse(tower) {
+      this.enemyCombat.elements.resetUnit(tower);
+      tower.chillUntil = tower.scorchUntil = 0;
+      if (!(tower.stoneUntil > this.time) && !(tower.sealedUntil > this.time)) tower.stunTimer = 0;
+    },
+
+    _openField(t) {
+      const { dandelion } = t, stats = this.getTowerStats(t);
+      dandelion.open = true;
+      show(this, t, 'jeanBloom', 0.9, { radius: dandelion.radius });
+      for (const ally of [...this.towers]) this.healTower(ally, stats.burstHeal);
+      for (const ally of this.towers) if (this.dandelionAt(ally) === t) this._dandelionCleanse(ally);
+      this.enemyCombat.elements.triggerBuds(t, 'anemo', false, dandelion.radius);
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || !this.enemies.includes(e) || dist(t, e) > dandelion.radius + e.radius) continue;
+        if (!ENEMIES[e.typeId].object) { dandelion.inside.add(e); dandelion.crossed.set(e, this.time + FIELD.crossRest); }
+        this._jeanHit(t, e, stats.damage * stats.burstPower, 'burst');
+      }
+      if (t.level >= FIELD.lead.level) this._gainTowerEnergy(t, FIELD.lead.energy);
+      this.emit('jean_field', t);
+    },
+
+    _updateField(t) {
+      const { dandelion } = t;
+      if (!dandelion.open) {
+        if (this.time >= dandelion.opensAt) this._openField(t);
+        return;
+      }
+      const stats = this.getTowerStats(t), over = this.time >= dandelion.until;
+      while (dandelion.nextHeal <= this.time + 1e-8 && dandelion.nextHeal <= dandelion.until + 1e-8) {
+        dandelion.nextHeal += 1;
+        for (const ally of [...this.towers]) {
+          if (over ? dist(t, ally) > dandelion.radius || this.dandelionAt(ally) : this.dandelionAt(ally) !== t) continue;
+          this.healTower(ally, stats.fieldHeal);
+          this._dandelionCleanse(ally);
+        }
+      }
+      // Whoever walks in or out is cut by the wind at the edge, and so is everyone still inside when it ends.
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || ENEMIES[e.typeId].object || !this.enemies.includes(e)) continue;
+        const was = dandelion.inside.has(e), now = !over && dist(t, e) <= dandelion.radius;
+        if (was === now) continue;
+        if (now) dandelion.inside.add(e); else dandelion.inside.delete(e);
+        if (!over && dandelion.crossed.get(e) > this.time) continue;
+        dandelion.crossed.set(e, this.time + FIELD.crossRest);
+        show(this, e, 'jeanCross', 0.3, { radius: e.radius + 7, angle: Math.atan2(e.y - t.y, e.x - t.x) });
+        this._jeanHit(t, e, stats.damage * stats.crossPower, 'burst');
+      }
+      if (!over) return;
+      show(this, t, 'jeanFade', 0.8, { radius: dandelion.radius });
+      t.dandelion = null;
+    },
+
+    // ---- People's Aegis --------------------------------------------------------------
+
+    // An orb reached her, from her own Gale Blade or from someone's Favonius weapon.
+    _peoplesAegis(t) {
+      if (t.level < AEGIS.level) return;
+      show(this, t, 'jeanAegis', 0.6, { radius: AEGIS.radius });
+      for (const ally of this.towers) if (dist(t, ally) <= AEGIS.radius) ally.aegisUntil = this.time + AEGIS.duration;
+    },
+
+    _updateJean(t, dt) {
+      if (t.gale) {
+        // A stun makes her let go early.
+        if (this.time >= t.gale.until - 1e-8 || t.stunTimer > 0) this._releaseGale(t);
+        else this._pullGale(t, dt);
+      }
+      this._flyBlown(t, dt);
+      if (t.dandelion) this._updateField(t);
+    },
+
+    _removeJean(t) {
+      t.gale = t.dandelion = t.blown = null;
+      t.companion = 0;
+    },
+  });
+})();
+
+;
+// src/flins-tower.js
+// Flins as a tower, after his playable kit and the user's own lantern on T. Details in docs/flins.md.
+//   –  Pocztowy Demonspear: five hits, the fourth strikes twice
+//   R  Arcane Light: Manifest Flame. His spear is Electro and nothing stuns him. R again: Northland Spearstorm
+//   Q  Thunderous Symphony right after a Spearstorm, Cometh the Night at any other time. Both are Lunar-Charged damage
+//   T  Keeper's Lantern (the user's idea): nobody in the light can be stunned or marked, and the Wild Hunt is stunned
+//   Passives  Old World Secrets: the team's Electro-Charged is Lunar-Charged. Symphony of Winter, and his constellations
+(function () {
+  const { CHARACTERS, ENEMIES, GameEngine } = window.GTD;
+  const def = CHARACTERS.flins;
+  const { combo: COMBO, flame: FLAME, storm: STORM, symphony: SYMPHONY, night: NIGHT, secrets: SECRETS, winter: WINTER, veil: VEIL, wall: WALL,
+    stranger: STRANGER, bald: BALD, shadow: SHADOW, dances: DANCES, ruins: RUINS, lantern: LANTERN } = def;
+  const BLUE = '#7fb4ff', STEEL = '#f6eebc';
+  // The pictures of Q: he folds over his lantern, then stands with the spear upright until it is over
+  const RITE = { symphony: [20, 21, 23, 24, 25, 24, 25, 26, 27], night: [20, 21, 22, 23, 24, 25, 24, 25, 24, 25, 24, 25, 24, 25, 24, 25, 26, 27] };
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: BLUE, ...more });
+  const there = e => !e.hidden && !e.spent && !e.moonTrip && e.hp > 0;
+  const real = e => there(e) && !ENEMIES[e.typeId].object;
+
+  Object.assign(GameEngine.prototype, {
+    lightkeeper() { return this.towers.find(t => t.charId === 'flins' && t.hp > 0); },
+    inFlame(t) { return t.flameUntil > this.time; },
+
+    // ---- His numbers --------------------------------------------------------
+
+    flinsDamage(t) {
+      return this.getTowerStats(t).damage * (t.level >= BALD.level ? BALD.all : 1) * (t.bloodsoakedUntil > this.time ? RUINS.all : 1);
+    },
+
+    // What he adds to a Lunar-Charged hit of `tower`, see lunarPower in columbina-tower.js. For his own hits there is more.
+    flinsLunar(tower) {
+      const t = this.lightkeeper();
+      if (!t) return 0;
+      const [low, high] = SECRETS.more;
+      let more = low + (high - low) * (t.level - 1) / (def.maxLevel - 1) + (t.level >= DANCES.level ? DANCES.team : 0);
+      if (tower === t) {
+        if (WINTER.allies.some(id => this.getPlacedCount(id) || id === 'columbina' && this.moonLent())) more += WINTER.damage;
+        if (t.level >= DANCES.level) more += DANCES.own;
+        if (t.ruinsUntil > this.time) more += RUINS.lunar;
+      }
+      return more;
+    },
+
+    _flinsHit(t, e, damage, attack, element = 'electro') {
+      const dealt = this._damageEnemy(this.enemies.indexOf(e), Math.round(damage), t, element === 'electro' ? BLUE : STEEL, element, false, attack) ?? 0;
+      if (dealt > 0 && element === 'electro') this._raiseWall(t, e);
+      return dealt > 0;
+    },
+
+    // Lunar damage leaves no element, and shields lose only a little to it.
+    _flinsLunarHit(t, e, power) {
+      const dealt = this._moonHit(e, Math.round(this.flinsDamage(t) * power * this.lunarPower(t, 'charged')), 'electro', t, 'lunar');
+      if (dealt > 0) this._raiseWall(t, e);
+      return dealt > 0;
+    },
+
+    // The Devil's Wall
+    _raiseWall(t, e) { if (t.level >= WALL.level && e.hp > 0) e.wallUntil = this.time + WALL.duration; },
+
+    // ---- Pocztowy Demonspear ---------------------------------------------------
+
+    _flinsAttack(t, stats, target) {
+      const step = t.comboStep ?? 0, state = this.inFlame(t);
+      t.comboStep = (step + 1) % COMBO.length;
+      show(this, t, 'flinsSpear', [0.26, 0.28, 0.3, 0.44, 0.36][step], { radius: stats.range, angle: t.facing, step, state });
+      this._flinsStab(t, COMBO[step][0], target, true);
+      if (COMBO[step][1]) t.poke = { at: this.time + def.twice, power: COMBO[step][1], target };
+      this.emit('flins_cut', { step, state });
+    },
+
+    _flinsStab(t, power, target, first) {
+      const stats = this.getTowerStats(t), state = this.inFlame(t);
+      const damage = this.flinsDamage(t) * power * (state ? FLAME.power * (t.level >= SHADOW.level ? SHADOW.skill : 1) : 1);
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (!there(e) || e.airborne || !this.enemies.includes(e) || !this.inAttackRange(t, e, stats.range)) continue;
+        const off = Math.atan2(e.y - t.y, e.x - t.x) - t.facing;
+        if (Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) > stats.coneAngle / 2 && dist(t, e) > e.radius + 6) continue;
+        if (this._flinsHit(t, e, damage * (e === target ? 1 : def.graze), 'normal', state ? 'electro' : 'physical')) hits++;
+      }
+      if (!hits) return;
+      if (first) this._gainTowerEnergy(t, state ? FLAME.energy : def.energyOnHit);
+      if (t.wave && state) this._wallWave(t, target);
+    },
+
+    // The first hit after a Spearstorm sends out a wave.
+    _wallWave(t, target) {
+      t.wave = false;
+      show(this, target, 'flinsWave', 0.45, { radius: WALL.radius, angle: t.facing });
+      for (const e of [...this.enemies]) if (real(e) && dist(target, e) <= WALL.radius + e.radius) this._flinsLunarHit(t, e, WALL.power);
+      this.emit('flins_wave', t);
+    },
+
+    // ---- Arcane Light and Northland Spearstorm --------------------------------------
+
+    canSpearstorm(t) { return this.inFlame(t) && !(t.stormReadyAt > this.time) && !t.storm && !t.rite; },
+
+    _flinsSkill(t, stats) {
+      if (this.inFlame(t)) return this._spearstorm(t, stats);
+      if (t.rite) return false;
+      t.flameFrom = this.time;
+      t.flameUntil = this.time + FLAME.duration;
+      t.stormReadyAt = 0;
+      t.skillCooldownTimer = def.skillCooldown;
+      this._cancelAttack(t);
+      this._animateTower(t, 'skill', 0.56);
+      show(this, t, 'flinsKindle', 0.75, { radius: 26 });
+      this.spawnFloatingText(t.x, t.y - 20, def.skillName, BLUE);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    _spearstorm(t, stats) {
+      if (!this.canSpearstorm(t)) return false;
+      const target = this._selectTarget(t, stats.range + STORM.reach, true);
+      if (!target) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO ENEMY IN REACH', '#c9d6dc');
+        return false;
+      }
+      this._cancelAttack(t);
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      t.stormReadyAt = this.time + (t.level >= STORM.quickLevel ? STORM.quick : STORM.every);
+      t.storm = { at: this.time + STORM.delay, target, x: target.x, y: target.y };
+      t.cooldownTimer = Math.max(t.cooldownTimer, 0.45);
+      this._animateTower(t, 'skill', 0.5);
+      show(this, target, 'flinsGather', STORM.delay, { radius: STORM.radius, from: { x: t.x, y: t.y } });
+      this.spawnFloatingText(t.x, t.y - 20, def.stormName, BLUE);
+      this.emit('flins_storm', t);
+      return true;
+    },
+
+    _stormLands(t) {
+      const { storm } = t;
+      t.storm = null;
+      const main = this.enemies.includes(storm.target) && there(storm.target) ? storm.target : null, at = main ?? storm;
+      show(this, at, 'flinsCrown', 0.75, { radius: STORM.radius, angle: t.facing });
+      this.enemyCombat.elements.triggerBuds(at, 'electro', false, STORM.radius);
+      const damage = this.flinsDamage(t) * STORM.power * (t.level >= SHADOW.level ? SHADOW.skill : 1), center = { x: at.x, y: at.y };
+      for (const e of [...this.enemies]) {
+        if (!there(e) || e.airborne || !this.enemies.includes(e) || dist(center, e) > STORM.radius + e.radius) continue;
+        this._flinsHit(t, e, damage * (e === main ? 1 : STORM.graze), 'skill');
+      }
+      t.symphonyUntil = this.time + STORM.opens;
+      if (t.level >= WALL.level) t.wave = true;
+    },
+
+    // ---- Thunderous Symphony and Cometh the Night --------------------------------------------
+
+    // The short one while its 6 seconds run, otherwise the long one
+    symphonyOpen(t) { return t.symphonyUntil > this.time; },
+    flinsBurstCost(t) { return this.symphonyOpen(t) ? SYMPHONY.cost : def.burstCost; },
+    canFlinsBurst(t) {
+      return t.level >= def.burstLevel && t.stunTimer <= 0 && !t.mind && !t.rite && t.energy >= this.flinsBurstCost(t) && (this.symphonyOpen(t) || !(t.burstRest > 0));
+    },
+
+    cloudNear(t, radius) { return !!this.moon?.clouds.some(c => c.until > this.time && dist(t, c) <= radius); },
+
+    _flinsBurst(t) {
+      if (!this.canFlinsBurst(t)) return false;
+      const short = this.symphonyOpen(t), radius = this.getTowerStats(t).symphonyRadius + (short ? 0 : NIGHT.wider);
+      if (!this.enemies.some(e => real(e) && dist(t, e) <= radius + e.radius)) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO ENEMY IN REACH', '#c9d6dc');
+        return false;
+      }
+      t.energy -= this.flinsBurstCost(t);
+      this._cancelAttack(t);
+      const now = this.time;
+      if (short) {
+        t.symphonyUntil = 0;
+        t.evadeUntil = Math.max(t.evadeUntil ?? 0, now + SYMPHONY.away);
+        t.rite = { kind: 'symphony', from: now, radius, blows: [{ at: now + SYMPHONY.away, power: SYMPHONY.power, look: 'first' }], until: now + SYMPHONY.away + SYMPHONY.gap + 0.4 };
+      } else {
+        t.burstRest = NIGHT.rest;
+        t.rite = { kind: 'night', from: now, radius, blows: [{ at: now + NIGHT.at, power: NIGHT.first, look: 'first' }], until: now + 2.3 };
+      }
+      const { rite } = t;
+      t.cooldownTimer = Math.max(t.cooldownTimer, rite.until - now);
+      this._animateTower(t, 'burst', rite.until - now);
+      t.frames = RITE[rite.kind];
+      show(this, t, short ? 'flinsVanish' : 'flinsNight', short ? SYMPHONY.away : NIGHT.at, { radius });
+      this.spawnFloatingText(t.x, t.y - 20, short ? def.symphonyName : def.burstName, BLUE);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    _tickRite(t) {
+      const { rite } = t;
+      if (!rite.counted && rite.blows[0].at <= this.time + 1e-8) {
+        // Clouds count at the moment of the first blow.
+        rite.counted = true;
+        const cloud = this.cloudNear(t, rite.radius + SYMPHONY.near), from = rite.blows[0].at;
+        if (rite.kind === 'symphony') {
+          if (cloud) rite.blows.push({ at: from + SYMPHONY.gap, power: SYMPHONY.second, look: 'second' });
+        } else {
+          const small = cloud ? 4 : 2;
+          for (let i = 0; i < small; i++) rite.blows.push({ at: from + (NIGHT.small1 - NIGHT.at) + i * NIGHT.gap, power: NIGHT.small, look: 'small', order: i });
+          rite.blows.push({ at: rite.blows.at(-1).at + NIGHT.end, power: NIGHT.last, look: 'last' });
+        }
+        rite.until = rite.blows.at(-1).at + NIGHT.after;
+        t.cooldownTimer = Math.max(t.cooldownTimer, rite.until - this.time);
+        if (t.level >= RUINS.level) t.ruinsUntil = this.time + RUINS.duration; // this Q already has it
+      }
+      while (rite.blows.length && rite.blows[0].at <= this.time + 1e-8) this._riteBlow(t, rite, rite.blows.shift());
+      if (!rite.blows.length && rite.until <= this.time) t.rite = null;
+    },
+
+    _riteBlow(t, rite, { power, look, order }) {
+      const near = this.enemies.filter(e => real(e) && dist(t, e) <= rite.radius + e.radius);
+      const main = near.reduce((best, e) => !best || e.maxHp > best.maxHp ? e : best, null), short = rite.kind === 'symphony';
+      const more = t.level >= STRANGER.level ? STRANGER.burst : 1;
+      show(this, short && main ? main : t, short ? 'flinsBolt' : 'flinsPillars', short ? 0.62 : look === 'small' ? 0.5 : 0.8,
+        { radius: rite.radius, look, order, home: { x: t.x, y: t.y }, struck: near.map(e => ({ x: e.x, y: e.y })) });
+      for (const e of near) if (this.enemies.includes(e)) this._flinsLunarHit(t, e, power * more * (short && e !== main ? SYMPHONY.graze : 1));
+      this.emit('flins_blow', { kind: rite.kind, look });
+    },
+
+    // ---- Keeper's Lantern ---------------------------------------------------------------------
+
+    canRaiseLantern(t) { return t.level >= def.swapLevel && t.stunTimer <= 0 && !t.mind && !t.rite && !(t.swapCooldownTimer > 0); },
+
+    _raiseLantern(t) {
+      t.swapCooldownTimer = LANTERN.cooldown;
+      t.lampAt = this.time + LANTERN.delay;
+      this._cancelAttack(t);
+      t.cooldownTimer = Math.max(t.cooldownTimer, 0.6);
+      this._animateTower(t, 'skill', 0.7);
+      show(this, t, 'flinsRaise', LANTERN.delay, { radius: LANTERN.radius });
+      this.spawnFloatingText(t.x, t.y - 20, def.swapName, BLUE);
+      this.emit('flins_lantern', t);
+      return true;
+    },
+
+    _lanternShines(t) {
+      t.lampAt = null;
+      const until = this.time + LANTERN.lasts;
+      t.shinesUntil = until;
+      show(this, t, 'flinsShine', 0.9, { radius: LANTERN.radius });
+      for (const ally of this.towers) {
+        if (dist(t, ally) > LANTERN.radius) continue;
+        ally.lanternUntil = until;
+        this._keepClean(ally);
+      }
+      for (const e of [...this.enemies]) {
+        const kin = ENEMIES[e.typeId], him = e.typeId === 'rerir';
+        if (!kin.hunt && !him || !there(e) || this.enemyCombat.isInvulnerable(e) || dist(t, e) > LANTERN.radius + e.radius) continue;
+        // Rerir only stands still for a moment. His move waits and goes on, everyone else forgets theirs.
+        if (!him) this.enemyCombat.interrupt(e);
+        e.dazzledUntil = this.time + (him ? LANTERN.rerir : LANTERN.stun);
+        this.spawnFloatingText(e.x, e.y - 22, 'STUNNED', BLUE);
+      }
+    },
+
+    // While the light protects someone, nothing stays on them. A broken contract, a seal of ice, Reversion and Bonds of Life are no such thing.
+    _keepClean(tower) {
+      this.enemyCombat.elements.resetUnit(tower);
+      tower.chillUntil = tower.scorchUntil = 0;
+      delete tower.refractedUntil;
+      if (!(tower.stoneUntil > this.time) && !(tower.sealedUntil > this.time)) tower.stunTimer = 0;
+    },
+
+    // ---- What Lunar-Charged gives him ------------------------------------------------------------
+
+    _flinsHears() {
+      const t = this.lightkeeper();
+      if (!t) return;
+      if (t.level >= VEIL.level && !(t.veilAt > this.time)) {
+        t.veilAt = this.time + VEIL.every;
+        this._gainTowerEnergy(t, VEIL.energy);
+      }
+      if (t.level >= RUINS.level && !(t.bloodsoakedAt > this.time)) {
+        t.bloodsoakedAt = this.time + RUINS.every;
+        t.bloodsoakedUntil = this.time + RUINS.lasts;
+        this._gainTowerEnergy(t, RUINS.energy);
+      }
+    },
+
+    // ---- Every frame ---------------------------------------------------------------------------------
+
+    _updateFlins(t, dt) {
+      if (t.burstRest > 0) t.burstRest = Math.max(0, t.burstRest - dt);
+      if (t.swapCooldownTimer > 0) t.swapCooldownTimer = Math.max(0, t.swapCooldownTimer - dt);
+      if (t.poke && t.poke.at <= this.time + 1e-8) {
+        const { power, target } = t.poke;
+        t.poke = null;
+        this._flinsStab(t, power, target, false);
+      }
+      if (t.storm && t.storm.at <= this.time + 1e-8) this._stormLands(t);
+      if (t.rite) this._tickRite(t);
+      if (t.lampAt && t.lampAt <= this.time + 1e-8) this._lanternShines(t);
+    },
+
+    _removeFlins(t) {
+      t.poke = t.storm = t.rite = t.lampAt = null;
+      t.wave = false;
+      t.flameUntil = t.symphonyUntil = t.shinesUntil = t.ruinsUntil = t.bloodsoakedUntil = t.stormReadyAt = 0;
+    },
+  });
+})();
+
+;
+// src/yae-tower.js
+// Yae Miko as a tower, after her playable kit. The numbers are in data.js, the decisions in docs/yae.md.
+//   –  Spiritfox Sin-Eater: Electro fox spirits that chase their target, every third one is stronger
+//   R  Yakan Evocation: Sesshou Sakura: a totem where the player clicks. Lightning strikes a random enemy near it. Totems close together are stronger
+//   Q  Great Secret Art: Tenko Kenshin: one great strike, then a Tenko Thunderbolt for every totem
+//   Passive  Edict of Cleansing: Superconduct makes the next strike of a totem stronger
+(function () {
+  const { CHARACTERS, CONFIG, GameEngine } = window.GTD;
+  const def = CHARACTERS.yae;
+  const { combo: COMBO, fox: SPIRIT, sakura: SAKURA, edict: EDICT, mooncall: MOONCALL, kenshin: KENSHIN, tofu: TOFU, channel: CHANNEL, daisesshou: DAISESSHOU } = def;
+  const PINK = '#ff9ad8';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: PINK, ...more });
+
+  const POSES = [4, 28, 36].map(first => Array.from({ length: 8 }, (_, i) => first + i));
+
+  Object.assign(GameEngine.prototype, {
+    // ---- Spiritfox Sin-Eater --------------------------------------------------
+
+    // Runs when an attack starts. Each of the three has its own eight pictures, see ATTACKS in docs/sprite-sources/yae.py.
+    _poseYae(t) {
+      if (!(this.time - t.lastFox < 2)) t.foxStep = 0; // after a pause she begins again with the first
+      t.lastFox = this.time;
+      t.frames = POSES[t.foxStep ?? 0];
+    },
+
+    // The first fox leaps from her left around her front, the second from her right, and in the third two of them cross. They are one hit.
+    _yaeAttack(t, stats, target) {
+      const step = t.foxStep ?? 0, last = step === COMBO.length - 1, angle = Math.atan2(target.y - t.y, target.x - t.x);
+      t.foxStep = (step + 1) % COMBO.length;
+      const x = t.x + 11 * Math.cos(angle), y = t.y + 11 * Math.sin(angle), sides = [[-1], [1], [-1, 1]][step];
+      this.projectiles.push({
+        x, y, vx: Math.cos(angle) * SPIRIT.speed, vy: Math.sin(angle) * SPIRIT.speed, angle, chases: target.id,
+        damage: Math.round(stats.damage * COMBO[step]), burnDps: 0, burnDuration: 0, splashRadius: 0,
+        sourceTowerId: t.id, charId: t.charId, life: 1.6, isPyro: false, element: 'electro', attack: 'normal', fox: last ? 2 : 1, sides, born: this.time,
+      });
+      show(this, t, 'foxCall', last ? 0.6 : 0.45, { radius: 18, angle, last, sides });
+      this.emit('yae_fox', { step });
+    },
+
+    // Runs when a fox spirit has dealt damage.
+    _foxLanded(t, e, p) {
+      this._gainTowerEnergy(t, def.energyOnHit);
+      this._ownLight(e);
+      show(this, { x: (p.x + e.x) / 2, y: (p.y + e.y) / 2 }, 'foxBite', p.fox > 1 ? 0.46 : 0.34, { radius: p.fox > 1 ? 20 : 14, angle: p.angle, last: p.fox > 1 });
+    },
+
+    // ---- Sesshou Sakura ---------------------------------------------------------
+
+    sakurasOf(t) { return this.sakuras.filter(s => s.tower === t); },
+    sakuraLimit(t) { return t.level >= def.skillChargeLevel ? def.skillCharges : def.firstCharges; },
+
+    // 1 to 4: one step for the totem, one for each of her others close by, and one more from level 6. Totems of another Yae don't count.
+    sakuraStep(s, others = this.sakurasOf(s.tower)) {
+      const near = others.filter(o => o !== s && dist(o, s) <= SAKURA.link).length;
+      return Math.min(SAKURA.steps.length, 1 + near + (s.tower.level >= MOONCALL.level ? 1 : 0));
+    },
+
+    // From the ability bar: where it reaches the first enemy in her range and stands close to her others, but not on top of them.
+    sakuraSpot(t) {
+      const goal = this.autoSpot(t);
+      if (!goal) return null;
+      const { range, sakuraRadius } = this.getTowerStats(t), own = this.sakurasOf(t);
+      const others = own.length >= this.sakuraLimit(t) ? own.slice(1) : own; // the oldest one makes room
+      const free = p => p.x >= 8 && p.y >= 8 && p.x <= CONFIG.WIDTH - 8 && p.y <= CONFIG.HEIGHT - 8 && dist(t, p) <= range && others.every(o => dist(o, p) >= SAKURA.apart);
+      const spots = [goal];
+      for (const center of [goal, ...others]) for (const r of [SAKURA.apart + 6, SAKURA.link - 10]) for (let a = 0; a < 12; a++) {
+        spots.push({ x: center.x + Math.cos(a * Math.PI / 6) * r, y: center.y + Math.sin(a * Math.PI / 6) * r });
+      }
+      let best = null, most = -Infinity;
+      for (const p of spots) {
+        if (!free(p) || dist(p, goal) > sakuraRadius) continue;
+        const worth = others.filter(o => dist(o, p) <= SAKURA.link).length * 1000 - dist(p, goal);
+        if (worth > most) { most = worth; best = p; }
+      }
+      return best ?? goal;
+    },
+
+    // A click outside her range, or right on another totem, places nothing, and the player can pick again.
+    placeSakura(x, y, id = this.aimingId) {
+      const t = this.towers.find(o => o.id === id);
+      const spot = { x: Math.round(Math.min(CONFIG.WIDTH - 8, Math.max(8, x))), y: Math.round(Math.min(CONFIG.HEIGHT - 8, Math.max(8, y))) };
+      if (t && !this.kurageReaches(t, { x, y })) {
+        this.spawnFloatingText(x, y - 12, 'OUT OF RANGE', '#ff8a8a');
+        return false;
+      }
+      const own = t ? this.sakurasOf(t) : [], leaves = t && own.length >= this.sakuraLimit(t) ? own[0] : null;
+      if (own.some(s => s !== leaves && dist(s, spot) < SAKURA.apart)) {
+        this.spawnFloatingText(x, y - 12, 'TOO CLOSE', '#ff8a8a');
+        return false;
+      }
+      const byHand = this.aimingId === id;
+      this.aimingId = null;
+      if (this.paused || t?.charId !== 'yae' || t.stunTimer > 0 || t.mind || !this.hasSkillCharge(t)) return false;
+      if (byHand) this.selectedTowerId = t.id; // aiming put her panel away. R works again at once for the next totem
+      if (leaves) this._fellSakura(leaves);
+      t.skillCharges--;
+      if (t.skillCooldownTimer <= 0) t.skillCooldownTimer = def.skillCooldown;
+      t.facing = Math.atan2(spot.y - t.y, spot.x - t.x);
+      this._animateTower(t, 'skill', 0.6);
+      const s = { ...spot, tower: t, born: this.time, until: this.time + SAKURA.duration, next: this.time + SAKURA.first, struckAt: -9 };
+      this.sakuras.push(s);
+      show(this, s, 'sakuraRises', 0.7, { radius: 22, from: { x: t.x, y: t.y } });
+      this.spawnFloatingText(spot.x, spot.y - 26, 'SESSHOU SAKURA', PINK);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    _fellSakura(s) {
+      this.sakuras = this.sakuras.filter(o => o !== s);
+      show(this, s, 'sakuraFalls', 0.6, { radius: 16 });
+    },
+
+    _updateSakuras() {
+      for (const s of [...this.sakuras]) {
+        if (!this.sakuras.includes(s)) continue;
+        if (s.until <= this.time) { this._fellSakura(s); continue; }
+        if (s.again && s.again.at <= this.time) {
+          const { power } = s.again;
+          s.again = null;
+          this._sakuraStrikes(s, power);
+        }
+        if (s.next > this.time) continue;
+        // Edict of Cleansing. With Sandrone or Anastasya beside her the lightning strikes once more.
+        const edict = s.tower.edict;
+        if (!this._sakuraStrikes(s, edict ? EDICT.power : 1, !!edict)) continue; // it strikes as soon as somebody comes
+        s.next = this.time + SAKURA.every;
+        s.tower.edict = null;
+        if (edict?.stellar) s.again = { at: this.time + EDICT.again, power: 1 };
+      }
+    },
+
+    _sakuraStrikes(s, power, blessed = false) {
+      const t = s.tower, stats = this.getTowerStats(t);
+      const target = this._selectTarget({ ...t, x: s.x, y: s.y, wrath: null, targeting: 'random' }, stats.sakuraRadius);
+      if (!target) return false;
+      s.struckAt = this.time;
+      show(this, target, 'sakuraBolt', 0.42, { radius: SAKURA.blast, from: { x: s.x, y: s.y }, step: this.sakuraStep(s), blessed });
+      this.emit('sakura_bolt', { tower: t, blessed });
+      const damage = stats.damage * stats.sakura * SAKURA.steps[this.sakuraStep(s) - 1] * power;
+      if (this._yaeArea(t, target, SAKURA.blast, damage, 'skill', t.level >= DAISESSHOU.level ? DAISESSHOU.ignores : 0)) {
+        this._gainTowerEnergy(t, SAKURA.energy);
+        if (t.level >= CHANNEL.level) this._channelSakura(t);
+      }
+      return true;
+    },
+
+    // Her hits bring their own light, so the plain Electro splash of this very hit would only cover it.
+    _ownLight(e) {
+      const { enemyCombat } = this;
+      enemyCombat.zones = enemyCombat.zones.filter(z => !(z.vfx === 'impact' && z.element === 'electro' && z.life === z.maxLife && z.x === e.x && z.y === e.y));
+    },
+
+    // Everyone around `center`. `ignores` is the share of a soldier's Defense that doesn't count.
+    _yaeArea(t, center, radius, damage, attack, ignores = 0) {
+      const spot = { x: center.x, y: center.y };
+      let hit = false;
+      this.enemyCombat.elements.triggerBuds(spot, 'electro', false, radius);
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || !this.enemies.includes(e) || dist(spot, e) > radius + e.radius) continue;
+        this.defenseIgnored = ignores;
+        if (this._damageEnemy(this.enemies.indexOf(e), Math.round(damage), t, PINK, 'electro', false, attack) > 0) hit = true;
+        this.defenseIgnored = 0;
+        this._ownLight(e);
+      }
+      return hit;
+    },
+
+    // Sakura Channeling: she and everyone near her deal more Electro damage for a while. Two Yaes don't add up.
+    _channelSakura(t) {
+      for (const o of this.towers) {
+        if (o.hp > 0 && dist(o, t) <= CHANNEL.radius) o.electroBoost = { by: CHANNEL.electro, until: this.time + CHANNEL.duration };
+      }
+    },
+
+    // Runs in enemy-combat.js whenever somebody sets off Superconduct.
+    _edictOfCleansing(unit) {
+      for (const t of this.towers) {
+        if (t.charId !== 'yae' || t.level < EDICT.level || t.edictReadyAt > this.time) continue;
+        t.edictReadyAt = this.time + EDICT.every;
+        t.edict = { stellar: this.enemyCombat.elements.isStellar(unit) };
+      }
+    },
+
+    // ---- Great Secret Art: Tenko Kenshin -----------------------------------------
+
+    _tenkoKenshin(t, stats) {
+      const target = this._selectTarget(t, stats.range);
+      if (!target) {
+        this.spawnFloatingText(t.x, t.y - 22, 'NO TARGET', '#ffd489');
+        return false;
+      }
+      t.energy = 0;
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      this._animateTower(t, 'burst', KENSHIN.lands + 0.3);
+      t.frames = [20, 21, 22, 23, 23, 24, 24, 25, 25, 26, 27, 27]; // up at once, a long hold, and down with the lightning
+      const own = this.sakurasOf(t);
+      // The totems lend their strength and stay: their time starts over.
+      for (const s of own) s.until = this.time + SAKURA.duration;
+      t.kenshin = { target, spot: { x: target.x, y: target.y }, next: this.time + KENSHIN.lands, struck: 0, bolts: own.length };
+      show(this, t, 'foxTails', KENSHIN.lands + 0.6, { radius: 44, lands: KENSHIN.lands });
+      show(this, t.kenshin.spot, 'tenkoOmen', KENSHIN.lands, { radius: stats.boltRadius, follows: t.kenshin, owner: t.id });
+      for (const [i, s] of own.entries()) show(this, s, 'sakuraLends', KENSHIN.lands + KENSHIN.every * i, { radius: 14 });
+      this.spawnFloatingText(t.x, t.y - 24, def.burstName, PINK);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    _updateYae(t) {
+      const k = t.kenshin;
+      if (!k) return;
+      if (!this.enemies.includes(k.target) || k.target.hidden || k.target.spent) {
+        // Whoever is closest to where the lightning falls comes next.
+        k.target = this.enemies.filter(e => !e.hidden && !e.spent && dist(e, k.spot) <= KENSHIN.follows)
+          .sort((a, b) => dist(a, k.spot) - dist(b, k.spot))[0] ?? k.target;
+      }
+      if (this.enemies.includes(k.target) && dist(k.target, t) <= this.getTowerStats(t).range + KENSHIN.follows) k.spot = Object.assign(k.spot, { x: k.target.x, y: k.target.y });
+      if (k.next > this.time) return;
+      const first = !k.struck, stats = this.getTowerStats(t);
+      show(this, k.spot, 'tenkoBolt', first ? 0.95 : 0.7, { radius: stats.boltRadius, first, nth: k.struck, owner: t.id });
+      this.emit('tenko_bolt', { tower: t, first, nth: k.struck });
+      this._yaeArea(t, k.spot, stats.boltRadius, stats.damage * (first ? stats.strike : stats.bolt), 'burst');
+      if (!first && t.level >= TOFU.level) this._gainTowerEnergy(t, TOFU.energy);
+      k.next = this.time + KENSHIN.every;
+      if (k.struck++ >= k.bolts) t.kenshin = null;
+    },
+
+    // She falls, is sold, goes back to level 1 or the wave is stopped.
+    _removeYae(t) {
+      if (this.aimingId === t.id) this.aimingId = null;
+      for (const s of this.sakurasOf(t)) this._fellSakura(s);
+      t.kenshin = t.edict = null;
+      t.edictReadyAt = 0;
+    },
+  });
+})();
+
+;
+// src/fischl-tower.js
+// Fischl as a tower, after her playable kit. The numbers are in data.js, the decisions in docs/fischl.md.
+//   –  Bolts of Downfall: Physical arrows, every fifth one charged with Electro
+//   R  Nightrider: Oz lands where the player clicks, hits everyone around him and shoots once a second. R again moves him
+//   Q  Midnight Phantasmagoria: for 2 seconds she is the raven and flies along the path through everyone in her range
+//   Passive  Undone Be Thy Sinful Hex: an Electro reaction near Oz calls a bolt. Stellar Predator: her charged arrow calls lightning
+(function () {
+  const { CHARACTERS, ENEMIES, CONFIG, GameEngine } = window.GTD;
+  const def = CHARACTERS.fischl;
+  const { charged: CHARGED, oz: OZ, raven: RAVEN, hex: HEX, predator: PREDATOR, devourer: DEVOURER, evernight: EVERNIGHT } = def;
+  const VIOLET = '#a884ff';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: VIOLET, ...more });
+
+  // How far a point is from the line between two others
+  function fromLine(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, sq = dx * dx + dy * dy;
+    const u = sq ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / sq)) : 0;
+    return Math.hypot(p.x - a.x - dx * u, p.y - a.y - dy * u);
+  }
+
+  Object.assign(GameEngine.prototype, {
+    ozOf(t) { return this.ozes.find(o => o.tower === t); },
+
+    _electroHit(t, e, share, attack) {
+      if (!this.enemies.includes(e)) return false;
+      return this._damageEnemy(this.enemies.indexOf(e), Math.round(this.getTowerStats(t).damage * share), t, VIOLET, 'electro', false, attack) > 0;
+    },
+
+    _electroArea(t, center, radius, share, attack) {
+      const spot = { x: center.x, y: center.y };
+      this.enemyCombat.elements.triggerBuds(spot, 'electro', false, radius);
+      for (const e of [...this.enemies]) {
+        if (!e.hidden && !e.spent && dist(spot, e) <= radius + e.radius) this._electroHit(t, e, share, attack);
+      }
+    },
+
+    // ---- Bolts of Downfall --------------------------------------------------
+
+    // Which of her five shots she draws or has just let go, from 0 to 4
+    downfallStep(t) { return t.windup ? (t.arrows ?? 0) % CHARGED.every : (t.arrows ?? 1) - 1; },
+
+    _downfallTiming(t) {
+      return { duration: (t.arrows ?? 0) % CHARGED.every === CHARGED.every - 1 ? def.draw.charged : def.draw.plain, hitAt: 0.5 };
+    },
+
+    _fischlAttack(t, stats, target) {
+      t.arrows = (t.arrows ?? 0) % CHARGED.every + 1;
+      const charged = t.arrows === CHARGED.every, at = { x: t.x + 11 * Math.cos(t.facing), y: t.y + 11 * Math.sin(t.facing) };
+      this._fireProjectile(t, { ...stats, charged, step: t.arrows, damage: Math.round(stats.damage * (charged ? CHARGED.power : 1)) }, target, charged ? 'electro' : 'physical');
+      Object.assign(this.projectiles.at(-1), { downfall: charged ? 2 : 1, from: at, big: t.arrows });
+      if (charged) show(this, at, 'downfallRelease', 0.5, { radius: 27, angle: t.facing });
+      else show(this, at, 'downfallGold', [0.24, 0.28, 0.4, 0.36][t.arrows - 1], { radius: [10, 12, 15, 14][t.arrows - 1], angle: t.facing, step: t.arrows - 1 });
+      const oz = this.ozOf(t);
+      if (oz && this.time >= oz.lands && t.level >= EVERNIGHT.level) this._ozShoots(oz, target, EVERNIGHT.power, true);
+    },
+
+    // Runs when an arrow of hers or a shot of Oz has dealt damage.
+    _downfallLanded(t, e, p) {
+      const spot = { x: (p.x + e.x) / 2, y: (p.y + e.y) / 2 };
+      if (p.joint) return show(this, spot, 'ozHit', 0.26, { radius: 9, angle: p.angle });
+      this._gainTowerEnergy(t, def.energyOnHit);
+      if (p.oz) {
+        show(this, spot, 'ozHit', 0.34, { radius: 14, angle: p.angle });
+        this.emit('oz_hit', t);
+        return;
+      }
+      if (p.downfall < 2) return show(this, spot, 'goldHit', 0.24, { radius: 9, angle: p.angle });
+      show(this, spot, 'downfallHit', 0.42, { radius: 18, angle: p.angle });
+      this.emit('downfall_hit', t);
+      const oz = this.ozOf(t);
+      if (t.level < PREDATOR.level || !oz) return;
+      show(this, e, 'retribution', 0.62, { radius: PREDATOR.radius, from: { x: oz.x, y: oz.y } });
+      this.emit('retribution', t);
+      this._electroArea(t, e, PREDATOR.radius, PREDATOR.power, 'skill');
+    },
+
+    // ---- Nightrider ---------------------------------------------------------
+
+    // A click outside her range places nothing, and the player can pick again.
+    placeOz(x, y, id = this.aimingId) {
+      const t = this.towers.find(o => o.id === id);
+      if (t && !this.kurageReaches(t, { x, y })) {
+        this.spawnFloatingText(x, y - 12, 'OUT OF RANGE', '#ff8a8a');
+        return false;
+      }
+      this.aimingId = null;
+      if (this.paused || t?.charId !== 'fischl' || t.stunTimer > 0 || t.mind || !this.hasSkillCharge(t)) return false;
+      const spot = { x: Math.round(Math.min(CONFIG.WIDTH - 8, Math.max(8, x))), y: Math.round(Math.min(CONFIG.HEIGHT - 8, Math.max(8, y))) };
+      t.facing = Math.atan2(spot.y - t.y, spot.x - t.x);
+      this._animateTower(t, 'skill', 0.56);
+      const oz = this.ozOf(t);
+      if (oz) { // he flies over and shoots on as before
+        Object.assign(oz, { fromX: oz.x, fromY: oz.y, movedAt: this.time, ...spot, facing: Math.atan2(spot.y - oz.y, spot.x - oz.x) });
+        this.emit('oz_moves', t);
+        return true;
+      }
+      t.skillCooldownTimer = def.skillCooldown;
+      this._callOz(t, spot, OZ.lands);
+      this.spawnFloatingText(spot.x, spot.y - 24, def.skillName, VIOLET);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    // Without `lands` he is simply there, as after her burst.
+    _callOz(t, spot, lands = 0) {
+      const stay = t.level >= EVERNIGHT.level ? EVERNIGHT.duration : OZ.duration, at = this.time + lands;
+      const strong = t.level >= DEVOURER.level, radius = strong ? DEVOURER.radius : OZ.radius;
+      const oz = { ...spot, tower: t, born: this.time, lands: at, landed: !lands, until: at + stay, next: at + OZ.first, shotAt: -9, movedAt: -9, facing: t.facing, strong, radius };
+      this.ozes.push(oz);
+      show(this, spot, 'ozArrives', lands + 0.95, { radius, lands, strong });
+      return oz;
+    },
+
+    _ozLands(oz) {
+      oz.landed = true;
+      this._electroArea(oz.tower, oz, oz.radius, oz.strong ? DEVOURER.power : OZ.arrival, 'skill');
+    },
+
+    ozRange(oz) { return this.getTowerStats(oz.tower).ozRange; },
+
+    _ozTarget(oz) {
+      const { x, y, tower } = oz;
+      return this._selectTarget({ ...tower, x, y, wrath: null }, this.ozRange(oz));
+    },
+
+    _ozShoots(oz, target, share, joint = false) {
+      const t = oz.tower, angle = Math.atan2(target.y - oz.y, target.x - oz.x);
+      oz.facing = angle;
+      oz.shotAt = this.time;
+      this.projectiles.push({
+        x: oz.x + 9 * Math.cos(angle), y: oz.y + 9 * Math.sin(angle), vx: Math.cos(angle) * OZ.speed, vy: Math.sin(angle) * OZ.speed, angle,
+        damage: Math.round(this.getTowerStats(t).damage * share), burnDps: 0, burnDuration: 0, splashRadius: 0,
+        sourceTowerId: t.id, charId: t.charId, life: 1.4, isPyro: false, element: 'electro', attack: 'skill', oz: true, joint, lift: this.OZ_HEIGHT,
+      });
+      this.emit('oz_shot', { joint });
+    },
+
+    _updateOzes() {
+      for (const oz of [...this.ozes]) {
+        if (!this.ozes.includes(oz)) continue;
+        if (!oz.landed && oz.lands <= this.time) this._ozLands(oz);
+        if (oz.until <= this.time) { this._dismissOz(oz.tower); continue; }
+        if (oz.next > this.time || oz.movedAt + OZ.moveRest > this.time) continue;
+        const target = this._ozTarget(oz);
+        if (!target) continue; // he shoots as soon as somebody comes
+        oz.next = this.time + OZ.every;
+        this._ozShoots(oz, target, OZ.power);
+      }
+    },
+
+    _dismissOz(t) {
+      const oz = this.ozOf(t);
+      if (!oz) return;
+      this.ozes = this.ozes.filter(o => o !== oz);
+      show(this, oz, 'ozLeaves', 0.6, { radius: 16 });
+      this.emit('oz_leaves', t);
+    },
+
+    // Undone Be Thy Sinful Hex. Runs from _damageEnemy after a reaction that Electro was part of, whoever set it off.
+    // Every Oz nearby answers for his own Fischl. As 'reaction' damage it leaves no element, so it can't set off itself.
+    _sinfulHex(e) {
+      for (const oz of this.ozes) {
+        const t = oz.tower;
+        if (t.level < HEX.level || !oz.landed || t.hexReadyAt > this.time || dist(oz, e) > this.ozRange(oz) + e.radius) continue;
+        t.hexReadyAt = this.time + HEX.rest;
+        show(this, e, 'sinfulHex', 0.45, { radius: 15, from: { x: oz.x, y: oz.y } });
+        this.emit('sinful_hex', t);
+        if (e.hp > 0) this._electroHit(t, e, HEX.power, 'reaction');
+      }
+    },
+
+    // ---- Midnight Phantasmagoria ----------------------------------------------
+
+    // Her way: from where she stands along the path through everyone in her range, against the way they walk, and back.
+    // With nobody there she flies along all of the path she can reach.
+    _ravenRoute(t) {
+      const { range } = this.getTowerStats(t), inside = [];
+      for (let d = 0; d <= this.totalPathLength; d += 6) if (dist(t, this.getPointAtDistance(d)) <= range) inside.push(d);
+      const foes = this.enemies.filter(e => !e.hidden && !e.spent && !ENEMIES[e.typeId].object && this.inAttackRange(t, e, range)).map(e => e.distance);
+      const from = Math.min(...foes) - RAVEN.margin, to = Math.max(...foes) + RAVEN.margin;
+      const way = foes.length ? inside.filter(d => d >= from && d <= to) : inside;
+      const home = { x: t.x, y: t.y };
+      return [home, ...way.reverse().map(d => { const { x, y } = this.getPointAtDistance(d); return { x, y }; }), home];
+    },
+
+    _midnightPhantasmagoria(t) {
+      t.energy = 0;
+      const points = this._ravenRoute(t), at = [0];
+      for (let i = 1; i < points.length; i++) at.push(at[i - 1] + dist(points[i - 1], points[i]));
+      t.raven = { points, at, start: this.time, until: this.time + RAVEN.duration, hit: new Set() };
+      t.raven.last = { x: t.x, y: t.y };
+      t.aloft = true;
+      this._animateTower(t, 'burst', 0.5);
+      show(this, t, 'ravenRises', 0.7, { radius: 34 });
+      this.spawnFloatingText(t.x, t.y - 22, def.burstName, VIOLET);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    // Where the raven is `time` seconds into the game, and which way it looks. It starts slowly and settles at the end.
+    ravenAt(t, time = this.time) {
+      const { points, at, start, until } = t.raven, total = at.at(-1);
+      const u = Math.max(0, Math.min(1, (time - start) / (until - start))), ramp = 0.12, pace = total / (1 - ramp);
+      const way = u < ramp ? pace * u * u / (2 * ramp) : u > 1 - ramp ? total - pace * (1 - u) ** 2 / (2 * ramp) : pace * (u - ramp / 2);
+      let i = 1;
+      while (i < at.length - 1 && at[i] < way) i++;
+      const a = points[i - 1], b = points[i], share = at[i] > at[i - 1] ? Math.max(0, Math.min(1, (way - at[i - 1]) / (at[i] - at[i - 1]))) : 0;
+      return { x: a.x + (b.x - a.x) * share, y: a.y + (b.y - a.y) * share, angle: Math.atan2(b.y - a.y, b.x - a.x), u };
+    },
+
+    _updateFischl(t) {
+      const r = t.raven;
+      if (!r) return;
+      const now = this.ravenAt(t), from = r.last;
+      r.last = now;
+      for (const e of [...this.enemies]) {
+        if (e.hidden || e.spent || r.hit.has(e.id) || fromLine(e, from, now) > RAVEN.reach + e.radius) continue;
+        r.hit.add(e.id);
+        show(this, e, 'ravenBolt', 0.5, { radius: 22 });
+        this.emit('raven_bolt', t);
+        this.enemyCombat.elements.triggerBuds(e, 'electro', false, 12);
+        this._electroHit(t, e, RAVEN.power, 'burst');
+      }
+      if (r.until <= this.time) this._ravenLands(t);
+    },
+
+    // She is back in her place. Oz starts over, or comes to the enemy furthest along in her range.
+    _ravenLands(t) {
+      t.raven = null;
+      t.aloft = false;
+      show(this, t, 'ravenLands', 0.7, { radius: 26 });
+      if (t.level >= DEVOURER.level) this.healTower(t, Math.round(t.maxHp * DEVOURER.heal));
+      const oz = this.ozOf(t);
+      if (oz) oz.until = this.time + (t.level >= EVERNIGHT.level ? EVERNIGHT.duration : OZ.duration);
+      else {
+        const { x, y } = this.autoSpot(t) ?? this._nearPath(t);
+        this._callOz(t, { x: Math.round(x), y: Math.round(y) });
+      }
+      this.emit('raven_lands', t);
+    },
+
+    // The nearest point of the path, or as close to it as her range goes.
+    _nearPath(t) {
+      const { range } = this.getTowerStats(t), at = this.getNearestPathPoint(t.x, t.y), far = dist(t, at), share = far > range ? range / far : 1;
+      return { x: t.x + (at.x - t.x) * share, y: t.y + (at.y - t.y) * share };
+    },
+
+    // She falls, is sold, goes back to level 1 or the wave is stopped.
+    _removeFischl(t) {
+      if (this.aimingId === t.id) this.aimingId = null;
+      this._dismissOz(t);
+      if (t.raven) t.aloft = false;
+      t.raven = null;
+      t.hexReadyAt = 0;
+    },
+  });
+  GameEngine.prototype.OZ_HEIGHT = 15; // how far above his spot Oz hovers, for the drawing
 })();
 
 ;
@@ -24291,8 +26567,19 @@ window.GTD = window.GTD || {};
 
     // She stands with the team, or came down against the Heretic. Then the team's Hydro reactions are Lunar.
     moonShines() { return !!(this.moonGoddess() || this.moonGuest()); },
+    // Flins does it for Electro-Charged alone (flins-tower.js).
+    turnsLunar(kind) { return this.moonShines() || kind === 'charged' && !!this.lightkeeper?.(); },
     moonGuest() { const { guest } = this.moon ?? {}; return guest && guest.leaves == null ? guest : null; },
+    // The one who came to help holds the place of the player's own Columbina, so she can't be placed as well (the user).
+    // With her in the party they count as hers in everything: `own`, and whatever asks for a Columbina on the map.
+    moonHelper() { const guest = this.moonGuest(); return !!guest && !guest.tower; },
+    moonLent() { return this.moonHelper() && !!this.loadout?.includes('columbina'); },
     guestHaste() { return this.moonGuest() ? 1 + window.GTD.HERETIC.descent.rate : 1; },
+
+    // Her own tower after it ascended in the Heretic's fight
+    ascended(t) { return !!t.aloft && t.charId === 'columbina'; },
+    // Anywhere on the map, and never weaker than the one who comes down for a team without her
+    _ascendedStats(stats) { return { ...stats, range: 600, damage: Math.max(stats.damage, def.levels[window.GTD.HERETIC.descent.level - 1].damage) }; },
 
     // ---- Lunar damage -----------------------------------------------------
 
@@ -24331,8 +26618,9 @@ window.GTD = window.GTD || {};
     inDomain(t, ally) { return t.lunarDomain?.until > this.time && dist(t, ally) <= t.lunarDomain.radius; },
 
     // How much harder the Lunar reactions of this character hit
-    lunarPower(tower) {
-      const t = this.moonGoddess(), guest = this.moonGuest() ? window.GTD.HERETIC.descent.lunar : 0;
+    // `kind` is 'charged' for thunderclouds and Flins's own blows. All bonuses add up, none multiplies another.
+    lunarPower(tower, kind) {
+      const t = this.moonGoddess(), guest = (this.moonGuest() ? window.GTD.HERETIC.descent.lunar : 0) + (kind === 'charged' && this.flinsLunar ? this.flinsLunar(tower) : 0);
       if (!t) return 1 + guest;
       return 1 + guest + (tower && this.inDomain(t, tower) ? this.getMortalMoon(t).domainPower : 0) + (this.rulingMoon(t) === 1 ? TRILUNE.lunar : 0);
     },
@@ -24349,6 +26637,7 @@ window.GTD = window.GTD || {};
         const t = this.moonGoddess();
         if (t && this.inDomain(t, tower)) boost += SONG.damage;
       }
+      if (this.ascended(tower)) boost *= 1 + window.GTD.HERETIC.descent.own;
       return boost * (e.moonWorn?.until > this.time ? 1 + e.moonWorn.damage : 1);
     },
 
@@ -24369,6 +26658,7 @@ window.GTD = window.GTD || {};
         if (strike) for (let i = 0; i < LUNAR.drifts.count; i++) this._drop('drift', LUNAR.drifts.delay + i * LUNAR.drifts.gap, { target: e, damage: damage * LUNAR.drifts.power, element: 'geo', tower, attack: 'reaction', order: i, stand });
       }
       moon.lastKind = kind;
+      if (kind === 'charged') this._flinsHears?.();
       this.emit('lunar_reaction', kind);
       if (!t) return;
       if (t.level >= SONG.level && t.lunarDomain?.until > this.time && dist(t, e) <= t.lunarDomain.radius + e.radius) moon.crest[ELEMENT[kind]] = this.time + SONG.duration;
@@ -24412,7 +26702,7 @@ window.GTD = window.GTD || {};
       if (d.opening) { if (d.tower.ripple) this._rippleBeat(d.tower, RIPPLE.opening); return; }
       if (d.target && this.enemies.includes(d.target) && !onMoon(d.target)) Object.assign(d, { x: d.target.x, y: d.target.y });
       else if (d.target && !d.radius) return;
-      const power = d.attack === 'reaction' ? this.lunarPower(d.tower) : d.lunar ? this.lunarPower(this.moonGoddess()) : 1, amount = Math.round(d.damage * power);
+      const power = d.attack === 'reaction' ? this.lunarPower(d.tower, d.kind === 'spark' ? 'charged' : null) : d.lunar ? this.lunarPower(this.moonGoddess()) : 1, amount = Math.round(d.damage * power);
       show(this, d, 'moon_' + d.kind, d.life ?? 0.5, { radius: d.radius ?? 12, element: d.element, order: d.order, seed: d.order ?? 0, over: d.over, drift: d.stand });
       this.emit('moon_lands', d);
       // These two bring a picture of their own, so the one they hit doesn't get the usual splash of the element as well
@@ -24437,10 +26727,16 @@ window.GTD = window.GTD || {};
     _updateMoon(dt) {
       const { moon } = this, { guest } = moon;
       if (guest && guest.leaves == null && !this.enemies.includes(guest.heretic)) {
-        guest.leaves = this.clock;
+        this._endHelp(guest);
         this.emit('moon_ascends');
       }
       if (guest?.leaves != null && this.clock - guest.leaves > window.GTD.HERETIC.descent.leaves) moon.guest = null;
+      if (this.moonGuest()) {
+        const own = this.moonGoddess();
+        if (own && own !== guest.tower) this._takeOver(guest, own);
+        guest.landed ??= this.clock; // the first step after her scene
+        if (!guest.tower) this._guestAttack(guest);
+      }
       for (const c of moon.clouds) {
         if (this.enemies.includes(c.target) && !onMoon(c.target)) Object.assign(c, { x: c.target.x, y: c.target.y });
         while (c.next <= this.time + 1e-8 && c.next <= c.until + 1e-8) {
@@ -24456,6 +26752,31 @@ window.GTD = window.GTD || {};
       for (const d of due) this._land(d);
       if (moon.gate) this._updateGate(moon.gate);
       for (const e of [...this.enemies]) if (onMoon(e)) this._travel(e);
+    },
+
+    // The one who came down fights with her Moondew Cascade, whoever is furthest along and wherever they are.
+    // She is no tower, so nobody gets the damage credited, but it pays Mora like any other.
+    _guestAttack(guest) {
+      const { damage, cooldown } = def.levels[window.GTD.HERETIC.descent.level - 1], now = this.time, open = e => real(e) && !this.enemyCombat.isInvulnerable(e);
+      const { blow } = guest;
+      if (blow && !blow.done && now >= blow.lands) {
+        blow.done = true;
+        const { target, step } = blow, last = step === 3;
+        if (!this.enemies.includes(target) || !real(target)) return;
+        const amount = Math.round(damage * (last ? CASCADE.combo : 1) * (this.moonLent() ? 1 + window.GTD.HERETIC.descent.own : 1));
+        show(this, target, 'moondew', last ? 0.8 : 0.55, { radius: last ? CASCADE.radius : 11, step });
+        for (const e of [...this.enemies]) {
+          if (e !== target && !(last && real(e) && dist(target, e) <= CASCADE.radius + e.radius)) continue;
+          if (this.enemies.includes(e)) this._damageEnemy(this.enemies.indexOf(e), amount, null, def.color, 'hydro', false, 'normal');
+        }
+      }
+      if (now < (guest.nextAt ?? 0)) return;
+      const target = this.enemies.filter(open).reduce((best, e) => !best || e.distance > best.distance ? e : best, null);
+      if (!target) return;
+      const step = (blow?.step ?? 0) % 3 + 1, time = CASCADE.time[step - 1];
+      guest.blow = { step, target, born: now, time, lands: now + time * CASCADE.lands[step - 1] };
+      guest.nextAt = now + cooldown;
+      this.emit('moondew', { step });
     },
 
     // ---- Moondew Cascade --------------------------------------------------
@@ -24566,9 +26887,11 @@ window.GTD = window.GTD || {};
       if (!near.length) return false;
       const strongest = near.reduce((a, b) => b.hp > a.hp ? b : a), at = ally && near.some(e => dist(ally, e) <= stats.rippleRadius + e.radius) ? ally : strongest;
       const base = { tower: t, element: ELEMENT[kind], attack: 'lunar', lunar: true }, fall = GRAVITY.fall + wait;
+      // A Lunar carry beside her makes the moon strike far harder.
+      const power = stats.gravity * (this.towers.some(o => o !== t && CHARACTERS[o.charId].moonbound) ? GRAVITY.carry : 1);
       if (kind === 'bloom') {
-        for (let i = 0; i < GRAVITY.shots; i++) this._drop('shot', fall + i * GRAVITY.gap, { ...base, target: strongest, from: { x: at.x, y: at.y }, damage: stats.gravity * GRAVITY.bloom, order: i });
-      } else this._drop('strike', fall, { ...base, x: at.x, y: at.y, strike: kind, radius: stats.rippleRadius, damage: stats.gravity * GRAVITY[kind], life: 0.8 });
+        for (let i = 0; i < GRAVITY.shots; i++) this._drop('shot', fall + i * GRAVITY.gap, { ...base, target: strongest, from: { x: at.x, y: at.y }, damage: power * GRAVITY.bloom, order: i });
+      } else this._drop('strike', fall, { ...base, x: at.x, y: at.y, strike: kind, radius: stats.rippleRadius, damage: power * GRAVITY[kind], life: 0.8 });
       if (t.level >= LURE.level) {
         t.lure = Math.min(LURE.most, (t.lureUntil > this.time ? t.lure : 0) + 1);
         t.lureUntil = this.time + LURE.duration;
@@ -24740,35 +27063,57 @@ window.GTD = window.GTD || {};
       return this._awaken(t, TRILUNE.cooldown);
     },
 
-    _awaken(t, cooldown) {
+    // `ascends`: she just came down in her great scene, so the short one is left out
+    _awaken(t, cooldown, ascends = false) {
       t.triluneTimer = cooldown;
       t.trilune = { born: this.time, until: this.time + TRILUNE.duration, wetAt: this.time, energyAt: 0 };
       t.stunTimer = t.frozenUntil = 0;
       t.windup = null;
       t.cooldownTimer = 0.2;
       this._animateTower(t, 'burst', 0.9);
+      if (ascends) return true;
       this.moonrise = { kind: 'trilune', tower: t, t: 0, length: TRILUNE.opening, x: t.x, y: t.y };
       this.emit('trilune', t);
       return true;
     },
 
-    // Columbina's Poem begins in the Heretic's fight when he falls below a quarter of his HP. She answers it once, whatever her cooldown says.
+    // Columbina's Poem begins in the Heretic's fight when he falls below half of his HP.
+    // She answers it once: the one on the map ascends, otherwise she comes down to help.
     _hearPoem() {
       const e = this.enemies.find(o => o.typeId === 'heretic' && o.hp > 0);
       if (!e || e.poemHeard || !(e.hp < e.maxHp * (window.GTD.HERETIC?.lastTheme ?? 0))) return;
       e.poemHeard = true;
-      const t = this.moonGoddess();
-      if (t && t.level >= def.triluneLevel && !t.mind) this._awaken(t, TRILUNE.poemCooldown);
-      else if (!t && !this.loadout?.includes('columbina')) this._descend(e);
+      e.moonlit = 1 + window.GTD.HERETIC.descent.melt; // whoever plays, so a team with her in the party isn't worse off
+      this._descend(e, this.moonGoddess());
     },
 
-    // Whoever didn't bring her gets her help anyway. In the party she never comes twice, also not while she isn't placed.
-    _descend(heretic) {
-      const { descent } = window.GTD.HERETIC;
-      this._moonState().guest = { x: descent.x, y: descent.y, born: this.clock, heretic };
-      this.moonrise = { kind: 'descent', t: 0, length: descent.opening, x: descent.x, y: descent.y };
+    // Whoever has no Columbina on the map gets her help anyway, also with her in the party (the user).
+    // `tower` is her own tower. It lands above its place and flies until he falls.
+    _descend(heretic, tower) {
+      const { descent } = window.GTD.HERETIC, x = tower?.x ?? descent.x, y = tower ? tower.y - descent.hover : descent.y;
+      this._moonState().guest = { x, y, born: this.clock, heretic, tower };
+      if (this.placingCharId === 'columbina') this.placingCharId = null;
+      if (tower) { tower.stunTimer = tower.frozenUntil = 0; tower.windup = null; }
+      this.moonrise = { kind: 'descent', t: 0, length: descent.opening, x, y };
       this.emit('moon_descends', heretic);
     },
+
+    // The scene is over. At level 31 her own tower lands awakened, whatever its cooldown says.
+    _arrive({ tower }) {
+      if (!tower) return;
+      tower.aloft = true;
+      if (tower.level >= def.triluneLevel && !tower.mind) this._awaken(tower, TRILUNE.poemCooldown, true);
+    },
+    // Placed again after she fell, she flies on
+    _takeOver(guest, tower) {
+      Object.assign(guest, { tower, x: tower.x, y: tower.y - window.GTD.HERETIC.descent.hover, landed: this.clock, blow: null });
+      tower.aloft = true;
+    },
+    _endHelp(guest) {
+      guest.leaves ??= this.clock;
+      if (guest.tower?.aloft) this._sinkDown(guest.tower);
+    },
+    _sinkDown(t) { t.aloft = false; t.downAt = this.clock; },
 
     // Her music plays while she is awake and there is a fight.
     singsPoem() { return this.state === 'playing' && (this.waveActive || this.enemies.length > 0) && this.towers.some(t => t.trilune?.until > this.time); },
@@ -24806,7 +27151,19 @@ window.GTD = window.GTD || {};
     // The fight holds its breath while a gate opens or the moons rise.
     _updateMoonrise(dt) {
       this.moonrise.t += dt / this.speed; // as long at every game speed
-      if (this.moonrise.t >= this.moonrise.length) this.moonrise = null;
+      if (this.moonrise.t < this.moonrise.length) return;
+      const { kind } = this.moonrise;
+      this.moonrise = null;
+      if (kind !== 'descent' || !this.moon?.guest) return;
+      this._arrive(this.moon.guest);
+      this.emit('moon_arrives', this.moon.guest.heretic);
+    },
+
+    // A click skips her coming down, like the revival of the Tsaritsa. The first moment doesn't count, it was probably meant for the map.
+    skipDescent() {
+      if (this.moonrise?.kind !== 'descent' || this.paused) return false;
+      if (this.moonrise.t > 0.6) { this.moonrise.t = this.moonrise.length; this._updateMoonrise(0); }
+      return true;
     },
 
     // ---- Every frame ------------------------------------------------------
@@ -24815,6 +27172,7 @@ window.GTD = window.GTD || {};
       if (t.swapCooldownTimer > 0) t.swapCooldownTimer = Math.max(0, t.swapCooldownTimer - dt);
       if (t.triluneTimer > 0) t.triluneTimer = Math.max(0, t.triluneTimer - dt);
       this._moonState();
+      if (t.aloft && this.moonGuest()?.tower !== t) this._sinkDown(t);
       if (t.trilune) this._updateTrilune(t, dt);
       if (t.lunarDomain?.until <= this.time) t.lunarDomain = null;
       const { ripple } = t;
@@ -24838,6 +27196,7 @@ window.GTD = window.GTD || {};
       t.lunarFeed = {};
       t.dew = 0;
       if (this.moonrise?.tower === t) this.moonrise = null;
+      t.aloft = false; // what she gives the team stays until the Heretic falls, because the one who comes down can't be defeated either
       if (!this.moon) return;
       this.moon.drops = this.moon.drops.filter(d => d.tower !== t);
       if (this.moon.gate?.tower === t) this.moon.gate = null;
@@ -24877,26 +27236,28 @@ window.GTD = window.GTD || {};
       if (t.nightsoul) t.nightsoul.points = Math.min(t.nightsoul.max, t.nightsoul.points + points);
     },
 
-    // `slow` is what else slows the drain down, such as Aether's burst.
-    drainNightsoul(t, seconds, slow = 1) {
+    // `slow` is what else slows the drain down, such as Aether's burst. Whoever fights away from their own range says themselves if they are `fighting`.
+    drainNightsoul(t, seconds, slow = 1, fighting) {
       const bar = t.nightsoul;
       if (!bar) return;
-      const { range } = this.getTowerStats(t);
-      const fighting = this.enemies.some(e => !e.hidden && !e.spent && this.inAttackRange(t, e, range));
+      const { range } = this.getTowerStats(t), before = bar.points;
+      fighting ??= this.enemies.some(e => !e.hidden && !e.spent && this.inAttackRange(t, e, range));
       bar.points = Math.max(0, bar.points - bar.drain * seconds * slow * (fighting ? 1 : NIGHTSOUL.idle));
+      this._spiritFromSoul?.(before - bar.points); // for Mavuika
     },
 
     // Runs from _damageEnemy after a hit has landed.
     _nightsoulBurst(enemy, tower, element) {
       if (PLAIN.has(element) || !element || this.time < (this.nightsoulBurstAt ?? 0)) return;
       const natlan = this.towers.filter(t => t.hp > 0 && this.isNatlan(t));
-      const answering = natlan.filter(t => t.charId === 'chasca' && this.canCover(t));
+      // `soulBurst` in data.js names how someone answers and what says whether they can.
+      const answers = t => CHARACTERS[t.charId].soulBurst, answering = natlan.filter(t => answers(t) && this[answers(t).ready](t));
       if (!answering.length) return;
       const kinds = new Set(natlan.map(t => t.charId)).size;
       this.nightsoulBurstAt = this.time + NIGHTSOUL.burst[Math.min(kinds, NIGHTSOUL.burst.length) - 1];
       this.enemyCombat.zone(enemy, { vfx: 'nightsoulBurst', life: 0.6, masque: true, radius: 22, color: '#3ee8d2' });
       this.emit('nightsoul_burst', tower);
-      for (const t of answering) this._intentToCover(t, enemy, tower);
+      for (const t of answering) this[answers(t).answer](t, enemy, tower);
     },
   });
 })();
@@ -25275,6 +27636,738 @@ window.GTD = window.GTD || {};
 })();
 
 ;
+// src/mavuika-tower.js
+// Mavuika as a tower, after her playable kit. The design is in docs/mavuika.md, the effects are in mavuika-vfx.js.
+//   –  Flames Weave Life: four heavy swings from her place
+//   R  The Named Moment: Flamestrider. She rides along the path to her enemies. R again: a dash to a spot the player clicks
+//   T  Ring of Searing Radiance around a character. R and T share one Nightsoul bar and one cooldown
+//   Q  Hour of Burning Skies, paid with Fighting Spirit: the fall from the sun, then seven seconds of Crucible of Death and Life
+//   Y  Authority of War (our own): whoever falls fights on in flames and can win their life back
+//   U  "Humanity's Name" Unfettered: everyone wears a ring, and every ring sends burning motorcycles
+// What runs out counts down in seconds instead of holding a time, so it waits by itself while she is frozen.
+(function () {
+  const { CHARACTERS, CONFIG, ENEMIES, GameEngine } = window.GTD;
+  const def = CHARACTERS.mavuika;
+  const { combo: COMBO, nightsoul: SOUL, gift: GIFT, spirit: SPIRIT, ride: RIDE, circle: CIRCLE, dash: DASH, ring: RING, sunfall: SUN,
+    crucible: CRUCIBLE, lead: LEAD, war: WAR, unfettered: FREE } = def;
+  const FIRE = def.color, SUNLIGHT = '#ffd35a';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const real = e => e.hp > 0 && !e.hidden && !e.spent && !e.moonTrip;
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: FIRE, ...more });
+  const inside = p => ({ x: Math.max(10, Math.min(CONFIG.WIDTH - 10, p.x)), y: Math.max(12, Math.min(CONFIG.HEIGHT - 10, p.y)) });
+
+  Object.assign(GameEngine.prototype, {
+    getMavuika() { return this.towers.find(t => t.charId === 'mavuika'); },
+
+    // Nobody holds her during the fall and the seven seconds after it. Being caged or controlled still does.
+    _mavuikaHeld(t) { return t.stunTimer > 0 || !!t.mind || !!t.averted || this.isTowerCaged(t); },
+    _mavuikaFree(t) { return !this._mavuikaHeld(t) && !t.sunfall; },
+
+    // Between waves, when nothing is left to fight
+    _mavuikaCalm() { return !this.waveActive && !this.enemies.length && !this.sandboxQueue.length; },
+
+    // ---- Damage ------------------------------------------------------------------
+
+    _mavuikaPower(t, riding = false) {
+      let power = def.levels[t.level - 1].damage;
+      if (t.giftLeft > 0) power *= 1 + GIFT.damage;
+      if (riding && t.level >= RIDE.strongLevel) power *= RIDE.strong;
+      if (riding && t.crucible) power *= t.crucible.power;
+      return power;
+    },
+
+    _mavuikaHit(t, e, damage, element, attack) {
+      return this._damageEnemy(this.enemies.indexOf(e), damage, t, FIRE, element, false, attack) > 0;
+    },
+
+    // `graze` is the share for everyone but `main`. `ground`: it can't reach flyers.
+    _mavuikaArea(t, at, radius, damage, attack, { main = null, graze = 1, ground = false, onHit } = {}) {
+      this.enemyCombat.elements.triggerBuds(at, 'pyro', false, radius);
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (!real(e) || ground && e.airborne || !this.enemies.includes(e) || e !== main && dist(at, e) > radius + e.radius) continue;
+        if (!this._mavuikaHit(t, e, damage * (main && e !== main ? graze : 1), 'pyro', attack)) continue;
+        hits++;
+        onHit?.(e);
+      }
+      return hits;
+    },
+
+    // ---- Flames Weave Life ---------------------------------------------------------
+
+    // The first hit always comes after 0.27 seconds. Swings with more hits take longer, see CUTS in mavuika-vfx.js.
+    _weaveTiming(t, stats) {
+      const step = this.time - t.cutAt < COMBO.restart ? t.nextCut ?? 0 : 0, duration = Math.max(0.4, Math.min(COMBO.time[step], stats.cooldown));
+      return { duration, hitAt: 0.27 / duration };
+    },
+
+    _poseMavuika(t) {
+      if (!(this.time - t.cutAt < COMBO.restart)) t.nextCut = 0;
+      t.comboStep = t.nextCut ?? 0;
+      t.cutAt = this.time;
+    },
+
+    _mavuikaAttack(t, stats, target) {
+      const step = t.comboStep ?? 0;
+      t.nextCut = (step + 1) % COMBO.arcs.length;
+      show(this, t, 'mavuikaSwing', COMBO.shown[step], { step, angle: t.facing, radius: stats.range, arc: COMBO.arcs[step], swing: t.swingDir });
+      this.emit('mavuika_swing', { tower: t, step });
+      t.swings = COMBO.power[step].map((power, i) => ({ wait: i * COMBO.again[step], power, step, target }));
+      this._updateSwings(t, 0);
+    },
+
+    _updateSwings(t, dt) {
+      for (const s of t.swings) {
+        s.wait -= dt;
+        if (s.wait > 1e-8 || s.done) continue;
+        s.done = true;
+        const { range } = this.getTowerStats(t), damage = this._mavuikaPower(t) * s.power, arc = COMBO.arcs[s.step];
+        for (const e of [...this.enemies]) {
+          if (!real(e) || e.airborne || !this.enemies.includes(e) || !this.inAttackRange(t, e, range + (e === s.target ? 10 : 0))) continue;
+          const off = Math.atan2(e.y - t.y, e.x - t.x) - t.facing;
+          if (e !== s.target && Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) > arc / 2 && dist(t, e) > e.radius + 6) continue;
+          this._mavuikaHit(t, e, damage * (e === s.target ? 1 : COMBO.graze), 'physical', 'normal');
+        }
+      }
+      t.swings = t.swings.filter(s => !s.done);
+    },
+
+    // ---- Nightsoul and Fighting Spirit ------------------------------------------------
+
+    _gainSpirit(t, points) {
+      const before = t.spirit ?? 0;
+      t.spirit = Math.min(SPIRIT.max, before + points * (t.level >= SPIRIT.moreLevel ? SPIRIT.more : 1));
+      if (before < def.burstCost && t.spirit >= def.burstCost && t.level >= def.burstLevel) this.spawnFloatingText(t.x, t.y - 20, 'BURST READY!', '#57e3b6');
+    },
+
+    // Anyone from Natlan has spent Nightsoul. Runs from nightsoul.js, and from Aether's Pyro.
+    _spiritFromSoul(points) {
+      const t = this.getMavuika();
+      if (t && points > 0) this._gainSpirit(t, points * SPIRIT.soul);
+    },
+
+    // A normal attack of a teammate has hit.
+    _spiritFromHit(tower) {
+      const t = this.getMavuika();
+      if (!t || tower === t || !(t.spiritLeft > 0)) return;
+      const points = Math.min(SPIRIT.hit, t.spiritLeft);
+      t.spiritLeft -= points;
+      this._gainSpirit(t, points);
+    },
+
+    // She begins with a full bar, or goes on with what is left of it.
+    _useSoul(t, mode) {
+      if (!this.hasNightsoul(t)) this.startNightsoul(t, { max: t.level >= SOUL.longLevel ? SOUL.long : SOUL.max, drain: SOUL[mode] });
+      t.nightsoul.drain = SOUL[mode];
+      t.soulMode = mode;
+      t.skillCooldownTimer = 0;
+    },
+
+    _endSoul(t) {
+      if (t.soulMode === 'ring') t.ring = null;
+      t.soulMode = t.nightsoul = null;
+      t.skillCooldownTimer = def.skillCooldown;
+      if (this.aimingId === t.id) this.aimingId = null;
+      this.emit('mavuika_soul_end', t);
+    },
+
+    // Nothing drains during the seven seconds after her fall, during Unfettered, or while there is nobody left to fight.
+    _drainMavuika(t, dt) {
+      if (t.sunfall || t.crucible || t.unfettered > 0 || this._mavuikaCalm()) return;
+      const fighting = t.soulMode === 'ride' ? this.enemies.some(real) : this.ringWearers(t).some(o => this.enemies.some(e => real(e) && dist(o, e) <= RING.radius + e.radius));
+      this.drainNightsoul(t, dt, 1, fighting);
+    },
+
+    // Gift of Flaming Flowers
+    canGift(t) { return t.level >= GIFT.level; },
+    _flamingFlowers(t) {
+      t.giftLeft = GIFT.lasts;
+      show(this, t, 'mavuikaGift', 0.7, { radius: 20 });
+    },
+
+    // ---- R: Flamestrider ---------------------------------------------------------------
+
+    isRiding(t) { return !!t.ride && t.ride.phase !== 'home'; },
+
+    // Also what the dash asks
+    canRide(t) {
+      if (!this._mavuikaFree(t)) return false;
+      if (t.soulMode === 'ride') return this.canDash(t);
+      return this.hasNightsoul(t) || !(t.skillCooldownTimer > 0);
+    },
+
+    canDash(t) {
+      return this._mavuikaFree(t) && this.isRiding(t) && !['mount', 'dash', 'parked'].includes(t.ride.phase) &&
+        (!!t.crucible || t.unfettered > 0 || t.nightsoul?.points > DASH.cost);
+    },
+
+    _mavuikaSkill(t) {
+      if (!this.canRide(t)) return false;
+      if (t.soulMode === 'ride') return this._aimMavuika(t, 'dash', 'CLICK THE PATH');
+      t.ring = null;
+      this._useSoul(t, 'ride');
+      this._mount(t);
+      this.spawnFloatingText(t.x, t.y - 24, 'FLAMESTRIDER', SUNLIGHT);
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    // `d` is how far along the path she is, `ran` who was run over and when.
+    _mount(t, phase = 'mount') {
+      const home = t.ride?.home ?? { x: t.x, y: t.y };
+      this._cancelAttack(t);
+      t.swings = [];
+      t.ride = { home, phase, left: phase === 'mount' ? RIDE.mount : 0, d: this.getNearestPathPoint(t.x, t.y).distance, ran: new Map() };
+      if (phase !== 'mount') return;
+      this._animateTower(t, 'mount', RIDE.mount);
+      show(this, t, 'mavuikaMount', 0.6, { radius: 26 });
+    },
+
+    _rideTo(t, at, step) {
+      const far = dist(t, at);
+      if (far > 0.5) t.facing = Math.atan2(at.y - t.y, at.x - t.x);
+      const u = far > step ? step / far : 1;
+      t.x += (at.x - t.x) * u;
+      t.y += (at.y - t.y) * u;
+      return Math.max(0, step - far);
+    },
+
+    // Along the path towards `goal`, a distance on it. She first gets onto it from wherever she is.
+    _rideAlong(t, goal, step) {
+      const { ride } = t;
+      let left = this._rideTo(t, this.getPointAtDistance(ride.d), step);
+      if (left <= 0) return;
+      const from = { x: t.x, y: t.y }, way = goal - ride.d;
+      ride.d += Math.sign(way) * Math.min(Math.abs(way), left);
+      const at = this.getPointAtDistance(ride.d);
+      if (dist(from, at) > 0.5) t.facing = Math.atan2(at.y - from.y, at.x - from.x);
+      t.x = at.x;
+      t.y = at.y;
+    },
+
+    // Whoever she touches on her way, flyers not
+    _runOver(t, power) {
+      for (const e of [...this.enemies]) {
+        if (!real(e) || e.airborne || !this.enemies.includes(e) || dist(t, e) > RIDE.width + e.radius || this.time - (t.ride.ran.get(e.id) ?? -99) < RIDE.again) continue;
+        t.ride.ran.set(e.id, this.time);
+        show(this, e, 'mavuikaCrash', 0.32, { radius: 16, angle: t.facing });
+        this._mavuikaHit(t, e, this._mavuikaPower(t, true) * power, 'pyro', 'skill');
+        this.emit('mavuika_crash', t);
+      }
+    },
+
+    // Whom she rides to: by her Target buttons, after a dash first among those near the spot.
+    _rideTarget(t) {
+      const { ride } = t, spot = ride.near;
+      if (spot?.left > 0) {
+        const { x, y } = t;
+        Object.assign(t, { x: spot.x, y: spot.y });
+        const target = this._selectTarget(t, DASH.near, true);
+        Object.assign(t, { x, y });
+        if (target) return target;
+      }
+      return this._selectTarget(t, Infinity, true);
+    },
+
+    circleRadius(t) { return t.level >= CIRCLE.wideLevel ? CIRCLE.wide : CIRCLE.radius; },
+
+    _rideGroup(t, center) { return this.enemies.filter(e => real(e) && !e.airborne && !this._isThing(e) && dist(center, e) <= this.circleRadius(t)); },
+
+    _middle(group) { return { x: group.reduce((sum, e) => sum + e.x, 0) / group.length, y: group.reduce((sum, e) => sum + e.y, 0) / group.length }; },
+
+    _updateRide(t, dt) {
+      const { ride } = t, power = () => this._mavuikaPower(t, true);
+      if (ride.near) ride.near.left -= dt;
+      if (this._mavuikaHeld(t)) return;
+      // Out of Nightsoul: what she has begun she still finishes.
+      const lasts = !!t.crucible || t.unfettered > 0 || t.soulMode === 'ride', calm = this._mavuikaCalm();
+      const step = RIDE.speed * dt;
+
+      if (ride.phase === 'parked') { // at home between waves
+        if (!lasts) { t.ride = null; return; }
+        if (!calm) ride.phase = 'go';
+        return;
+      }
+      if (ride.phase === 'home') {
+        if (lasts && !calm) { ride.phase = 'go'; return; }
+        const { distance, x, y } = this.getNearestPathPoint(ride.home.x, ride.home.y);
+        if (!ride.turned && dist(t, { x, y }) > 3 && dist(t, ride.home) > dist(ride.home, { x, y })) return this._rideAlong(t, distance, step);
+        ride.turned = true;
+        this._rideTo(t, ride.home, step);
+        if (dist(t, ride.home) > 0.5) return;
+        Object.assign(t, ride.home);
+        if (lasts) { ride.phase = 'parked'; ride.turned = false; return; }
+        t.ride = null;
+        t.nextCut = 0;
+        this._animateTower(t, 'dismount', 0.35);
+        this.emit('mavuika_home', t);
+        return;
+      }
+      if (ride.phase === 'mount') {
+        ride.left -= dt;
+        if (ride.left <= 0) ride.phase = 'go';
+        return;
+      }
+      if (ride.phase === 'dash') {
+        const before = ride.d;
+        this._rideAlong(t, ride.goal, DASH.speed * dt);
+        this._runOver(t, DASH.power);
+        if (ride.d !== before || Math.abs(ride.d - ride.goal) > 0.5) return;
+        ride.phase = 'go';
+        return;
+      }
+      if (ride.phase === 'go') {
+        if (!lasts || calm) { this._rideHome(t); return; }
+        const target = this._rideTarget(t);
+        if (!target) return;
+        const near = dist(t, target);
+        // Close by she leaves the path, for enemies who march beside it or walk off it
+        if (near < 50) this._rideTo(t, target, Math.min(step, Math.max(0, near - RIDE.reach - target.radius + 1)));
+        else this._rideAlong(t, this.getNearestPathPoint(target.x, target.y).distance, step);
+        this._runOver(t, RIDE.over);
+        if (!this.enemies.includes(target) || dist(t, target) > RIDE.reach + target.radius + 4) return;
+        const group = this._rideGroup(t, target);
+        ride.d = this.getNearestPathPoint(t.x, t.y).distance;
+        t.strikes = (t.strikes ?? 0) + 1;
+        if (t.wrath && window.GTD.SCARAMOUCHE.combat.loseTemper(this.enemyCombat, t, target)) return;
+        if (group.length >= CIRCLE.from) {
+          const middle = this._middle(group);
+          Object.assign(ride, { phase: 'circle', age: 0, ticks: 0, middle, turn: Math.atan2(t.y - middle.y, t.x - middle.x) });
+          show(this, middle, 'mavuikaCircle', CIRCLE.lasts + 0.5, { radius: this.circleRadius(t), tower: t });
+          this.emit('mavuika_circle', t);
+        } else {
+          Object.assign(ride, { phase: 'blows', age: 0, step: 0, struck: false, target, side: Math.atan2(t.y - target.y, t.x - target.x) });
+          this._swingBlow(t);
+        }
+        return;
+      }
+      ride.age += dt;
+      if (ride.phase === 'blows') {
+        const { target } = ride, lives = this.enemies.includes(target) && real(target) && !target.airborne;
+        if (lives) {
+          const off = RIDE.reach + target.radius - 3, at = { x: target.x + Math.cos(ride.side) * off, y: target.y + Math.sin(ride.side) * off };
+          this._rideTo(t, at, step);
+          t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+        }
+        if (!ride.struck && ride.age >= RIDE.hitAt) {
+          ride.struck = true;
+          if (lives) this._mavuikaArea(t, target, RIDE.splash, power() * RIDE.blows[ride.step], 'skill', { main: target, graze: RIDE.graze, ground: true });
+        }
+        if (ride.age < RIDE.each) return;
+        ride.age -= RIDE.each;
+        ride.struck = false;
+        ride.step++;
+        if (!lives || ride.step >= RIDE.blows.length) { ride.phase = 'go'; ride.d = this.getNearestPathPoint(t.x, t.y).distance; return; }
+        this._swingBlow(t);
+        return;
+      }
+      const radius = this.circleRadius(t);
+      if (ride.phase === 'circle') {
+        const group = this._rideGroup(t, ride.middle);
+        if (group.length) {
+          const middle = this._middle(group), u = Math.min(1, dt * 4);
+          ride.middle.x += (middle.x - ride.middle.x) * u;
+          ride.middle.y += (middle.y - ride.middle.y) * u;
+        }
+        ride.turn += CIRCLE.turns * Math.PI * 2 * dt / CIRCLE.lasts;
+        const at = inside({ x: ride.middle.x + Math.cos(ride.turn) * radius * 0.86, y: ride.middle.y + Math.sin(ride.turn) * radius * 0.86 });
+        this._rideTo(t, at, step * 3);
+        t.facing = ride.turn + Math.PI / 2;
+        while (ride.ticks < Math.floor(ride.age / CIRCLE.every + 1e-8) && ride.ticks < CIRCLE.lasts / CIRCLE.every) {
+          ride.ticks++;
+          this._mavuikaArea(t, ride.middle, radius, power() * CIRCLE.power, 'skill', { ground: true });
+          this.emit('mavuika_spin', t);
+        }
+        if (ride.age < CIRCLE.lasts && (group.length || ride.age < 0.5)) return;
+        Object.assign(ride, { phase: 'slash', age: 0, struck: false, leap: { x: t.x, y: t.y } });
+        t.facing = Math.atan2(ride.middle.y - t.y, ride.middle.x - t.x);
+        this._animateTower(t, 'slash', CIRCLE.slashTime);
+        return;
+      }
+      if (ride.phase === 'slash') {
+        if (!ride.struck && ride.age >= CIRCLE.slashAt) {
+          ride.struck = true;
+          show(this, ride.middle, 'mavuikaSlash', 0.6, { radius: radius * 1.15, angle: t.facing });
+          this.emit('mavuika_slash', t);
+          this._mavuikaArea(t, ride.middle, radius * 1.15, power() * CIRCLE.slash, 'skill', { ground: true });
+        }
+        if (ride.age < CIRCLE.slashTime) return;
+        ride.phase = 'go';
+        ride.d = this.getNearestPathPoint(t.x, t.y).distance;
+      }
+    },
+
+    _swingBlow(t) {
+      const { step, target } = t.ride;
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      t.swingDir = -t.swingDir;
+      this._animateTower(t, 'blow', RIDE.each);
+      show(this, target, 'mavuikaBlow', 0.34, { step, angle: t.facing, radius: RIDE.splash + (step === 4 ? 10 : 0), swing: t.swingDir, from: { x: t.x, y: t.y } });
+      this.emit('mavuika_blow', { tower: t, step });
+    },
+
+    _rideHome(t) {
+      t.ride.phase = 'home';
+      t.ride.turned = false;
+      t.ride.d = this.getNearestPathPoint(t.x, t.y).distance;
+      this.emit('mavuika_leave', t);
+    },
+
+    // The dash of R asks for a click. The same key again cancels.
+    _aimMavuika(t, aims, text) {
+      if (this.aimingId === t.id && t.aims === aims) { this.aimingId = null; return false; }
+      this.placingCharId = this.signingId = null;
+      this.selectedTowerId = null; // her menu would cover part of the map
+      this.aimingId = t.id;
+      t.aims = aims;
+      this.spawnFloatingText(t.x, t.y - 22, text, SUNLIGHT);
+      return true;
+    },
+
+    placeMavuikaAim(x, y) { return this.dashTo(x, y); },
+
+    // Where a click here would send her. `ok` is false too far from the path.
+    dashSpot(x, y) {
+      const at = this.getNearestPathPoint(x, y);
+      return { ...at, ok: dist(at, { x, y }) <= DASH.reach };
+    },
+
+    dashTo(x, y, id = this.aimingId) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || t?.charId !== 'mavuika') return false;
+      if (!this.canDash(t)) { this.aimingId = null; return false; }
+      const spot = this.dashSpot(x, y);
+      if (!spot.ok) {
+        this.spawnFloatingText(x, y - 12, 'CLICK THE PATH', '#ff8a8a');
+        return false;
+      }
+      this.aimingId = null;
+      if (!t.crucible && !(t.unfettered > 0)) {
+        t.nightsoul.points -= DASH.cost;
+        this._spiritFromSoul(DASH.cost);
+      }
+      const d = this.getNearestPathPoint(t.x, t.y).distance;
+      Object.assign(t.ride, { phase: 'dash', d, goal: spot.distance, ran: new Map(), near: { x: spot.x, y: spot.y, left: DASH.stays + Math.abs(spot.distance - d) / DASH.speed } });
+      t.casts = (t.casts ?? 0) + 1;
+      show(this, t, 'mavuikaDash', 0.5, { radius: 22, angle: Math.atan2(spot.y - t.y, spot.x - t.x) });
+      this.emit('mavuika_dash', t);
+      return true;
+    },
+
+    // ---- T: Ring of Searing Radiance ------------------------------------------------------
+
+    canRing(t) {
+      return t.level >= def.swapLevel && t.soulMode !== 'ring' && this._mavuikaFree(t) && (this.hasNightsoul(t) || !(t.skillCooldownTimer > 0));
+    },
+
+    // She and everyone right next to her place wear one, no click needed. Whoever comes or goes meanwhile gets or loses theirs.
+    wearRings(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || t?.charId !== 'mavuika' || !this.canRing(t)) return false;
+      if (this.aimingId === t.id) this.aimingId = null;
+      this._useSoul(t, 'ring');
+      t.ring = { next: 0.3 };
+      if (!t.ride) this._animateTower(t, 'skill', 0.7);
+      for (const o of this.ringWearers(t)) show(this, o, 'mavuikaRing', 0.6, { radius: 24, from: { x: t.x, y: t.y }, tower: o });
+      this.spawnFloatingText(t.x, t.y - 24, 'SEARING RADIANCE', SUNLIGHT);
+      this.emit('skill_cast', t);
+      return true;
+    },
+    // The middle of that small circle: where she stands when she isn't riding
+    ringHome(t) { return t.ride?.home ?? t.sunfall?.home ?? t.sunfall?.from ?? t; },
+
+    _ringPower(t) { return this._mavuikaPower(t) * RING.power * (t.level >= RING.strongLevel ? RING.strong : 1); },
+
+    // One blow of a ring. Rings side by side share their enemies: `struck` holds whom this beat has already hit, `free` is Unfettered with a pause of its own.
+    _pulseRing(t, wearer, free, struck) {
+      show(this, wearer, 'mavuikaRadiance', 0.5, { radius: RING.radius, tower: wearer });
+      this.emit('mavuika_ring', { tower: t, wearer });
+      this.enemyCombat.elements.triggerBuds(wearer, 'pyro', false, RING.radius);
+      const hit = [];
+      for (const e of [...this.enemies]) {
+        if (!real(e) || !this.enemies.includes(e) || dist(wearer, e) > RING.radius + e.radius) continue;
+        if (struck?.has(e.id)) continue;
+        if (free && this.time - (t.ringed.get(e.id) ?? -99) < FREE.gap - 1e-6) continue;
+        if (!this._mavuikaHit(t, e, this._ringPower(t), 'pyro', 'skill')) continue;
+        struck?.add(e.id);
+        if (free) t.ringed.set(e.id, this.time);
+        hit.push(e);
+        if (t.level >= RING.exposeLevel) e.radiantUntil = this.time + RING.exposed;
+      }
+      if (!free) return;
+      for (const e of hit.filter(e => this.enemies.includes(e)).slice(0, FREE.most)) {
+        (t.bikes ??= []).push({ sx: wearer.x, sy: wearer.y, x: e.x, y: e.y, target: e, age: 0, damage: this._mavuikaPower(t) * FREE.bike });
+      }
+    },
+
+    _flyBikes(t, dt) {
+      t.bikes = t.bikes.filter(b => {
+        b.age += dt;
+        if (this.enemies.includes(b.target)) { b.x = b.target.x; b.y = b.target.y; }
+        if (b.age < FREE.flight) return true;
+        show(this, b, 'mavuikaBike', 0.5, { radius: FREE.radius, angle: Math.atan2(b.y - b.sy, b.x - b.sx) });
+        this.emit('mavuika_bike', t);
+        this._mavuikaArea(t, b, FREE.radius, b.damage, 'skill', { main: b.target, graze: 0.4 });
+        return false;
+      });
+    },
+
+    // ---- Q: Hour of Burning Skies ------------------------------------------------------------
+
+    canMavuikaBurst(t) { return t.level >= def.burstLevel && t.spirit >= def.burstCost && this._mavuikaFree(t) && !(t.burstRest > 0); },
+
+    sunfallRadius(t) { return t.level >= SUN.wideLevel ? SUN.wide : SUN.radius; },
+
+    // The spot that catches the most enemies, wherever on the map. Between equals the one with more HP
+    _sunfallSpot(t, ahead) {
+      const radius = this.sunfallRadius(t), seen = this.enemies.filter(e => real(e) && !this._isThing(e));
+      let best = null, most = 0, health = 0;
+      for (const at of seen) {
+        const caught = seen.filter(e => dist(at, e) <= radius + e.radius), hp = caught.reduce((sum, e) => sum + e.hp, 0);
+        if (caught.length > most || caught.length === most && hp > health) [best, most, health] = [at, caught.length, hp];
+      }
+      if (!best) return null;
+      const way = this.enemyCombat.isPetrified(best) || best.frozenUntil > this.time ? 0 : (best.laneSpeed ?? 0) * ahead;
+      if (!way || best.distance == null) return { x: best.x, y: best.y };
+      const now = this.getPointAtDistance(best.distance), then = this.getPointAtDistance(best.distance + way);
+      return { x: best.x + then.x - now.x, y: best.y + then.y - now.y };
+    },
+
+    _mavuikaBurst(t) {
+      if (!this.canMavuikaBurst(t)) return false;
+      const spot = this._sunfallSpot(t, SUN.rise + SUN.wait + SUN.fall);
+      if (!spot) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO TARGET', '#ffd489');
+        return false;
+      }
+      this._cancelAttack(t);
+      t.swings = [];
+      if (this.aimingId === t.id) this.aimingId = null;
+      t.sunfall = { age: 0, spent: t.spirit, spot, from: { x: t.x, y: t.y } };
+      t.spirit = 0;
+      t.burstRest = SUN.rest;
+      t.aloft = true;
+      t.facing = Math.atan2(spot.y - t.y, spot.x - t.x);
+      this._animateTower(t, 'burst', SUN.rise + SUN.wait + SUN.fall);
+      show(this, t, 'mavuikaRise', SUN.rise + SUN.wait, { radius: 34 });
+      this.spawnFloatingText(t.x, t.y - 26, def.burstName, SUNLIGHT);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    // From 0 to 1: how high she is right now
+    sunfallHeight(t) {
+      const { age } = t.sunfall, falling = age - SUN.rise - SUN.wait;
+      return falling > 0 ? Math.max(0, 1 - (falling / SUN.fall) ** 2) : 1 - (1 - Math.min(1, age / SUN.rise)) ** 3;
+    },
+
+    _updateSunfall(t, dt) {
+      const s = t.sunfall, top = SUN.rise + SUN.wait;
+      s.age += dt;
+      if (s.age < top) return;
+      if (!s.over) {
+        s.over = true;
+        s.home = t.ride?.home ?? { ...s.from };
+        s.spot = inside(this._sunfallSpot(t, SUN.fall) ?? s.spot);
+        t.x = s.spot.x;
+        t.y = s.spot.y;
+        show(this, s.spot, 'mavuikaFall', SUN.fall, { radius: this.sunfallRadius(t) });
+      }
+      if (s.age < top + SUN.fall) return;
+      const radius = this.sunfallRadius(t), damage = this._mavuikaPower(t) * SUN.power * (t.level >= SUN.wideLevel ? SUN.strong : 1) * (1 + SUN.over * (s.spent - def.burstCost));
+      t.sunfall = null;
+      t.aloft = false;
+      this._mount(t, 'go');
+      t.ride.home = s.home;
+      t.crucible = { left: CRUCIBLE.lasts, power: 1 + CRUCIBLE.power * s.spent };
+      this._animateTower(t, 'land', 0.4);
+      show(this, s.spot, 'mavuikaSunfell', 1.3, { radius });
+      this.emit('mavuika_sunfell', t);
+      if (t.level >= LEAD.level) this.kiongozi = { left: LEAD.lasts, steady: t.level >= LEAD.steadyLevel };
+      this._mavuikaArea(t, s.spot, radius, damage, 'burst');
+    },
+
+    // Kiongozi: how much more everyone deals right now, added to other bonuses
+    leadBoost() {
+      const lead = this.kiongozi;
+      return lead?.left > 0 ? LEAD.damage * (lead.steady ? 1 : lead.left / LEAD.lasts) : 0;
+    },
+
+    // ---- Y: Authority of War --------------------------------------------------------------------
+
+    canWar(t) { return t.level >= def.warLevel && this._mavuikaFree(t) && !(t.warTimer > 0) && !this.sacredFlame; },
+
+    useAuthorityOfWar(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || t?.charId !== 'mavuika' || !this.canWar(t)) return false;
+      if (this._mavuikaCalm()) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO ENEMY', '#ffd489');
+        return false;
+      }
+      t.warTimer = WAR.cooldown;
+      this.sacredFlame = { owner: t.id, left: WAR.lasts, age: 0, kills: 0, share: 0, fallen: [], x: t.x, y: t.y };
+      if (!t.ride) this._animateTower(t, 'skill', 0.8);
+      show(this, t, 'mavuikaWar', 1.4, { radius: 60 });
+      this.spawnFloatingText(t.x, t.y - 26, WAR.name, SUNLIGHT);
+      this.emit('mavuika_war', { tower: t, part: 'begin' });
+      return true;
+    },
+
+    victories() {
+      const flame = this.sacredFlame;
+      return flame ? Math.floor(flame.kills / WAR.kills) + Math.floor(flame.share / WAR.boss + 1e-9) : 0;
+    },
+
+    // An enemy has fallen, or a boss has lost HP.
+    _warKill(e) {
+      if (this.sacredFlame && !ENEMIES[e.typeId].object) this.sacredFlame.kills++;
+    },
+    _warHurt(e, damage) {
+      if (this.sacredFlame && ENEMIES[e.typeId].bossBar) this.sacredFlame.share += damage / e.maxHp;
+    },
+
+    // Someone has lost all of their HP. True if they fight on.
+    _burnOn(tower) {
+      const flame = this.sacredFlame;
+      if (!flame || flame.out || tower.id === flame.owner || CHARACTERS[tower.charId].endless) return false;
+      tower.hp = 1;
+      if (tower.fightsOn) return true;
+      tower.fightsOn = true;
+      flame.fallen.push(tower.id);
+      const until = this.time + flame.left + 0.2;
+      tower.evadeUntil = Math.max(tower.evadeUntil ?? 0, until);
+      tower.steadyUntil = Math.max(tower.steadyUntil ?? 0, until);
+      this._keepClean(tower);
+      show(this, tower, 'mavuikaKindle', 0.9, { radius: 22 });
+      this.spawnFloatingText(tower.x, tower.y - 22, 'FIGHTS ON', SUNLIGHT);
+      this.emit('mavuika_war', { tower, part: 'kindle' });
+      return true;
+    },
+
+    // What defeats the whole map at once blows the flame out first.
+    quenchFlame() { if (this.sacredFlame) this._endFlame(0); },
+
+    // `won` of them stand up again, in the order they fell. The others are gone.
+    _endFlame(won) {
+      const { fallen } = this.sacredFlame;
+      this.sacredFlame = null;
+      for (const id of fallen) {
+        const tower = this.towers.find(o => o.id === id);
+        if (!tower) continue;
+        tower.fightsOn = false;
+        tower.evadeUntil = tower.steadyUntil = 0;
+        if (won-- > 0) {
+          tower.hp = Math.round(tower.maxHp * WAR.hp);
+          this.risenAt = this.time; // starts the song, see royal-music.js
+          show(this, tower, 'mavuikaReturn', 1, { radius: 24 });
+          this.spawnFloatingText(tower.x, tower.y - 22, 'VICTORIOUS', SUNLIGHT);
+          this.emit('mavuika_war', { tower, part: 'return' });
+        } else {
+          tower.hp = 0;
+          this.killTower(tower, 'BURNT OUT');
+        }
+      }
+    },
+
+    _updateFlame(dt) {
+      const flame = this.sacredFlame;
+      flame.age += dt;
+      // The wave is won, so everyone who burns has won too.
+      if (this._mavuikaCalm()) return this._endFlame(Infinity);
+      if (!this.towers.some(t => t.id === flame.owner)) return this._endFlame(0);
+      flame.left -= dt;
+      if (flame.left <= 0) this._endFlame(this.victories());
+    },
+
+    // ---- U: "Humanity's Name" Unfettered -------------------------------------------------------------
+
+    canUnfetter(t) { return t.level >= def.unfetteredLevel && this._mavuikaFree(t) && !(t.unfetteredTimer > 0) && !(t.unfettered > 0); },
+
+    useUnfettered(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || t?.charId !== 'mavuika' || !this.canUnfetter(t)) return false;
+      if (this._mavuikaCalm()) {
+        this.spawnFloatingText(t.x, t.y - 18, 'NO ENEMY', '#ffd489');
+        return false;
+      }
+      t.unfetteredTimer = FREE.cooldown;
+      t.unfettered = FREE.lasts;
+      t.ringed = new Map();
+      t.beats = new Map();
+      if (!t.ride || t.ride.phase === 'home') this._mount(t);
+      for (const o of this.towers) show(this, o, 'mavuikaRing', 0.6, { radius: 24, from: { x: t.x, y: t.y }, tower: o });
+      this.spawnFloatingText(t.x, t.y - 26, FREE.name, SUNLIGHT);
+      this.emit('mavuika_unfettered', t);
+      return true;
+    },
+
+    // Who wears a ring right now, for the drawing too
+    ringWearers(t) {
+      if (t.unfettered > 0) return this.towers.filter(o => o.hp > 0);
+      if (!t.ring) return [];
+      const home = this.ringHome(t);
+      return this.towers.filter(o => o === t || dist(o, home) <= RING.near);
+    },
+
+    _updateRings(t, dt) {
+      if (t.unfettered > 0) {
+        t.unfettered = Math.max(0, t.unfettered - dt);
+        this.ringWearers(t).forEach((o, i, all) => {
+          let wait = (t.beats.get(o.id) ?? RING.every * i / all.length) - dt; // one after the other
+          if (wait <= 0) {
+            wait += RING.every;
+            this._pulseRing(t, o, true);
+          }
+          t.beats.set(o.id, wait);
+        });
+        return;
+      }
+      if (!t.ring) return;
+      t.ring.next -= dt;
+      if (t.ring.next > 0) return;
+      t.ring.next += RING.every;
+      const struck = new Set();
+      for (const o of this.ringWearers(t)) this._pulseRing(t, o, false, struck);
+    },
+
+    // ---- Every frame -------------------------------------------------------------------------------------
+
+    _updateMavuika(t, dt) {
+      const down = key => { if (t[key] > 0) t[key] = Math.max(0, t[key] - dt); };
+      ['burstRest', 'giftLeft', 'warTimer', 'unfetteredTimer'].forEach(down);
+      t.spiritLeft = Math.min(SPIRIT.perSecond, (t.spiritLeft ?? 0) + SPIRIT.perSecond * dt);
+      if (t.crucible && !t.sunfall && !this._mavuikaCalm() && (t.crucible.left -= dt) <= 0) t.crucible = null;
+      if (t.swings?.length) {
+        if (this._mavuikaHeld(t)) t.swings = [];
+        else this._updateSwings(t, dt);
+      }
+      if (t.nightsoul && t.soulMode) {
+        this._drainMavuika(t, dt);
+        if (t.nightsoul.points <= 0) this._endSoul(t);
+      }
+      if (t.sunfall) this._updateSunfall(t, dt);
+      else if (t.ride) this._updateRide(t, dt);
+      if (!this._mavuikaCalm()) this._updateRings(t, dt);
+      if (t.bikes?.length) this._flyBikes(t, dt);
+      // She has no Energy. This only tells the ring around her that Q is ready.
+      t.energy = this.canMavuikaBurst(t) ? t.maxEnergy : 0;
+    },
+
+    // She is still on her way, so the time between waves doesn't stand still yet.
+    mavuikaBusy(t) { return !!t.sunfall || !!t.bikes?.length || !!t.ride && t.ride.phase !== 'parked'; },
+
+    // Stopped in the middle: she falls, a stopped test wave, Sandrone's Reversion. She stands in her own place again.
+    _removeMavuika(t) {
+      if (this.aimingId === t.id) this.aimingId = null;
+      const home = t.ride?.home ?? t.sunfall?.home ?? t.sunfall?.from;
+      if (home) Object.assign(t, { x: home.x, y: home.y });
+      if (t.soulMode) t.skillCooldownTimer = def.skillCooldown;
+      Object.assign(t, { ride: null, ring: null, soulMode: null, nightsoul: null, sunfall: null, crucible: null, unfettered: 0, bikes: null, swings: [], giftLeft: 0, aloft: false, nextCut: 0 });
+    },
+  });
+})();
+
+;
 // src/skirk-tower.js
 // Skirk as a tower, after her playable kit. The design is in docs/skirk.md, the effects are drawn elsewhere from the zones and fields named there.
 //   Normal  Havoc: Sunder: five gold cuts, or a thrown spear when nobody on the ground is in reach
@@ -25543,7 +28636,7 @@ window.GTD = window.GTD || {};
       const gone = this.time + TELEPORT.open * pace, appear = gone + TELEPORT.gone * pace;
       const from = { x: t.x, y: t.y }, to = { x: Math.round(x), y: Math.round(y) };
       t.teleport = { start: this.time, open: this.time + TELEPORT.open * pace * 2 / 3, gone, appear, end: appear + TELEPORT.out * pace, from, to };
-      t.skillCooldownTimer = TELEPORT.cooldown;
+      t.skillCooldownTimer = t.teleport.end - this.time + TELEPORT.cooldown;
       t.secondCut = t.spearThrow = null;
       t.facing = Math.atan2(to.y - from.y, to.x - from.x);
       this._animateTower(t, 'skill', 0.6);
@@ -25772,6 +28865,793 @@ window.GTD = window.GTD || {};
       if (tower.charId === 'skirk') return this._calmSkirk(tower);
       const t = this.getSkirk();
       if (t?.disciple === tower.id) t.disciple = null;
+    },
+  });
+})();
+
+;
+// src/tsaritsa-tower.js
+// Anastasya, the Tsaritsa as a tower, after her playable kit. The design is in docs/tsaritsa-tower.md, the effects are in tsaritsa-tower-vfx.js.
+//   Bow (Blessing of Love)     R  the Palestar Crown over a teammate   Q  To the New World: she freezes herself, everyone else gets stronger
+//   Spear (Blessing of Honor)  T  begins it   Q  The Evernight Yields to Dawn: she freezes teammates and borrows their strength
+//   Y  Authority of Love (our own): lifts every curse from the map
+//   U  Descend: the great bow, with Aether's light. Pierro joins once he has a tower
+(function () {
+  const { CHARACTERS, ENEMIES, GameEngine } = window.GTD;
+  const def = CHARACTERS.tsaritsa;
+  const { bow: BOW, crown: CROWN, accolades: ACCOLADES, newWorld: WORLD, triumph: TRIUMPH, honor: HONOR, spear: SPEAR, evernight: NIGHT, doom: DOOM,
+    whirl: WHIRL, authority: STAR, descend: BOW_OF_ALL, energy: ENERGY } = def;
+  const ICE = '#9fdcff', GOLD = '#ffd35a';
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const real = e => e.hp > 0 && !e.hidden && !e.spent && !e.moonTrip;
+  const show = (game, at, vfx, life, more) => game.enemyCombat.zone({ x: at.x, y: at.y }, { vfx, life, masque: true, color: ICE, ...more });
+  const HILICHURLS = new Set(['hilichurl', 'rock_hilichurl', 'club_hilichurl', 'berserker_hilichurl']);
+  // What runs out by itself on a frozen character comes from others and doesn't wait for them.
+  const OTHERS = new Set(['iceUntil', 'evadeUntil', 'steadyUntil', 'lanternUntil', 'starUntil', 'aegisUntil', 'scorchUntil', 'scorchTickAt', 'chillUntil', 'refractedUntil', 'crystalUntil',
+    'superconductUntil', 'revertedUntil', 'fogUntil', 'sealedUntil', 'frozenUntil', 'freezeReadyAt', 'lifeBondUntil', 'wetUntil', 'stoneUntil', 'pierceTextAt', 'orbReadyAt', 'lightReadyAt']);
+
+  Object.assign(GameEngine.prototype, {
+    getAnastasya() { return this.towers.find(t => t.charId === 'tsaritsa'); },
+
+    inHonor(t) { return t.honorUntil > this.time; },
+    isIced(t) { return t.iceUntil > this.time; },
+    _herFree(t) { return t.stunTimer <= 0 && !t.mind && !this.isIced(t) && !(t.star && this.time < t.star.shinesAt) && !t.doom && !t.descend; },
+
+    // Everything she deals herself. The spear is stronger from level 22 on.
+    _herPower(t) { return def.levels[t.level - 1].damage * (this.inHonor(t) && t.level >= HONOR.keenLevel ? HONOR.keen : 1); },
+
+    _herHit(t, e, damage, attack) {
+      return this._damageEnemy(this.enemies.indexOf(e), damage, t, ICE, 'cryo', false, attack) > 0;
+    },
+
+    _herArea(t, at, radius, damage, attack, groundOnly = false) {
+      this.enemyCombat.elements.triggerBuds(at, 'cryo', false, radius);
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (!real(e) || groundOnly && e.airborne || !this.enemies.includes(e) || dist(at, e) > radius + e.radius) continue;
+        if (this._herHit(t, e, damage, attack)) hits++;
+      }
+      return hits;
+    },
+
+    _herEnergy(t, amount) {
+      if (!t.lent) this._gainTowerEnergy(t, amount);
+    },
+
+    // The enemy with the most HP, wherever they are
+    _toughest() {
+      return this.enemies.reduce((best, e) => real(e) && !ENEMIES[e.typeId].object && !this.enemyCombat.isInvulnerable(e) && e.hp > (best?.hp ?? 0) ? e : best, null);
+    },
+
+    // ---- Attacks ------------------------------------------------------------------
+
+    // Called instead of the usual swing. Everything that lands later waits in `strokes`.
+    _anastasyaAttack(t) {
+      if (!this._herFree(t)) return;
+      if (this.inHonor(t)) return this._spearAttack(t);
+      const stats = this.getTowerStats(t), target = this._selectTarget(t, stats.range);
+      if (!target) return;
+      if (this.time - t.shotAt > BOW.restart) t.nextShot = 0;
+      const step = t.nextShot ?? 0;
+      t.nextShot = (step + 1) % BOW.arrows.length;
+      t.shotAt = this.time;
+      t.cooldownTimer = stats.cooldown;
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      this._dance(t, step, BOW.aim[step], 0.86);
+      (t.strokes ??= []).push({ at: this.time + BOW.aim[step], kind: 'bow', step, target });
+      this.emit('tsaritsa_draw', { tower: t, step });
+    },
+
+    // She never holds her weapon. The effects file moves her and the weapon after `act`: which attack it is and when it strikes.
+    _dance(t, step, aim, length) {
+      this._animateTower(t, 'normal', length);
+      t.act = { step, spear: this.inHonor(t), start: this.time, strike: this.time + aim, end: this.time + length };
+    },
+
+    // Who the arrows of one attack fly at: the target first, then others in the order she would pick them.
+    _arrowTargets(t, target, count) {
+      const range = this.getTowerStats(t).range;
+      const others = count < 2 ? [] : this.enemies.filter(e => e !== target && real(e) && !this._isThing(e) && this.inAttackRange(t, e, range) && !this.enemyCombat.outOfReach(e, t) &&
+        !this.enemyCombat.isInvulnerable(e)).sort((a, b) => this._prefers(t, a, b) ? -1 : 1);
+      const all = [target, ...others];
+      return Array.from({ length: count }, (_, i) => all[i % all.length]);
+    },
+
+    _loose(t, { step, target }) {
+      const stats = this.getTowerStats(t);
+      if (!this.enemies.includes(target) || !real(target) || this.enemyCombat.outOfReach(target, t)) target = this._selectTarget(t, stats.range);
+      if (!target) return;
+      const count = BOW.arrows[step], targets = this._arrowTargets(t, target, count);
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      t.strikes = (t.strikes ?? 0) + 1;
+      targets.forEach((e, i) => {
+        const side = (i - (count - 1) / 2) * BOW.spread[step], x = t.x + Math.cos(t.facing) * 12 - Math.sin(t.facing) * side, y = t.y + Math.sin(t.facing) * 12 + Math.cos(t.facing) * side;
+        const angle = Math.atan2(e.y - y, e.x - x);
+        (t.arrows ??= []).push({ target: e, x, y, sx: x, sy: y, dx: Math.cos(angle), dy: Math.sin(angle), damage: this._herPower(t) * BOW.power[step], gold: BOW.gold[step], last: step === 4 });
+      });
+      show(this, t, 'nastyaShot', 0.45, { angle: t.facing, step });
+      this._herEnergy(t, ENERGY.shot);
+      this.emit('tsaritsa_loose', { tower: t, step });
+    },
+
+    // An arrow follows its target. If the target is gone, it flies on straight and hits whoever stands in the way.
+    _flyArrows(t, dt) {
+      t.arrows = t.arrows.filter(a => {
+        const step = BOW.speed * dt, lives = this.enemies.includes(a.target) && real(a.target);
+        if (lives) {
+          const gap = Math.hypot(a.target.x - a.x, a.target.y - a.y);
+          if (gap > 0.01) { a.dx = (a.target.x - a.x) / gap; a.dy = (a.target.y - a.y) / gap; }
+          if (gap <= step + a.target.radius) return this._arrowLands(t, a, a.target);
+        } else {
+          const hit = this.enemies.find(e => {
+            if (!real(e)) return false;
+            const along = Math.max(0, Math.min(step, (e.x - a.x) * a.dx + (e.y - a.y) * a.dy));
+            return Math.hypot(e.x - a.x - a.dx * along, e.y - a.y - a.dy * along) <= e.radius + 3;
+          });
+          if (hit) return this._arrowLands(t, a, hit);
+        }
+        a.x += a.dx * step;
+        a.y += a.dy * step;
+        return a.x > -40 && a.y > -40 && a.x < window.GTD.CONFIG.WIDTH + 40 && a.y < window.GTD.CONFIG.HEIGHT + 40;
+      });
+    },
+
+    _arrowLands(t, a, e) {
+      show(this, e, a.gold ? 'royalGold' : 'royalArrow', a.last ? 0.5 : 0.34, { radius: a.last ? 26 : 17, finisher: a.last });
+      this.emit('tsaritsa_hit', { tower: t, gold: a.gold, last: a.last });
+      this._herHit(t, e, a.damage, 'normal');
+      return false;
+    },
+
+    _spearAttack(t) {
+      const near = this._selectTarget(t, SPEAR.radius, true), far = near ?? this._selectTarget(t, def.levels[0].range);
+      if (!far) return;
+      if (this.time - t.shotAt > BOW.restart) t.nextCut = 0;
+      const step = near ? t.nextCut ?? 0 : 4;
+      if (near) t.nextCut = (step + 1) % 5;
+      t.shotAt = this.time;
+      t.cooldownTimer = near ? SPEAR.every : SPEAR.alone;
+      t.facing = Math.atan2(far.y - t.y, far.x - t.x);
+      this._dance(t, step, SPEAR.aim[step], 0.58);
+      const at = this.time + SPEAR.aim[step];
+      if (step === 4) (t.strokes ??= []).push({ at, kind: 'lance', target: far, power: SPEAR.arrow, borrows: true });
+      else for (let hit = 0; hit < SPEAR.hits[step]; hit++) (t.strokes ??= []).push({ at: at + hit * SPEAR.gap[step], kind: 'cut', step, hit, target: far, borrows: !hit });
+      this.emit('tsaritsa_spear', { tower: t, step });
+    },
+
+    _spearCut(t, { step, hit, target, borrows }) {
+      this.emit('tsaritsa_cut', { tower: t, step, hit });
+      show(this, t, 'nastyaCut', step === 2 ? 0.6 : 0.42, { radius: SPEAR.radius, look: SPEAR.looks[step], hit, turn: t.facing });
+      const hits = this._herArea(t, t, SPEAR.radius, this._herPower(t) * SPEAR.power[step], 'normal', true);
+      if (hits && !hit) this._herEnergy(t, ENERGY.spear);
+      if (hits && borrows) this._useLent(t, target);
+    },
+
+    // An arrow made of her spear crosses the whole map. `extra` is borrowed strength for the one she aims at.
+    _lance(t, target, power, width, attack, extra = 0, last = false) {
+      if (!this.enemies.includes(target) || !real(target)) target = this._selectTarget(t, def.levels[0].range);
+      if (!target) return false;
+      const angle = t.facing = Math.atan2(target.y - t.y, target.x - t.x), dx = Math.cos(angle), dy = Math.sin(angle);
+      show(this, target, last ? 'royalDoom' : 'nastyaLance', last ? 0.7 : 0.45, { from: { x: t.x, y: t.y }, look: 6, last, radius: 26, angle });
+      let hits = 0;
+      for (const e of [...this.enemies]) {
+        if (!real(e) || !this.enemies.includes(e)) continue;
+        const along = (e.x - t.x) * dx + (e.y - t.y) * dy;
+        if (e !== target && (along < 0 || Math.abs((e.x - t.x) * dy - (e.y - t.y) * dx) > e.radius + width)) continue;
+        if (this._herHit(t, e, this._herPower(t) * power, attack)) hits++;
+      }
+      if (extra > 0 && this.enemies.includes(target)) this._borrowedHit(t, target, extra);
+      return hits > 0;
+    },
+
+    // ---- R: Polestar's Divine Judgment -----------------------------------------------
+
+    _judgment(t, auto) {
+      if (!this._herFree(t)) return false;
+      if (this.inHonor(t)) return this._extraLance(t);
+      if (auto) return this.crownTower(this._crownBearer(t), t);
+      return this._aimHer(t, 'crown', 'CLICK A CHARACTER');
+    },
+
+    _aimHer(t, aims, text) {
+      if (this.aimingId) { this.aimingId = null; return false; }
+      this.placingCharId = this.signingId = this.selectedTowerId = null; // her menu would cover part of the map
+      this.aimingId = t.id;
+      t.aims = aims;
+      t.chosen = [];
+      this.spawnFloatingText(t.x, t.y - 22, text, ICE);
+      return true;
+    },
+
+    placeHerAim(x, y) {
+      const t = this.getAnastasya(), o = this.towers.find(other => dist(other, { x, y }) <= other.radius + 7);
+      if (t.aims === 'seal') return this.chooseSealed(t, o, x, y);
+      if (!o) {
+        this.spawnFloatingText(x, y - 12, 'CLICK A CHARACTER', '#ff8a8a');
+        return false;
+      }
+      return this.crownTower(o, t);
+    },
+
+    // By itself the Crown goes to whoever has the most enemies around them.
+    _crownBearer(t) {
+      const seen = this.enemies.filter(real), near = o => seen.filter(e => dist(o, e) <= CROWN.radius + e.radius).length;
+      return this.towers.reduce((best, o) => near(o) > near(best) ? o : best, t);
+    },
+
+    crownTower(o, t = this.getAnastasya()) {
+      this.aimingId = null;
+      if (this.paused || !t || !this._herFree(t) || this.inHonor(t) || t.skillCooldownTimer > 0) return false;
+      t.skillCooldownTimer = def.skillCooldown;
+      t.crown = { bearer: o.id, x: o.x, y: o.y, born: this.time, until: this.time + CROWN.lasts, next: this.time + CROWN.every, wave: 0, left: Math.round(CROWN.lasts / CROWN.every) };
+      this._animateTower(t, 'skill', 0.8);
+      t.cooldownTimer = Math.max(t.cooldownTimer, 0.6);
+      this._giveAccolades(t);
+      show(this, o, 'nastyaCrowned', 0.8, { radius: CROWN.radius, from: { x: t.x, y: t.y } });
+      this.spawnFloatingText(t.x, t.y - 22, def.skillName, ICE);
+      this.emit('skill_cast', t);
+      if (t.level >= TRIUMPH.level) this._callTriumph(t, 0.9);
+      return true;
+    },
+
+    _updateCrown(t, dt) {
+      const { crown } = t, bearer = this.towers.find(o => o.id === crown.bearer);
+      if (!bearer) return void (t.crown = null);
+      crown.x = bearer.x;
+      crown.y = bearer.y;
+      // Its time stands still while she is frozen by herself.
+      if (this.isIced(t)) {
+        for (const key of ['until', 'next']) crown[key] += dt;
+        if (crown.wave) crown.wave += dt;
+        return;
+      }
+      const strike = () => { if (this._herArea(t, crown, CROWN.radius, this._herPower(t) * CROWN.power, 'skill')) this._herEnergy(t, ENERGY.crown / 2); };
+      if (crown.wave && crown.wave <= this.time) {
+        crown.wave = 0;
+        show(this, crown, 'royalWave', 0.7, { radius: CROWN.radius, small: true });
+        this.emit('tsaritsa_crown', { tower: t, wave: true });
+        strike();
+      }
+      if (crown.next <= this.time + 1e-8 && crown.left > 0) {
+        crown.next += CROWN.every;
+        crown.wave = this.time + CROWN.wave;
+        show(this, crown, 'royalCrown', 0.8, { radius: CROWN.radius, look: 1 + crown.left % 6 });
+        this.emit('tsaritsa_crown', { tower: t, wave: false });
+        crown.left--;
+        strike();
+      }
+      if (this.time >= crown.until && !crown.wave) t.crown = null;
+    },
+
+    // Once per Honor, from level 31 on
+    canExtraLance(t) { return this.inHonor(t) && t.level >= SPEAR.extraLevel && !t.lanced && this._herFree(t); },
+
+    _extraLance(t) {
+      if (!this.canExtraLance(t)) return false;
+      const target = this._selectTarget(t, def.levels[0].range);
+      if (!target) return this._nobody(t);
+      t.lanced = true;
+      t.facing = Math.atan2(target.y - t.y, target.x - t.x);
+      this._dance(t, 4, SPEAR.aim[4], 0.6);
+      t.cooldownTimer = Math.max(t.cooldownTimer, 0.5);
+      (t.strokes ??= []).push({ at: this.time + SPEAR.aim[4], kind: 'lance', target, power: SPEAR.extra, borrows: true });
+      this.emit('skill_cast', t);
+      return true;
+    },
+
+    _nobody(t) {
+      this.spawnFloatingText(t.x, t.y - 18, 'NO TARGET', '#ffd489');
+      return false;
+    },
+
+    // ---- Accolades -----------------------------------------------------------------
+
+    accoladeShare(t) {
+      const { level, from, to, fullLevel, full } = ACCOLADES;
+      return t.level < level ? 0 : t.level >= fullLevel ? full : from + (to - from) * (t.level - level) / (fullLevel - 1 - level);
+    },
+
+    _giveAccolades(t) {
+      if (t.level >= ACCOLADES.level) t.accoladesUntil = this.time + ACCOLADES.lasts;
+    },
+
+    // How much more everyone deals right now, as a share of their plain damage
+    accolades(tower) {
+      const t = this.getAnastasya();
+      if (!t) return 0;
+      if (t.newWorldUntil > this.time) return tower === t ? 0 : this.accoladeShare(t) * (t.level >= WORLD.moreLevel ? WORLD.more : WORLD.times);
+      return t.accoladesUntil > this.time ? this.accoladeShare(t) : 0;
+    },
+
+    // ---- Q: To the New World ----------------------------------------------------------
+
+    canHerBurst(t) { return t.level >= (this.inHonor(t) ? NIGHT.level : def.burstLevel) && t.energy >= t.maxEnergy && this._herFree(t) && !t.lent; },
+
+    // `useTowerBurst` comes here. Whom she freezes with the spear is then her own choice, the player's way is `startSealing`.
+    _herBurst(t) {
+      if (!this.canHerBurst(t)) return false;
+      return this.inHonor(t) ? this._castEvernight(t, this.idleLenders(t)) : this._toTheNewWorld(t);
+    },
+
+    _toTheNewWorld(t) {
+      if (!this.waveActive && !this.enemies.length) return this._nobody(t); // the ice would break at once
+      t.energy = 0;
+      const at = t.crown ?? t;
+      this._animateTower(t, 'burst', 0.9);
+      t.strokes = null;
+      show(this, t, 'nastyaKneel', 1.1, { radius: 40 });
+      show(this, at, 'royalWave', 1.2, { radius: WORLD.radius });
+      this.spawnFloatingText(t.x, t.y - 24, def.burstName, ICE);
+      this.emit('burst_cast', t);
+      this._herArea(t, at, WORLD.radius, this._herPower(t) * WORLD.power, 'burst');
+      t.newWorldUntil = this.time + WORLD.lasts;
+      t.worldAt = this.time;
+      this._freeze(t, WORLD.lasts);
+      return true;
+    },
+
+    _freeze(o, seconds) {
+      this._cancelAttack(o);
+      o.iceUntil = this.time + seconds;
+      o.icedAt = this.time;
+      o.stunTimer = Math.max(o.stunTimer, seconds);
+      show(this, o, 'nastyaFreeze', 0.6, { radius: 18 });
+    },
+
+    _thaw(o) {
+      if (!(o.iceUntil > 0)) return;
+      o.iceUntil = o.stunTimer = 0;
+      show(this, o, 'royalSealBreak', 0.7, { radius: 18 });
+    },
+
+    // A frozen character waits: their cooldowns stand still, and what they had begun lasts longer by that much.
+    _holdIced(t, dt) {
+      const later = (o, own) => {
+        for (const [key, value] of Object.entries(o)) {
+          if (typeof value === 'number' && value > this.time && value < Infinity && (/(Until|At)$/.test(key) ? !own || !OTHERS.has(key) : !own && (key === 'until' || key === 'nextHeal'))) o[key] += dt;
+        }
+      };
+      if (t.charId !== 'tsaritsa') {
+        later(t, true);
+        for (const key of ['trilune', 'shrine', 'dandelion', 'lunarDomain', 'oblivion', 'sparks', 'nightsoul']) if (t[key] && typeof t[key] === 'object') later(t[key], false);
+      }
+      if (t.hitFlash > 0) t.hitFlash = Math.max(0, t.hitFlash - dt);
+      if (t.hurtShake > 0) t.hurtShake = Math.max(0, t.hurtShake - dt);
+      if (t.attackAnim > 0) t.attackAnim = Math.max(0, t.attackAnim - dt / t.attackAnimDuration); // she still kneels down
+      t.stunTimer = t.iceUntil - this.time;
+    },
+
+    _callTriumph(t, delay = 0) {
+      const target = this._toughest();
+      if (!target) return;
+      const start = this.time + delay;
+      (t.triumphs ??= []).push({ target, x: target.x, y: target.y, start, land: start + TRIUMPH.fall, damage: this._herPower(t) * TRIUMPH.power });
+    },
+
+    _updateTriumphs(t) {
+      t.triumphs = t.triumphs.filter(p => {
+        if (this.enemies.includes(p.target) && real(p.target) && this.time < p.land - 0.15) { p.x = p.target.x; p.y = p.target.y; }
+        if (!p.shown && this.time >= p.start) {
+          p.shown = true;
+          this.emit('tsaritsa_triumph', { tower: t, falls: true });
+        }
+        if (this.time < p.land) return true;
+        show(this, p, 'nastyaTriumph', 1.1, { radius: TRIUMPH.radius });
+        this.emit('tsaritsa_triumph', { tower: t, falls: false });
+        this._herArea(t, p, TRIUMPH.radius, p.damage, 'burst');
+        return false;
+      });
+    },
+
+    // ---- T: Blessing of Honor -----------------------------------------------------------
+
+    canHonor(t) { return t.level >= def.swapLevel && this._herFree(t) && !this.inHonor(t) && !(t.skillCooldownTimer > 0); },
+
+    _blessHonor(t) {
+      if (!this.canHonor(t)) return false;
+      t.honorUntil = this.time + HONOR.lasts;
+      t.skillCooldownTimer = 0;
+      t.crown = null;
+      t.strokes = null;
+      t.nextCut = 0;
+      t.lanced = false;
+      this._giveAccolades(t);
+      this._animateTower(t, 'skill', 0.7);
+      t.cooldownTimer = 0.5;
+      show(this, t, 'nastyaHonor', 0.9, { radius: 60 });
+      this.spawnFloatingText(t.x, t.y - 22, def.swapName, ICE);
+      this.emit('tsaritsa_honor', t);
+      return true;
+    },
+
+    _endHonor(t) {
+      t.honorUntil = 0;
+      t.nextShot = 0;
+      t.skillCooldownTimer = HONOR.rest;
+      show(this, t, 'royalLove', 0.6, { radius: 30 });
+    },
+
+    // ---- Q with the spear: The Evernight Yields to Dawn --------------------------------------
+
+    canLend(t, o) {
+      return !!o && o !== t && o.hp > 0 && !this.isIced(o) && this.contract?.tower !== o && !(o.stoneUntil > this.time) && !(o.stunTimer > 0) && !o.mind && !o.averted &&
+        o.charId !== 'pantalone' && !CHARACTERS[o.charId].endless && this.getTowerStats(o).damage > 0 &&
+        !(o.teleport || o.ride || o.sunfall || o.fightsOn || o.raven || o.blink || o.ruin || o.starward || o.waltz || o.qed || o.rite || o.storm || o.gale || o.voyage || o.leap?.land > this.time || o.shells?.length);
+    },
+
+    // What one teammate would lend her. The sum has a limit, see `borrowed`.
+    lends(t, o) { return this.damagePerSecond(o) * NIGHT.lasts * (t.level >= NIGHT.moreLevel ? NIGHT.moreShare : NIGHT.share); },
+
+    lentLimit(t) { return def.levels[t.level - 1].damage * NIGHT.cap; },
+
+    // Those with no enemy in reach, the strongest first
+    idleLenders(t) {
+      return this.towers.filter(o => {
+        if (!this.canLend(t, o)) return false;
+        const stats = this.getTowerStats(o);
+        return !this._selectTarget(o, stats.range, this._hitsGroundOnly(o, stats));
+      }).sort((a, b) => this.lends(t, b) - this.lends(t, a)).slice(0, NIGHT.most);
+    },
+
+    // The player's way: the fight stands still, clicks choose, Q again begins.
+    isSealing() {
+      const t = this.aimingId && this.getAnastasya();
+      return !!t && t.id === this.aimingId && t.aims === 'seal';
+    },
+
+    startSealing(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || !t) return false;
+      if (this.isSealing()) {
+        const chosen = t.chosen.map(n => this.towers.find(o => o.id === n)).filter(o => this.canLend(t, o));
+        this.aimingId = null;
+        return this.canHerBurst(t) && this._castEvernight(t, chosen);
+      }
+      if (!this.canHerBurst(t)) return false;
+      if (!this._nightSpot(t)) return this._nobody(t);
+      if (!this.towers.some(o => this.canLend(t, o))) return this._castEvernight(t, []);
+      return this._aimHer(t, 'seal', 'WHO LENDS THEIR STRENGTH?');
+    },
+
+    chooseSealed(t, o, x, y) {
+      if (!o) return false;
+      const i = t.chosen.indexOf(o.id);
+      if (i >= 0) t.chosen.splice(i, 1);
+      else if (!this.canLend(t, o)) this.spawnFloatingText(x, y - 12, o === t ? 'NOT HERSELF' : "CAN'T LEND STRENGTH", '#ff8a8a');
+      else if (t.chosen.length >= NIGHT.most) this.spawnFloatingText(x, y - 12, `ONLY ${NIGHT.most}`, '#ff8a8a');
+      else t.chosen.push(o.id);
+      return true;
+    },
+
+    // The enemy with the most others around them. Equal ones: the one with more HP.
+    _nightSpot() {
+      const seen = this.enemies.filter(e => real(e) && !ENEMIES[e.typeId].object);
+      const caught = at => seen.filter(e => dist(at, e) <= NIGHT.radius + e.radius).length;
+      return seen.reduce((best, e) => {
+        const count = caught(e);
+        return !best || count > best.count || count === best.count && e.hp > best.e.hp ? { e, count } : best;
+      }, null)?.e ?? null;
+    },
+
+    _castEvernight(t, lenders) {
+      const spot = this._nightSpot();
+      if (!spot) return this._nobody(t);
+      // Where they will be when the swords come down
+      const ahead = this.enemyCombat.isPetrified(spot) || spot.frozenUntil > this.time || spot.distance == null ? 0 : (spot.laneSpeed ?? 0) * NIGHT.fall;
+      const at = ahead ? this.getPointAtDistance(Math.min(this.totalPathLength, spot.distance + ahead)) : spot;
+      t.energy = 0;
+      t.strokes = null;
+      t.night = { x: at.x, y: at.y, start: this.time, land: this.time + NIGHT.fall };
+      t.facing = Math.atan2(at.y - t.y, at.x - t.x);
+      this._animateTower(t, 'skill', 1);
+      t.cooldownTimer = Math.max(t.cooldownTimer, 1);
+      const whole = Math.min(this.lentLimit(t), lenders.reduce((sum, o) => sum + this.lends(t, o), 0));
+      t.lent = { ids: lenders.map(o => o.id), until: this.time + (lenders.length ? NIGHT.lasts : NIGHT.fall + 0.6), left: whole, stroke: whole / 2 / NIGHT.strokes, strokes: NIGHT.strokes, whole };
+      for (const o of lenders) this._freeze(o, NIGHT.lasts);
+      this.spawnFloatingText(t.x, t.y - 24, NIGHT.name, ICE);
+      if (whole) this.spawnFloatingText(t.x, t.y - 36, `+${Math.round(whole).toLocaleString('en-US')} BORROWED`, GOLD);
+      this.emit('burst_cast', t);
+      return true;
+    },
+
+    // A fixed amount: no bonus raises it, because it already holds the bonuses of whoever lent it.
+    _borrowedHit(t, target, amount) { this._damageEnemy(this.enemies.indexOf(target), amount, t, GOLD, 'cryo', false, 'borrowed'); },
+
+    // One attack that hit: a part of the borrowed strength, and the ice melts a little.
+    _useLent(t, target) {
+      const { lent } = t;
+      if (!lent?.ids.length) return;
+      lent.until -= NIGHT.melt;
+      if (lent.strokes <= 0 || !this.enemies.includes(target) || !real(target)) return;
+      lent.strokes--;
+      lent.left -= lent.stroke;
+      this._borrowedHit(t, target, lent.stroke);
+    },
+
+    _updateLent(t, dt) {
+      const { lent } = t;
+      if (this.inHonor(t)) t.honorUntil += dt; // Honor waits while anyone is frozen
+      const lenders = lent.ids.map(id => this.towers.find(o => o.id === id)).filter(Boolean);
+      for (const o of lenders) o.iceUntil = Math.max(this.time + 0.01, lent.until);
+      if (this.time < lent.until || t.stunTimer > 0 || t.mind) return;
+      for (const o of lenders) this._thaw(o);
+      if (lenders.length) this.emit('tsaritsa_thaw', t);
+      t.lent = null;
+      t.strokes = null;
+      t.doom = { start: this.time + 0.2, done: 0, extra: lent.left };
+      this._animateTower(t, 'burst', 0.2 + DOOM.gap * (DOOM.cuts + 1) + 0.5);
+      this.spawnFloatingText(t.x, t.y - 24, 'PALESTAR EDICT: DOOM', ICE);
+      this.emit('tsaritsa_doom', { tower: t, begins: true });
+    },
+
+    _updateDoom(t) {
+      const { doom } = t;
+      while (t.doom && this.time >= doom.start + doom.done * DOOM.gap + (doom.done > DOOM.cuts ? 0.2 : 0)) {
+        const n = doom.done++, target = this._selectTarget(t, def.levels[0].range);
+        if (n <= DOOM.cuts) {
+          const last = n === DOOM.cuts, near = target && dist(t, target) > SPEAR.radius ? target : t; // the cuts race along the line to whoever she aims at
+          if (target) show(this, target, 'royalDoom', 0.3, { from: { x: t.x, y: t.y }, look: n, radius: 20 });
+          this._herArea(t, near, SPEAR.radius, this._herPower(t) * (last ? DOOM.last : DOOM.cut), 'burst');
+          continue;
+        }
+        t.doom = null;
+        t.cooldownTimer = 0.4;
+        this.emit('tsaritsa_doom', { tower: t, begins: false });
+        if (target) this._lance(t, target, DOOM.shot, DOOM.width, 'burst', doom.extra, true);
+      }
+    },
+
+    // ---- Stellar reactions -------------------------------------------------------------------
+
+    // Superconduct adds this much. The larger one counts, Sandrone's and hers don't add up.
+    stellarConduct() { return this.getAnastasya()?.newWorldUntil > this.time ? def.stellar.conduct : CHARACTERS.sandrone.stellar; },
+
+    // The team set off a Stellar reaction: her own ice melts.
+    _stellarMelts() {
+      const t = this.getAnastasya();
+      if (!t || !this.isIced(t) || !(t.newWorldUntil > this.time)) return;
+      t.iceUntil = Math.max(t.iceUntil - WORLD.melt, Math.min(t.iceUntil, t.worldAt + WORLD.least));
+    },
+
+    // Anemo on Cryo. True if she is here, so the reaction gets its Stellar name.
+    _stellarSwirl(unit, damage, tower) {
+      const t = this.getAnastasya();
+      if (!t || ENEMIES[unit.typeId].object) return false;
+      const near = (t.whirls ??= []).find(w => dist(w, unit) <= WHIRL.radius);
+      if (near) Object.assign(near, { power: Math.min(WHIRL.max, near.power + WHIRL.add), damage: Math.max(near.damage, damage), tower });
+      else {
+        t.whirls.push({ x: unit.x, y: unit.y, born: this.time, until: this.time + WHIRL.lasts, power: t.level >= WHIRL.fullLevel ? WHIRL.full : WHIRL.power, damage, tower });
+        this.emit('tsaritsa_whirl', { tower: t, bursts: false });
+      }
+      this._stellarMelts();
+      return true;
+    },
+
+    _updateWhirls(t) {
+      const over = t.whirls.filter(w => w.until <= this.time);
+      if (!over.length) return;
+      t.whirls = t.whirls.filter(w => w.until > this.time);
+      for (const w of over) {
+        show(this, w, 'nastyaWhirl', 0.6, { radius: WHIRL.radius });
+        this.emit('tsaritsa_whirl', { tower: t, bursts: true });
+        const damage = w.damage * w.power * (t.newWorldUntil > this.time ? def.stellar.whirl : 1);
+        for (const e of this.enemyCombat.elements.targets(false)) {
+          if (dist(w, e) <= WHIRL.radius + e.radius) this.enemyCombat.elements.hit(e, damage, 'cryo', this.towers.includes(w.tower) ? w.tower : t);
+        }
+      }
+    },
+
+    // ---- Y: Authority of Love --------------------------------------------------------------------
+
+    canLove(t) { return t.charId === 'tsaritsa' && t.level >= def.authorityLevel && this._herFree(t) && !t.star && !(t.starTimer > 0); },
+
+    useAuthorityOfLove(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || !t || !this.canLove(t)) return false;
+      t.starTimer = STAR.cooldown;
+      t.star = { born: this.time, shinesAt: this.time + STAR.prayer, until: this.time + STAR.prayer + STAR.shines, touched: new Set(), freed: [] };
+      t.strokes = null;
+      this._animateTower(t, 'burst', STAR.prayer);
+      this.spawnFloatingText(t.x, t.y - 24, STAR.name, ICE);
+      this.emit('tsaritsa_love', t);
+      return true;
+    },
+
+    // The star over the map, while it shines
+    loveStar() {
+      const t = this.getAnastasya();
+      return t?.star && this.time >= t.star.shinesAt && this.time < t.star.until ? t.star : null;
+    },
+
+    // Ordinary enemies lay down their weapons in its light and just walk on.
+    isDisarmed(e) {
+      const kin = ENEMIES[e.typeId];
+      return !kin.bossBar && !kin.object && !kin.endless && !e.transition && !e.wardStunned && !!this.loveStar();
+    },
+
+    // Nothing sticks to someone in the light of Flins's lantern or of her star.
+    isBlessed(tower) { return tower.lanternUntil > this.time || tower.starUntil > this.time; },
+
+    _updateStar(t) {
+      const { star } = t;
+      if (this.time < star.shinesAt) return;
+      if (!star.open) {
+        star.open = true;
+        for (const o of [...this.towers]) this._liftCurses(o, star.until);
+        this.emit('tsaritsa_star', t);
+      }
+      if (this.time >= star.until) {
+        t.star = null;
+        return;
+      }
+      for (const o of this.towers) {
+        o.starUntil = star.until; // also whoever is placed now
+        this._keepClean(o);
+      }
+      for (const e of [...this.enemies]) if (!star.touched.has(e.id) && real(e)) this._loveReaches(t, e);
+      star.freed = star.freed.filter(f => this.time - f.at < 1.4);
+    },
+
+    // What a contract, Reversion and her own ice did stays.
+    _liftCurses(o, until) {
+      const { elements } = this.enemyCombat;
+      for (let i = 0; i < 12 && elements.cureOne(o); i++);
+      elements.clearElements(o);
+      const seal = o.sealedUntil > this.time && this.enemies.find(e => e.typeId === 'evernight_seal' && e.towerId === o.id);
+      if (seal) {
+        this.enemyCombat.breakSeal(seal);
+        this.enemies.splice(this.enemies.indexOf(seal), 1);
+      }
+      if (this.isIced(o)) o.stunTimer = o.iceUntil - this.time;
+      o.starUntil = until;
+      this.healTower(o, Math.round(o.maxHp * STAR.heal));
+    },
+
+    _loveReaches(t, e) {
+      const kin = ENEMIES[e.typeId], { star } = t;
+      star.touched.add(e.id);
+      if (kin.bossBar || kin.object || kin.endless || this.enemyCombat.isInvulnerable(e)) return;
+      const churl = HILICHURLS.has(e.typeId), cursed = churl || kin.hunt || e.mutation;
+      if (churl || cursed && (e.grief || e.hp < e.maxHp * STAR.dissolve)) return this._setFree(t, e);
+      this.enemyCombat.interrupt(e);
+      if (kin.hunt) e.grieved = true; // it won't get up again
+      if (e.mutation) Object.assign(e, { mutation: null, linkedTo: null, skipFlicker: null });
+    },
+
+    // Turned to light. It pays nothing for the HP it had left.
+    _setFree(t, e) {
+      this.enemies.splice(this.enemies.indexOf(e), 1);
+      this.enemyCombat.interrupt(e);
+      this.enemyCombat.retireEliteSummons(e);
+      this.kills += 1;
+      t.kills += 1;
+      t.star.freed.push({ x: e.x, y: e.y, radius: e.radius, at: this.time, typeId: e.typeId });
+      show(this, e, 'nastyaFree', 1.2, { radius: e.radius + 6, look: e.id });
+      this.spawnFloatingText(e.x, e.y - 20, 'SET FREE', '#e8f6ff');
+    },
+
+    // ---- U: Descend ----------------------------------------------------------------------------------
+
+    // Those who lend the arrow their light, or null while someone is missing
+    descendHelpers() {
+      const helpers = BOW_OF_ALL.needs.map(id => this.towers.find(o => o.charId === id && !(o.stunTimer > 0) && !o.mind && !(o.tiredUntil > this.time)));
+      return helpers.every(Boolean) ? helpers : null;
+    },
+
+    canDescend(t) { return t.charId === 'tsaritsa' && t.level >= BOW_OF_ALL.level && this._herFree(t) && !(t.descendTimer > 0) && !!this.descendHelpers(); },
+
+    useDescend(id) {
+      const t = this.towers.find(o => o.id === id);
+      if (this.paused || !t || !this.canDescend(t)) return false;
+      const target = this._toughest();
+      if (!target) return this._nobody(t);
+      t.descendTimer = BOW_OF_ALL.cooldown;
+      t.descend = { target, x: target.x, y: target.y, born: this.time, shot: this.time + BOW_OF_ALL.draw, land: this.time + BOW_OF_ALL.draw + BOW_OF_ALL.flight, helpers: this.descendHelpers().map(o => o.id) };
+      t.strokes = null;
+      this._animateTower(t, 'normal', BOW_OF_ALL.draw);
+      this.spawnFloatingText(t.x, t.y - 24, BOW_OF_ALL.name, ICE);
+      this.emit('tsaritsa_descend', { tower: t, part: 'draw' });
+      return true;
+    },
+
+    _updateDescend(t) {
+      const { descend: d } = t;
+      if (!d.loosed) { // the arrow stays on whoever has the most HP until it leaves
+        if (!this.enemies.includes(d.target) || !real(d.target) || this.enemyCombat.isInvulnerable(d.target)) d.target = this._toughest() ?? d.target;
+        if (real(d.target)) { d.x = d.target.x; d.y = d.target.y; }
+        t.facing = Math.atan2(d.y - t.y, d.x - t.x);
+        if (this.time < d.shot) return;
+        d.loosed = true;
+        for (const id of d.helpers) {
+          const o = this.towers.find(other => other.id === id);
+          if (o) o.tiredUntil = this.time + BOW_OF_ALL.tired;
+        }
+        this.emit('tsaritsa_descend', { tower: t, part: 'loose' });
+      }
+      if (this.time < d.land) return;
+      t.descend = null;
+      t.cooldownTimer = 0.6;
+      show(this, d, 'nastyaDescend', 1.6, { radius: 90, from: { x: t.x, y: t.y } });
+      this.emit('tsaritsa_descend', { tower: t, part: 'lands' });
+      const hit = (e, amount) => this._damageEnemy(this.enemies.indexOf(e), amount, t, ICE, 'cryo', false, 'borrowed');
+      for (const e of [...this.enemies]) if (real(e) && this.enemies.includes(e)) hit(e, e === d.target ? BOW_OF_ALL.main : BOW_OF_ALL.rest);
+    },
+
+    // ---- Every frame --------------------------------------------------------------------------------
+
+    _updateAnastasya(t, dt) {
+      if (t.starTimer > 0) t.starTimer = Math.max(0, t.starTimer - dt);
+      if (t.descendTimer > 0) t.descendTimer = Math.max(0, t.descendTimer - dt);
+      if (t.descend) this._updateDescend(t);
+      if (t.whirls?.length) this._updateWhirls(t);
+      if (t.triumphs?.length) this._updateTriumphs(t);
+      if (t.star) this._updateStar(t);
+      if (t.arrows?.length) this._flyArrows(t, dt);
+      if (t.crown) this._updateCrown(t, dt);
+      if (t.night?.land <= this.time) {
+        const { night } = t;
+        t.night = null;
+        show(this, night, 'nastyaNight', 1.1, { radius: NIGHT.radius });
+        this.emit('tsaritsa_night', t);
+        this._herArea(t, night, NIGHT.radius, this._herPower(t) * NIGHT.power, 'burst');
+      }
+      if (t.lent) this._updateLent(t, dt);
+      if (t.doom) this._updateDoom(t);
+      if (t.iceUntil > 0) {
+        if (t.iceUntil > this.time) {
+          if (t.skillCooldownTimer > 0) t.skillCooldownTimer = Math.max(0, t.skillCooldownTimer - dt); // hers go on
+        } else {
+          this._thaw(t);
+          t.worldAt = 0;
+          t.cooldownTimer = 0.4;
+          this.emit('tsaritsa_thaw', t);
+          this._callTriumph(t);
+        }
+      }
+      if (t.stunTimer > 0 || t.mind) t.strokes = null;
+      if (t.strokes?.length) {
+        const due = t.strokes.filter(s => s.at <= this.time + 1e-8);
+        t.strokes = t.strokes.filter(s => s.at > this.time + 1e-8);
+        for (const s of due) {
+          if (s.kind === 'bow') this._loose(t, s);
+          else if (s.kind === 'cut') this._spearCut(t, s);
+          else {
+            this.emit('tsaritsa_lance', t);
+            if (this._lance(t, s.target, s.power, SPEAR.width, 'normal')) {
+              this._herEnergy(t, ENERGY.spear);
+              this._useLent(t, s.target);
+            }
+          }
+        }
+      }
+      if (t.honorUntil > 0 && !this.inHonor(t) && !t.doom && !t.lent) this._endHonor(t);
+      // No wave, nobody to fight: the ice breaks and what was borrowed is lost.
+      if (!this.waveActive && !this.enemies.length && !this.spawnQueue.length) this._meltAll(t);
+    },
+
+    _meltAll(t) {
+      if (t.lent) {
+        for (const id of t.lent.ids) { const o = this.towers.find(other => other.id === id); if (o) this._thaw(o); }
+        t.lent = null;
+      }
+      if (this.isIced(t)) this._thaw(t);
+      t.worldAt = t.newWorldUntil = 0;
+      t.night = t.doom = null;
+    },
+
+    // She falls, is swapped out, goes back to level 1, or a test wave stops.
+    _removeAnastasya(t) {
+      if (this.aimingId === t.id) this.aimingId = null;
+      if (t.honorUntil > 0) t.skillCooldownTimer = Math.max(t.skillCooldownTimer, HONOR.rest);
+      this._meltAll(t);
+      if (t.star) for (const o of this.towers) o.starUntil = 0;
+      Object.assign(t, { honorUntil: 0, accoladesUntil: 0, crown: null, star: null, descend: null, strokes: null, act: null, arrows: null, triumphs: null, whirls: null, nextShot: 0, nextCut: 0 });
+    },
+
+    // Someone else leaves the map. If she had frozen them, she keeps what they lent.
+    _leaveAnastasya(tower) {
+      if (tower.charId === 'tsaritsa') return this._removeAnastasya(tower);
+      tower.iceUntil = 0;
     },
   });
 })();
@@ -26453,7 +30333,7 @@ window.GTD = window.GTD || {};
     const e = him(game);
     if (e?.frost && spot) punish(game.enemyCombat, e, spot);
   }
-  for (const name of ['useTowerSkill', 'useTowerBurst', 'useTowerSwap', 'useTrilune', 'useGuns']) {
+  for (const name of ['useTowerSkill', 'useTowerBurst', 'useTowerSwap', 'useTrilune', 'useGuns', 'useAuthorityOfLove', 'useDescend', 'startSealing']) {
     wrap(name, (original, game, args) => {
       if (facesAway(game, args[0])) return false;
       const aiming = game.aimingId, done = original(...args);
@@ -26462,7 +30342,7 @@ window.GTD = window.GTD || {};
     });
   }
   // The second click of abilities that are aimed. Each gets the id of the one who aims last.
-  for (const name of ['placeKurage', 'throwStiletto', 'dropChamber', 'takePicture', 'feedCapsule', 'placeRipple', 'openMoonGate']) {
+  for (const name of ['placeKurage', 'placeOz', 'placeSakura', 'throwStiletto', 'dropChamber', 'takePicture', 'feedCapsule', 'placeRipple', 'openMoonGate', 'crownTower']) {
     wrap(name, (original, game, args) => {
       const tower = game.towers.find(t => t.id === (args[2] ?? game.aimingId)), done = original(...args);
       if (done) broke(game, tower);
@@ -28639,6 +32519,13 @@ window.GTD = window.GTD || {};
     fire: ['#ff8a24', 9], blaze: ['#ff8024', 8, 1, '#f03e12', 22], sunfire: ['#ffbe34', 8, 1, '#ff701e', 22], frost: ['#5cb4ff', 7, 2, '#3f8cff', 20], ice: ['#62ccff', 9], blood: ['#ff2416', 7, 2, '#f01004', 20], ember: ['#f02012', 6, 1, '#e01004', 16], balefire: ['#ff5a1e', 6, 1, '#ff1404', 22], night: ['#6f86ff', 7, 2, '#4f62ff', 18],
     royal: ['#4a9cff', 7, 2, '#3f78ff', 20], arctic: ['#4fcfff', 7, 2, '#3f9dff', 20], dawn: ['#ffbe2e', 7, 2, '#ffdf8c', 18], // the Tsaritsa's three, measured in her pictures
     seven: ['#5a7cff', 7, 2, '#5b38f0', 20], havoc: ['#ffc81e', 7, 2, '#ffa012', 16], // Skirk's crystal and her gold cuts, measured in her video
+    homa: ['#ffc22e', 7, 2, '#ffa02a', 14], paramita: ['#ff6a1e', 7, 2, '#ff2e14', 20], boo: ['#ffcf9a', 7, 2, '#ff8a3a', 20], // Hu Tao's spear, her fire and her ghost, measured in her videos
+    breeze: ['#2ee6cc', 7, 2, '#1fc0b4', 20], windsteel: ['#9cc8ff', 7, 1, '#7fb0f0', 14], seeds: ['#a8ffe4', 5, 1, '#5fe8c0', 12], // Jean's wind, her steel and her dandelion seeds, measured in her video
+    sakura: ['#e468ff', 7, 2, '#a040f8', 20], kitsune: ['#b066ff', 7, 2, '#7a38f0', 18], // Yae Miko's lightning, and her foxes and totems, measured in her video
+    boltgold: ['#ffe04a', 7, 2, '#ffbe2a', 18], // her plain arrows, which shine gold in the same video
+    flamestrider: ['#ff7a1e', 7, 2, '#ff2e18', 20], pyrosun: ['#ffd23a', 7, 2, '#ffa01e', 16], // Mavuika's fire and the light of her claymore, measured in her video
+    nightraven: ['#6f7dfc', 7, 2, '#4a3cf8', 20], // Fischl's lightning and Oz, measured in her video
+    keeper: ['#7085ff', 8, 3, '#4d60f5', 26], demonspear: ['#ffd04a', 8, 2, '#ffae2e', 18], // Flins's lantern and his spear without it, measured in his video
     keqing: ['#8a5cff', 7, 2, '#5f3dff', 20], yunlai: ['#ffc12e', 7, 2, '#ffa524', 14], // Keqing's lightning and her steel, measured in her pictures
     geo: ['#ffc23c', 7, 1, '#ffb03a', 18], planet: ['#ff4a10', 6, 1, '#f0300a', 18], voyage: ['#ff701f', 6, 1, '#ff5c1f', 14], // Zhongli, his meteor and Bennett's circle, measured in their pictures
     tide: ['#1f8dff', 7, 2, '#2a78ff', 18], volt: ['#af4dff', 7, 2, '#9d35ff', 20], legacy: ['#5c66ff', 7, 2, '#4a50ff', 20], // Childe's Vision, his Delusion and the crystals of Foul Legacy, measured in his pictures
@@ -28673,15 +32560,15 @@ window.GTD = window.GTD || {};
     swanGold: 'swordCut',
     ice: 'iceSwing iceThrust iceSmash iceTide',
     blood: 'scytheCut scytheSpin phantomCut bloodBeam bloodLine crossCut allIsAsh bloodBurst bloodRing bondThread webPull webSnap '
-      + 'wingBreak scytheOut scytheThrust scythe reaperDive debtDue',
+      + 'wingBreak scytheCombo scythe reaperDive debtDue',
     balefire: 'ashField balemoonFall moonburst bloodPillar bloodShot ruinHit orbBurst', // Arlecchino's burning moves
     ember: 'ruinSpikes',
     night: 'senseStrike spiritOrb spiritArrow senseMark',
-    royal: 'royalCrown royalWave royalLove royalSpear royalDoom royalSealBreak',
+    royal: 'royalCrown royalWave royalLove royalDoom royalSealBreak',
     arctic: 'royalArrow',
     dawn: 'royalGold',
     keqing: 'yunlaiElectro stilettoLand stellarSlash thunderingMight blinkTrail thunderclap starslash starward',
-    yunlai: 'yunlai goldCut goldSpin goldThrust', // and Arlecchino's cuts without Bond
+    yunlai: 'yunlai goldCombo', // and Arlecchino's cuts without Bond
     gold: 'sanPunch sanShell sanBlast sanBeam sanStars sanPillar sanOverheat',
     vent: 'sanStomp',
     formula: 'sanRay sanCone sanBullet sanDrones sanLasers sanQedShock sanMeasure sanRepair sanReverted',
@@ -29693,44 +33580,45 @@ window.GTD = window.GTD || {};
   }
 
   // `u` is its age from 0 to 1. `angle` is where the head is, and the tail hangs `sweep` behind it. `gold` is her plain steel.
-  function scytheArc(ctx, x, y, radius, angle, sweep, turn, thick, u, gold = false) {
+  const scytheArc = (ctx, x, y, radius, angle, sweep, turn, thick, u, gold = false) =>
+    pixelated(ctx, x, y, gold ? GOLD_TONES : CUT_TONES, c => crescentOn(c, radius, angle, sweep, turn, thick, u, gold));
+  // The same around (0, 0) of `c`, which may be turned or squeezed
+  function crescentOn(c, radius, angle, sweep, turn, thick, u, gold) {
     const { polygon } = px(), drawn = 1 - clamp(u / 0.14 + 0.35), cool = ease(clamp((u - 0.1) / 0.4)), torn = clamp((u - 0.62) / 0.38);
     const spec = { radius, angle, sweep, turn, thick: thick * (gold ? 1 - 0.85 * ease(u) : 1 - 0.2 * cool) };
-    pixelated(ctx, x, y, gold ? GOLD_TONES : CUT_TONES, c => {
-      if (gold) {
-        const last = 1 - 0.35 * ease(clamp((u - 0.4) / 0.6));
-        polygon(c, '#eaa51e', ...slice(spec, drawn, last, -0.06, 1, false));
-        polygon(c, '#ffdf4c', ...slice(spec, drawn, last, 0, 0.8, false));
-        if (u < 0.75) polygon(c, '#fffbe0', ...slice(spec, drawn, last * 0.8, 0.06, 0.4, false));
-        // Loose strands beside the ribbon
-        c.lineWidth = 1;
-        for (const [off, from, long] of [[0.9, 0.3, 0.5], [0.82, 0.55, 0.4]]) {
-          const a = angle - turn * sweep * from, b = a - turn * sweep * long * (1 - u);
-          ring(c, 0, 0, radius * off, '#ffef96', 1, Math.min(a, b), Math.max(a, b));
-        }
-        return;
+    if (gold) {
+      const last = 1 - 0.35 * ease(clamp((u - 0.4) / 0.6));
+      polygon(c, '#eaa51e', ...slice(spec, drawn, last, -0.06, 1, false));
+      polygon(c, '#ffdf4c', ...slice(spec, drawn, last, 0, 0.8, false));
+      if (u < 0.75) polygon(c, '#fffbe0', ...slice(spec, drawn, last * 0.8, 0.06, 0.4, false));
+      // Loose strands beside the ribbon
+      c.lineWidth = 1;
+      for (const [off, from, long] of [[0.9, 0.3, 0.5], [0.82, 0.55, 0.4]]) {
+        const a = angle - turn * sweep * from, b = a - turn * sweep * long * (1 - u);
+        ring(c, 0, 0, radius * off, '#ffef96', 1, Math.min(a, b), Math.max(a, b));
       }
-      // Two dark ribbons trail behind it
-      for (const [off, from, long, color] of [[0.97, 0.7, 0.55, '#5a0713'], [0.86, 0.6, 0.5, '#2e0510']]) {
-        if (torn > 0.5 || drawn > 0.1) break;
-        const a = angle - turn * sweep * from, b = a - turn * sweep * long * (1 - 0.6 * u);
-        ring(c, 0, 0, radius * off, color, 2.2 * (1 - torn), Math.min(a, b), Math.max(a, b));
-      }
-      const pieces = torn ? 7 : 1;
-      for (let i = 0; i < pieces; i++) {
-        const gap = torn * 0.5 / pieces, from = Math.max(drawn, i / pieces + gap * (0.6 + 0.8 * (i * 0.618 % 1))), to = (i + 1) / pieces - gap;
-        if (to <= from + 0.01) continue;
-        c.save();
-        if (torn) c.translate(...polar(0, 0, angle - turn * sweep * (from + to) / 2, torn * (2 + i % 3 * 3)));
-        const thin = 1 - torn * 0.7;
-        polygon(c, '#12030a', ...slice(spec, from, to, -0.1, 1.14 * thin, true));
-        polygon(c, mixed([200, 14, 32], [46, 5, 16], cool), ...slice(spec, from, to, 0, 0.98 * thin, true));
-        polygon(c, mixed([255, 90, 60], [143, 7, 26], cool), ...slice(spec, from, to, 0, (0.72 - 0.26 * cool) * thin, false));
-        polygon(c, mixed([255, 196, 160], [255, 42, 52], cool), ...slice(spec, from, to, -0.06, (0.36 - 0.2 * cool) * thin, false));
-        if (cool < 0.8) polygon(c, '#fff1dd', ...slice(spec, from, Math.min(to, 0.75), -0.06, 0.16 * (1 - cool), false));
-        c.restore();
-      }
-    });
+      return;
+    }
+    // Two dark ribbons trail behind it
+    for (const [off, from, long, color] of [[0.97, 0.7, 0.55, '#5a0713'], [0.86, 0.6, 0.5, '#2e0510']]) {
+      if (torn > 0.5 || drawn > 0.1) break;
+      const a = angle - turn * sweep * from, b = a - turn * sweep * long * (1 - 0.6 * u);
+      ring(c, 0, 0, radius * off, color, 2.2 * (1 - torn), Math.min(a, b), Math.max(a, b));
+    }
+    const pieces = torn ? 7 : 1;
+    for (let i = 0; i < pieces; i++) {
+      const gap = torn * 0.5 / pieces, from = Math.max(drawn, i / pieces + gap * (0.6 + 0.8 * (i * 0.618 % 1))), to = (i + 1) / pieces - gap;
+      if (to <= from + 0.01) continue;
+      c.save();
+      if (torn) c.translate(...polar(0, 0, angle - turn * sweep * (from + to) / 2, torn * (2 + i % 3 * 3)));
+      const thin = 1 - torn * 0.7;
+      polygon(c, '#12030a', ...slice(spec, from, to, -0.1, 1.14 * thin, true));
+      polygon(c, mixed([200, 14, 32], [46, 5, 16], cool), ...slice(spec, from, to, 0, 0.98 * thin, true));
+      polygon(c, mixed([255, 90, 60], [143, 7, 26], cool), ...slice(spec, from, to, 0, (0.72 - 0.26 * cool) * thin, false));
+      polygon(c, mixed([255, 196, 160], [255, 42, 52], cool), ...slice(spec, from, to, -0.06, (0.36 - 0.2 * cool) * thin, false));
+      if (cool < 0.8) polygon(c, '#fff1dd', ...slice(spec, from, Math.min(to, 0.75), -0.06, 0.16 * (1 - cool), false));
+      c.restore();
+    }
   }
 
   // The spin: two cuts chase each other around her, with a dark ring inside and thin red lines outside (65.9-66.4 and 76.3-76.7 s).
@@ -29793,6 +33681,121 @@ window.GTD = window.GTD || {};
       if (thin > 0.4) head('#fffbe0', thin * 0.8, 2.6);
       if (u < 0.6) for (const [bx, by] of [[1.04, -0.12], [0.9, 0.24], [1.12, 0.06]]) px().polygon(c, '#ffef96', reach * bx, reach * by - 1, reach * bx + 2, reach * by, reach * bx, reach * by + 1, reach * bx - 2, reach * by);
     });
+  }
+
+  // The thrust without Bond (0.20 to 0.35 s): a thin golden needle, and a small upright sliver where the blade turns at her side.
+  function needle(ctx, x, y, angle, reach, u) {
+    const thin = 1 - ease(u), tip = reach * (0.75 + 0.25 * clamp(u / 0.15));
+    pixelated(ctx, x, y, GOLD_TONES, c => {
+      c.rotate(angle);
+      for (const [color, wide, from] of [['#eaa51e', 3.6, 0.1], ['#ffdf4c', 2.5, 0.2], ['#fffbe0', 1.3, 0.35]]) {
+        px().polygon(c, color, reach * (from + 0.35 * u), 0, tip * 0.62, -wide * thin, tip, 0, tip * 0.62, wide * thin);
+      }
+      c.translate(reach * 0.34, 0);
+      c.scale(0.5, 1);
+      crescentOn(c, reach * 0.42, 1.1 + 0.4 * u, 2.2, 1, reach * 0.16, u, true);
+    });
+  }
+
+  // Without Bond the scythe in the ground throws up a star of golden spikes and a ring of dust (19.65 to 19.85 s).
+  function goldStar(ctx, x, y, radius, u) {
+    const up = clamp(u / 0.12 + 0.4) * (1 - ease(clamp((u - 0.35) / 0.65)));
+    pixelated(ctx, x, y, GOLD_TONES, c => {
+      for (let i = 0; i < 9; i++) {
+        const a = i * TAU / 9 + 0.3 * Math.sin(i * 5), far = radius * (0.7 + 0.35 * Math.sin(i * 4.1 + 1)) * clamp(u / 0.25 + 0.3), long = (0.5 - 0.3 * u) * (1 - u);
+        ring(c, 0, 2, far, i % 3 ? '#cfd6ec' : '#ffffff', 2.2 * (1 - u) + 0.3, a, a + long);
+      }
+      for (const s of FAN) for (const [color, wide, tall] of [['#eaa51e', 1, 1], ['#ffdf4c', 0.66, 0.88], ['#fffbe0', 0.3, 0.7]]) {
+        const a = -Math.PI / 2 + s.lean * 1.15, long = radius * s.tall * tall * up, w = radius * 0.085 * s.wide * wide * up;
+        if (w > 0.25) px().polygon(c, color, ...polar(s.x * radius, 2, a + Math.PI / 2, w), ...polar(s.x * radius, 2, a, long), ...polar(s.x * radius, 2, a - Math.PI / 2, w));
+      }
+    });
+  }
+
+  // ---- Her six normal attacks, one look for each. The seconds are those of the video: first without Bond, then in the Masque. ----
+  // `step` 0 to 5, `u` its age from 0 to 1, `turn` -1 mirrors it. What is bright stays in front of her, where it hits. Only the last one hits all around.
+  function knaveCut(ctx, x, y, reach, angle, step, u, life, gold = false, turn = 1) {
+    const paint = draw => pixelated(ctx, x, y, gold ? GOLD_TONES : CUT_TONES, c => { c.rotate(angle); draw(c); });
+    const squeezed = (c, tilt, flat, draw) => { c.save(); c.rotate(tilt); c.scale(1, flat); draw(); c.restore(); };
+    if (step === 0) return (gold ? needle : lance)(ctx, x, y, angle, reach, u); // 0.2 and 52.5 s
+    if (step === 1) { // 4.3 s: a tall tilted loop. 56.5 s: a huge arc over her head, with the points of a wing inside
+      if (gold) wisp(ctx, x, y + 4, reach * 0.6, angle + 0.9 * turn, u);
+      return paint(c => {
+        if (gold) squeezed(c, -0.5 * turn, 0.5, () => { // the loop closes behind her in a thin strand
+          for (const [r, w, color] of [[0.92, 2.4, '#eaa51e'], [0.9, 1.4, '#ffef96']]) ring(c, 0, 0, reach * r, color, w * (1 - u), 1.2 + 2 * u, 5.4);
+        });
+        squeezed(c, -0.45 * turn, 0.88, () => crescentOn(c, reach, turn * (1.45 + 0.35 * clamp(u * 2)), 2.4, turn, reach * (gold ? 0.21 : 0.36), u, gold));
+      });
+    }
+    if (step === 2) { // 9.45 s: a golden arrowhead. 61.6 s: a flat red blade low across, back the other way, that breaks into dashes
+      if (gold) return arrowhead(ctx, x, y, angle, reach, u);
+      return paint(c => {
+        c.translate(-reach * 0.6, 0);
+        crescentOn(c, reach * 1.5, -turn * (0.56 + 0.1 * u), 1.2, -turn, reach * 0.25, u, false);
+        for (let i = 0; i < 5; i++) { // dashes run ahead of it
+          const a = -turn * (0.62 - i * 0.26 + 0.2 * u), r = reach * (1.26 + 0.05 * (i % 2)), long = 0.12 * (1 - u);
+          if (u > 0.12) ring(c, 0, 0, r, i % 2 ? '#c80e20' : '#ff5a3c', 2 * (1 - u) + 0.4, a - long, a + long);
+        }
+      });
+    }
+    if (step === 3) { // 14.1 and 65.95 s: two tilted rings, first a flat small one, then a larger one the other way
+      if (gold) wisp(ctx, x, y + 5, reach * 0.75, angle + 0.9, u);
+      return paint(c => {
+        for (const [from, to, size, tilt, flat, thick] of [[0, 0.6, 0.76, 0.5, 0.56, 0.2], [0.26, 1, 1, -0.32, 0.8, 0.26]]) {
+          const v = (u - from) / (to - from);
+          if (v < 0 || v >= 1) continue;
+          squeezed(c, tilt * turn, flat, () => {
+            ring(c, 0, 0, reach * size * 0.72, gold ? '#cfd6ec' : '#2e0510', 2.4 * (1 - v), 1.6, 4.7);
+            const spun = turn * (2 + 1.6 * ease(clamp(v * 1.5)));
+            crescentOn(c, reach * size, spun, 4.7, turn, reach * thick * (gold ? 0.75 : 1), v, gold);
+          });
+        }
+      });
+    }
+    if (step === 4) { // 19.6 and 72.2 s: a flash where the scythe goes into the ground, then spikes burst up around it
+      const [sx, sy] = polar(x, y, angle, reach * 0.56), size = reach * 0.5;
+      if (!gold) cracks(ctx, sx, sy, size * (0.6 + 0.4 * clamp(u * 5)), 7, clamp(u * 6) * (1 - clamp((u - 0.7) / 0.3)));
+      paint(c => { // how far it reaches
+        const far = reach * (0.55 + 0.42 * ease(clamp(u * 2.6))), wide = 1.08;
+        ring(c, 0, 0, far, gold ? '#ffdf4c' : '#ff2a34', 3 * (1 - u), -wide, wide);
+        ring(c, 0, 0, far - 3, gold ? '#ffffff' : '#8f071a', 2 * (1 - u), -wide * 0.8, wide * 0.8);
+      });
+      return gold ? goldStar(ctx, sx, sy, size, u) : eruption(ctx, sx, sy, size, u * life, life);
+    }
+    scytheRing(ctx, x, y, reach, angle, u, gold); // 23.8 and 76.4 s
+    if (gold) return wisp(ctx, x, y + 5, reach * 0.8, angle + 2.6, u);
+    paint(c => { // sparks she dragged over the ground
+      for (let i = 0; i < 9; i++) {
+        const a = i * 0.7 - 0.6 + u, far = reach * (0.86 + 0.24 * ease(u) * (i % 3) / 2);
+        px().spark(c, Math.cos(a) * far, Math.sin(a) * far, i % 2 ? '#ff8a58' : '#ffc4a0', u < 0.5 ? 1 : 0);
+      }
+    });
+  }
+
+  // How she moves in each of them, by picture 0 to 8. The hit lands on picture 3. `turn` in radians, `go` px toward the enemy, `lift` px off the ground.
+  const FIGURES = [
+    { go: [0, -2, -3, 4, 7, 6, 3, 1, 0] },
+    { turn: [-0.2, -0.7, -0.9, 0.1, 0.55, 0.6, 0.4, 0.15, 0], go: [0, -2, -2, 3, 4, 3, 1, 0, 0] },
+    { turn: [0.2, 0.7, 0.9, 0, -0.5, -0.6, -0.35, -0.1, 0], go: [0, -2, -2, 4, 6, 5, 2, 0, 0] },
+    { turn: [0, -0.7, -0.9, 1.6, 5, 8.6, 11.3, 12.5, 4 * Math.PI], lift: [0, 0, 5, 9, 10, 8, 4, 0, 0], go: [0, -1, 0, 3, 4, 4, 2, 1, 0] },
+    { turn: [0, 1.4, 4.6, TAU, TAU, TAU, TAU, TAU, TAU], lift: [0, 8, 14, 2, 0, 0, 0, 0, 0], go: [0, -2, 0, 7, 8, 8, 4, 1, 0] },
+    { turn: [0, -0.5, -0.8, 1.9, 4.4, 5.9, TAU, TAU, TAU], go: [0, 0, 0, 1, 2, 2, 1, 0, 0] },
+  ];
+  function figure(step, k) {
+    const moves = FIGURES[step], i = Math.min(7, Math.floor(k)), part = table => table ? table[i] + (table[i + 1] - table[i]) * Math.min(1, k - i) : 0;
+    return { turn: part(moves.turn), go: part(moves.go), lift: part(moves.lift) };
+  }
+
+  // The boss strings the same attacks together, one for every hit of her slash (`chain` in hearth-data.js).
+  // The spin is not among them, because she only hits what is in front of her.
+  function slashing(e, time, ready) {
+    const cuts = e.cuts, sheet = e.phase ? 'arlecchino_moon_combo' : 'arlecchino_combo', PICTURE = 0.045, early = 0.05;
+    if (!cuts || e.transition || e.frozenUntil > time || e.petrifiedUntil > time || e.stunnedUntil > time) return null;
+    const since = time - cuts.at + early;
+    if (since < 0 || since > (cuts.chain.length - 1) * cuts.gap + 5 * PICTURE + early || !ready(sheet)) return null;
+    const nth = Math.min(cuts.chain.length - 1, Math.floor(since / cuts.gap)), k = Math.max(2, Math.min(7.99, 3 + (since - early - nth * cuts.gap) / PICTURE)), step = cuts.chain[nth];
+    const { turn, lift } = figure(step, k);
+    return { own: true, spriteKey: sheet, frame: step * 8 + Math.floor(k), turn, rise: lift };
   }
 
   // The wind of a plain cut: white wisps along the floor.
@@ -30051,7 +34054,7 @@ window.GTD = window.GTD || {};
 
   Object.assign(impacts, {
     scytheCut(ctx, z, u) {
-      scytheArc(ctx, z.x, z.y, Math.min(82, z.radius * 0.95), z.angle + z.turn * (0.75 + 0.35 * ease(u)), 2.1, z.turn, Math.max(8, Math.min(20, z.radius * 0.28)), u);
+      knaveCut(ctx, z.x, z.y, Math.min(78, z.radius * 0.95), z.angle, z.step ?? 1, u, z.maxLife, false, z.mirrored ? -1 : 1);
     },
     scytheSpin(ctx, z, u) {
       scytheRing(ctx, z.x, z.y, Math.min(82, z.radius * 0.97), z.angle ?? 0, u, z.gold);
@@ -30605,6 +34608,8 @@ window.GTD = window.GTD || {};
   }
 
   function pose(e, time, ready) {
+    const cut = e.typeId === 'arlecchino' && slashing(e, time, ready);
+    if (cut) return cut;
     const base = MASQUE.vfx.pose(e, time, ready) ?? (e.wingUntil > time ? { frame: 1 } : null); // on her wing her legs stay still
     return e.typeId === 'freminet' && e.rushUntil > time ? { ...base, sheetOverlay: drawHelmet } : base;
   }
@@ -30738,6 +34743,7 @@ window.GTD = window.GTD || {};
     if (e.typeId !== 'arlecchino') return;
     const open = gliding(e, time), rising = e.transition, flight = e.leap ? time - e.leap.start : null;
     const airborne = e.wingUntil > time || flight !== null;
+    const near = window.GTD.PixelRenderer.prototype._airSize(offset(e, time)?.high); // her wings grow with her
     // The sun and moon have set: a dark moon hangs behind her during her ult.
     if (e.aloft?.until > time) {
       const shown = ease(clamp((time - e.aloft.start - 0.2) * 2)) * clamp((e.aloft.until - time) * 5);
@@ -30745,9 +34751,9 @@ window.GTD = window.GTD || {};
       ctx.globalAlpha *= shown;
       if (shown) moon(ctx, x, y - 2, 10 + 20 * shown, time);
       ctx.restore();
-      ruinWings(ctx, x, y, 62, clamp((time - e.aloft.start - 0.35) / 0.6) * clamp((e.aloft.until - time) * 5), time);
+      ruinWings(ctx, x, y, 62 * near, clamp((time - e.aloft.start - 0.35) / 0.6) * clamp((e.aloft.until - time) * 5), time);
     } else {
-      const [size, spread] = e.wingUntil > time ? [56, open] : airborne ? [56, clamp(flight * 4) * clamp((e.leap.keys.at(-1)[0] - flight) * 4)]
+      const [size, spread] = e.wingUntil > time ? [56, open] : airborne ? [56 * near, clamp(flight * 4) * clamp((e.leap.keys.at(-1)[0] - flight) * 4)]
         : rising ? [60, ease(clamp(rising.elapsed / rising.move.duration))] : e.phase ? [28, 0.55] : [0, 0];
       if (size) shine(ctx, 'blood', [c => {
         wing(c, x, y, facing, size, spread, e.wingUntil > time
@@ -30800,7 +34806,7 @@ window.GTD = window.GTD || {};
   // She uses Capitano's way of leaving the lane, which is loaded after this file.
   const offset = (e, time) => window.GTD.CAPITANO.vfx.offset(e, time);
 
-  HEARTH.vfx = { impacts, warnings, scorched, ground, air, pose, offset, lift, behind, overlay, object, shapes: { palette, pixelated, beam, wind, glows, beamUp, cracks, flare, embers, blade, glassBlade, blazeBlade, burstFragments, scytheArc, scytheRing, lance, arrowhead, wisp, crown, thicket, CUT_TONES, BLAZE_TONES, mixed, moon, bloom, star, flash, wing } };
+  HEARTH.vfx = { impacts, warnings, scorched, ground, air, pose, offset, lift, behind, overlay, object, shapes: { palette, pixelated, beam, wind, glows, beamUp, cracks, flare, embers, blade, glassBlade, blazeBlade, burstFragments, scytheArc, scytheRing, lance, arrowhead, knaveCut, figure, wisp, crown, thicket, CUT_TONES, BLAZE_TONES, mixed, moon, bloom, star, flash, wing } };
 })();
 
 ;
@@ -31866,6 +35872,2703 @@ window.GTD = window.GTD || {};
 })();
 
 ;
+// src/hutao-vfx.js
+// Hu Tao's effects, drawn after three videos: her moves (youtube PE9oRoqRpks), her skill and burst (SyReIdgTkFQ) and the Lantern Rite
+// cutscene for Crimson Bouquet (msDfHMytyWs). Pictures of them are in reference images/Hu Tao. The seconds in the comments are theirs.
+//   Without her skill her spear is yellow gold. In Paramita Papilio everything is orange-red fire with butterflies. Her ghost is white.
+// Drawing only, the rules are in hutao-tower.js.
+(function () {
+  const { CHARACTERS, CONFIG, HEARTH, MASQUE } = window.GTD;
+  const def = CHARACTERS.hutao, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, hypot, atan2, PI } = Math;
+  const px = () => window.GTD.pixel;
+  const GOLD = ['#f0a010', '#ffd83a', '#fff6b8', '#ffffff'];
+  const FIRE = ['#e8280c', '#ff7a1a', '#ffc83c', '#fffbe0'];
+  const HOT = { deep: '#c81408', red: '#f03a14', main: '#ff7a1a', amber: '#ffb02c', pale: '#ffe27a', white: '#fffbe6' };
+  const WINE = '#3a0c12', CHAR = '#2a1216';
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+  // Up to 1 between `a` and `b`, back to 0 between `c` and `d`
+  const bell = (t, a, b, c, d) => clamp((t - a) / (b - a)) * clamp((d - t) / (d - c));
+  const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Shapes ---------------------------------------------------------------
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, ...points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  const placed = (c, x, y, a, draw) => { c.save(); c.translate(x, y); c.rotate(a); draw(c); c.restore(); };
+
+  // A thin blade of light from a to b, widest at `peak`
+  function lens(c, ax, ay, bx, by, width, colors, { peak = 0.5, bow = 0 } = {}) {
+    if (width <= 0.15) return;
+    const dx = bx - ax, dy = by - ay, long = hypot(dx, dy) || 1, nx = -dy / long, ny = dx / long;
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.66, 0.36, 0.16][layer], left = [], right = [];
+      for (let i = 0; i <= 14; i++) {
+        const k = i / 14, wide = w / 2 * (k < peak ? (k / peak) ** 0.8 : ((1 - k) / (1 - peak)) ** 0.8), b = bow * sin(PI * k);
+        left.push(ax + dx * k + nx * (b + wide), ay + dy * k + ny * (b + wide));
+        right.unshift(ax + dx * k + nx * (b - wide), ay + dy * k + ny * (b - wide));
+      }
+      poly(c, color, [...left, ...right]);
+    });
+  }
+
+  // A band along an ellipse around (x, 0), pointed at both ends and widest at `peak`
+  function band(c, x, ahead, side, from, to, width, colors, peak = 0.6) {
+    if (width <= 0.2 || abs(to - from) < 0.03) return;
+    const steps = max(6, Math.ceil(abs(to - from) * 7));
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.68, 0.4, 0.18][layer], outer = [], inner = [];
+      for (let i = 0; i <= steps; i++) {
+        const k = i / steps, a = mix(from, to, k), wide = w * (k < peak ? k / peak : (1 - k) / (1 - peak)) ** 0.7, off = (width - w) * 0.25;
+        outer.push(x + cos(a) * (ahead - off), sin(a) * (side - off));
+        inner.unshift(x + cos(a) * (ahead - off - wide), sin(a) * (side - off - wide));
+      }
+      poly(c, color, [...outer, ...inner]);
+    });
+  }
+
+  // One of the round burning clouds from 41.76 and 60.80: yellow inside at first, then orange, then a red ring that tears open. `u` is its age.
+  function puff(c, x, y, r, u, seed) {
+    if (u <= 0 || u >= 1 || r < 1) return;
+    const size = r * (0.55 + 0.6 * out(u * 2.4)) * (1 - 0.45 * clamp((u - 0.55) / 0.45));
+    const hole = clamp((u - 0.4) / 0.5) * 0.92;
+    // Every layer is torn in its own way, so it burns instead of looking like a drop
+    [[HOT.red, 1, 0], [HOT.main, 0.84, 0.06], [HOT.amber, 0.62 * (1 - clamp((u - 0.4) / 0.4)), 0.12], [HOT.pale, 0.4 * (1 - clamp((u - 0.15) / 0.35)), 0.16]].forEach(([color, k, lift], layer) => {
+      const s = size * k, n = s > 5 ? 13 : 9, ox = (noise(seed + layer * 5) - 0.5) * size * 0.3 * (layer > 0), oy = (noise(seed + layer * 9) - 0.5) * size * 0.2 * (layer > 0);
+      if (s < 0.8) return;
+      c.fillStyle = color;
+      c.beginPath();
+      for (let i = 0; i < n; i++) {
+        const a = (i + 0.7 * noise(i * 11 + seed + layer)) / n * TAU, lick = max(0, -sin(a)) ** 2 * 0.5 * noise(i * 5 + seed + floor(u * 10)), rough = 0.66 + lick + 0.46 * noise(i * 3.7 + seed * 1.3 + layer * 7 + floor(u * 10)) ** 1.4;
+        c.lineTo(x + ox + cos(a) * s * rough * 1.12, y + oy + sin(a) * s * rough - size * lift);
+      }
+      c.closePath();
+      if (hole > 0.1 && layer < 2) {
+        const h = size * hole * 0.66, hx = x + (noise(seed) - 0.5) * size * 0.5, hy = y + size * 0.2;
+        c.moveTo(hx + h, hy);
+        for (let i = 9; i >= 0; i--) c.lineTo(hx + cos(i / 10 * TAU) * h * (0.7 + 0.5 * noise(i + seed)), hy + sin(i / 10 * TAU) * h * (0.7 + 0.5 * noise(i * 3 + seed)));
+        c.closePath();
+      }
+      c.fill();
+    });
+  }
+
+  // A tongue of fire that licks toward `a`
+  function tongue(c, x, y, a, long, wide, flick) {
+    if (long < 1.5) return;
+    for (const [color, k] of [[HOT.red, 1], [HOT.main, 0.76], [HOT.pale, 0.46]]) {
+      const l = long * k, w = wide * k, bend = flick * l * 0.22, ux = cos(a), uy = sin(a);
+      const at = (along, side) => [x + ux * along - uy * side, y + uy * along + ux * side];
+      poly(c, color, [...at(-w * 0.5, 0), ...at(l * 0.1, -w), ...at(l * 0.5, -w * 0.55 + bend), ...at(l, bend * 1.6), ...at(l * 0.5, w * 0.55 + bend), ...at(l * 0.1, w)]);
+    }
+  }
+
+  // Her butterfly, after her skill's icon: two hooked upper wings and two pointed lower ones. `open` folds the wings.
+  const WING = [0.05, 0.04, 0.2, -0.36, 0.52, -0.74, 1.1, -0.96, 0.86, -0.5, 0.95, -0.12, 0.72, 0.04, 0.52, -0.08, 0.3, -0.02], LOWER = [0.12, 0.17, 0.62, 0.15, 0.74, 0.42, 0.5, 1.02, 0.34, 0.52];
+  const CUTOUT = [0.36, -0.3, 0.6, -0.58, 0.84, -0.7, 0.68, -0.4, 0.72, -0.18, 0.5, -0.22], SPOT = [0.38, 0.28, 0.58, 0.3, 0.6, 0.46, 0.49, 0.7];
+  function butterfly(c, x, y, size, turn = 0, open = 1, [rim, wing, heart] = [HOT.main, HOT.pale, HOT.red]) {
+    if (size < 1) return;
+    placed(c, x, y, turn, () => {
+      if (size < 4) { // only a few pixels: two wings that open and close
+        const w = max(1, size * open);
+        poly(c, rim, [0, 0.6, w, -size * 0.8, w * 0.7, size * 0.5]);
+        poly(c, rim, [0, 0.6, -w, -size * 0.8, -w * 0.7, size * 0.5]);
+        c.fillStyle = wing;
+        c.fillRect(-0.5, -0.5, 1, 1.6);
+        return;
+      }
+      for (const side of [-1, 1]) {
+        const to = (shape, k = 1) => shape.map((v, i) => i % 2 ? v * size * k : v * size * k * side * open);
+        for (const shape of [WING, LOWER]) {
+          const points = to(shape);
+          poly(c, wing, points);
+          line(c, rim, max(1, size * 0.07), ...points, points[0], points[1]);
+        }
+        if (heart) { poly(c, heart, to(CUTOUT)); poly(c, heart, to(SPOT)); }
+      }
+    });
+  }
+
+  // Five round petals with gold in the middle
+  function blossom(c, x, y, r, turn = 0, [petal, edge, heart] = [HOT.red, '#ff9a6a', HOT.pale]) {
+    if (r < 1) return;
+    for (const [color, k] of [[edge, 1], [petal, 0.76]]) {
+      c.fillStyle = color;
+      c.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a = turn + i * TAU / 5, d = r * 0.56;
+        c.moveTo(x + cos(a) * d + r * 0.46 * k, y + sin(a) * d);
+        c.arc(x + cos(a) * d, y + sin(a) * d, r * 0.46 * k, 0, TAU);
+      }
+      c.fill();
+    }
+    c.fillStyle = heart;
+    if (r < 5) return c.fillRect(round(x) - 1, round(y) - 1, 2, 2);
+    for (let i = 0; i < 5; i++) line(c, heart, 1, x, y, x + cos(turn + i * TAU / 5) * r * 0.5, y + sin(turn + i * TAU / 5) * r * 0.5);
+    c.beginPath(); c.arc(x, y, r * 0.17, 0, TAU); c.fill();
+  }
+
+  // Boo Tao from 59.90: a round head, small arms, a curled tail, closed happy eyes and an open mouth with one fang. `flip` -1 looks left.
+  function ghost(c, x, y, s, flip = 1, wave = 0) {
+    if (s < 3) return;
+    c.save();
+    c.translate(x, y);
+    c.scale(flip * s, s);
+    const body = () => {
+      c.beginPath();
+      c.moveTo(-0.52, -0.42);
+      c.bezierCurveTo(-0.52, -1.16, 0.52, -1.16, 0.52, -0.42);
+      c.lineTo(0.54, -0.2);
+      c.lineTo(0.96, -0.36 + wave * 0.16); c.lineTo(0.9, -0.1 + wave * 0.1);
+      c.lineTo(0.5, 0.1);
+      c.bezierCurveTo(0.44, 0.5, 0.2, 0.72, -0.12, 0.7);
+      c.bezierCurveTo(-0.36, 0.68, -0.5, 0.5, -0.72, 0.62);
+      c.bezierCurveTo(-0.58, 1.02, -0.08, 1.08, 0.02, 0.98);
+      c.bezierCurveTo(-0.7, 1.16, -1, 0.72, -0.78, 0.42);
+      c.bezierCurveTo(-0.62, 0.36, -0.54, 0.2, -0.52, 0.06);
+      c.lineTo(-0.92, -0.14 - wave * 0.12); c.lineTo(-0.88, -0.36 - wave * 0.14);
+      c.closePath();
+    };
+    body(); c.strokeStyle = '#ffb066'; c.lineWidth = 0.16; c.stroke();
+    c.fillStyle = '#fffdf8'; c.fill();
+    if (s >= 7) {
+      c.strokeStyle = '#a8442a'; c.lineWidth = max(0.09, 1 / s);
+      for (const side of [-0.06, 0.34]) { c.beginPath(); c.arc(side, -0.52, 0.11, PI * 1.1, PI * 1.9); c.stroke(); }
+      c.fillStyle = '#c03a22'; c.beginPath(); c.ellipse(0.15, -0.26, 0.17, 0.14, 0, 0, TAU); c.fill();
+      c.fillStyle = '#ffffff'; c.fillRect(0.18, -0.41, 0.09, 0.1);
+    }
+    c.restore();
+  }
+
+  // Soft round lights and the dark around them
+  function light(ctx, x, y, r, k = 1, [core, main, far] = ['255, 246, 206', '255, 120, 36', '236, 40, 18']) {
+    if (r < 1 || k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    for (const [at, color, a] of [[0, core, 0.8], [0.25, main, 0.46], [0.6, far, 0.2], [1, far, 0]]) g.addColorStop(at, `rgba(${color}, ${a * min(1, k)})`);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+  }
+  const SUN = ['255, 253, 226', '255, 208, 60', '240, 150, 20'];
+  const SOUL = ['255, 255, 250', '255, 214, 160', '255, 120, 40'];
+  function dusk(ctx, x, y, r, k) { // the purple night above her burst, 60.70
+    if (k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r);
+    g.addColorStop(0, `rgba(58, 8, 22, ${0.6 * k})`);
+    g.addColorStop(0.65, `rgba(34, 10, 52, ${0.5 * k})`);
+    g.addColorStop(1, 'rgba(26, 10, 56, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // Small things that fly off: dark red petals, burnt scraps, sparks
+  function petals(c, x, y, reach, u, count, seed, colors = [WINE, HOT.deep, HOT.red]) {
+    for (let i = 0; i < count; i++) {
+      const v = u * (0.75 + 0.5 * noise(i + seed));
+      if (v >= 1) continue;
+      const a = i * 2.39996 + seed, d = reach * (0.25 + 0.85 * out(v * 1.3) * (0.6 + 0.4 * noise(i * 3 + seed))), s = (1.6 + 1.6 * noise(i * 5)) * (1 - v * 0.7);
+      placed(c, x + cos(a) * d, y + sin(a) * d - 10 * v, a + v * 7, () => poly(c, colors[i % colors.length], [-s, 0, 0, -s * 0.6, s, 0, 0, s * 0.6]));
+    }
+  }
+  function sparks(c, x, y, reach, u, count, seed, colors = [HOT.pale, HOT.main]) {
+    for (let i = 0; i < count; i++) {
+      const v = u * (0.8 + 0.6 * noise(i * 7 + seed));
+      if (v >= 1) continue;
+      const a = i * 2.39996 + seed * 1.7, d = reach * (0.3 + 0.9 * out(v)) * (0.6 + 0.4 * noise(i + seed));
+      c.fillStyle = colors[i % colors.length];
+      c.fillRect(round(x + cos(a) * d), round(y + sin(a) * d - 12 * v * v), v < 0.4 && i % 3 === 0 ? 2 : 1, 1);
+    }
+  }
+
+  // ---- Secret Spear of Wangsheng ---------------------------------------------
+  // Drawn as if she looks to the right: x is ahead, y her right hand, `r` her reach and `t` the seconds since the hit.
+
+  function goldThrust(c, r, t) { // 16.10-16.87: a wide spindle of light with a torn tail collapses into one long needle
+    const wide = 1 - clamp((t - 0.04) / 0.08), thin = 1 - clamp((t - 0.1) / 0.12);
+    if (wide) {
+      lens(c, -r * 0.3, 2, r * 1.02, 2, r * 0.36 * wide, GOLD, { peak: 0.62 });
+      for (let i = 0; i < 4; i++) lens(c, -r * (0.35 + 0.16 * noise(i)), (i - 1.5) * 5, r * 0.45, 2 + (i - 1.5) * 2, 3 * wide, GOLD.slice(0, 3), { peak: 0.6 });
+    }
+    lens(c, mix(-r * 0.1, r * 0.5, clamp(t / 0.22)), 2, r * 1.08, 2, 4 * thin + 0.4, GOLD.slice(1), { peak: 0.7 });
+  }
+  function goldSweep(c, r, t) { // 5.02-5.58: a wide thin arc from her left to her right
+    const head = mix(-1.5, 1.15, clamp(0.35 + t / 0.07)), tail = mix(-1.5, 1.1, clamp((t - 0.06) / 0.15) ** 1.4);
+    band(c, r * 0.08, r * 0.95, r * 0.92, tail, head, 9 * (1 - clamp((t - 0.05) / 0.18) * 0.75), GOLD, 0.8);
+    band(c, r * 0.08, r * 0.8, r * 0.78, tail + 0.2, head - 0.15, 1.6, [GOLD[1]], 0.8);
+  }
+
+  // 41.64-41.76 and 42.84-42.96: a wide flat ribbon of fire with bright strands, and then round burning clouds where it was
+  function fireSweep(c, r, t, back, seed) {
+    const dir = back ? -1 : 1, from = -1.95 * dir, to = 1.35 * dir, going = clamp(0.4 + t / 0.07), gone = clamp((t - 0.07) / 0.13) ** 1.2;
+    const head = mix(from, to, going), tail = mix(from, to * 0.95, gone), w = r * 0.2 * (1 - 0.6 * gone);
+    band(c, r * 0.04, r, r * 0.94, tail, head, w, FIRE, 0.78);
+    band(c, r * 0.04, r * 1.05, r, tail - 0.2 * dir, head - 0.1 * dir, 1.8, [HOT.amber], 0.7);
+    band(c, r * 0.04, r * 0.74, r * 0.7, tail + 0.15 * dir, head - 0.2 * dir, 1.8, [HOT.pale], 0.7);
+    for (let i = 0; i < 7; i++) {
+      const k = (i + 0.5) / 7, a = mix(from, to, k), d = r * (0.84 + 0.14 * noise(i + seed));
+      puff(c, r * 0.04 + cos(a) * d, sin(a) * d * 0.96, r * (0.1 + 0.07 * noise(i * 3 + seed)), (t - 0.03 - 0.05 * k) / 0.2, seed + i);
+    }
+  }
+  function fireThrust(c, r, t, seed) { // 41.88-42.00: a lance of upright streaks, white in the middle
+    const k = 1 - clamp((t - 0.06) / 0.14), go = out(0.4 + t / 0.06);
+    for (let i = 0; i < 5; i++) {
+      const side = (i - 2) * r * 0.085;
+      lens(c, -r * 0.16 + 8 * noise(i + seed), side * 1.3, r * go * (1.06 - abs(i - 2) * 0.13), side * 0.4, r * (i === 2 ? 0.2 : 0.1) * k, FIRE, { peak: 0.6 });
+    }
+    for (let i = 0; i < 6; i++) puff(c, r * (0.2 + 0.15 * i), (i % 2 ? 1 : -1) * r * (0.12 + 0.1 * noise(i + seed)), r * 0.1, (t - 0.02 - i * 0.008) / 0.19, seed + i);
+  }
+
+  function thrust(lit, z, t) {
+    const seed = round(z.x + z.y + z.angle * 9), { radius: r, state, step } = z;
+    if (!state) return lit.homa.push(c => placed(c, z.x, z.y, z.angle, () => (step ? goldSweep : goldThrust)(c, r, t)));
+    lit.paramita.push(c => placed(c, z.x, z.y, z.angle, () => step ? fireThrust(c, r, t, seed) : fireSweep(c, r, t, seed % 2, seed)));
+  }
+
+  // The charged lunge. With the skill (46.52-47.29) a bundle of long burning strands shoots through everyone, clouds follow, and she comes back out of a burst of fire.
+  function lunge(lit, z, t) {
+    const long = z.radius, seed = round(z.x * 3 + z.y), head = long * out(0.35 + t / 0.07), tail = long * 0.9 * clamp((t - 0.1) / 0.2) ** 1.3, k = 1 - clamp((t - 0.12) / 0.2);
+    if (!z.state) return lit.homa.push(c => placed(c, z.x, z.y, z.angle, () => {
+      lens(c, tail - 8, 0, head + 5, 0, 12 * k, GOLD, { peak: 0.72 });
+      for (const s of [-1, 1]) lens(c, tail - 4, s * 7, head * 0.86, s * 3, 2.6 * k, GOLD.slice(0, 3), { peak: 0.6 });
+    }));
+    lit.paramita.push(c => placed(c, z.x, z.y, z.angle, () => {
+      for (let i = 0; i < 7; i++) {
+        const side = (i - 3) * 3.6, far = 1 - abs(i - 3) * 0.07;
+        lens(c, tail - 14 * noise(i + seed), side * 1.2, head * far + 6, side * 0.55, (i === 3 ? 12 : 5) * k, FIRE, { peak: 0.66, bow: side * 0.35 });
+      }
+      for (let i = 0; i < 9; i++) puff(c, long * (0.08 + i * 0.115), (i % 2 ? 1 : -1) * (4 + 8 * noise(i + seed)), 5 + 4 * noise(i * 3 + seed), (t - 0.03 - i * 0.012) / 0.24, seed + i);
+      petals(c, long * 0.6, 0, 26, t / 0.34, 8, seed);
+      const back = (t - 0.2) / 0.14;
+      if (back > 0) for (let i = 0; i < 5; i++) puff(c, cos(i * 1.257) * 8, sin(i * 1.257) * 8, 5.5, back * 0.8, i + seed);
+    }));
+  }
+  // The pale wind that lies on the floor under each cut
+  function wind(ctx, z, t) {
+    const k = 1 - t / z.maxLife, long = z.vfx === 'hutaoLunge';
+    placed(ctx, z.x, z.y, z.angle, () => {
+      ctx.globalAlpha = 0.4 * k;
+      if (long) for (const s of [-1, 1]) lens(ctx, z.radius * 0.1, s * 5, z.radius * (0.7 + 0.3 * out(t * 5)), s * (8 + 26 * t), 3, ['#f4e6d8']);
+      else band(ctx, 0, z.radius * (0.72 + 0.5 * t), z.radius * (0.7 + 0.5 * t), -1.4 + t * 3, 1 + t * 2, 3, ['#f4e6d8'], 0.7);
+    });
+    ctx.globalAlpha = 1;
+    light(ctx, z.x + cos(z.angle) * z.radius * 0.5, z.y + sin(z.angle) * z.radius * 0.5, z.radius * 0.85, (z.state ? 0.75 : 0.4) * k * k, z.state ? undefined : SUN);
+  }
+
+  // ---- Guide to Afterlife -----------------------------------------------------
+  // 38.78-40.04: a pale gold flash at her feet, a white-gold butterfly opens on her and turns red, black ink sweeps around her,
+  // a column of red haze stands over her, and small butterflies and dark petals fly off.
+  function enter(lit, z, t) {
+    const { x, y } = z, open = out((t - 0.06) / 0.12), old = clamp((t - 0.26) / 0.24), seed = round(x + y);
+    if (t < 0.18) lit.homa.push(c => band2(c, x, y + 5, 12 + 90 * t, 0.44, 4 * (1 - t / 0.18), GOLD));
+    lit.paramita.push(c => {
+      petals(c, x, y, 34, clamp((t - 0.12) / 0.55), 14, seed);
+      sparks(c, x, y, 36, clamp((t - 0.1) / 0.55), 18, seed);
+      for (let i = 0; i < 6; i++) puff(c, x + cos(i * 1.05 + 0.4) * 15, y + sin(i * 1.05 + 0.4) * 10 + 3, 6, (t - 0.14 - i * 0.02) / 0.36, seed + i);
+      for (let i = 0; i < 5; i++) {
+        const v = clamp((t - 0.2) / 0.5), a = i * 1.257 + 0.6 + v, d = 10 + 30 * out(v);
+        if (v > 0) butterfly(c, x + cos(a) * d, y + sin(a) * d * 0.8 - 12 * v, 3 * (1 - v * 0.5), sin(a) * 0.4, abs(sin(t * 26 + i)));
+      }
+      if (open > 0 && old >= 0.45 && old < 1) { c.globalAlpha *= 1 - (old - 0.45) / 0.55; butterfly(c, x, y - 5 - 8 * old, 25 + 7 * old, 0, 1, [HOT.deep, HOT.main, HOT.deep]); }
+    });
+    if (open > 0 && old < 0.45) lit.boo.push(c => butterfly(c, x, y - 5 - 8 * old, 25 * (0.55 + 0.45 * open) + 7 * old, 0, 0.15 + 0.85 * open, old < 0.2 ? ['#ff9a1e', '#fffef2', '#ffae3a'] : [HOT.red, HOT.pale, HOT.main]));
+  }
+  // A ring seen a little from the side
+  function band2(c, x, y, r, squash, width, colors) {
+    colors.forEach((color, i) => {
+      const w = width * [1, 0.66, 0.36, 0.16][i];
+      if (w < 0.3) return;
+      c.strokeStyle = color; c.lineWidth = w;
+      c.beginPath(); c.ellipse(x, y, r, r * squash, 0, 0, TAU); c.stroke();
+    });
+  }
+  function enterFloor(ctx, z, t) {
+    dusk(ctx, z.x, z.y, 58, 0.8 * bell(t, 0, 0.14, 0.34, 0.7));
+    light(ctx, z.x, z.y + 3, 46, bell(t, 0, 0.08, 0.2, 0.7), t < 0.13 ? SUN : undefined);
+    const k = bell(t, 0.1, 0.18, 0.3, 0.55), a = -2.4 + 9 * out((t - 0.1) / 0.4); // the stroke of ink
+    if (k > 0) placed(ctx, z.x, z.y + 3, 0, () => { ctx.globalAlpha = 0.85 * k; band(ctx, 0, 27, 20, a - 3.4, a, 5, ['#170a0e'], 0.8); ctx.globalAlpha = 1; });
+  }
+
+  // While Paramita lasts: her spear burns, the ground under her glows, and a butterfly flies around her for every three seconds left.
+  function aura(lit, game, t, clock) {
+    const left = t.paramitaUntil - game.time, count = Math.ceil(left / 3), a = t.facing ?? 0;
+    lit.paramita.push(c => {
+      if (!(t.attackAnim > 0) && !game.enemyCombat.zones.some(z => z.vfx === 'hutaoLunge' && z.x === t.x && z.y === t.y)) for (let i = 0; i < 3; i++) {
+        const d = 9 + i * 2.4, side = 8.5, step = floor(clock * 12) + i * 5;
+        tongue(c, t.x + cos(a) * d - sin(a) * side, t.y + sin(a) * d + cos(a) * side, -PI / 2 + (noise(step) - 0.5) * 0.7, 4.5 + 3.5 * noise(step * 3), 1.7, noise(step * 7) - 0.5);
+      }
+      for (let i = 0; i < count; i++) {
+        const b = clock * 1.5 + i * TAU / 3, r = 23 + 2 * sin(clock * 2.3 + i), fade = i === count - 1 ? min(1, (left - i * 3) * 3) : 1;
+        butterfly(c, t.x + cos(b) * r, t.y + sin(b) * r * 0.66 + 3 + 1.5 * sin(clock * 5 + i), 4.4 * fade, cos(b) * 0.5, 0.35 + 0.65 * abs(sin(clock * 11 + i * 2)));
+      }
+      for (let i = 0; i < 5; i++) { // embers rise
+        const u = (clock * 0.8 + i * 0.2) % 1, n = floor(clock * 0.8 + i * 0.2) * 5 + i;
+        c.fillStyle = i % 2 ? HOT.amber : HOT.red;
+        if (u < 0.85) c.fillRect(round(t.x + (noise(n) - 0.5) * 24), round(t.y + 8 - 22 * u), 1, u < 0.4 ? 2 : 1);
+      }
+    });
+  }
+
+  // ---- Blood Blossom --------------------------------------------------------------
+
+  function mark(c, e, clock) {
+    const r = 3.6 + 0.4 * sin(clock * 5 + e.id);
+    blossom(c, e.x + e.radius * 0.72, e.y + e.radius * 0.66, r, clock * 0.8 + e.id);
+  }
+  function bloodBlossom(lit, z, t) {
+    const u = t / z.maxLife, r = min(17, z.radius) * (0.4 + 0.6 * out(u * 3)), seed = round(z.x * 7 + z.y);
+    lit.paramita.push(c => {
+      if (u < 0.6) { c.globalAlpha *= 1 - clamp((u - 0.35) / 0.25); blossom(c, z.x, z.y, r, 0.3 + u, [HOT.red, HOT.pale, HOT.white]); c.globalAlpha = 1; }
+      petals(c, z.x, z.y, z.radius * 1.5, u, 7, seed, [HOT.red, HOT.main]);
+      for (let i = 0; i < 4; i++) puff(c, z.x + cos(i * 1.57 + seed) * r * 0.8, z.y + sin(i * 1.57 + seed) * r * 0.8, 4.4, (u - 0.18) / 0.8, seed + i);
+    });
+  }
+
+  // ---- Spirit Soother -----------------------------------------------------------------
+  // 59.90-61.50: her ghost laughs beside her, whirls once around her as a white comet, and the ground becomes a sea of fire.
+  // The hit lands after `delay`, when the comet is halfway round. At the end the ghost flies off as a small wisp.
+  const HIT = def.soother.delay;
+  function spirit(lit, z, t) {
+    const { x, y, radius: r, low } = z, seed = round(x * 3 + y), spin = (t - 0.2) / 0.34, begin = PI * 0.95, a = begin + TAU * 1.12 * (1 - (1 - clamp(spin)) ** 1.6), ride = r * 0.66;
+    const after = t - HIT;
+    lit.paramita.push(c => {
+      if (after > -0.05) {
+        // Single clouds fly up in front of everyone, the sea of fire itself burns below them
+        for (let i = 0; i < (low ? 14 : 10); i++) { const b = i * 2.39996 + seed + 1, d = r * (0.62 + 0.36 * noise(i * 3 + seed)); puff(c, x + cos(b) * d, y + sin(b) * d - 16 * clamp(after), r * (0.06 + 0.05 * noise(i)), (after + 0.03 - 0.12 * noise(i * 7)) / 0.42, seed + i * 3); }
+        const go = out((after + 0.03) / 0.16), k = 1 - clamp(after / 0.3);
+        if (k > 0) band2(c, x, y, r * go, 1, 5 * k, FIRE);
+        petals(c, x, y, r * 1.02, clamp(after / 0.8), 22, seed, [CHAR, WINE, HOT.deep]);
+        sparks(c, x, y, r * 1.05, clamp(after / 0.75), 34, seed);
+        for (let i = 0; i < 6; i++) {
+          const v = clamp((after - 0.08) / 0.7), b = i * 1.047 + seed, d = r * (0.4 + 0.5 * v);
+          if (v > 0 && v < 1) butterfly(c, x + cos(b) * d, y + sin(b) * d - 14 * v, 3.6 * (1 - v * 0.5), cos(b) * 0.5, abs(sin(t * 24 + i)));
+        }
+      }
+    });
+    lit.boo.push(c => {
+      if (t < 0.24) { // it pops up over her shoulder
+        const pop = t < 0.1 ? 1.16 * out(t / 0.1) : 1.16 - 0.16 * clamp((t - 0.1) / 0.06), turn = clamp((t - 0.17) / 0.07);
+        ghost(c, mix(x + 17, x + cos(begin) * ride, turn * 0.5), mix(y - 19, y + sin(begin) * ride, turn * 0.6), 15 * pop * (1 - 0.35 * turn), -1, sin(t * 40));
+        for (let i = 0; i < 4; i++) px().spark(c, x + 17 + cos(i * 1.7 + 0.5) * 20, y - 20 + sin(i * 1.7 + 0.5) * 16, '#ffe9a8', round(3 * sin(PI * clamp(t / 0.24 + i * 0.06))));
+      }
+      if (spin > 0 && spin < 1.35) { // the comet: a round head with a face and a long tail
+        const k = 1 - clamp((spin - 1) / 0.35), tail = min(3.6, (a - begin)) * (0.4 + 0.6 * k);
+        placed(c, x, y, 0, () => band(c, 0, ride + 5, ride + 5, a - tail, a, 11 * k, ['#ffa04a', '#ffe0ae', '#ffffff'], 0.94));
+        if (spin < 1.02) {
+          const hx = x + cos(a) * ride, hy = y + sin(a) * ride;
+          c.fillStyle = '#ffb066'; c.beginPath(); c.arc(hx, hy, 8.4, 0, TAU); c.fill();
+          c.fillStyle = '#ffffff'; c.beginPath(); c.arc(hx, hy, 7.2, 0, TAU); c.fill();
+          c.fillStyle = '#a8442a'; c.fillRect(round(hx) - 3, round(hy) - 2, 2, 1); c.fillRect(round(hx) + 2, round(hy) - 2, 2, 1); c.fillRect(round(hx) - 1, round(hy) + 1, 3, 2);
+        }
+      }
+      const off = (t - 0.55) / 0.6; // 61.20-61.50
+      if (off > 0 && off < 1) ghost(c, x + cos(a) * ride * (1 - off) + 26 * off, y + sin(a) * ride * (1 - off) - 40 * off - 6 * sin(off * 9), 7.5 * (1 - off * 0.55), 1, sin(t * 20));
+    });
+  }
+  // Burning clouds of all sizes over a whole circle. They lie on the ground, so enemies stay visible in the fire.
+  function sea(c, x, y, r, age, count, seed, lasts = 0.42) {
+    for (let i = 0; i < count; i++) {
+      const d = r * 0.97 * Math.sqrt((i + 0.6) / count), a = i * 2.39996 + seed;
+      puff(c, x + cos(a) * d, y + sin(a) * d - 5 * clamp(age), 4 + r * 0.17 * noise(i * 3 + seed) ** 1.5, (age - 0.1 * d / r - 0.04 * noise(i)) / (lasts + lasts * noise(i * 5 + seed)), seed + i);
+    }
+  }
+  function spiritFloor(ctx, z, t) {
+    const { x, y, radius: r } = z;
+    dusk(ctx, x, y, r * 1.55, bell(t, 0, HIT, 0.6, 1.15));
+    light(ctx, x, y, r * 1.3, bell(t, HIT - 0.08, HIT, HIT + 0.04, 1.15) * 0.95);
+    light(ctx, x + 17, y - 18, 34, bell(t, 0, 0.08, 0.16, 0.28), SOUL);
+    if (t > HIT - 0.06) MASQUE.vfx.shapes.shine(ctx, 'paramita', [c => sea(c, x, y, r, t - HIT + 0.06, z.low ? 62 : 48, round(x * 3 + y))]);
+  }
+
+  // ---- Crimson Bouquet ---------------------------------------------------------------------
+  // The ritual is the picture at 162.80: a round dark mat with a gold rim, four plates of food, two red jars, and a red tray with the fire on it.
+
+  const { fall: FALL, lingers: LINGERS, radius: NEAR } = def.bouquet, MAT = 18;
+  let mat = null;
+  function matPicture() {
+    if (mat || !window.document) return mat;
+    mat = document.createElement('canvas');
+    mat.width = mat.height = 56;
+    const c = mat.getContext('2d'), disc = (color, x, y, r) => px().fillPixelCircle(c, x, y, r, color);
+    c.translate(28, 28);
+    disc('#160e14', 0, 0, MAT + 1); disc('#c89a4a', 0, 0, MAT); disc('#2c1d26', 0, 0, MAT - 1); disc('#3a2934', 0, 0, MAT - 3);
+    for (let i = 0; i < 20; i++) { c.fillStyle = i % 2 ? '#ffe3a0' : '#e0b060'; c.fillRect(round(cos(i * TAU / 20) * (MAT - 2)), round(sin(i * TAU / 20) * (MAT - 2)), 1, 1); }
+    c.fillStyle = '#a87f3e'; // four small meanders
+    for (const [x, y] of [[-3, 12], [10, 6], [-13, 3]]) { c.fillRect(x, y, 4, 1); c.fillRect(x, y, 1, 3); c.fillRect(x + 2, y + 2, 2, 1); }
+    for (const [x, y, r, dish, food] of [[-8, -11, 2, '#dcd4c4', '#d8331f'], [-1, -14, 3, '#e8e0d0', '#f0692a'], [5, -13, 2, '#e8e8f0', '#ffffff'], [11, -8, 3, '#e8d8b0', '#e8b840']]) { disc('#160e14', x, y, r + 1); disc(dish, x, y, r); disc(food, x, y, r - 1); }
+    for (const [x, y] of [[-21, -9], [22, 6]]) { disc('#160e14', x, y, 5); disc('#8e1c1c', x, y, 4); disc('#d23a30', x, y - 1, 2); c.fillStyle = '#ff9080'; c.fillRect(x - 1, y - 2, 1, 1); }
+    c.rotate(0.44);
+    for (const [color, s] of [['#160a0c', 11], ['#d8402e', 10], ['#8e1c18', 7], ['#5a0f10', 6]]) { c.fillStyle = color; c.fillRect(-s, -s + 2, s * 2, s * 2 - 3); }
+    return mat;
+  }
+  const stamp = (ctx, x, y) => matPicture() && ctx.drawImage(mat, round(x) - 28, round(y) - 28);
+
+  // The edge within which it hits twice as hard, with a plum blossom at every fifth
+  function rim(c, x, y, r, time, k) {
+    const { strokePixelCircle } = px();
+    c.globalAlpha *= k;
+    strokePixelCircle(c, x, y, r, HOT.pale);
+    strokePixelCircle(c, x, y, r - 2, HOT.main, true);
+    for (let i = 0; i < 5; i++) blossom(c, x + cos(time * 0.4 + i * TAU / 5) * (r - 1), y + sin(time * 0.4 + i * TAU / 5) * (r - 1), 6, -time);
+  }
+
+  // The swirl on the tray, 126.0-127.6 and 162.8: it grows, and tongues leave it on all sides
+  function ritualFire(c, x, y, v, clock) {
+    const s = 6 + 11 * v ** 1.4;
+    for (let i = 0; i < 9; i++) {
+      const step = floor(clock * 11) + i * 13, a = -PI / 2 + (i - 4) * 0.3;
+      tongue(c, x + (i - 4) * s * 0.17, y + 2 - abs(i - 4) * 0.4, a, s * (1.25 - abs(i - 4) * 0.16) * (0.75 + 0.5 * noise(step)), 2 + s * 0.12, noise(step * 3) - 0.5);
+    }
+    placed(c, x, y - 2, clock * 2.2, () => { for (const turn of [0, PI]) band(c, 0, s * 0.62, s * 0.62, turn, turn + 2.4, 2 + 2 * v, [HOT.pale, HOT.white], 0.7); });
+  }
+
+  // One pillar of fire, 139.2-144.0: it falls at a slant, white-yellow inside, with torn orange edges and a splash at its foot
+  function pillar(c, x, y, age, wide, seed) {
+    const come = clamp(age / 0.07), k = clamp((0.62 - age) / 0.3), w = wide * (0.5 + 0.5 * come) * k;
+    if (age < 0 || w < 0.4) return;
+    const top = -14, tall = y - top, slant = 0.13, foot = come < 1 ? top + tall * come : y, step = floor(age * 22) + seed;
+    [[HOT.red, 1], [HOT.main, 0.78], [HOT.pale, 0.52], [HOT.white, 0.28]].forEach(([color, share], layer) => {
+      const left = [], right = [];
+      for (let yy = top, i = 0; yy <= foot + 0.1; yy += max(6, (foot - top) / 14), i++) {
+        const mid = x + (y - yy) * slant, torn = layer < 2 ? (noise(i * 3 + step) - 0.25) * wide * 0.42 * k : 0, torn2 = layer < 2 ? (noise(i * 7 + step + 5) - 0.25) * wide * 0.42 * k : 0;
+        left.push(mid - w * share / 2 - torn, yy);
+        right.unshift(mid + w * share / 2 + torn2, yy);
+        if (i > 30) break;
+      }
+      poly(c, color, [...left, x + (y - foot) * slant - w * share * 0.3, foot, x + (y - foot) * slant, foot + w * share * 0.3, x + (y - foot) * slant + w * share * 0.3, foot, ...right]);
+    });
+    if (age > 0.05) {
+      const n = wide > 20 ? 16 : 6;
+      for (let i = 0; i < n; i++) { const a = i * (n > 6 ? 2.39996 : 1.047) + seed, d = wide * (n > 6 ? 0.45 + 0.6 * noise(i) : 0.95) * out(age * 4); puff(c, x + cos(a) * d, y + sin(a) * d * 0.55, min(8.5, wide * 0.42) * (0.7 + 0.5 * noise(i * 3 + seed)), (age - 0.05) / (0.4 + 0.2 * noise(i)), seed + i); }
+      sparks(c, x, y, wide * 2.1, clamp(age / 0.6), 6, seed);
+    }
+  }
+
+  // Where they come down: on every enemy at once, one big one on the ritual, and for a second more all over the map.
+  function rain(b) {
+    if (b.pillars) return b.pillars;
+    const list = [{ x: b.x, y: b.y, at: 0, wide: 34 }];
+    for (const p of (b.struck ?? []).slice(0, 18)) if (hypot(p.x - b.x, p.y - b.y) > 16) list.push({ ...p, at: 0.03 * noise(p.x), wide: 13 });
+    for (let i = 0; i < 20; i++) list.push({ x: CONFIG.WIDTH * ((i * 0.618 + noise(b.x)) % 1), y: 24 + (CONFIG.HEIGHT - 40) * noise(i * 3.3 + b.y), at: 0.1 + 0.062 * i, wide: 10 + 9 * noise(i * 5) });
+    return b.pillars = list.sort((p, q) => p.y - q.y);
+  }
+
+  function bouquetFloor(ctx, b, time) {
+    const { WIDTH, HEIGHT } = CONFIG, t = time - b.born, age = time - b.lands, left = b.until - time;
+    // Night falls over the whole map
+    ctx.fillStyle = `rgba(10, 12, 52, ${0.6 * clamp(t / 0.7) * clamp(left / 0.8)})`;
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    const v = clamp(t / FALL);
+    if (age < 0) {
+      light(ctx, b.x, b.y, 34 + 60 * v, 0.4 + 0.6 * v);
+      light(ctx, b.tower.x, b.tower.y, 34, 0.6 * v);
+    } else {
+      light(ctx, b.x, b.y, 170, 1.2 * clamp(1 - age / 1.5));
+      for (const p of rain(b)) light(ctx, p.x, p.y, p.wide * 3, 0.9 * bell(age - p.at, 0, 0.06, 0.2, 0.7));
+      const burnt = clamp(left / 0.7) * clamp(age / 0.1); // the mat is burnt
+      if (window.document) {
+        const g = ctx.createRadialGradient(b.x, b.y, 6, b.x, b.y, 34);
+        g.addColorStop(0, `rgba(24, 8, 12, ${0.75 * burnt})`); g.addColorStop(0.6, `rgba(28, 10, 14, ${0.5 * burnt})`); g.addColorStop(1, 'rgba(30, 10, 16, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(b.x - 34, b.y - 34, 68, 68);
+      }
+      if (age < 1.5) MASQUE.vfx.shapes.shine(ctx, 'paramita', [c => sea(c, b.x, b.y, b.radius, age + 0.04, 50, round(b.x + b.y), 0.62)]);
+    }
+    if (age < 0.08) { ctx.globalAlpha = clamp(t / 0.2); stamp(ctx, b.x, b.y - 26 * (1 - out(t / 0.2))); ctx.globalAlpha = 1; }
+  }
+
+  function bouquet(lit, b, time, game) {
+    const t = time - b.born, age = time - b.lands, v = clamp(t / FALL), seed = round(b.x + b.y);
+    if (age < 0) {
+      lit.homa.push(c => rim(c, b.x, b.y, b.radius, time, (0.35 + 0.65 * v) * clamp(t / 0.3)));
+      lit.paramita.push(c => {
+        ritualFire(c, b.x, b.y - 1, v, time);
+        // 127.2: rays stand out of the fire just before it bursts
+        const ray = clamp((v - 0.72) / 0.28);
+        for (let i = 0; ray > 0 && i < 12; i++) { const a = i * TAU / 12 + time * 0.7, d = 16 + (20 + 34 * noise(i)) * ray; lens(c, b.x + cos(a) * 9, b.y + sin(a) * 9, b.x + cos(a) * d, b.y + sin(a) * d, 4 * ray, FIRE.slice(1), { peak: 0.2 }); }
+        // Fire is drawn toward the ritual, butterflies fly over from her
+        for (let i = 0; i < 9; i++) {
+          const u = (t * 0.75 + i / 9) % 1, a = i * 2.39996, dx = b.x - b.tower.x, dy = b.y - b.tower.y;
+          butterfly(c, b.tower.x + dx * u + cos(a) * 14 * sin(PI * u), b.tower.y + dy * u + sin(a) * 14 * sin(PI * u) - 10 * sin(PI * u), 3.6 * min(1, sin(PI * u) * 3), 0, abs(sin(time * 12 + i)));
+        }
+        for (let i = 0; i < 4; i++) { const a = time * 3.4 + i * TAU / 4; butterfly(c, b.tower.x + cos(a) * 16, b.tower.y + sin(a) * 11 - 6, 4, 0, abs(sin(time * 13 + i))); }
+      });
+      return;
+    }
+    lit.paramita.push(c => {
+      for (const p of rain(b)) pillar(c, p.x, p.y, age - p.at, p.wide, round(p.x * 3 + p.y));
+      // 128.1-129.2: it bursts, and red streaks shoot outward as far as the double damage reaches
+      const k = 1 - clamp(age / 0.6);
+      if (k > 0) {
+        band2(c, b.x, b.y, b.radius * out(age / 0.22), 1, 7 * k, FIRE);
+        for (let i = 0; i < 18; i++) { const a = i * TAU / 18 + noise(i) * 0.3, d = b.radius * (0.5 + 0.8 * out(age / 0.35)) * (0.7 + 0.5 * noise(i * 3)); lens(c, b.x + cos(a) * d * 0.45, b.y + sin(a) * d * 0.45, b.x + cos(a) * d, b.y + sin(a) * d, 5 * k, FIRE.slice(0, 3), { peak: 0.7 }); }
+      }
+      // Hu Tao is gone. Only butterflies and embers rise where she stood.
+      const u = clamp(age / 1.9), { x, y } = b.tower;
+      for (let i = 0; u < 1 && i < 11; i++) {
+        const a = i * 2.39996 + u * 1.6, d = 5 + 30 * out(u) * (0.4 + 0.6 * noise(i));
+        butterfly(c, x + cos(a) * d, y + sin(a) * d * 0.7 - 46 * u * (0.5 + 0.6 * noise(i * 3)), 4.4 * (1 - u ** 3), sin(a) * 0.5, abs(sin(time * 12 + i * 2)));
+      }
+      if (u < 0.7) sparks(c, x, y, 26, u / 0.7, 16, seed);
+    });
+    lit.homa.push(c => {
+      // 144.5-147.0: glowing plum blossoms open in the fire and drift up
+      for (let i = 0; i < 9; i++) {
+        const u = clamp((age - 0.12 - i * 0.05) / 1.6), a = i * TAU / 9 + 0.4, d = b.radius * (0.3 + 0.55 * noise(i * 3 + seed));
+        if (u > 0 && u < 1) { c.globalAlpha = min(1, (1 - u) * 2.5); blossom(c, b.x + cos(a) * d, b.y + sin(a) * d - 16 * u, (6 + 5 * noise(i)) * out(u * 5), a + u, ['#ff9a22', '#fff0a8', '#fffbe6']); }
+      }
+      c.globalAlpha = 1;
+      // 149.4: thin ribbons of fire fly to everyone on the team, and a blossom opens where they are healed
+      for (const o of game.towers) {
+        const dx = o.x - b.x, dy = o.y - b.y, far = hypot(dx, dy) || 1, bow = min(34, far * 0.28) * (o.id % 2 ? 1 : -1), go = clamp(age / 0.32), end = clamp((age - 0.16) / 0.3);
+        const at = k => [b.x + dx * k - dy / far * bow * sin(PI * k), b.y + dy * k + dx / far * bow * sin(PI * k)];
+        if (end < 1) for (const [color, w] of [[HOT.main, 3], [HOT.pale, 1.8], [HOT.white, 0.8]]) line(c, color, w, ...Array.from({ length: 13 }, (_, i) => at(mix(end, go, i / 12))).flat());
+        const u = (age - 0.3) / 0.8;
+        if (u > 0 && u < 1) { c.globalAlpha = min(1, (1 - u) * 2); blossom(c, o.x, o.y - 4 - 10 * u, 9 * out(u * 4), u, ['#ff9a22', '#fff0a8', '#fffbe6']); c.globalAlpha = 1; }
+      }
+    });
+  }
+
+  function aim(ctx, game) {
+    const { x, y } = game.hoverPos, { time } = game;
+    px().fillPixelCircle(ctx, x, y, NEAR, 'rgba(255, 96, 40, 0.16)');
+    ctx.save(); ctx.globalAlpha = 0.72; stamp(ctx, x, y); ctx.restore();
+    ctx.save(); rim(ctx, x, y, NEAR, time, 0.95); ctx.restore();
+    for (const e of game.enemies) if (!e.hidden) blossom(ctx, e.x, e.y + e.radius + 3, 4, time * 2); // everyone is hit, wherever it stands
+  }
+
+  // The black and white picture at 127.80: ink rays around the ritual, for less than a tenth of a second. Then a flash.
+  function film(ctx, game) {
+    for (const b of game.bouquets ?? []) {
+      const age = game.time - b.lands, { WIDTH, HEIGHT } = CONFIG;
+      if (age < 0 || age > 0.42) continue;
+      ctx.save();
+      if (inked(b, game)) {
+        const dark = age > 0.045, paper = dark ? '#0c0608' : '#fffaf0', ink = dark ? '#fffaf0' : '#0c0608';
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        for (let i = 0; i < 34; i++) {
+          const a = i * TAU / 34 + noise(i) * 0.12, w = 0.012 + 0.045 * noise(i * 3 + dark), from = 30 + 40 * noise(i * 5 + dark);
+          poly(ctx, ink, [b.x + cos(a) * from, b.y + sin(a) * from, b.x + cos(a - w) * 620, b.y + sin(a - w) * 620, b.x + cos(a + w) * 620, b.y + sin(a + w) * 620]);
+        }
+        butterfly(ctx, b.x, b.y, 26, 0, 1, [ink, paper, ink]);
+        for (const o of [b.tower, ...game.towers, ...game.enemies]) px().fillPixelCircle(ctx, o.x, o.y, o.radius ?? 8, ink);
+      } else {
+        ctx.fillStyle = `rgba(255, 236, 196, ${(calm() ? 0.2 : 0.62) * (1 - clamp((age - INKED) / 0.33)) ** 2})`;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---- Every frame --------------------------------------------------------------------------------
+
+  const AIR = { hutaoThrust: thrust, hutaoLunge: lunge, hutaoEnter: enter, hutaoSpirit: spirit, hutaoBlossom: bloodBlossom };
+  const INKED = 0.085; // seconds in which the ink covers everything
+  const inked = (b, game) => { const age = game.time - b.lands; return age >= 0 && age < INKED && !calm(); };
+  const hers = game => game.towers.filter(t => t.charId === 'hutao');
+
+  function ground(ctx, game) {
+    for (const b of game.bouquets ?? []) if (!inked(b, game)) bouquetFloor(ctx, b, game.time);
+    for (const t of hers(game)) if (t.paramitaUntil > game.time) light(ctx, t.x, t.y + 3, 27, 0.6);
+    for (const z of game.enemyCombat.zones) {
+      const t = z.maxLife - z.life;
+      if (z.vfx === 'hutaoThrust' || z.vfx === 'hutaoLunge') wind(ctx, z, t);
+      else if (z.vfx === 'hutaoEnter') enterFloor(ctx, z, t);
+      else if (z.vfx === 'hutaoSpirit') spiritFloor(ctx, z, t);
+      else if (z.vfx === 'hutaoBlossom') light(ctx, z.x, z.y, z.radius * 1.7, 0.7 * (1 - t / z.maxLife) ** 2);
+    }
+  }
+
+  function air(ctx, game) {
+    const lit = { homa: [], paramita: [], boo: [] }, clock = game.idle ?? game.time;
+    for (const z of game.enemyCombat.zones) AIR[z.vfx]?.(lit, z, z.maxLife - z.life);
+    for (const t of hers(game)) if (t.paramitaUntil > game.time) aura(lit, game, t, clock);
+    const marked = game.enemies.filter(e => e.blossom?.until > game.time && !e.hidden);
+    if (marked.length) lit.paramita.push(c => { for (const e of marked) mark(c, e, game.time); });
+    for (const b of game.bouquets ?? []) if (!inked(b, game)) bouquet(lit, b, game.time, game);
+    // One picture per tone, because every `shine` costs several blurs
+    for (const tone of ['paramita', 'homa', 'boo']) if (lit[tone].length) MASQUE.vfx.shapes.shine(ctx, tone, lit[tone]);
+    const t = game.aimingId && game.hoverPos && game.towers.find(o => o.id === game.aimingId);
+    if (t?.charId === 'hutao') aim(ctx, game);
+  }
+
+  // The lunge carries her halfway through the enemies and back.
+  function pose(t, game) {
+    const z = game.enemyCombat.zones.find(o => o.vfx === 'hutaoLunge' && o.x === t.x && o.y === t.y);
+    if (!z) return null;
+    const s = z.maxLife - z.life, go = z.radius * 0.5 * out(0.3 + s / 0.06) * (1 - clamp((s - 0.12) / 0.14) ** 2);
+    return { dx: round(cos(z.angle) * go), dy: round(sin(z.angle) * go), away: true };
+  }
+
+  // The renderer already draws these two layers for everyone, hers go right after.
+  const { vfx } = HEARTH, before = { ground: vfx.ground, air: vfx.air };
+  vfx.ground = (ctx, game) => { before.ground(ctx, game); ground(ctx, game); };
+  vfx.air = (ctx, game) => { before.air(ctx, game); air(ctx, game); };
+  window.GTD.HUTAO_VFX = { ground, air, film, pose };
+})();
+
+;
+// src/mavuika-vfx.js
+// Mavuika's effects, drawn after her combat video (SFX/Mavuika Combat SFX, the seconds in the comments are its own) and the pictures in
+// reference images/Mavuika. Without Nightsoul her claymore leaves lemon-yellow light. The motorcycle leaves orange-red fire.
+// Drawing only, the rules are in mavuika-tower.js. Her sprites come from docs/sprite-sources/mavuika.py.
+(function () {
+  const { CHARACTERS, CONFIG, HEARTH, MASQUE } = window.GTD;
+  const def = CHARACTERS.mavuika, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, ceil, hypot, atan2, sign, PI } = Math;
+  const { ride: RIDE, circle: CIRCLE, sunfall: SUN, ring: RING, war: WAR, unfettered: FREE, combo: COMBO } = def;
+  const LEMON = ['#f2a516', '#ffe02e', '#fff9a8', '#ffffff'], WIRE = ['#ffd21e', '#fffbd0'];
+  const FIRE = ['#e62a10', '#ff7a1a', '#ffd23c', '#fffbe0'], ROSE = ['#d8124a', '#ff3a2a', '#ff9a2a', '#fff0b0'];
+  const RED = '#f03a14', ORANGE = '#ff7a1a', AMBER = '#ffb02c', PALE = '#ffe27a', WHITE = '#fffbe6';
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+  // Up to 1 between `a` and `b`, back to 0 between `c` and `d`
+  const bell = (t, a, b, c, d) => clamp((t - a) / (b - a)) * clamp((d - t) / (d - c));
+  const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Shapes -------------------------------------------------------------------
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, ...points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function hoop(c, color, width, x, y, r, from = 0, to = TAU) {
+    if (r <= 0.5 || width <= 0.1) return;
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.arc(x, y, r, from, to);
+    c.stroke();
+  }
+  const placed = (c, x, y, a, draw) => { c.save(); c.translate(x, y); c.rotate(a); draw(c); c.restore(); };
+
+  // A soft round light: nearly white, her colour, then a redder one
+  function light(ctx, x, y, r, k = 1, [core, main, far] = ['255, 246, 206', '255, 138, 44', '240, 60, 20']) {
+    if (r < 1 || k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    for (const [at, color, a] of [[0, core, 0.8], [0.25, main, 0.46], [0.6, far, 0.18], [1, far, 0]]) g.addColorStop(at, `rgba(${color}, ${a * min(1, k)})`);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+  }
+  const GOLDEN = ['255, 253, 226', '255, 208, 60', '240, 150, 20'];
+
+  // Everything around the fire sinks into the dark for a moment, as under Skirk's burst. Drawn under the characters.
+  function dusk(ctx, x, y, r, k) {
+    if (k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
+    g.addColorStop(0, `rgba(44, 6, 16, ${0.72 * k})`);
+    g.addColorStop(0.6, `rgba(40, 6, 18, ${0.54 * k})`);
+    g.addColorStop(1, 'rgba(36, 6, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // Whole pixels in the colours of her fire, like the sprites. `draw` paints around (0, 0), up to `half` px each way.
+  let tones = null;
+  function pix(c, x, y, half, draw) {
+    const { pixelated, palette } = HEARTH.vfx.shapes;
+    pixelated(c, x, y, tones ??= palette('#7a0a1c', '#b01226', '#d8124a', '#e62a10', '#ff4a22', '#ff7a1a', '#ff9a2a', '#ffb02c', '#ffd23c', '#ffe27a', '#fff0b0', '#fffbe0', '#ffffff'), draw, half);
+  }
+
+  // A band along a circle around (0, 0), pointed at both ends and widest at `peak`. Its edge is torn like in the video.
+  function band(c, ahead, side, from, to, width, colors, peak = 0.7, torn = 0) {
+    if (width <= 0.2 || abs(to - from) < 0.03) return;
+    const steps = max(8, Math.ceil(abs(to - from) * 8));
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.68, 0.4, 0.18][layer], outer = [], inner = [];
+      for (let i = 0; i <= steps; i++) {
+        const k = i / steps, a = mix(from, to, k), wide = w * (k < peak ? k / peak : (1 - k) / (1 - peak)) ** 0.7, off = (width - w) * 0.25;
+        const rag = torn && layer < 2 ? torn * wide * (noise(i * 3.3 + layer) - 0.3) : 0;
+        outer.push(cos(a) * (ahead - off + rag), sin(a) * (side - off + rag));
+        inner.unshift(cos(a) * (ahead - off - wide), sin(a) * (side - off - wide));
+      }
+      poly(c, color, [...outer, ...inner]);
+    });
+  }
+  // A thin blade of light from a to b
+  function lens(c, ax, ay, bx, by, width, colors, peak = 0.5) {
+    if (width <= 0.2) return;
+    const dx = bx - ax, dy = by - ay, long = hypot(dx, dy) || 1, nx = -dy / long, ny = dx / long;
+    colors.forEach((color, layer) => {
+      const w = width / 2 * [1, 0.66, 0.36, 0.16][layer];
+      poly(c, color, [ax, ay, ax + dx * peak + nx * w, ay + dy * peak + ny * w, bx, by, ax + dx * peak - nx * w, ay + dy * peak - ny * w]);
+    });
+  }
+  // A tongue of fire that licks toward `a`
+  function tongue(c, x, y, a, long, wide, flick, colors = [RED, ORANGE, PALE]) {
+    if (long < 1.5) return;
+    colors.forEach((color, i) => {
+      const l = long * [1, 0.76, 0.46, 0.24][i], w = wide * [1, 0.76, 0.46, 0.26][i], bend = flick * l * 0.24, ux = cos(a), uy = sin(a);
+      const at = (along, off) => [x + ux * along - uy * off, y + uy * along + ux * off];
+      poly(c, color, [...at(-w * 0.5, 0), ...at(l * 0.1, -w), ...at(l * 0.5, -w * 0.55 + bend), ...at(l, bend * 1.6), ...at(l * 0.5, w * 0.55 + bend), ...at(l * 0.1, w)]);
+    });
+  }
+  // A burst of flames: ragged tongues that stream up and apart, yellow inside at first. It tears into red shreds at the end. `u` is its age.
+  function puff(c, x, y, r, u, seed) {
+    if (u <= 0 || u >= 1) return;
+    const grow = r * (0.5 + 0.75 * out(u * 2.2)), step = floor(u * 9), torn = clamp((u - 0.42) / 0.5);
+    [[RED, 1], [ORANGE, 0.76], [AMBER, 0.54 * (1 - clamp((u - 0.45) / 0.35))], [WHITE, 0.3 * (1 - clamp((u - 0.12) / 0.3))]].forEach(([color, k], layer) => {
+      const s = grow * k * (1 - 0.35 * torn), points = [];
+      if (s < 0.8) return;
+      if (torn > 0.25) { // only shreds are left
+        for (let i = 0; i < 4 && layer < 2; i++) {
+          const a = noise(seed + i * 3) * TAU, d = grow * (0.35 + 0.5 * torn), l = s * 0.75 * (1.1 - torn);
+          lens(c, x + cos(a) * d, y + sin(a) * d - grow * 0.4 * torn, x + cos(a) * d + cos(a - 0.9) * l, y + sin(a) * d - grow * 0.4 * torn - l * 0.9, l * 0.7, [color], 0.35);
+        }
+        return;
+      }
+      // Five curved tongues that share one root, the middle ones highest
+      for (let i = 0; i < 5; i++) {
+        const lean = (i - 2) * 0.5 + 0.3 * (noise(seed + i) - 0.5), a = -PI / 2 + lean, l = s * (1.5 - 0.3 * abs(i - 2)) * (0.75 + 0.45 * noise(i * 3 + seed + step)), w = s * 0.36, bend = (noise(i + seed * 3) - 0.5) * 0.9 * l;
+        const rx = x + (i - 2) * grow * 0.2, ry = y + grow * 0.45, ux = cos(a), uy = sin(a), at = (along, off) => [rx + ux * along - uy * off, ry + uy * along + ux * off];
+        poly(c, color, [...at(-w * 0.7, 0), ...at(0, -w), ...at(l * 0.45, -w * 0.8 + bend * 0.3), ...at(l, bend), ...at(l * 0.5, w * 0.6 + bend * 0.4), ...at(0, w)]);
+      }
+    });
+  }
+  // The white-hot heart of a hit: long and short rays out of a jagged star, red behind and white inside. `u` is its age.
+  function heart(c, x, y, r, u, seed = 0, count = 14) {
+    if (u <= 0 || u >= 1) return;
+    const go = out(0.45 + u * 2.4), k = (1 - u) ** 0.8;
+    for (const [color, long, wide] of [[ROSE[0], 1.12, 1.5], [ORANGE, 1, 1.05], [WHITE, 0.82, 0.55]]) for (let i = 0; i < count; i++) {
+      const a = i * TAU / count + seed + 0.2 * (noise(i + seed) - 0.5), l = r * go * long * (i % 2 ? 0.5 + 0.2 * noise(i * 3 + seed) : 0.8 + 0.25 * noise(i * 5 + seed));
+      lens(c, x, y, x + cos(a) * l, y + sin(a) * l * 0.92, r * 0.17 * wide * k, [color], 0.35);
+    }
+    for (const [color, size] of [[AMBER, 0.4], ['#ffffff', 0.3]]) {
+      const p = [];
+      for (let i = 0; i < 24; i++) { const a = i * TAU / 24 + seed, d = r * size * k * (i % 2 ? 0.68 : 1 + 0.25 * noise(i + seed)); p.push(x + cos(a) * d, y + sin(a) * d * 0.92); }
+      poly(c, color, p);
+    }
+  }
+  // Flames that tear off an arc around (0, 0), leaning the way it was drawn
+  function licks(c, r, from, to, u, count, long, seed = 0) {
+    if (u <= 0 || u >= 1) return;
+    const way = sign(to - from), k = sin(PI * min(1, 0.25 + u * 0.75));
+    for (let i = 0; i < count; i++) {
+      const a = mix(from, to, (i + 0.5) / count), d = r + long * 0.5 * u, l = long * (0.55 + 0.6 * noise(i * 3 + seed)) * k;
+      tongue(c, cos(a) * d, sin(a) * d, a + way * (1.05 - 0.35 * u), l, l * 0.2, 0.5 * way + 0.5 * sin(u * 16 + i), [ROSE[1], ORANGE, PALE]);
+    }
+  }
+  // Fire that stands up out of the ground
+  function blaze(c, x, y, tall, u, seed) {
+    if (u <= 0 || u >= 1) return;
+    const k = sin(PI * u ** 0.6), flick = floor(u * 10);
+    for (let i = 0; i < 3; i++) { const side = [-1, 1, 0][i]; tongue(c, x + side * tall * 0.17, y, -PI / 2 + side * 0.2, tall * (i === 2 ? 1 : 0.62) * k * (0.85 + 0.3 * noise(seed + i + flick)), tall * 0.17, side * 0.5 + sin(flick + seed) * 0.5, [ROSE[1], ORANGE, PALE, WHITE]); }
+  }
+  // Sparks that fly out and fall behind, long ones first
+  function sparks(c, x, y, r, u, count, seed, { from = 0, wide = TAU, colors = [ORANGE, PALE, RED] } = {}) {
+    if (u <= 0 || u >= 1) return;
+    for (let i = 0; i < count; i++) {
+      const a = from + (noise(i * 3 + seed) - 0.5) * wide, d = r * (0.25 + 0.75 * noise(i * 7 + seed)) * out(u * 1.3), l = (2 + 5 * noise(i + seed)) * (1 - u);
+      line(c, colors[i % colors.length], u < 0.5 && i % 3 ? 1.6 : 1, x + cos(a) * d, y + sin(a) * d, x + cos(a) * (d + l), y + sin(a) * (d + l));
+    }
+  }
+  function smoke(ctx, x, y, r, u, seed) {
+    if (u <= 0 || u >= 1) return;
+    ctx.save();
+    ctx.globalAlpha = 0.3 * bell(u, 0, 0.2, 0.35, 1);
+    for (let i = 0; i < 3; i++) window.GTD.pixel.fillPixelCircle(ctx, round(x + (noise(seed + i) - 0.5) * r), round(y - 5 * u + (noise(seed + i * 5) - 0.5) * r * 0.7), max(1, round(r * (0.4 + 0.4 * u))), i % 2 ? '#e8b69a' : '#b98f86');
+    ctx.restore();
+  }
+
+  // The ring of light around her in Nightsoul, 22.90: a thin sun with eight pointed ornaments, the four main ones longer
+  function sunRing(c, x, y, r, turn, k = 1, lie = 1) {
+    if (r < 3 || k <= 0.02) return;
+    const at = (a, d) => [x + cos(a) * d, y + sin(a) * d * lie];
+    c.save();
+    c.globalAlpha *= min(1, k);
+    const circle = d => { const p = []; for (let i = 0; i <= 28; i++) p.push(...at(i / 28 * TAU, d)); return p; };
+    line(c, ORANGE, max(1.4, r * 0.09), ...circle(r));
+    line(c, WHITE, 1, ...circle(r));
+    if (r > 15) line(c, AMBER, 1, ...circle(r * 0.86));
+    for (let i = 0; i < 8; i++) {
+      const a = turn + i * TAU / 8, long = r * (i % 2 ? 0.24 : 0.42), w = i % 2 ? 0.09 : 0.13;
+      poly(c, ORANGE, [...at(a - w, r * 1.02), ...at(a, r + long), ...at(a + w, r * 1.02), ...at(a, r * 0.86)]);
+      poly(c, PALE, [...at(a - w * 0.5, r * 1.04), ...at(a, r + long * 0.72), ...at(a + w * 0.5, r * 1.04)]);
+    }
+    c.restore();
+  }
+
+  // The user's symbol: a sun with a pyramid, and a flame on top of it
+  function emblem(c, x, y, r, k, clock) {
+    if (k <= 0.02) return;
+    c.save();
+    c.globalAlpha *= min(1, k);
+    sunRing(c, x, y, r, PI / 8 + clock * 0.2);
+    const step = (w, top, h) => poly(c, AMBER, [x - r * w, y + r * (top + h), x - r * (w - 0.1), y + r * top, x + r * (w - 0.1), y + r * top, x + r * w, y + r * (top + h)]);
+    step(0.62, 0.36, 0.16); step(0.46, 0.17, 0.16); step(0.3, -0.02, 0.16);
+    tongue(c, x, y - r * 0.02, -PI / 2, r * 0.72, r * 0.24, sin(clock * 9) * 0.5, [ORANGE, PALE, WHITE]);
+    c.restore();
+  }
+
+  // ---- Flames Weave Life ----------------------------------------------------------
+  // Seen as if she looks to the right: x is ahead of her, y her right hand. `t` counts from the first hit.
+
+  // When each of the 8 pictures begins, in seconds. The first hit is at 0.27, the later ones follow COMBO.again.
+  const CUTS = [
+    [0, 0.1, 0.19, 0.25, 0.3, 0.35, 0.41, 0.52],
+    [0, 0.13, 0.25, 0.32, 0.39, 0.46, 0.52, 0.6],
+    [0, 0.12, 0.24, 0.34, 0.43, 0.52, 0.6, 0.72],
+    [0, 0.09, 0.15, 0.2, 0.25, 0.31, 0.38, 0.5],
+  ];
+  const drawn = (times, age) => { let f = 0; while (f < 7 && age >= times[f + 1] - 1e-6) f++; return f; };
+
+  // One arc: the head runs ahead, the tail follows and thins. A wire of light lies inside, and splinters stand at the end.
+  function arc(c, r, from, to, t, width, squeeze = 1) {
+    if (t < 0 || t > 0.32) return;
+    const head = mix(from, to, out(0.45 + t / 0.07)), tail = mix(from, to, clamp((t - 0.06) / 0.2) ** 1.3 * 0.92), k = 1 - clamp((t - 0.09) / 0.2);
+    band(c, r, r * squeeze, tail, head, width * k + 0.6, LEMON, 0.78, 0.55);
+    if (t > 0.03) band(c, r * 0.82, r * 0.82 * squeeze, mix(tail, head, 0.15), head, 2.4 * k + 0.5, WIRE, 0.6);
+    const way = sign(to - from);
+    for (let i = 0; i < 6 && t < 0.22; i++) { // the feathered end
+      const a = head - way * i * 0.13, d = r * (0.94 + 0.12 * noise(i * 3)), l = (13 - i * 1.5) * k;
+      lens(c, cos(a) * d, sin(a) * d * squeeze, cos(a + way * l / r) * (d + l * 0.35), sin(a + way * l / r) * (d + l * 0.35) * squeeze, 3.4 * k, [LEMON[1], WHITE], 0.3);
+    }
+    for (let i = 0; i < 9; i++) {
+      const a = mix(from, to, 0.3 + 0.7 * noise(i * 5)), d = r * (0.85 + 0.3 * noise(i)) + t * 40;
+      c.fillStyle = i % 3 ? LEMON[1] : LEMON[0];
+      if (t < 0.18 + 0.14 * noise(i * 9)) c.fillRect(round(cos(a) * d), round(sin(a) * d * squeeze), i % 4 ? 1 : 2, i % 4 ? 1 : 2);
+    }
+  }
+  const SWINGS = [
+    (c, r, t) => arc(c, r, 1.75, -1.9, t, r * 0.34),                        // 0.13-0.33: from low on the right up to the left
+    (c, r, t) => { arc(c, r, -1.8, 1.5, t, r * 0.28, 0.9); arc(c, r * 1.02, -2.4, 1.9, t - COMBO.again[1], r * 0.34); }, // 4.20 and 4.43
+    (c, r, t) => {                                                          // 8.47-8.90: the claymore whirls in a ring of light
+      for (let i = 0; i < 3; i++) {
+        const u = t - i * COMBO.again[2], a = -0.6 + i * 1.3;
+        if (u < 0 || u > 0.3) continue;
+        arc(c, r * (0.82 + 0.1 * i), a, a + TAU * 0.96, u, r * 0.24);
+        for (let n = 0; n < 5; n++) { const b = a + n * 1.26, d = r * (0.3 + 1.6 * u); lens(c, cos(b) * d, sin(b) * d, cos(b) * (d + r * 0.4), sin(b) * (d + r * 0.4), r * 0.16 * (1 - u / 0.3), [LEMON[1], LEMON[2]], 0.35); }
+      }
+      const k = bell(t, 0.05, 0.12, 0.36, 0.62); // the bar of light that hangs before her
+      lens(c, r * 0.05, -r * 0.62, r * 0.72, r * 0.42, 7 * k, LEMON, 0.45);
+    },
+    (c, r, t) => { arc(c, r, -2.6, -2.6 + TAU * 0.99, t, r * 0.42); if (t > 0.04) arc(c, r * 0.66, -1.6, -1.6 + TAU * 0.8, t - 0.04, r * 0.12); }, // 11.40-11.60: all around her
+  ];
+
+  // ---- What stays around her --------------------------------------------------------
+
+  // The trail of fire behind the motorcycle: where it was in the last moments
+  const TRAIL = 0.5, trails = new WeakMap();
+  function trail(t, game) {
+    let list = trails.get(t);
+    if (!list) trails.set(t, list = []);
+    const last = list[list.length - 1];
+    if (last && (game.time < last.at || hypot(t.x - last.x, t.y - last.y) > 70)) list.length = 0;
+    if (game.isRiding(t) && !t.sunfall && (!last || hypot(t.x - last.x, t.y - last.y) > 2)) list.push({ x: t.x - cos(t.facing) * 9, y: t.y - sin(t.facing) * 9, at: game.time });
+    while (list.length && game.time - list[0].at > TRAIL) list.shift();
+    return list;
+  }
+  function burnTrail(c, list, time, wide) {
+    if (list.length < 3) return;
+    [[RED, 1], [ORANGE, 0.7], [AMBER, 0.42], [WHITE, 0.16]].forEach(([color, k]) => {
+      const a = [], b = [];
+      list.forEach((p, i) => {
+        const q = list[min(list.length - 1, i + 1)], o = list[max(0, i - 1)], long = hypot(q.x - o.x, q.y - o.y) || 1, nx = -(q.y - o.y) / long, ny = (q.x - o.x) / long;
+        const fresh = 1 - (time - p.at) / TRAIL, w = wide * k * fresh ** (0.7 + (1 - k)) * (0.75 + 0.5 * noise(round(p.at * 60) * 3 + floor(time * 18)));
+        a.push(p.x + nx * w, p.y + ny * w);
+        b.unshift(p.x - nx * w, p.y - ny * w);
+      });
+      poly(c, color, [...a, ...b]);
+    });
+    for (const p of list) { // yellow dashes that fly off
+      const n = noise(round(p.at * 60)), u = (time - p.at) / TRAIL;
+      if (n < 0.45) continue;
+      const a = n * 40, d = wide * (0.6 + 2 * u);
+      line(c, n > 0.75 ? PALE : ORANGE, 1, p.x + cos(a) * d, p.y + sin(a) * d, p.x + cos(a) * (d + 4 * (1 - u)), p.y + sin(a) * (d + 4 * (1 - u)));
+    }
+  }
+
+  // A worn ring of T, or the one of U. It lies around the character, half behind them.
+  function wornRing(c, o, lift, clock, k = 1) {
+    sunRing(c, o.x, o.y - lift + 1, 22 + 0.7 * sin(clock * 4 + o.id), clock * 0.9 + o.id, k, 0.8);
+  }
+  // Nightsoul: licks of fire around her
+  function soulFire(c, t, clock, strong) {
+    for (let i = 0; i < 7; i++) {
+      const v = (clock * (1.1 + 0.25 * (i % 3)) + i * 0.31) % 1, a = i * 2.4 + floor(clock * 1.1 + i * 0.31), d = 14 + 3 * noise(i);
+      tongue(c, t.x + cos(a) * d, t.y + sin(a) * d * 0.8 - 7 * v, -PI / 2, (5 + 4 * noise(i * 3)) * sin(PI * v) * strong, 1.9, sin(clock * 12 + i));
+    }
+  }
+  // Whoever has fallen under Authority of War burns on: high flames behind them, low ones in front, so everyone still sees who it is
+  function burning(c, o, clock, left, front) {
+    const k = left < 3 ? 0.72 + 0.28 * sin(clock * 12) : 1;
+    for (let i = 0; i < 9; i++) {
+      const a = i / 9 * TAU + 0.3, flick = sin(clock * 11 + i * 1.9);
+      if (sin(a) > 0.2 !== front) continue;
+      tongue(c, o.x + cos(a) * 12, o.y + 5 + sin(a) * 7, -PI / 2 + cos(a) * 0.3, (front ? 7 + 3 * noise(i + floor(clock * 9)) : 19 + 7 * noise(i + floor(clock * 9))) * k, front ? 2.4 : 4.5, flick);
+    }
+    if (!front) return;
+    for (let i = 0; i < 4; i++) {
+      const v = (clock * 0.9 + i * 0.25) % 1;
+      c.fillStyle = i % 2 ? PALE : ORANGE;
+      c.fillRect(round(o.x + (noise(i + floor(clock * 0.9 + i * 0.25) * 4) - 0.5) * 26), round(o.y + 6 - 30 * v), 1, v < 0.5 ? 2 : 1);
+    }
+  }
+
+  const HEIGHT = 92; // px she leaps
+  const sunAt = s => ({ x: s.from.x, y: max(38, s.from.y - HEIGHT) });
+
+  // ---- Zones --------------------------------------------------------------------
+
+  const AIR = {
+    // As wide as the claymore reaches, so the light comes from its tip
+    mavuikaSwing(lit, z, t) { lit.pyrosun.push(c => placed(c, z.x, z.y, z.angle, () => SWINGS[z.step](c, 44, t))); },
+
+    // 25.40-25.90: a ring of white-gold light runs around her while the machine takes shape
+    mavuikaMount(lit, z, t) {
+      const u = t / z.maxLife, a = -2 + 9 * out(u * 1.2), k = 1 - clamp((u - 0.35) / 0.6);
+      lit.pyrosun.push(c => placed(c, z.x, z.y, 0, () => { band(c, 37, 27, a - 4.6 * k - 0.4, a, 13 * k, LEMON, 0.75, 0.5); sparks(c, 0, 0, 44, u, 14, 3); }));
+      lit.flamestrider.push(c => { band2(c, z.x, z.y, 30 + 16 * out(u), 5 * k, FIRE); for (let i = 0; i < 6; i++) puff(c, z.x + cos(i) * 20, z.y + sin(i) * 14, 6, u * 1.3 - i * 0.06, i); });
+    },
+
+    // Two of her five blows on the motorcycle, 31-47: a crescent of fire through the enemy. The last comes from above, with a pillar (44.90)
+    mavuikaBlow(lit, z, t) {
+      const { from, swing } = z, age = t - RIDE.hitAt + 0.03;
+      if (age < 0) return;
+      const u = clamp(age / 0.24), far = hypot(z.x - from.x, z.y - from.y);
+      if (z.step < 4) {
+        const r = far + z.radius * 0.45, a = swing * 1.35, k = 1 - clamp((u - 0.25) / 0.75);
+        lit.flamestrider.push(c => {
+          placed(c, from.x, from.y, z.angle, () => { band(c, r, r, mix(-a, a, clamp(u - 0.3) * 1.1), mix(-a, a, out(0.5 + u * 1.6)), 14 * k, FIRE, 0.75, 0.6); band(c, r * 0.8, r * 0.8, -a * 0.7, a * 0.9, 2.4 * k, [PALE, WHITE], 0.6); });
+          pix(c, from.x, from.y, 84, p => { p.rotate(z.angle); licks(p, r, -a * 0.8, a * 0.95, u, 6, 15, z.step); });
+          pix(c, z.x, z.y, 40, p => heart(p, 0, 0, 17, u * 1.9, z.step * 0.7, 10));
+          sparks(c, z.x, z.y, 30, u, 11, z.step * 7 + round(z.x), { from: z.angle + swing * 0.7, wide: 2 });
+        });
+        return;
+      }
+      const k = 1 - clamp((u - 0.35) / 0.65);
+      lit.flamestrider.push(c => {
+        lens(c, z.x, z.y + 12, z.x, z.y - 74 * out(u * 3), 26 * k, FIRE, 0.22);
+        // A crown of fire breaks out of the ground around the enemy
+        for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + 0.3, d = z.radius * (0.35 + 0.5 * out(u * 2)); tongue(c, z.x + cos(a) * d, z.y + sin(a) * d * 0.8, atan2(sin(a) * 0.8 - 0.7, cos(a)), (17 + 9 * noise(i * 3)) * k, 5 * k, sin(t * 34 + i)); }
+        pix(c, z.x, z.y, 48, p => heart(p, 0, 0, z.radius * 1.05, u * 1.5, 0.3, 11));
+        sparks(c, z.x, z.y, 52, u, 22, 5);
+      });
+    },
+
+    mavuikaCrash(lit, z, t) {
+      const u = t / z.maxLife;
+      lit.flamestrider.push(c => {
+        for (let i = 0; i < 3; i++) puff(c, z.x + cos(z.angle + (i - 1) * 0.8) * 8, z.y + sin(z.angle + (i - 1) * 0.8) * 8, 7, u * 1.1 - i * 0.08, i + round(z.x));
+        sparks(c, z.x, z.y, 28, u, 10, round(z.x), { from: z.angle, wide: 1.8 });
+      });
+    },
+
+    // 54.40: the end of the circling, one great cut across everything, white and gold over a wide orange sheet
+    mavuikaSlash(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - clamp((u - 0.2) / 0.7), r = z.radius;
+      lit.flamestrider.push(c => {
+        placed(c, z.x, z.y, z.angle, () => {
+          const head = mix(2.3, -2.5, out(0.4 + u * 4)), tail = mix(2.3, -2.5, clamp((u - 0.25) / 0.7));
+          band(c, r, r, tail, head, r * 0.55 * k, FIRE, 0.6, 0.5);
+          band(c, r * 1.06, r * 1.06, tail - 0.1, head, 4 * k, [PALE, '#ffffff'], 0.7);
+        });
+        pix(c, z.x, z.y, ceil(r * 1.6), p => { p.rotate(z.angle); licks(p, r * 0.98, 2.2, -2.4, clamp((u - 0.06) * 1.25), 13, 24, 2); });
+        pix(c, z.x, z.y, ceil(r), p => heart(p, 0, 0, r * 0.75, u * 1.9, 0.2));
+        sparks(c, z.x, z.y, r * 1.5, u, 30, 11);
+      });
+    },
+
+    mavuikaDash(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - u;
+      lit.flamestrider.push(c => {
+        placed(c, z.x, z.y, z.angle, () => { for (let i = -2; i <= 2; i++) tongue(c, -4, i * 4, PI + i * 0.3, (34 - abs(i) * 7) * k, 5 * k, sin(t * 40 + i)); });
+        sparks(c, z.x, z.y, 40, u, 16, 9, { from: z.angle + PI, wide: 1.8 });
+      });
+      lit.pyrosun.push(c => band2(c, z.x, z.y, 10 + 26 * out(u), 4 * k, LEMON));
+    },
+
+    // The ring flies to whoever will wear it and closes around them
+    mavuikaRing(lit, z, t) {
+      const u = clamp(t / 0.32), at = { x: mix(z.from.x, z.x, out(u)), y: mix(z.from.y, z.y, out(u)) - 26 * sin(PI * u) }, after = clamp((t - 0.32) / 0.28);
+      lit.pyrosun.push(c => {
+        if (u < 1) return sunRing(c, at.x, at.y, 8 + 9 * u, t * 9, 1);
+        band2(c, z.x, z.y, 17 + 16 * out(after), 4 * (1 - after), LEMON);
+        sparks(c, z.x, z.y, 34, after, 12, 2);
+      });
+    },
+
+    // 23.90: every blow of the ring. It opens from the wearer to its full reach, with a needle of light above them
+    mavuikaRadiance(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - clamp((u - 0.3) / 0.7), { x, y } = z.tower ?? z;
+      lit.flamestrider.push(c => {
+        band2(c, x, y, z.radius * out(u * 1.7), 7 * k, FIRE);
+        for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + z.x, d = z.radius * out(u * 1.7); tongue(c, x + cos(a) * d * 0.8, y + sin(a) * d * 0.8, a, 14 * k, 4 * k, sin(t * 30 + i)); }
+        sparks(c, x, y, z.radius, u, 12, round(z.x));
+      });
+      if (u < 0.5) lit.pyrosun.push(c => lens(c, x, y + 5, x, y - 52, 7 * (1 - u * 2), LEMON, 0.2));
+    },
+
+    mavuikaBike(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - u;
+      lit.flamestrider.push(c => {
+        for (let i = 0; i < 6; i++) { const a = z.angle + i * 1.05, d = z.radius * 0.6 * out(u * 2); puff(c, z.x + cos(a) * d, z.y + sin(a) * d, 10, u * 1.1 - 0.05 * (i % 3), i + round(z.y)); }
+        band2(c, z.x, z.y, z.radius * 1.1 * out(u * 2), 5 * k, FIRE);
+        sparks(c, z.x, z.y, z.radius * 1.7, u, 14, round(z.x), { from: z.angle, wide: 3 });
+      });
+    },
+
+    // 58.90-59.60: she goes up into the sun on a line of fire. The great sun with its carved rings is drawn below, in `greatSun`.
+    mavuikaRise(lit, z, t) {
+      const u = clamp(t / SUN.rise), k = 1 - clamp((t - 0.35) / 0.5);
+      lit.flamestrider.push(c => {
+        lens(c, z.x, z.y + 10, z.x, z.y - HEIGHT * out(u), 20 * k, FIRE, 0.25);
+        band2(c, z.x, z.y, 40 * out(u), 6 * (1 - u), FIRE);
+        for (let i = 0; i < 9; i++) { const a = i * 0.7, d = 22 * out(u); puff(c, z.x + cos(a) * d, z.y + 4 + sin(a) * d * 0.6, 8, t * 1.5 - 0.05 * i, i); }
+      });
+    },
+
+    // The spot she falls on: rays close in and a line of light comes down
+    mavuikaFall(lit, z, t) {
+      const u = t / z.maxLife;
+      lit.flamestrider.push(c => {
+        lens(c, z.x, z.y - 24, z.x, max(-10, z.y - HEIGHT - 70), 18 * u + 4, ROSE, 0.15);
+        for (let i = 0; i < 16; i++) { const a = i * TAU / 16, d = z.radius * mix(1.25, 0.35, u); line(c, i % 2 ? ORANGE : PALE, 1.5, z.x + cos(a) * d, z.y + sin(a) * d, z.x + cos(a) * (d + 15), z.y + sin(a) * (d + 15)); }
+      });
+    },
+
+    // 60.60-61.60: white, then ink, then a sheet of rose-red fire across and the flower of gold on the ground (see `sunfellFloor`)
+    mavuikaSunfell(lit, z, t) {
+      const r = z.radius, k = 1 - clamp((t - 0.12) / 0.55), u = clamp((t - 0.05) / 0.6);
+      if (t < 0.05) return;
+      lit.flamestrider.push(c => {
+        placed(c, z.x, z.y, -0.35, () => { band(c, r * 1.12, r * 0.98, mix(-3.6, -0.9, clamp(u - 0.35)), 0.5, r * 0.5 * k, ROSE, 0.62, 0.6); band(c, r * 1.16, r, -3.2 + u, 0.55, 5 * k, [PALE, '#ffffff'], 0.7); });
+        band2(c, z.x, z.y, r * out(u * 1.6), 10 * k, FIRE);
+        pix(c, z.x, z.y, ceil(r * 1.5), p => {
+          p.save(); p.rotate(-0.35); licks(p, r * 1.05, -3.1, 0.5, clamp((t - 0.08) / 0.5), 12, 26, 5); p.restore();
+          for (let i = 0; i < 9; i++) { const a = i * TAU / 9 + 0.35, d = r * 0.66; blaze(p, cos(a) * d, sin(a) * d * 0.9 + 6, 30 + 12 * noise(i * 3), (t - 0.13 - 0.05 * noise(i * 7)) / 0.55, i); }
+          heart(p, 0, 0, r * 1.02, (t - 0.05) / 0.3, 0.13, 16);
+        });
+        sparks(c, z.x, z.y, r * 1.5, clamp((t - 0.05) / 0.9), 44, 4);
+      });
+    },
+
+    mavuikaGift(lit, z, t) { // Gift of Flaming Flowers: petals of fire whirl up around her
+      const u = t / z.maxLife;
+      lit.pyrosun.push(c => { for (let i = 0; i < 10; i++) { const a = i * 0.628 + u * 5, d = 8 + 20 * out(u); tongue(c, z.x + cos(a) * d, z.y + sin(a) * d * 0.8 - 18 * u, a + 1.2, 9 * sin(PI * clamp(u * 1.1)), 3, 0.6, [ORANGE, PALE, WHITE]); } });
+    },
+
+    // Authority of War begins: her symbol rises, and a wave of fire runs over the whole map
+    mavuikaWar(lit, z, t) {
+      const u = t / z.maxLife, reach = 620 * u ** 1.2, k = 1 - clamp((u - 0.45) / 0.55);
+      lit.flamestrider.push(c => {
+        band2(c, z.x, z.y, reach, 20 * k + 2, FIRE);
+        for (let i = 0; i < 26; i++) { const a = i * TAU / 26; tongue(c, z.x + cos(a) * reach, z.y + sin(a) * reach, a, (26 + 14 * noise(i)) * k, 8 * k, sin(t * 20 + i)); }
+      });
+      const y = max(48, z.y - 30 - 26 * out(u * 1.5));
+      lit.pyrosun.push(c => { emblem(c, z.x, y, 8 + 24 * out(u * 3), bell(u, 0, 0.08, 0.7, 1), t); sparks(c, z.x, y, 60, u, 20, 6); });
+    },
+    mavuikaKindle(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - u;
+      lit.flamestrider.push(c => {
+        lens(c, z.x, z.y + 10, z.x, z.y - 62 * out(u * 3), 26 * k, FIRE, 0.25);
+        band2(c, z.x, z.y, 34 * out(u * 1.6), 6 * k, FIRE);
+        pix(c, z.x, z.y, 60, p => { heart(p, 0, 0, 30, u * 2, 0.4, 12); for (let i = 0; i < 6; i++) blaze(p, cos(i * 1.05) * 17, 8 + sin(i * 1.05) * 9, 22, u * 1.2 - 0.03 * i, i); });
+        sparks(c, z.x, z.y, 44, u, 14, 8);
+      });
+    },
+    // They stand up again: gold instead of red
+    mavuikaReturn(lit, z, t) {
+      const u = t / z.maxLife, k = 1 - clamp((u - 0.4) / 0.6);
+      lit.pyrosun.push(c => {
+        lens(c, z.x, z.y + 12, z.x, max(-20, z.y - 150 * out(u * 2.5)), 30 * k, LEMON, 0.16);
+        sunRing(c, z.x, z.y, 14 + 20 * out(u * 1.4), t * 2, k * 1.2);
+        for (let i = 0; i < 12; i++) { const v = u * 1.2 - 0.03 * i; if (v > 0 && v < 1) tongue(c, z.x + cos(i * 2.4) * 18, z.y + 8 + sin(i * 2.4) * 9 - 46 * v, -PI / 2, 8 * (1 - v), 2.2, sin(t * 14 + i), [AMBER, PALE, WHITE]); }
+      });
+    },
+  };
+  // A round band of the same width everywhere
+  function band2(c, x, y, r, width, colors) {
+    if (width <= 0.2 || r < 1) return;
+    colors.forEach((color, layer) => hoop(c, color, width * [1, 0.66, 0.38, 0.16][layer], x, y, r));
+  }
+
+  // The sun she leaps into, 59.35-59.60: white-hot, with carved rings that turn against each other
+  function greatSun(lit, t, game) {
+    const s = t.sunfall, top = SUN.rise + SUN.wait, k = bell(s.age, SUN.rise * 0.45, SUN.rise, top, top + 0.2);
+    if (k <= 0) return;
+    const { x, y } = sunAt(s), r = 13 + 21 * k, turn = s.age * 2.2;
+    lit.pyrosun.push(c => {
+      c.save();
+      c.globalAlpha *= min(1, k * 1.4);
+      for (let i = 0; i < 12; i++) { const a = i * TAU / 12 - turn * 0.3, l = r * (1.5 + 0.7 * noise(i + floor(s.age * 14))); lens(c, x + cos(a) * r * 0.5, y + sin(a) * r * 0.5, x + cos(a) * l, y + sin(a) * l, 6, [AMBER, WHITE], 0.2); }
+      for (const [color, q] of [[ORANGE, 0.62], [PALE, 0.52], ['#ffffff', 0.4]]) { c.fillStyle = color; c.beginPath(); c.arc(x, y, r * q, 0, TAU); c.fill(); }
+      c.restore();
+      sunRing(c, x, y, r, turn, k);
+      sunRing(c, x, y, r * 1.45, -turn * 0.7, k * 0.8);
+    });
+  }
+
+  // ---- On the ground --------------------------------------------------------------
+
+  // The flower of gold and the red glow of 61.10
+  function sunfellFloor(ctx, z, t) {
+    const r = z.radius, k = bell(t, 0.05, 0.12, 0.7, z.maxLife);
+    dusk(ctx, z.x, z.y, r * 2.1, bell(t, 0, 0.06, 0.45, z.maxLife));
+    light(ctx, z.x, z.y, r * 1.5, 1.1 * bell(t, 0, 0.05, 0.2, z.maxLife));
+    if (k <= 0) return;
+    ctx.save();
+    if (window.document) {
+      const g = ctx.createRadialGradient(z.x, z.y, r * 0.2, z.x, z.y, r * 1.1), a = 0.42 * bell(t, 0.05, 0.12, 0.45, 1);
+      g.addColorStop(0, `rgba(120, 18, 16, ${a})`);
+      g.addColorStop(0.7, `rgba(150, 26, 16, ${a * 0.8})`);
+      g.addColorStop(1, 'rgba(170, 30, 16, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(z.x - r * 1.1, z.y - r * 1.1, r * 2.2, r * 2.2);
+    }
+    ctx.globalAlpha = k;
+    const flower = (size, turn) => { const p = []; for (let i = 0; i <= 64; i++) { const a = i / 64 * TAU, d = size * (0.8 + 0.2 * abs(cos(a * 4))); p.push(z.x + cos(a + turn) * d, z.y + sin(a + turn) * d); } return p; };
+    const grow = out(t / 0.35);
+    line(ctx, '#e0781c', 4, ...flower(r * 0.62 * grow, 0.2)); line(ctx, '#ffe98a', 1.6, ...flower(r * 0.62 * grow, 0.2));
+    line(ctx, '#d8501c', 2.4, ...flower(r * 0.96 * grow, 0.2 + PI / 8)); line(ctx, '#ffd05a', 1, ...flower(r * 0.96 * grow, 0.2 + PI / 8));
+    ctx.restore();
+  }
+  // 49.40-53.60: black tyre marks, a thin red ring, and smoke that hangs around it
+  function circleFloor(ctx, z, t, time) {
+    const ride = z.tower?.ride, { x, y } = ride?.phase === 'circle' ? ride.middle : z, k = bell(t, 0, 0.15, z.maxLife - 0.5, z.maxLife), r = z.radius * 0.86;
+    if (ride?.phase === 'circle') Object.assign(z, { x, y }); // it stays where she stopped
+    light(ctx, x, y, r * 1.35, 0.45 * k);
+    ctx.save();
+    ctx.globalAlpha = 0.5 * k;
+    hoop(ctx, '#2a1a1c', 3, x, y, r - 2);
+    hoop(ctx, '#2a1a1c', 1.5, x, y, r - 8, 0.4, 5);
+    ctx.globalAlpha = 0.85 * k;
+    hoop(ctx, '#ff4a2a', 1.6, x, y, r + 2);
+    ctx.restore();
+    for (let i = 0; i < 7; i++) { const v = (time * 0.8 + i / 7) % 1, a = i * 2.4 + floor(time * 0.8 + i / 7); if (k > 0.3) smoke(ctx, x + cos(a) * (r + 5), y + sin(a) * (r + 5) - 6 * v, 12, v, i); }
+  }
+
+  // The sacred flame burns where she called it.
+  function sacredFire(c, flame, game, clock) {
+    const k = clamp(flame.age * 2) * clamp(flame.left * 2);
+    for (let i = 0; i < 7; i++) { const a = (i - 3) / 3; tongue(c, flame.x + a * 11, flame.y + 7 - abs(a) * 3, -PI / 2 + a * 0.22, (34 - 17 * abs(a) + 6 * noise(i + floor(clock * 10))) * k, 6, sin(clock * 9 + i * 2)); }
+  }
+  // A small sun over everyone who has fallen. It lights up as soon as there are enough victories to bring them back, in the order they fell.
+  function fate(ctx, lit, flame, game, clock) {
+    const won = game.victories();
+    flame.fallen.forEach((id, i) => {
+      const o = game.towers.find(t => t.id === id);
+      if (!o) return;
+      const x = round(o.x), y = round(o.y - o.radius - 20), { fillPixelCircle } = window.GTD.pixel;
+      if (i < won) return void lit.pyrosun.push(c => { sunRing(c, x, y, 6 + 0.6 * sin(clock * 5), clock * 1.4); fillPixelCircle(c, x, y, 3, WHITE); });
+      fillPixelCircle(ctx, x, y, 5, '#2a0d12');
+      fillPixelCircle(ctx, x, y, 4, '#7a3a2a');
+      fillPixelCircle(ctx, x, y, 2, '#4a1c18');
+    });
+  }
+  const OUTLINE = 'drop-shadow(0 0 1px #ffb02c) drop-shadow(0 0 2px #ff4a14)';
+  // Their HP bar becomes a burning bar that runs down with the flame.
+  function burningBar(ctx, x, y, width, game) {
+    const { left } = game.sacredFlame, share = clamp(left / WAR.lasts), wide = Math.ceil(width * share), clock = game.idle ?? game.time;
+    ctx.fillStyle = '#2a0d12';
+    ctx.fillRect(x - 1, y - 2, width + 2, 5);
+    ctx.fillStyle = left < 4 && floor(clock * 6) % 2 ? '#fffbe6' : '#ff5a1a';
+    ctx.fillRect(x, y - 1, wide, 3);
+    ctx.fillStyle = '#ffd23c';
+    ctx.fillRect(x, y, wide, 1);
+    for (let i = 0; i < wide; i += 2) { const tall = floor(3 * noise(i + floor(clock * 12))); ctx.fillStyle = tall > 1 ? '#ff7a1a' : '#ffb02c'; ctx.fillRect(x + i, y - 1 - tall, 1, tall); }
+  }
+  // While it burns the edges of the map glow and embers rise everywhere
+  function warSky(ctx, flame, clock) {
+    if (!window.document) return;
+    const { WIDTH, HEIGHT: H } = CONFIG, k = clamp(flame.age * 1.5) * clamp(flame.left * 1.5), g = ctx.createRadialGradient(WIDTH / 2, H / 2, H * 0.42, WIDTH / 2, H / 2, WIDTH * 0.62);
+    g.addColorStop(0, 'rgba(255, 90, 20, 0)');
+    g.addColorStop(1, `rgba(226, 48, 14, ${(0.3 + 0.04 * sin(clock * 2.6)) * k})`);
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, WIDTH, H);
+    ctx.globalAlpha = 0.9 * k;
+    for (let i = 0; i < 40; i++) {
+      const v = (clock * (0.1 + 0.1 * noise(i)) + noise(i * 7)) % 1;
+      ctx.fillStyle = i % 3 ? '#ff8a2a' : '#ffe27a';
+      ctx.fillRect(round(noise(i * 3) * WIDTH + sin(clock + i) * 8), round(H * (1.02 - 1.05 * v)), 1, i % 4 ? 1 : 2);
+    }
+    ctx.restore();
+  }
+
+  // ---- Aiming -----------------------------------------------------------------------
+
+  // How close "right next to her" is: while she wears the ring, while she is selected, and while the player places someone
+  function nearHer(ctx, game, t) {
+    if (t.level < def.swapLevel || t.unfettered > 0 || !(t.ring || game.selectedTowerId === t.id || game.placingCharId)) return;
+    const { strokePixelCircle } = window.GTD.pixel, home = game.ringHome(t);
+    ctx.save();
+    ctx.globalAlpha = t.ring && game.selectedTowerId !== t.id && !game.placingCharId ? 0.35 : 0.8;
+    strokePixelCircle(ctx, round(home.x), round(home.y), RING.near, '#ffb02c', true);
+    ctx.restore();
+  }
+  function aim(ctx, game, t) {
+    const at = game.hoverPos, { strokePixelCircle } = window.GTD.pixel;
+    if (!at) return;
+    const spot = game.dashSpot(at.x, at.y);
+    if (!spot.ok) return strokePixelCircle(ctx, round(at.x), round(at.y), 8, '#ff6a6a', true);
+    // The way she will take, along the path
+    const from = game.getNearestPathPoint(t.x, t.y).distance, gap = spot.distance - from, dots = min(60, floor(abs(gap) / 11));
+    for (let i = 1; i <= dots; i++) { const p = game.getPointAtDistance(from + gap * i / dots); ctx.fillStyle = i % 2 ? '#ffd35a' : '#ff7a1a'; ctx.fillRect(round(p.x) - 1, round(p.y) - 1, 2, 2); }
+    strokePixelCircle(ctx, round(spot.x), round(spot.y), 13, '#fff6c0');
+    strokePixelCircle(ctx, round(spot.x), round(spot.y), def.dash.near, '#ffb02c', true);
+  }
+
+  // ---- Her pictures --------------------------------------------------------------------
+
+  const ROWS = { ride: 0, mount: 16, left: 24, right: 32, wheelie: 40, drift: 48, slash: 64 };
+  const BLOW = [0, 0.04, 0.08, 0.115, 0.15, 0.19, 0.23, 0.265];
+  const big = (sheet, frame, more) => ({ sheet, frame, scale: 2, ...more });
+
+  function picture(t, game) {
+    const clock = game.idle ?? game.time, u = clamp(1 - t.attackAnim), busy = t.attackAnim > 0, loop = n => floor(clock * 22) % n;
+    if (t.sunfall) {
+      const { age } = t.sunfall, top = SUN.rise + SUN.wait, high = game.sunfallHeight(t);
+      const frame = age < SUN.rise ? min(4, floor(age / SUN.rise * 5)) : age < top ? 5 + min(3, floor((age - SUN.rise) / SUN.wait * 4)) : 9 + min(2, floor((age - top) / SUN.fall * 3));
+      const roof = age < top ? t.y - sunAt(t.sunfall).y : HEIGHT + 40;
+      return big('mavuika_leap', frame, { lift: roof * high, dy: -round(roof * high), rise: 34 * high, flying: high > 0.05 });
+    }
+    if (busy && t.move === 'land') return u < 0.25 ? big('mavuika_leap', 12) : big('mavuika_ride', ROWS.wheelie + 4 + min(3, floor((u - 0.25) / 0.75 * 4)));
+    if (t.ride) {
+      const { ride } = t;
+      if (ride.phase === 'mount') return big('mavuika_ride', ROWS.mount + min(7, floor((1 - clamp(ride.left / RIDE.mount)) * 8)));
+      if (ride.phase === 'blows') return big('mavuika_ride', (ride.step === 4 ? ROWS.wheelie : t.swingDir > 0 ? ROWS.right : ROWS.left) + drawn(BLOW, ride.age));
+      if (ride.phase === 'circle') return big('mavuika_ride', ROWS.drift + loop(16));
+      if (ride.phase === 'slash') return big('mavuika_ride', ROWS.slash + min(7, floor(ride.age / CIRCLE.slashTime * 8)));
+      return big('mavuika_ride', ROWS.ride + loop(16));
+    }
+    if (busy && t.move === 'dismount') return big('mavuika_ride', ROWS.mount + 7 - min(7, floor(u * 8)));
+    if (busy && t.move === 'skill') return big('mavuika_catch', min(7, floor(u * 8)));
+    const fire = game.hasNightsoul(t);
+    if (busy && t.move === 'normal') return big(fire ? 'mavuika_flame_combo' : 'mavuika_combo', (t.comboStep ?? 0) * 8 + drawn(CUTS[t.comboStep ?? 0], u * t.attackAnimDuration));
+    return fire ? big('mavuika_flame', floor(clock * 26) % 32) : null;
+  }
+
+  // ---- Nightsoul's Blessing ---------------------------------------------------------------
+  // Two looks, measured in reference images/Mavuika. `Nightsoul look after the skill`: hair of yellow fire, gold light, a red glow further out.
+  // `Nightsoul's Blessing after the burst`: her hair turns nearly white, with a very faint green further down and coral at the tips, and the signs on her suit light up in gold.
+  // The line around her is orange in both, so her hair stands out from the fire (the user, December 22, 2026).
+  const SOUL = {
+    skill: { line: '#ff7a14', hot: '#fff6c0', near: '#ff8a1e', far: '#ff3a18', edge: '#ff4a22', flame: ['#e63a14', '#ff8a1e', '#ffd84a'], haze: ['255, 170, 70', '255, 110, 34', '240, 50, 24'], shine: 0.75 },
+    burst: { line: '#ff7a14', hot: '#ffffff', near: '#ff9a2e', far: '#ff4a22', edge: '#ff4a22', flame: ['#f0785a', '#fdbc87', '#fef7a9'], haze: ['255, 200, 110', '255, 130, 50', '240, 60, 30'], shine: 0.9 },
+  };
+  const PALER = { '#ffcf2e': '#fef6a9', '#ffee7a': '#fffbe0', '#fff9d0': '#ffffff', '#ff9526': '#fbaf7c', '#ee5a18': '#f0785a' };
+  const SIGNS = { '#d23a22': '#ffd23c', '#c08c45': '#ffe27a', '#f2cd80': '#fffbd0', '#f0701d': '#ffb02c', '#ffb13a': '#ffe98a', '#fff0b0': '#ffffff' };
+  const HALF = 64, CELL = HALF * 2, HAIR = '#ffcf2e', MINT = '#e6f8b0';
+  const painted = {}, glows = new WeakMap(); // the sheets in the colours of the burst, and since when and where each Mavuika glows
+  let outline = null, around = null;
+  const rgb = hex => parseInt(hex.slice(1), 16);
+
+  // Her sheet once more in the colours of the burst, and a second one with nothing but the signs that glow. Made once for each sheet.
+  function burstSheets(renderer, key) {
+    if (key in painted) return painted[key];
+    const img = renderer.sheets?.[key], w = img?.naturalWidth, h = img?.naturalHeight;
+    if (!w) return null;
+    const made = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d', { willReadFrequently: true }); });
+    made[0].drawImage(img, 0, 0);
+    let whole;
+    try { whole = made[0].getImageData(0, 0, w, h); } catch { return painted[key] = null; } // opened as a file, she keeps her yellow hair
+    const signs = made[1].createImageData(w, h), swap = new Map();
+    for (const [table, sign] of [[PALER, false], [SIGNS, true]]) for (const from in table) swap.set(rgb(from), [rgb(table[from]), sign]);
+    const { data } = whole, hair = rgb(HAIR), mint = rgb(MINT);
+    for (let i = 0; i < data.length; i += 4) {
+      const n = i / 4, old = data[i] << 16 | data[i + 1] << 8 | data[i + 2], to = data[i + 3] && swap.get(old);
+      if (!to) continue;
+      const x = n % w % h, y = floor(n / w);
+      // Mint shimmers in patches where the hair is long, not on her head
+      const color = old === hair && x < h * 0.46 && noise(floor(x / 5) * 7 + floor(y / 4) * 13) > 0.66 ? mint : to[0];
+      for (const d of to[1] ? [data, signs.data] : [data]) { d[i] = color >> 16; d[i + 1] = color >> 8 & 255; d[i + 2] = color & 255; d[i + 3] = 255; }
+    }
+    made[0].putImageData(whole, 0, 0);
+    made[1].putImageData(signs, 0, 0);
+    return painted[key] = made.map(c => c.canvas);
+  }
+  function fresh(made) {
+    const c = made ?? document.createElement('canvas').getContext('2d');
+    if (c.canvas.width !== CELL) c.canvas.width = c.canvas.height = CELL;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, CELL, CELL);
+    return c;
+  }
+  const blazing = t => !!t.crucible || !!t.sunfall || t.unfettered > 0;
+
+  // Runs right before her picture is drawn, so only what sticks out behind her shows
+  function blessing(ctx, renderer, t, key, frame, x, y, size, facing) {
+    if (!window.document) return; // the tests have no canvas
+    const game = renderer.engine, clock = game.idle ?? game.time, bright = blazing(t), look = SOUL[bright ? 'burst' : 'skill'];
+    let glow = glows.get(t);
+    if (!glow || glow.bright !== bright || clock - glow.seen > 0.4 || clock < glow.seen) glows.set(t, glow = { bright, since: clock });
+    Object.assign(glow, { seen: clock, x, y, size, facing });
+    // It flares at the start, a little with each swing, and sinks with the last points of the bar. The line is white only for the first moment.
+    const flare = max(1 - clamp((clock - glow.since) / 0.7), t.attackAnim > 0 ? 0.5 * clamp(t.attackAnim) : 0);
+    const up = bright ? 1 : 0.3 + 0.7 * clamp((t.nightsoul?.points ?? 0) / 12), beat = 0.86 + 0.14 * sin(clock * 3.4), back = facing + PI;
+
+    outline = fresh(outline);
+    renderer._drawSheetFrame(outline, key, frame, HALF, HALF, size, facing);
+    around = fresh(around);
+    // Small flames tear off behind her
+    for (let i = 0; i < 7; i++) {
+      const v = (clock * (0.9 + i % 3 * 0.16) + i * 0.29) % 1, side = (i - 3) * 4.4, from = size * 0.2 - abs(side) * 0.3 + v * 8;
+      around.globalAlpha = sin(PI * v) * up;
+      tongue(around, HALF + cos(back) * from - sin(back) * side, HALF + sin(back) * from + cos(back) * side, back + side * 0.03, (9 + i % 3 * 3) * (1 - v * 0.35), 2.8 * (1 - v * 0.5), sin(clock * 9 + i * 2), look.flame);
+    }
+    // The line around all of her. The second colour sticks out on one side that wanders.
+    const tint = (color, alpha, spots) => {
+      outline.globalCompositeOperation = 'source-in';
+      outline.fillStyle = color;
+      outline.fillRect(0, 0, CELL, CELL);
+      around.globalAlpha = alpha * up;
+      for (const [dx, dy] of spots) around.drawImage(outline.canvas, dx, dy);
+    };
+    const turn = clock * 0.8, swell = -PI / 2 + sin(clock * 1.5) * 1.2;
+    tint(look.edge, 0.85, [[round(cos(turn) * 2), round(sin(turn) * 2)]]);
+    tint(clock - glow.since < 0.14 ? look.hot : look.line, 1, [[-1, 0], [1, 0], [0, -1], [0, 1], [round(cos(swell) * 2), round(sin(swell) * 2)]]);
+
+    const at = [round(x) - HALF, round(y) - HALF];
+    light(ctx, x, y, size * 0.62 + 8 * flare, look.shine * up * (0.6 * beat + 0.4 * flare), look.haze);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = min(1, up * (look.shine * beat + 0.4 * flare));
+    for (const [color, blur] of [[look.near, 6 + 5 * flare], [look.far, 18]]) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = blur;
+      ctx.drawImage(around.canvas, ...at);
+    }
+    ctx.restore();
+    ctx.drawImage(around.canvas, ...at);
+
+    // Thin streaks of light rise around her, gold and red, as at 22.9
+    ctx.save();
+    for (let i = 0; i < 5; i++) {
+      const pace = clock * (0.7 + 0.12 * (i % 3)) + i * 0.37, v = pace % 1, n = floor(pace) + i * 17, a = noise(n) * TAU, d = 13 + 9 * noise(n * 3);
+      const sx = round(x + cos(a) * d) + 0.5, sy = y + sin(a) * d * 0.7 + 8 - 24 * v, long = (6 + 8 * noise(n * 5)) * sin(PI * v);
+      ctx.globalAlpha = 0.85 * sin(PI * v) * up;
+      line(ctx, i % 3 === 1 ? look.far : look.line, 1, sx, sy, sx, sy - long);
+    }
+    ctx.restore();
+  }
+  // The renderer calls this after her picture: in the burst she is drawn over in its colours, and the signs on her suit glow
+  function kindled(ctx, renderer, key, frame, filter) {
+    const glow = window.document && glows.get(hers(renderer.engine)), sheets = glow && burstSheets(renderer, key);
+    if (!sheets) return;
+    const { x, y, size, facing } = glow, beat = 0.75 + 0.25 * sin(glow.seen * 3.4);
+    renderer._drawSheetFrame(ctx, key, frame, x, y, size, facing, filter, undefined, sheets[0]);
+    if (filter) return; // she was hit and is white for a moment
+    outline = fresh(outline);
+    renderer._drawSheetFrame(outline, key, frame, HALF, HALF, size, facing, '', undefined, sheets[1]);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = beat;
+    ctx.shadowColor = '#ffb02c';
+    ctx.shadowBlur = 5;
+    ctx.drawImage(outline.canvas, round(x) - HALF, round(y) - HALF);
+    ctx.restore();
+  }
+
+  // Her picture and, as long as Nightsoul burns in her, the glow around it. Stone and ice put it out.
+  function pose(t, game) {
+    const p = picture(t, game);
+    if (!p || t.stoneUntil > game.time || t.iceUntil > game.time || t.fightsOn) return p;
+    const bright = blazing(t);
+    return bright || game.hasNightsoul(t) ? { ...p, blessing, after: bright ? kindled : undefined } : p;
+  }
+
+  // ---- Every frame ------------------------------------------------------------------------
+
+  // How dark the ground gets under the great moves, and how far at least
+  const DIM = { mavuikaFall: [0.8, 90], mavuikaRise: [0.6, 90], mavuikaSlash: [0.75, 90], mavuikaBlow: [0.6, 70], mavuikaKindle: [0.6, 62], mavuikaWar: [0.7, 130], mavuikaReturn: [0.5, 70], mavuikaMount: [0.45, 74] };
+
+  const hers = game => game.towers.find(t => t.charId === 'mavuika');
+
+  function ground(ctx, game) {
+    const t = hers(game), clock = game.idle ?? game.time, flame = game.sacredFlame;
+    for (const z of game.enemyCombat.zones) {
+      const age = z.maxLife - z.life, u = age / z.maxLife;
+      const dim = DIM[z.vfx];
+      if (dim && !(z.vfx === 'mavuikaBlow' && z.step < 4)) dusk(ctx, z.x, z.y, max(dim[1], (z.radius ?? 0) * 1.9), dim[0] * (z.vfx === 'mavuikaFall' ? u : z.vfx === 'mavuikaBlow' ? bell(age, 0.08, 0.14, 0.24, z.maxLife) : bell(u, 0, 0.1, 0.45, 1)));
+      if (z.vfx === 'mavuikaSunfell') sunfellFloor(ctx, z, age);
+      else if (z.vfx === 'mavuikaCircle') circleFloor(ctx, z, age, game.time);
+      else if (z.vfx === 'mavuikaSwing') light(ctx, z.x + cos(z.angle) * 14, z.y + sin(z.angle) * 14, z.radius * 1.1, 0.5 * (1 - u) ** 2, GOLDEN);
+      else if (z.vfx === 'mavuikaReturn') light(ctx, z.x, z.y, 70, 1 - u, GOLDEN);
+      else if (z.vfx === 'mavuikaBlow') light(ctx, z.x, z.y, z.radius * 2, age > 0.1 ? 0.6 * (1 - u) : 0);
+      else if (['mavuikaRadiance', 'mavuikaBike', 'mavuikaKindle', 'mavuikaSlash', 'mavuikaMount', 'mavuikaRise'].includes(z.vfx)) light(ctx, z.x, z.y, max(44, z.radius * 1.5), 0.75 * (1 - u) ** 1.5);
+      else if (z.vfx === 'mavuikaFall') light(ctx, z.x, z.y, z.radius * u, 0.7 * u);
+    }
+    const lit = [];
+    if (t) {
+      const list = trail(t, game), hot = !!t.crucible || t.unfettered > 0;
+      if (list.length) lit.push(c => burnTrail(c, list, game.time, t.ride?.phase === 'circle' || t.ride?.phase === 'dash' ? 10 : hot ? 8.5 : 6.5));
+      if (game.isRiding(t) && !t.sunfall) light(ctx, t.x, t.y, hot ? 46 : 32, hot ? 0.75 : 0.45);
+      // The ring is behind whoever wears it and glows red, so that her burning hair stands out in front of it
+      const worn = game.ringWearers(t).filter(o => !o.sunfall && !game.chascaHeight?.(o));
+      if (worn.length) lit.push(c => { for (const o of worn) wornRing(c, o, 0, clock, worn.length > 1 ? 0.85 : 1); });
+    }
+    if (flame) {
+      light(ctx, flame.x, flame.y, 70, 0.8 * clamp(flame.age * 2));
+      lit.push(c => sacredFire(c, flame, game, clock));
+      for (const o of game.towers) if (o.fightsOn) { light(ctx, o.x, o.y, 34, 0.7); lit.push(c => burning(c, o, clock, flame.left, false)); }
+    }
+    if (lit.length) MASQUE.vfx.shapes.shine(ctx, 'flamestrider', lit);
+  }
+
+  function air(ctx, game) {
+    const lit = { flamestrider: [], pyrosun: [] }, t = hers(game), clock = game.idle ?? game.time, flame = game.sacredFlame;
+    if (flame) warSky(ctx, flame, clock);
+    for (const z of game.enemyCombat.zones) AIR[z.vfx]?.(lit, z, z.maxLife - z.life);
+    if (t) {
+      if (t.sunfall) greatSun(lit, t, game);
+      const high = game.ringWearers(t).filter(o => !o.sunfall && game.chascaHeight?.(o)); // the others wear it on the ground layer
+      if (high.length) lit.flamestrider.push(c => { for (const o of high) wornRing(c, o, 24 * game.chascaHeight(o), clock, 0.8); });
+      if (game.hasNightsoul(t) && !t.sunfall && !game.isRiding(t)) lit.flamestrider.push(c => soulFire(c, t, clock, 1));
+      if (t.crucible && !t.sunfall) lit.flamestrider.push(c => soulFire(c, t, clock * 1.3, 1.6));
+      for (const b of t.bikes ?? []) {
+        const u = clamp(b.age / FREE.flight), a = atan2(b.y - b.sy, b.x - b.sx), x = mix(b.sx, b.x, u), y = mix(b.sy, b.y, u) - 20 * sin(PI * u);
+        lit.flamestrider.push(c => { for (let i = -1; i <= 1; i++) tongue(c, x - cos(a) * 4, y - sin(a) * 4, a + PI + i * 0.3, 24 - 6 * abs(i), 4.5, sin(clock * 30 + i)); });
+      }
+    }
+    const fallen = flame ? game.towers.filter(o => o.fightsOn) : [];
+    if (fallen.length) lit.flamestrider.push(c => { for (const o of fallen) burning(c, o, clock, flame.left, true); });
+    if (flame) fate(ctx, lit, flame, game, clock);
+    for (const tone in lit) if (lit[tone].length) MASQUE.vfx.shapes.shine(ctx, tone, lit[tone]);
+    if (t) nearHer(ctx, game, t);
+    if (t && game.aimingId === t.id) { ctx.save(); aim(ctx, game, t); ctx.restore(); }
+  }
+  // The motorcycles of U themselves, drawn by the renderer's own sheets
+  function bikes(ctx, renderer) {
+    const t = hers(renderer.engine);
+    for (const b of t?.bikes ?? []) {
+      const u = clamp(b.age / FREE.flight);
+      renderer._drawSheetFrame(ctx, 'mavuika_bike', floor(b.age * 24) % 8, mix(b.sx, b.x, u), mix(b.sy, b.y, u) - 20 * sin(PI * u), def.spriteSize * 1.5, atan2(b.y - b.sy, b.x - b.sx));
+    }
+  }
+
+  // The white and the black picture of 60.50-60.70, less than a tenth of a second in all
+  function film(ctx, game) {
+    if (calm()) return;
+    for (const z of game.enemyCombat.zones) {
+      const age = z.maxLife - z.life;
+      if (z.vfx !== 'mavuikaSunfell' || age > 0.3) continue;
+      const { WIDTH, HEIGHT: H } = CONFIG;
+      ctx.save();
+      if (age < 0.085) {
+        const dark = age > 0.04, ink = dark ? '#ffffff' : '#0c0608';
+        ctx.fillStyle = dark ? '#0c0608' : '#ffffff';
+        ctx.fillRect(0, 0, WIDTH, H);
+        ctx.translate(z.x, z.y);
+        band(ctx, z.radius * 1.3, z.radius * 0.95, -3.4, 0.7, z.radius * 0.6, [ink], 0.6, 0.6);
+        for (let i = 0; i < 26; i++) { const a = i * TAU / 26 + noise(i) * 0.1, d = z.radius * (1.4 + noise(i * 3)); lens(ctx, cos(a) * d, sin(a) * d, cos(a) * 640, sin(a) * 640, 8 + 18 * noise(i * 5), [ink], 0.7); }
+      } else {
+        ctx.fillStyle = `rgba(255, 226, 170, ${0.5 * (1 - (age - 0.085) / 0.215) ** 2})`;
+        ctx.fillRect(0, 0, WIDTH, H);
+      }
+      ctx.restore();
+    }
+  }
+
+  // The renderer already draws these two layers for everyone, hers go right after.
+  const { vfx } = HEARTH, before = { ground: vfx.ground, air: vfx.air };
+  vfx.ground = (ctx, game) => { before.ground(ctx, game); ground(ctx, game); };
+  vfx.air = (ctx, game) => { before.air(ctx, game); air(ctx, game); };
+  window.GTD.MAVUIKA_VFX = { ground, air, film, bikes, pose, burningBar, OUTLINE };
+})();
+
+;
+// src/jean-vfx.js
+// Jean's effects, drawn after the user's video (youtube L9muk0Tfssg). Pictures of it are in reference images/Jean. The seconds in the comments are its.
+//   Her sword is pale steel. Her wind is teal with a white core: thin ribbons, flat rings, then spirals that fly off.
+//   Her field: a green tint, a bright rim, dandelion leaves of light that turn slowly on the ground, and seeds floating up.
+// Drawing only, the rules are in jean-tower.js.
+(function () {
+  const { CHARACTERS, HEARTH, MASQUE } = window.GTD;
+  const def = CHARACTERS.jean, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, hypot, atan2, PI } = Math;
+  const STEEL = ['#7fa8d8', '#cfe4ff', '#ffffff'], WIND = ['#16b8b0', '#5ff0dc', '#dcfff6', '#ffffff'];
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+  const bell = (t, a, b, c, d) => clamp((t - a) / (b - a)) * clamp((d - t) / (d - c));
+
+  // ---- Shapes ---------------------------------------------------------------
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, ...points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function disc(c, color, x, y, r) { c.fillStyle = color; c.beginPath(); c.arc(x, y, max(0.1, r), 0, TAU); c.fill(); }
+  const placed = (c, x, y, a, draw) => { c.save(); c.translate(x, y); c.rotate(a); draw(c); c.restore(); };
+
+  // A ribbon along `at(k)` from k = from to k = to, thin at its tail and widest near its head
+  function ribbon(c, at, from, to, width, colors = WIND) {
+    if (to - from < 0.02 || width < 0.2) return;
+    const steps = 16, spine = Array.from({ length: steps + 1 }, (_, i) => at(mix(from, to, i / steps)));
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.7, 0.42, 0.2][layer], left = [], right = [];
+      spine.forEach(([x, y], i) => {
+        const [ax, ay] = spine[max(0, i - 1)], [bx, by] = spine[min(steps, i + 1)], long = hypot(bx - ax, by - ay) || 1, k = i / steps;
+        const wide = w / 2 * (k < 0.75 ? (k / 0.75) ** 0.9 : ((1 - k) / 0.25) ** 0.6), nx = -(by - ay) / long, ny = (bx - ax) / long;
+        left.push(x + nx * wide, y + ny * wide);
+        right.unshift(x - nx * wide, y - ny * wide);
+      });
+      poly(c, color, [...left, ...right]);
+    });
+  }
+
+  // A blade of wind along an ellipse around (x, 0), pointed at both ends
+  function band(c, x, ahead, side, from, to, width, colors, peak = 0.6) {
+    if (width <= 0.2 || abs(to - from) < 0.03) return;
+    const steps = max(8, Math.ceil(abs(to - from) * 8));
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.68, 0.38, 0.16][layer], outer = [], inner = [];
+      for (let i = 0; i <= steps; i++) {
+        const k = i / steps, a = mix(from, to, k), wide = w * (k < peak ? k / peak : (1 - k) / (1 - peak)) ** 0.7, off = (width - w) * 0.25;
+        outer.push(x + cos(a) * (ahead - off), sin(a) * (side - off));
+        inner.unshift(x + cos(a) * (ahead - off - wide), sin(a) * (side - off - wide));
+      }
+      poly(c, color, [...outer, ...inner]);
+    });
+  }
+
+  // One dandelion seed: a white tuft of hairs on a thin stem (22.0 to 22.5)
+  function seed(c, x, y, size, turn, color = '#f4fffb') {
+    if (size < 0.8) return;
+    placed(c, x, y, turn, () => {
+      line(c, '#bff5e4', 0.8, 0, 0, 0, size * 1.3);
+      c.strokeStyle = color;
+      c.lineWidth = 0.7;
+      c.beginPath();
+      for (let i = 0; i < 7; i++) { const a = -PI / 2 + (i - 3) * 0.36; c.moveTo(0, 0); c.lineTo(cos(a) * size, sin(a) * size); }
+      c.stroke();
+      c.fillStyle = '#ffffff';
+      c.fillRect(-0.5, size * 1.2, 1, 1.2);
+    });
+  }
+
+  function light(ctx, x, y, r, strength, [inner, rim] = ['150, 255, 226', '40, 214, 190']) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${inner}, ${0.55 * strength})`);
+    g.addColorStop(0.5, `rgba(${rim}, ${0.26 * strength})`);
+    g.addColorStop(1, `rgba(${rim}, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // ---- Favonius Bladework -----------------------------------------------------
+
+  // Up, down, a thrust, a turn and the wide last one
+  function cut(lit, z, t) {
+    const u = t / z.maxLife, r = z.radius, fade = 1 - clamp((u - 0.45) / 0.55), go = out(u / 0.4), s = z.step;
+    lit.windsteel.push(c => placed(c, z.x, z.y, z.angle, () => {
+      c.globalAlpha = fade;
+      if (s === 2) {
+        const from = 8 + r * 0.5 * clamp((u - 0.3) / 0.7), to = mix(12, r + 6, go);
+        ribbon(c, k => [mix(from, to, k), 0], 0, 1, 6, STEEL);
+        ribbon(c, k => [mix(from, to * 0.8, k), -4 + 2 * k], 0, 1, 2, STEEL);
+        ribbon(c, k => [mix(from, to * 0.8, k), 4 - 2 * k], 0, 1, 2, STEEL);
+        return;
+      }
+      const side = s % 2 ? -1 : 1, wide = [0.95, 0.95, 0, 1.5, 1.35][s], from = side * wide, to = mix(from, -side * wide, go);
+      const tail = mix(from, to, 0.85 * clamp((u - 0.2) / 0.8));
+      band(c, 0, r + 1, (r + 1) * [0.86, 0.86, 1, 1, 0.92][s], tail, to, [7, 7, 0, 8, 10][s], STEEL, 0.7);
+      if (s >= 3) band(c, 2, r - 9, (r - 9) * 0.8, mix(tail, to, 0.2), to, 4, STEEL, 0.7);
+    }));
+  }
+
+  // How high she holds an enemy: they rise quickly, bob in the wind, and come down in an arc once they are thrown. 0 for everyone else.
+  function galeLift(e, time) {
+    if (e.floatFrom == null || !(e.liftedTimer > 0)) return 0;
+    const top = 20 + e.id % 4 * 4, up = top * out((time - e.floatFrom) / 0.35) + 2 * sin(time * 9 + e.id);
+    if (!e.landsAt) return round(up);
+    return round(max(0, up * (1 - clamp(1 - (e.landsAt - time) / def.gale.flight) ** 2)));
+  }
+
+  // The wind under everyone she holds: rings that climb from the ground to their feet
+  function updraft(lit, t, time) {
+    lit.breeze.push(c => {
+      for (const e of t.gale.held) {
+        const high = galeLift(e, time);
+        if (high < 4) continue;
+        for (let i = 0; i < 3; i++) {
+          const u = (time * 1.9 + i / 3 + e.id * 0.17) % 1, a = time * 13 + i * 2, wide = mix(e.radius * 0.5, e.radius + 3, u);
+          c.save();
+          c.translate(round(e.x), round(e.y + 3 - high * u));
+          c.globalAlpha = 0.85 * sin(PI * u);
+          band(c, 0, wide, wide * 0.42, a, a + 3.6, 2.2, WIND);
+          c.restore();
+        }
+      }
+    });
+  }
+
+  // ---- Gale Blade -----------------------------------------------------------------
+
+  // 8.45 to 13.5: long thin ribbons bend in from far away and end at the tip of her sword, a flat ring of wind goes around her waist
+  function pull(lit, z, t) {
+    const show = bell(t, 0, 0.12, z.maxLife - 0.06, z.maxLife), tip = def.gale.tip;
+    lit.breeze.push(c => placed(c, z.x, z.y, z.angle, () => {
+      c.globalAlpha = show;
+      for (let i = 0; i < 11; i++) {
+        const born = i * 0.085 - 0.12, u = (t - born) / 0.42;
+        if (u <= 0 || u >= 1.35) continue;
+        const a = (noise(i * 7.1) - 0.5) * def.gale.angle * 0.95, far = z.radius * mix(0.75, 1.05, noise(i * 3.3)), bend = (i % 2 ? 1 : -1) * mix(14, 30, noise(i * 5.7));
+        const sx = cos(a) * far, sy = sin(a) * far, dx = tip - sx, dy = -sy, long = hypot(dx, dy) || 1;
+        const at = k => { const q = k ** 1.5, b = sin(PI * q) * bend; return [sx + dx * q - dy / long * b, sy + dy * q + dx / long * b]; };
+        ribbon(c, at, clamp(u - 0.42), clamp(u), 3.2);
+      }
+      // The little storm in front of the tip, tighter the longer she holds it
+      const turn = t * 16, core = mix(5, 10, clamp(t / z.maxLife));
+      for (let i = 0; i < 3; i++) band(c, tip, core + i * 3, core + i * 3, turn + i * 2.1, turn + i * 2.1 + 3.4, 3.4 - i * 0.7, WIND);
+      disc(c, '#ffffff', tip, 0, 2.2 + sin(t * 40) * 0.6);
+      // Around her waist
+      const w = t * 9;
+      band(c, 0, 19, 17, w, w + 3.9, 3, WIND);
+      band(c, 0, 23, 21, -w * 0.7, -w * 0.7 + 2, 1.8, WIND);
+    }));
+    lit.breeze.push(c => { // flakes drawn along
+      c.globalAlpha = show;
+      for (let i = 0; i < 9; i++) {
+        const u = (t * 1.7 + noise(i * 9)) % 1, a = z.angle + (noise(i * 4 + floor(t * 1.7 + noise(i * 9))) - 0.5) * def.gale.angle, d = mix(z.radius, tip, u ** 1.4);
+        c.fillStyle = i % 2 ? '#ffffff' : '#a8fff0';
+        c.fillRect(round(z.x + cos(a) * d), round(z.y + sin(a) * d), 2, 1);
+      }
+    });
+  }
+
+  // 13.6 to 14.0: a white flash at her sword, then a spiral of rings that fly forward and open wide
+  function release(lit, z, t) {
+    const tip = def.gale.tip;
+    lit.breeze.push(c => placed(c, z.x, z.y, z.angle, () => {
+      const flash = 1 - clamp(t / 0.12);
+      if (flash > 0) {
+        c.globalAlpha = flash;
+        disc(c, '#8ff8ea', tip - 6, 0, 22 * out(t / 0.05 + 0.4));
+        disc(c, '#ffffff', tip - 6, 0, 14 * out(t / 0.05 + 0.4));
+      }
+      for (let i = 0; i < 4; i++) {
+        const u = (t - i * 0.055) / 0.34;
+        if (u <= 0 || u >= 1) continue;
+        const ahead = tip + (z.radius - tip) * out(u) * mix(1, 0.72, i / 3), wide = mix(10, z.radius * 0.5, out(u)) * mix(1, 0.7, i / 3), turn = u * 5 + i * 1.7;
+        c.globalAlpha = min(1, (1 - u) * 1.8);
+        // Rings seen from above while they fly: narrow along their way
+        band(c, ahead - wide * 0.4, wide * 0.42, wide, turn - 2.6, turn + 1.5, 6 * (1 - u * 0.5), WIND);
+      }
+      // The gust itself, in long curved streaks
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 8 - 0.5) * def.gale.angle * 0.62, u = clamp((t - noise(i) * 0.07) / 0.34), reach = z.radius * mix(0.8, 1.05, noise(i * 3)), curl = (i % 2 ? 1 : -1) * 0.22;
+        c.globalAlpha = 1 - clamp((u - 0.55) / 0.45);
+        ribbon(c, k => { const d = mix(tip * 0.7, reach, k), b = a + curl * k * k; return [cos(b) * d, sin(b) * d]; }, clamp(out(u) - 0.45), out(u), 4.4);
+      }
+    }));
+  }
+
+  // ---- Dandelion Breeze ---------------------------------------------------------------
+
+  // 20.1 to 20.9: she raises her sword, it glows from teal to white, sticks of light and dandelion seeds rise around her
+  function raise(lit, z, t) {
+    const u = t / z.maxLife;
+    lit.breeze.push(c => {
+      const glow = clamp((u - 0.15) / 0.6);
+      c.globalAlpha = glow;
+      const long = mix(14, 34, glow), w = mix(2, 6, glow) * (1 + 0.12 * sin(t * 60));
+      for (const [color, k] of [[WIND[0], 1], [WIND[1], 0.7], ['#ffffff', 0.36]]) poly(c, color, [z.x - w * k, z.y - 6, z.x, z.y - 6 - long * k, z.x + w * k, z.y - 6, z.x, z.y + 6 * k]);
+      for (let i = 0; i < 12; i++) {
+        const a = i * TAU / 12 + noise(i) * 0.5, r = mix(14, 40, noise(i * 3)), life = clamp((u - noise(i * 7) * 0.4) / 0.6), y = z.y + sin(a) * r * 0.8 - 26 * out(life);
+        if (life <= 0 || life >= 1) continue;
+        c.globalAlpha = sin(PI * life);
+        const x = z.x + cos(a) * r;
+        if (i % 3) line(c, i % 2 ? '#b8fff0' : '#ffffff', 1.6, x, y, x, y + 7);
+        else seed(c, x, y, 5, sin(t * 6 + i) * 0.3);
+      }
+      // The wind closes in on her before it opens
+      const near = mix(z.radius * 0.55, 16, out(u)), turn = t * 11;
+      for (let i = 0; i < 3; i++) { c.globalAlpha = 0.9 * bell(u, 0.05, 0.3, 0.85, 1); c.save(); c.translate(z.x, z.y); band(c, 0, near, near, turn + i * TAU / 3, turn + i * TAU / 3 + 1.5, 3.4, WIND, 0.75); c.restore(); }
+    });
+  }
+
+  // 20.92 to 21.6: a white flash, a thin circle that races outward with rays and round lights, and ribbons that whirl after it
+  function bloom(lit, z, t, game) {
+    lit.breeze.push(c => {
+      const flash = 1 - clamp(t / 0.16), r = z.radius * out(t / 0.3);
+      if (flash > 0) { c.globalAlpha = flash; disc(c, '#aefff0', z.x, z.y, 34 * out(t / 0.06 + 0.4)); disc(c, '#ffffff', z.x, z.y, 24 * out(t / 0.06 + 0.4)); }
+      const fade = 1 - clamp((t - 0.3) / 0.35);
+      if (fade > 0) {
+        c.globalAlpha = fade;
+        c.strokeStyle = '#5ff0dc'; c.lineWidth = 4; c.beginPath(); c.arc(z.x, z.y, r, 0, TAU); c.stroke();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 1.6; c.beginPath(); c.arc(z.x, z.y, r, 0, TAU); c.stroke();
+        for (let i = 0; i < 14; i++) {
+          const a = i * TAU / 14 + noise(i) * 0.3, long = mix(0.16, 0.42, noise(i * 5)) * z.radius, d = r * mix(0.55, 0.9, noise(i * 2));
+          poly(c, i % 2 ? '#dcfff6' : '#ffffff', [z.x + cos(a - 0.03) * d, z.y + sin(a - 0.03) * d, z.x + cos(a) * (d + long), z.y + sin(a) * (d + long), z.x + cos(a + 0.03) * d, z.y + sin(a + 0.03) * d]);
+          if (i % 2) disc(c, '#ffffff', z.x + cos(a + 0.2) * r * 0.8, z.y + sin(a + 0.2) * r * 0.8, 2.2 * fade);
+        }
+      }
+      for (let i = 0; i < 6; i++) {
+        const u = clamp((t - i * 0.03) / 0.7), a = i * TAU / 6;
+        c.globalAlpha = 1 - clamp((u - 0.5) / 0.5);
+        ribbon(c, k => { const d = z.radius * mix(0.15, 1, k), b = a + 2.4 * k; return [z.x + cos(b) * d, z.y + sin(b) * d]; }, clamp(out(u) - 0.5), out(u), 7);
+      }
+      // A seed flies to everyone on the team, for they are all healed
+      for (const o of game.towers) {
+        const dx = o.x - z.x, dy = o.y - z.y, far = hypot(dx, dy), u = clamp(t / (0.35 + far / 1400));
+        if (far < 8 || u >= 1) continue;
+        const bow = min(30, far * 0.2) * (o.id % 2 ? 1 : -1), at = k => [z.x + dx * k - dy / far * bow * sin(PI * k), z.y + dy * k + dx / far * bow * sin(PI * k)], [x, y] = at(out(u));
+        c.globalAlpha = 1;
+        ribbon(c, at, clamp(out(u) - 0.16), out(u), 2.4);
+        seed(c, x, y, 5, atan2(dy, dx) + PI / 2);
+      }
+    });
+  }
+
+  // Leaves of light on the ground: a curved rib with pointed teeth that lean toward the rim, as on 21.6 and 27.0
+  const LEAF = (() => {
+    const shapes = [], rib = k => [mix(0.2, 0.93, k), 0.5 * sin(k * 2.1) * k * 0.55];
+    for (let i = 0; i < 12; i++) {
+      const k = i / 12, [x, y] = rib(k), [nx, ny] = rib(k + 0.07), a = atan2(ny - y, nx - x), long = 0.2 * sin(PI * min(1, k * 0.85 + 0.18));
+      for (const side of [-1, 1]) {
+        const b = a + side * 0.75, tx = x + cos(b) * long, ty = y + sin(b) * long, w = 0.028;
+        shapes.push([x, y, mix(x, tx, 0.45) - sin(b) * w, mix(y, ty, 0.45) + cos(b) * w, tx, ty, mix(x, tx, 0.45) + sin(b) * w, mix(y, ty, 0.45) - cos(b) * w]);
+      }
+    }
+    const left = [], right = [];
+    for (let i = 0; i <= 10; i++) { const [x, y] = rib(i / 10), w = 0.012 * (1 - i / 10) + 0.002; left.push(x, y + w); right.unshift([x, y - w]); }
+    shapes.push([...left, ...right.flat()]);
+    return shapes;
+  })();
+  function leaves(ctx, x, y, r, turn, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#e6fff4';
+    ctx.beginPath();
+    for (let n = 0; n < 5; n++) {
+      const a = turn + n * TAU / 5, ca = cos(a) * r, sa = sin(a) * r;
+      for (const shape of LEAF) {
+        for (let i = 0; i < shape.length; i += 2) {
+          const px = shape[i] * ca - shape[i + 1] * sa, py = shape[i] * sa + shape[i + 1] * ca;
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        }
+        ctx.closePath();
+      }
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function fieldGround(ctx, t, time) {
+    const d = t.dandelion, age = time - d.opensAt, left = d.until - time, k = out(age / 0.3) * clamp(left / 0.5), r = d.radius * out(age / 0.3);
+    const g = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, r);
+    g.addColorStop(0, `rgba(120, 240, 190, ${0.12 * k})`);
+    g.addColorStop(0.75, `rgba(96, 232, 180, ${0.2 * k})`);
+    g.addColorStop(1, `rgba(150, 255, 224, ${0.42 * k})`);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, TAU); ctx.fill();
+    leaves(ctx, t.x, t.y, r, time * 0.22, 0.42 * k * (0.85 + 0.15 * sin(time * 2)));
+  }
+
+  function fieldAir(lit, t, time) {
+    const d = t.dandelion, age = time - d.opensAt, left = d.until - time, k = out(age / 0.3) * clamp(left / 0.5), r = d.radius * out(age / 0.3);
+    lit.breeze.push(c => {
+      // The bright rim, its light runs around it
+      c.globalAlpha = 0.85 * k;
+      c.strokeStyle = '#bffff0'; c.lineWidth = 1.2; c.beginPath(); c.arc(t.x, t.y, r, 0, TAU); c.stroke();
+      c.save(); c.translate(t.x, t.y);
+      for (let i = 0; i < 3; i++) { const a = time * 0.9 + i * TAU / 3; band(c, 0, r + 1, r + 1, a, a + 1.1, 3, WIND, 0.7); }
+      c.restore();
+      for (let i = 0; i < 12; i++) {
+        const a = i * TAU / 12 - time * 0.12;
+        c.globalAlpha = k * (0.4 + 0.6 * abs(sin(time * 2 + i * 2.3)));
+        disc(c, '#ffffff', t.x + cos(a) * r, t.y + sin(a) * r, 1.1);
+      }
+    });
+    lit.seeds.push(c => {
+      for (let i = 0; i < 9; i++) {
+        const turn = time * 0.34 + noise(i * 5.1), u = turn % 1, n = floor(turn) * 13 + i, a = noise(n) * TAU, far = r * 0.88 * noise(n * 1.7) ** 0.5;
+        c.globalAlpha = k * sin(PI * u) * 0.95;
+        const x = t.x + cos(a) * far + sin(time * 1.3 + i) * 5 + 8 * u, y = t.y + sin(a) * far - 24 * u;
+        if (i % 3 === 2) disc(c, '#ffffff', x, y, 1.1); else seed(c, x, y, 4.2, sin(time * 1.6 + i) * 0.4);
+      }
+    });
+  }
+
+  // Someone walks through the rim: two short blades of wind
+  function cross(lit, z, t) {
+    const u = t / z.maxLife, go = out(u * 1.8);
+    lit.breeze.push(c => placed(c, z.x, z.y, z.angle, () => {
+      c.globalAlpha = 1 - clamp((u - 0.4) / 0.6);
+      for (const s of [-1, 1]) band(c, -z.radius * 0.5 * s, z.radius, z.radius, (s > 0 ? 0 : PI) - 1.1, (s > 0 ? 0 : PI) - 1.1 + 2.2 * go, 4.5, WIND);
+    }));
+  }
+
+  // 30.3 to 30.7: the light sinks away and the last seeds fly off
+  function fade(lit, z, t) {
+    const u = t / z.maxLife;
+    lit.breeze.push(c => { c.globalAlpha = (1 - u) ** 2; c.strokeStyle = '#bffff0'; c.lineWidth = 1.4; c.beginPath(); c.arc(z.x, z.y, z.radius * (1 + 0.05 * u), 0, TAU); c.stroke(); });
+    lit.seeds.push(c => {
+      for (let i = 0; i < 14; i++) {
+        const a = i * TAU / 14 + noise(i), d = z.radius * mix(0.35, 0.95, noise(i * 3));
+        c.globalAlpha = 1 - u;
+        seed(c, z.x + cos(a) * d + 16 * u, z.y + sin(a) * d - 26 * u * mix(0.6, 1.2, noise(i * 5)), 4.5, 0.5 * sin(u * 5 + i));
+      }
+    });
+  }
+
+  // ---- People's Aegis ----------------------------------------------------------------------
+
+  // A feather of wind on each side of everyone she carries along
+  function aegis(lit, list, time) {
+    lit.breeze.push(c => {
+      for (const o of list) {
+        const left = o.aegisUntil - time, k = clamp(left / 0.6) * (0.65 + 0.2 * sin(time * 5 + o.id)), r = (o.radius ?? 9) + 5;
+        c.save(); c.translate(o.x, o.y + 2);
+        for (const s of [-1, 1]) {
+          const a = s > 0 ? 0.15 : PI - 0.15, dir = s > 0 ? 1 : -1, sway = sin(time * 4 + o.id) * 0.12;
+          c.globalAlpha = k;
+          band(c, 0, r, r, a + sway + dir * 1.15, a + sway - dir * 0.45, 2.6, WIND, 0.4);
+        }
+        c.restore();
+      }
+    });
+  }
+
+  // ---- Every frame --------------------------------------------------------------------------
+
+  const AIR = { jeanCut: cut, jeanPull: pull, jeanRelease: release, jeanRaise: raise, jeanBloom: bloom, jeanCross: cross, jeanFade: fade };
+  const TONES = ['windsteel', 'breeze', 'seeds'];
+  const open = game => game.towers.filter(t => t.charId === 'jean' && game.dandelionOpen(t));
+
+  function ground(ctx, game) {
+    if (!game.getPlacedCount('jean')) return;
+    for (const t of open(game)) fieldGround(ctx, t, game.time);
+    for (const z of game.enemyCombat.zones) {
+      const t = z.maxLife - z.life;
+      if (z.vfx === 'jeanPull') light(ctx, z.x + cos(z.angle) * def.gale.tip, z.y + sin(z.angle) * def.gale.tip, 34, 0.8 * bell(t, 0, 0.2, z.maxLife - 0.05, z.maxLife));
+      else if (z.vfx === 'jeanRelease') light(ctx, z.x + cos(z.angle) * z.radius * 0.5, z.y + sin(z.angle) * z.radius * 0.5, z.radius * 0.8, (1 - t / z.maxLife) ** 2);
+      else if (z.vfx === 'jeanRaise') light(ctx, z.x, z.y, 46, t / z.maxLife);
+      else if (z.vfx === 'jeanBloom') light(ctx, z.x, z.y, z.radius * 1.35, 1.3 * (1 - t / z.maxLife) ** 2);
+    }
+  }
+
+  function air(ctx, game) {
+    const lit = Object.fromEntries(TONES.map(tone => [tone, []]));
+    for (const z of game.enemyCombat.zones) AIR[z.vfx]?.(lit, z, z.maxLife - z.life, game);
+    if (game.getPlacedCount('jean')) {
+      for (const t of open(game)) fieldAir(lit, t, game.time);
+      for (const t of game.towers) if (t.charId === 'jean' && t.gale?.held.size) updraft(lit, t, game.time);
+    }
+    const quick = game.towers.filter(o => o.aegisUntil > game.time);
+    if (quick.length) aegis(lit, quick, game.time);
+    // One picture per tone, because every `shine` costs several blurs
+    for (const tone of TONES) if (lit[tone].length) MASQUE.vfx.shapes.shine(ctx, tone, lit[tone]);
+  }
+
+  // The renderer already draws these two layers for everyone, hers go right after.
+  const { vfx } = HEARTH, before = { ground: vfx.ground, air: vfx.air };
+  vfx.ground = (ctx, game) => { before.ground(ctx, game); ground(ctx, game); };
+  vfx.air = (ctx, game) => { before.air(ctx, game); air(ctx, game); };
+  window.GTD.JEAN_VFX = { ground, air, galeLift };
+})();
+
+;
+// src/flins-vfx.js
+// Flins's effects, drawn after the user's video (youtube MP7JBErO7BU). Pictures of it are in reference images/Flins. The seconds in the comments are its.
+//   Without his skill the spear is gold. Everything else is one light: a white core, ice blue, flame blue and violet blue, with nearly black splinters in it.
+//   Spears of light, bolts, his lantern and a burning mask.
+// Drawing only, the rules are in flins-tower.js.
+(function () {
+  const { CHARACTERS, HEARTH, MASQUE } = window.GTD;
+  const def = CHARACTERS.flins, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, hypot, PI } = Math;
+  const GOLD = ['#e09a2c', '#ffdf72', '#fffbe0', '#ffffff'], FLAME = ['#4a52d8', '#408bec', '#9ee2f9', '#ffffff'], INK = '#0d1024';
+  // Light, measured around the white spearhead at 49.5 and the crown at 52.3. For its first 0.1 s a hit is almost only white.
+  const BEAM = ['#4d60f5', '#7c90ff', '#cfe2ff', '#ffffff'], HOT = ['#7c90ff', '#dbe8ff', '#ffffff', '#ffffff'];
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+
+  // ---- Shapes ---------------------------------------------------------------
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function disc(c, color, x, y, r) { c.fillStyle = color; c.beginPath(); c.arc(x, y, max(0.1, r), 0, TAU); c.fill(); }
+  function oval(c, color, width, x, y, rx, ry, from = 0, to = TAU) { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.ellipse(x, y, max(0.1, rx), max(0.1, ry), 0, from, to); c.stroke(); }
+  const placed = (c, x, y, a, draw) => { c.save(); c.translate(x, y); c.rotate(a); draw(c); c.restore(); };
+
+  // A blade of light along an ellipse around (x, 0), pointed at both ends
+  function band(c, x, ahead, side, from, to, width, colors, peak = 0.6) {
+    if (width <= 0.2 || abs(to - from) < 0.03) return;
+    const steps = max(8, Math.ceil(abs(to - from) * 8));
+    colors.forEach((color, layer) => {
+      const w = width * [1, 0.76, 0.54, 0.32][layer], outer = [], inner = [];
+      for (let i = 0; i <= steps; i++) {
+        const k = i / steps, a = mix(from, to, k), wide = w * (k < peak ? k / peak : (1 - k) / (1 - peak)) ** 0.7, off = (width - w) * 0.25;
+        outer.push(x + cos(a) * (ahead - off), sin(a) * (side - off));
+        inner.unshift(x + cos(a) * (ahead - off - wide), sin(a) * (side - off - wide));
+      }
+      poly(c, color, [...outer, ...inner]);
+    });
+  }
+
+  // A jagged bolt from one point to another, a new one every 0.05 s
+  function bolt(c, x, y, u, v, width, seed, colors = [BEAM[1], '#ffffff'], jag = 0.16) {
+    const long = hypot(u - x, v - y) || 1, nx = -(v - y) / long, ny = (u - x) / long, n = max(3, round(long / 9)), points = [x, y];
+    for (let i = 1; i < n; i++) { const k = i / n, off = (noise(seed + i * 3.7) - 0.5) * 2 * min(9, long * jag); points.push(mix(x, u, k) + nx * off, mix(y, v, k) + ny * off); }
+    points.push(u, v);
+    line(c, colors[0], width * 2.2, points);
+    line(c, colors[1], width, points);
+  }
+
+  // A star with four points
+  // A star with four points: long thin rays, white with a colored edge
+  function star(c, x, y, r, turn = 0, edge = BEAM[1], thin = 0.1) {
+    if (r < 0.8) return;
+    for (const [size, wide, color] of [[r, max(0.8, r * thin) * 1.8, edge], [r * 0.86, max(0.7, r * thin), '#ffffff']]) {
+      const points = [];
+      for (let i = 0; i < 8; i++) { const a = turn + i * PI / 4, d = i % 2 ? wide : size * (i % 4 ? 0.62 : 1); points.push(x + cos(a) * d, y + sin(a) * d); }
+      poly(c, color, points);
+    }
+  }
+  // The flare of a lens: a star, a smaller one across it and one long thin streak (49.25 and 55.8)
+  function flare(c, x, y, r, turn = 0, edge = BEAM[1]) {
+    if (r < 1) return;
+    star(c, x, y, r * 0.55, turn + PI / 4, edge);
+    star(c, x, y, r, turn, edge);
+    poly(c, '#ffffff', [x - r * 1.7, y, x, y - 0.9, x + r * 1.7, y, x, y + 0.9]);
+  }
+  // Rays that burst out of a hit (56.2)
+  function rays(c, x, y, near, far, n, seed, flat = 1) {
+    for (let i = 0; i < n; i++) {
+      const a = i * TAU / n + noise(i + seed) * 0.5, d = mix(near, far, mix(0.45, 1, noise(i * 3 + seed))), w = 0.05 + 0.05 * noise(i * 7 + seed);
+      for (const [k, color] of [[1, BEAM[1]], [0.55, '#ffffff']]) poly(c, color, [x + cos(a - w * k) * near, y + sin(a - w * k) * near * flat, x + cos(a) * d, y + sin(a) * d * flat, x + cos(a + w * k) * near, y + sin(a + w * k) * near * flat]);
+    }
+  }
+  // Small stars that drift up and go out
+  function glints(c, x, y, r, n, t, long, size, seed = 0, edge = BEAM[1]) {
+    for (let i = 0; i < n; i++) {
+      const u = t / long - i * 0.09;
+      if (u <= 0 || u >= 1) continue;
+      const a = i * 2.4 + seed, d = r * mix(0.4, 1, noise(i * 3 + seed));
+      star(c, x + cos(a) * d, y + sin(a) * d * 0.8 - u * 9, size * mix(0.6, 1, noise(i * 5 + seed)) * sin(PI * u), 0, edge);
+    }
+  }
+
+  // A tongue of fire that starts at (x, y) and leans along `a`
+  function tongue(c, x, y, a, long, wide, sway, colors = FLAME) {
+    placed(c, x, y, a, () => colors.forEach((color, i) => {
+      const k = [1, 0.86, 0.66, 0.42][i], l = long * k, w = wide * k;
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(-w * 0.4, 0);
+      c.quadraticCurveTo(l * 0.25, -w, l, sway * k);
+      c.quadraticCurveTo(l * 0.35, w * 0.9, -w * 0.4, 0);
+      c.fill();
+    }));
+  }
+
+  // A spear of light standing on the ground, foreshortened toward (dx, dy)
+  function spike(c, x, y, dx, dy, wide, colors = BEAM) {
+    const long = hypot(dx, dy);
+    if (long < 1) return;
+    const nx = -dy / long, ny = dx / long;
+    colors.forEach((color, i) => {
+      const w = wide * [1, 0.78, 0.56, 0.32][i] / 2, k = [1, 0.97, 0.92, 0.84][i];
+      poly(c, color, [x + nx * w * 0.5, y + ny * w * 0.5, x + dx * 0.36 + nx * w, y + dy * 0.36 + ny * w, x + dx * k, y + dy * k, x + dx * 0.36 - nx * w, y + dy * 0.36 - ny * w, x - nx * w * 0.5, y - ny * w * 0.5]);
+    });
+  }
+
+  function crescent(c, x, y, r, a, color = '#ffffff') {
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(x, y, r, a + 0.7, a + TAU - 0.7);
+    c.arc(x + cos(a) * r * 0.55, y + sin(a) * r * 0.55, r * 0.72, a + TAU - 1.1, a + 1.1, true);
+    c.fill();
+  }
+
+  // His lantern: a cage with a hook and a tip, burning inside
+  function lamp(c, x, y, s, glow = 1) {
+    const at = (...p) => p.map((v, i) => (i % 2 ? y : x) + v * s);
+    disc(c, FLAME[1], x, y, 4.6 * s);
+    poly(c, '#28305c', at(-3, -4, 3, -4, 4.5, -1.5, 3, 4.5, -3, 4.5, -4.5, -1.5));
+    poly(c, FLAME[1], at(-2.2, -3, 2.2, -3, 3.2, -1, 2, 3.6, -2, 3.6, -3.2, -1));
+    poly(c, FLAME[2], at(0, -3 * glow, 1.7, 0.6, 0, 3, -1.7, 0.6));
+    poly(c, '#ffffff', at(0, -1.4 * glow, 0.9, 0.9, 0, 2.4, -0.9, 0.9));
+    poly(c, '#dfe8fa', at(-3.4, -4.6, 3.4, -4.6, 2, -3.6, -2, -3.6));
+    poly(c, '#dfe8fa', at(-2.6, 4.2, 2.6, 4.2, 0, 8));
+    oval(c, '#dfe8fa', 1, x, y - 6.4 * s, 1.5 * s, 1.5 * s);
+  }
+
+  // Soft light around a hit: white in the middle, then periwinkle, then violet blue, and nothing at the rim. Never a disc.
+  const SOFT = { blue: ['255, 255, 255', '226, 236, 255', '124, 144, 255', '77, 96, 245'], gold: ['255, 255, 246', '255, 246, 200', '255, 214, 96', '255, 168, 46'] };
+  function bloom(ctx, x, y, r, k, tone = 'blue') {
+    if (k <= 0 || r <= 0) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r), [core, pale, near, far] = SOFT[tone];
+    g.addColorStop(0, `rgba(${core}, ${min(1, k)})`);
+    g.addColorStop(0.17, `rgba(${pale}, ${min(1, 0.82 * k)})`);
+    g.addColorStop(0.38, `rgba(${near}, ${min(1, 0.5 * k)})`);
+    g.addColorStop(0.68, `rgba(${far}, ${min(1, 0.2 * k)})`);
+    g.addColorStop(1, `rgba(${far}, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // A wide light behind the shapes, and a smaller one that burns out what is in front of it
+  function flash(lit, x, y, r, k, tone) {
+    if (k <= 0) return;
+    lit.glow.push(c => bloom(c, x, y, r, k, tone));
+    lit.hot.push(c => bloom(c, x, y, r * 0.42, 0.6 * k, tone));
+  }
+
+  function light(ctx, x, y, r, strength, inner = '158, 226, 249', rim = '64, 110, 236') {
+    if (strength <= 0) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${inner}, ${0.55 * strength})`);
+    g.addColorStop(0.5, `rgba(${rim}, ${0.26 * strength})`);
+    g.addColorStop(1, `rgba(${rim}, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // Nearly black shards that fly away from (x, y). They don't glow.
+  function splinters(lit, x, y, u, n, near, far, size, seed = 0) {
+    if (u <= 0 || u >= 1) return;
+    lit.dark.push(c => {
+      c.globalAlpha = min(1, (1 - u) * 1.6);
+      for (let i = 0; i < n; i++) {
+        const a = i * TAU / n + noise(i + seed) * 0.7, d = mix(near, far, out(u) * mix(0.6, 1, noise(i * 3 + seed))), l = size * mix(0.6, 1.3, noise(i * 5 + seed));
+        placed(c, x + cos(a) * d, y + sin(a) * d, a + (noise(i * 7) - 0.5) * 0.8, () => poly(c, INK, [-l, 0, 0, -1.3, l * 1.2, 0, l * 0.1, 1.5]));
+      }
+    });
+  }
+
+  // ---- Pocztowy Demonspear -----------------------------------------------------
+
+  // His five hits, each its own movement (0.2 to 14, burning 31.7 to 45.2). The pictures are in flins_combo_sheet.png, 11 for each hit:
+  // 0 to 7 the attack with the hit on 3, 8 settling, 9 the pose he holds, 10 the same with empty hands.
+  // `turn` is how far his body has turned from the enemy, in degrees, `lift` how high he is, `go` how far he steps in.
+  const COMBO = [
+    { turn: [10, 22, 25, -15, -45, -58, -62, -62, -60, -58, -58], lift: [0], go: [0, -1, -2, 4, 4, 3, 2, 1, 0] },
+    { turn: [8, 20, 32, 40, 42, 42, 42, 42, 42, 40, 40], lift: [0], go: [0, -1, 0, 3, 4, 3, 3, 2, 1, 0] },
+    { turn: [30, 45, 30, -100, -250, -345, -372, -380, -380, -378, -378], lift: [0, 0, 1, 3, 2, 0], go: [0, -1, 1, 3, 3, 2, 1, 0] },
+    { turn: [-10, -25, -30, -25, 60, 60, 60, 60, 20, 55, 55], lift: [0, 0, 5, 9, 9, 8, 6, 4, 3, 0], go: [0, -2, 2, 6, 4, 0], alone: [0.225, 0.36, 442] },
+    { turn: [15, 30, 35, 30, 150, 240, 285, 300, 302, 302, 302], lift: [2, 4, 5, 8, 6, 2, 0], go: [-1, -3, -3, 6, 5, 2, 1, 0] },
+  ];
+  const SWING = 0.36, SETTLED = 0.43, EMPTY = 0.66, OVER = 0.95, RAD = PI / 180;
+  const cutOf = (t, game) => {
+    const since = game.time - t.cutAt;
+    return since >= 0 && since < OVER && t.move === 'normal' && t.casts === t.cutCast && !t.rite && !(t.stunTimer > 0) && !(t.stoneUntil > game.time) && !(t.iceUntil > game.time) && !t.averted ? since : -1;
+  };
+  function swing(t, game) {
+    const since = cutOf(t, game);
+    if (since < 0) return null;
+    const { turn, lift, go, alone } = COMBO[t.cutStep], step = since < SWING ? since / SWING * 8 : since < SETTLED ? 8 : since < EMPTY ? 9 : 10;
+    const f = floor(step + 1e-6), glide = list => { const a = list[min(f, list.length - 1)], b = list[min(f + 1, list.length - 1)]; return f < 8 ? mix(a, b, clamp(step - f)) : a; };
+    const spins = alone && since >= alone[0] && since < alone[1], back = clamp((since - OVER + 0.12) / 0.12);
+    const degrees = spins ? alone[2] * (since - alone[0]) / (alone[1] - alone[0]) : alone && f === 7 ? turn[8] : glide(turn);
+    const high = round(glide(lift)), ahead = glide(go);
+    // At the end he turns back to the enemy, the short way round
+    return { sheet: 'flins_combo', frame: t.cutStep * 11 + (spins ? 5 : alone && f >= 5 && f < 8 ? 8 : f), scale: 2, turn: (f > 7 ? Math.atan2(sin(degrees * RAD), cos(degrees * RAD)) : degrees * RAD) * (1 - back),
+      lift: spins ? 0 : high, dx: round(cos(t.facing) * ahead), dy: spins ? 6 : round(sin(t.facing) * ahead) - high, spirit: !!spins };
+  }
+
+  // What burns on him meanwhile: the flame at his foot and hand in the fifth hit, and the flame he becomes in the fourth, while the spear spins alone.
+  // His spear turns into sparks after the first hit, and whenever nobody is left to fight.
+  const RESTS = [[-57, 0.2, 0.3], [44, EMPTY, 0.26], [-94, EMPTY, 0.26], [67, EMPTY, 0.26], [-66, EMPTY, 0.26]];
+  function embers(lit, t, game) {
+    const since = cutOf(t, game);
+    if (since < 0) return;
+    const s = t.cutStep, blue = game.inFlame(t), at = (d, side) => [t.x + cos(t.facing) * d - sin(t.facing) * side, t.y + sin(t.facing) * d + cos(t.facing) * side];
+    const fire = (x, y, size, k) => {
+      if (k <= 0) return;
+      lit.glow.push(c => bloom(c, x, y - size * 0.4, size * 1.7, 0.75 * k));
+      // One flame like a drop, with a small tongue on each side of it
+      lit.keeper.push(c => { c.globalAlpha = k; for (const [side, long, wide] of [[-1, 0.72, 0.34], [1, 0.62, 0.34], [0, 1.25, 0.62]]) tongue(c, x + side * size * 0.13, y + size * 0.3, -PI / 2 + side * 0.3 + sin(game.time * 17 + side) * 0.1, size * long, size * wide, sin(game.time * 21 + side * 2) * size * 0.2); });
+    };
+    if (s === 3) {
+      const [from, to] = COMBO[3].alone;
+      if (since >= from - 0.04 && since < to + 0.05) fire(t.x, t.y - 11, 16, clamp((since - from + 0.04) / 0.05) * clamp((to + 0.05 - since) / 0.05));
+      else if (since >= to) fire(...at(4, 13), 9, clamp((0.62 - since) / 0.2)); // it goes out in his hand
+      // Thin white circles around him as he steps out (10.4)
+      const v = (since - to + 0.03) / 0.24;
+      if (v > 0 && v < 1) lit.keeper.push(c => { c.globalAlpha = 1 - v; for (const [r, a] of [[mix(11, 23, out(v)), 0.4], [mix(7, 15, out(v)), 2.6]]) for (const o of [0, PI]) oval(c, '#ffffff', 1, t.x, t.y, r, r, a + o + v * 2, a + o + v * 2 + mix(2.9, 1.2, v)); });
+    }
+    if (s === 4) {
+      if (since < 0.2) fire(...at(-8, 11), 13, clamp(since / 0.05) * clamp((0.2 - since) / 0.05)); // his foot as he kicks
+      else fire(...at(7, -11), 12, clamp((since - 0.2) / 0.05) * clamp((0.58 - since) / 0.2));       // then his left hand
+    }
+    const [angle, from, long] = RESTS[s], v = (since - from) / long;
+    if (v > 0 && v < 1) (blue ? lit.keeper : lit.demonspear).push(c => {
+      const a = t.facing + angle * RAD;
+      for (let i = 0; i < 14; i++) {
+        const d = mix(-8, 26, i / 13), off = (noise(i * 3) - 0.5) * (3 + 12 * v);
+        c.globalAlpha = min(1, 1.8 * (1 - v)) * (noise(i * 7 + floor(since * 30)) > 0.25 ? 1 : 0.4);
+        disc(c, i % 3 ? (blue ? BEAM[2] : GOLD[1]) : '#ffffff', t.x + cos(a) * d - sin(a) * off, t.y + sin(a) * d + cos(a) * off - 9 * v * noise(i * 5), mix(1.7, 0.7, v));
+      }
+    });
+  }
+
+  // The blade at the end of a burning cut: broad where it leaves the arc, its point bent back inward like a scythe (37.9 and 41.1)
+  function scythe(c, x, y, a, size, side) {
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(size, size * side);
+    for (const [k, color] of [[1.18, BEAM[1]], [1, BEAM[2]], [0.78, '#ffffff']]) poly(c, color, [-0.75 * k, -0.08, 0.1 * k, -0.3 * k, 0.32 * k, 0.06, 0.02, 1.15 * k, -0.12 * k, 0.4 * k]);
+    c.restore();
+  }
+
+  // One cut of the spear: an ellipse seen from above. `shape`: its middle, how it is turned, how long and how wide. A ring that stands upright looks narrow.
+  // It is there at once, is thick for a moment and burns down to a thread (3.38 to 3.58). Burning cuts have streaks beside them and a scythe at the end.
+  function sweep(lit, z, t, shape, width, blue, bladed = 0) {
+    const { x, y = 0, tilt = 0, long, wide, from, to, peak = 0.6, quick = 0.045, hold = 0.06, gone = 0.24 } = shape;
+    if (t < 0 || t > gone) return;
+    const colors = blue ? (t < 0.07 ? HOT : BEAM) : t < 0.05 ? ['#ffcf55', '#fff2b0', '#ffffff', '#ffffff'] : GOLD, tone = blue ? 'blue' : 'gold', side = to > from ? 1 : -1;
+    const tip = mix(from, to, out((t + 0.02) / quick)), burnt = clamp((t - hold) / (gone - hold)), tail = mix(from, to, 0.62 * burnt ** 1.4), thick = mix(width, 1.3, out(burnt * 1.25)), alpha = min(1, (1 - burnt) * 2.6);
+    const base = z.angle, spot = a => { const u = cos(a) * long, v = sin(a) * wide, bx = x + u * cos(tilt) - v * sin(tilt), by = y + u * sin(tilt) + v * cos(tilt); return [z.x + bx * cos(base) - by * sin(base), z.y + bx * sin(base) + by * cos(base)]; };
+    lit.glow.push(c => { for (let i = 0; i < 6; i++) bloom(c, ...spot(mix(tail, tip, i / 5)), blue ? 24 : 21, alpha * mix(0.24, 0.62, 1 - abs(i / 5 - peak)) * mix(1, 0.5, burnt), tone); });
+    if (t < 0.1) lit.hot.push(c => bloom(c, ...spot(mix(from, tip, peak)), blue ? 25 : 18, (1 - t / 0.1) * 0.85, tone));
+    (blue ? lit.keeper : lit.demonspear).push(c => {
+      c.globalAlpha = alpha;
+      placed(c, z.x, z.y, base, () => placed(c, x, y, tilt, () => {
+        band(c, 0, long, wide, tail, tip, thick, colors, peak);
+        const inside = min(wide * 0.7, width + 1);
+        if (!blue) band(c, 0, long - inside * 0.8, max(3, wide - inside * 0.8), mix(tail, tip, 0.12), mix(tail, tip, 0.86), 1.5, GOLD.slice(1), peak); // the fine line inside the ring
+        else for (const [o, a, b, w] of [[-0.55, 0.05, 0.8, 1.5], [-0.95, 0.2, 0.93, 1.9], [0.45, 0.3, 1, 1.3]]) band(c, 0, long + o * inside, max(3, wide + o * inside), mix(tail, tip, a), mix(tail, tip, b), w, BEAM.slice(1), 0.6);
+        if (!blue || !bladed) return;
+        const heading = a => Math.atan2(cos(a) * wide * side, -sin(a) * long * side);
+        c.globalAlpha = min(1, alpha * 1.3);
+        scythe(c, cos(tip) * long, sin(tip) * wide, heading(tip), bladed * mix(1, 0.75, burnt), side);
+        if (t > 0.08) bolt(c, cos(tip) * long * 0.94, sin(tip) * wide * 0.9, cos(mix(tip, tail, 0.3)) * long * 0.74, sin(mix(tip, tail, 0.3)) * wide * 0.74, 0.9, floor(t / 0.05) * 11 + z.step);
+      }));
+    });
+  }
+
+  function spear(lit, z, t) {
+    const r = z.radius, s = z.step, blue = !!z.state, edge = blue ? BEAM[1] : GOLD[1], layer = blue ? lit.keeper : lit.demonspear;
+    const at = (x, y) => [z.x + x * cos(z.angle) - y * sin(z.angle), z.y + x * sin(z.angle) + y * cos(z.angle)];
+    if (s === 0) {
+      // A straight needle of light. Burning, its head is a scythe and its point runs out long and thin (31.73)
+      const burnt = clamp((t - 0.05) / 0.17), go = out((t + 0.02) / 0.045), wide = mix(blue ? 11 : 10, 1.6, out(burnt)), alpha = min(1, (1 - burnt) * 2.4), hx = r * 0.98, hy = -r * 0.14, dx = -r * 1.02 * go, dy = r * 0.72 * go;
+      lit.glow.push(c => { for (let i = 0; i < 4; i++) bloom(c, ...at(hx + dx * i * 0.27, hy + dy * i * 0.27), [30, 26, 21, 17][i], alpha * [0.85, 0.65, 0.45, 0.3][i], blue ? 'blue' : 'gold'); });
+      if (t < 0.1) lit.hot.push(c => bloom(c, ...at(hx * 0.88, hy + r * 0.07), blue ? 24 : 16, 1 - t / 0.1, blue ? 'blue' : 'gold'));
+      layer.push(c => {
+        c.globalAlpha = alpha;
+        placed(c, z.x, z.y, z.angle, () => {
+          spike(c, hx, hy, dx, dy, wide, blue ? (t < 0.07 ? HOT : BEAM) : GOLD);
+          if (blue) scythe(c, hx, hy, Math.atan2(-dy, -dx) - 0.15, 15 * mix(1, 0.7, burnt), -1);
+        });
+      });
+    } else if (s === 1) { // a wheel that stands upright at his right, thick on the near side
+      const wheel = { x: r * 0.36, y: 7, long: r * 0.68, wide: r * 0.23, from: PI * 1.02, to: blue ? -PI * 0.3 : -PI * 0.93, peak: blue ? 0.5 : 0.32, gone: 0.26 };
+      sweep(lit, z, t, wheel, 10, blue, 11);
+      if (blue && t < 0.14) for (const x of [-0.3, 1.02]) { // both ends glow (34.75)
+        lit.hot.push(c => bloom(c, ...at(r * x, 7), 15, 1 - t / 0.14));
+        layer.push(c => flare(c, ...at(r * x, 7), 9 * (1 - t / 0.14), 0.3));
+      }
+    } else if (s === 2) sweep(lit, z, t, { x: 0, long: r * 1.02, wide: r * 0.96, from: blue ? PI * 0.95 : PI * 1.25, to: -PI * 0.55, peak: 0.66, gone: 0.28 }, blue ? 10 : 11, blue, 17); // flat, all around him
+    else if (s === 3) { // a steep ring in his leap, then a wide flat one while the spear spins alone
+      sweep(lit, z, t, { x: r * 0.2, tilt: -0.42, long: r * 0.86, wide: r * 0.22, from: PI * 1.05, to: -PI * 0.75, peak: 0.36, gone: 0.24 }, 9, blue, 14);
+      sweep(lit, z, t - def.twice, { x: r * 0.05, tilt: 0.2, long: r * 1.05, wide: r * 0.76, from: PI * 1.15, to: -PI * 0.86, peak: 0.52, gone: 0.3 }, 13, blue, 18);
+    } else { // from the ground behind his left up over his right, the largest one
+      sweep(lit, z, t, { x: r * 0.24, tilt: 0.3, long: r * 0.95, wide: r * 0.22, from: PI * 0.96, to: PI * (blue ? 2.12 : 2.8), peak: blue ? 0.6 : 0.34, hold: 0.09, gone: 0.36 }, 13, blue, 19);
+      const up = out((t + 0.01) / 0.08), down = 1 - clamp((t - 0.12) / 0.2);
+      layer.push(c => {
+        c.globalAlpha = down;
+        placed(c, z.x, z.y, z.angle, () => {
+          // Where the blade leaves the ground: torn gold (13.53), or a wall of tall ice-blue spikes (44.7)
+          if (!blue) for (let i = 0; i < 5; i++) { const a = PI * 1.25 + (i - 2) * 0.42, long = r * mix(0.16, 0.34, noise(i * 7 + 2)) * up * down; spike(c, -r * 0.6, -r * 0.24, cos(a) * long, sin(a) * long, 5, GOLD); }
+          else for (let i = 0; i < 10; i++) { const k = i / 9, a = mix(-1.15, 0.5, k), long = r * mix(0.26, 0.54, noise(i * 7)) * up * mix(0.6, 1, down), d = r * mix(0.42, 0.62, noise(i * 3)); spike(c, cos(a) * d, sin(a) * d, cos(a - 0.1) * long, sin(a - 0.1) * long, 6 * mix(0.5, 1, down), t < 0.07 ? HOT : BEAM); }
+        });
+      });
+    }
+    const spark = [[0.8, 0], [0.5, 0.2], [0.75, -0.3], [0.5, 0], [0.8, 0.2]][s];
+    layer.push(c => glints(c, ...at(r * spark[0], r * spark[1]), r * 0.5, s > 2 ? 6 : 4, t - 0.03, z.maxLife * 0.85, blue ? 5 : 4, s * 1.7, edge));
+    if (blue) splinters(lit, ...at(r * 0.75, 0), t / z.maxLife, 5, 4, 20, 3, s);
+  }
+
+  // The Devil's Wall: a huge white spearhead inside a blue flame, as in his charged attack (49.1 to 50.1)
+  function wave(lit, z, t) {
+    const u = t / z.maxLife, fade = 1 - clamp((u - 0.5) / 0.5), go = out(u / 0.5), r = z.radius, head = mix(6, r * 2, go), hot = 1 - clamp((t - 0.08) / 0.22);
+    const at = d => [z.x + cos(z.angle) * (d - r), z.y + sin(z.angle) * (d - r)];
+    lit.glow.push(c => { bloom(c, ...at(head * 0.55), 44, fade * (0.45 + 0.5 * hot)); bloom(c, ...at(head), 26, fade * 0.8); });
+    lit.hot.push(c => bloom(c, ...at(head * 0.7), 30, hot * 0.9));
+    lit.keeper.push(c => {
+      c.globalAlpha = fade;
+      placed(c, z.x - cos(z.angle) * r, z.y - sin(z.angle) * r, z.angle, () => {
+        for (const s of [-1, 1]) tongue(c, head * 0.2, s * 4, s * 0.16, head * 0.7, 8, -s * 5, ['#408bec', '#8fb8ff', '#e2f0ff']);
+        poly(c, BEAM[2], [head * 0.1, 0, head * 0.7, -6.5, head + 6, 0, head * 0.7, 6.5]);
+        poly(c, '#ffffff', [head * 0.14, 0, head * 0.71, -mix(4.2, 5.8, hot), head + 3, 0, head * 0.71, mix(4.2, 5.8, hot)]);
+        // Once the white has burned out, bolts run through it (49.8)
+        if (hot < 0.5) for (const s of [-1, 1]) bolt(c, head * 0.15, s * 2, head * 0.95, 0, 1, floor(t / 0.05) * 7 + s);
+      });
+      c.globalAlpha = fade * 0.9;
+      placed(c, z.x, z.y, z.angle, () => band(c, 0, r * go, r * go, -1.7, 1.7, 5, t < 0.12 ? HOT : BEAM, 0.5));
+      c.globalAlpha = fade;
+      flare(c, ...at(head), 15 * fade * (0.6 + 0.4 * hot), z.angle);
+      glints(c, z.x, z.y, r, 5, t, z.maxLife, 6, 3);
+    });
+    splinters(lit, z.x, z.y, u, 9, 6, r * 1.1, 4);
+  }
+
+  // ---- Arcane Light -------------------------------------------------------------------
+
+  // 19.7 to 20.3: white stars, a flash, his lantern flares up on his left and black splinters fly off
+  const HAND = t => ({ x: t.x + cos(t.facing) * 13 + sin(t.facing) * 15, y: t.y + sin(t.facing) * 13 - cos(t.facing) * 15 });
+  function kindle(lit, z, t, game) {
+    const u = t / z.maxLife, him = game.towers.find(o => o.charId === 'flins') ?? z, hand = him.facing == null ? z : HAND(him);
+    const stars = [[-15, 9, 15, 0], [12, -12, 20, 0.06], [4, 13, 12, 0.12]].map(([dx, dy, r, wait], i) => [z.x + dx, z.y + dy, r * sin(PI * clamp((t - wait) / 0.24)), i * 0.5 + t * 2]);
+    const fade = 1 - clamp((u - 0.6) / 0.4), pop = 1 - clamp((t - 0.14) / 0.24);
+    lit.glow.push(c => { for (const [x, y, r] of stars) bloom(c, x, y, r * 1.3, r / 22); if (t > 0.14) bloom(c, hand.x, hand.y - 5, 34, 0.75 * fade); });
+    if (t > 0.14) flash(lit, hand.x, hand.y, 54, pop);
+    lit.keeper.push(c => {
+      for (const [x, y, r, turn] of stars) flare(c, x, y, r, turn);
+      if (t < 0.14) return;
+      const grow = out((t - 0.14) / 0.2);
+      c.globalAlpha = pop;
+      rays(c, hand.x, hand.y, 7, 40 * out((t - 0.14) / 0.12), 10, 5);
+      flare(c, hand.x, hand.y, 26 * pop, 0.2);
+      c.globalAlpha = fade;
+      for (let i = 0; i < 5; i++) tongue(c, hand.x + (i - 2) * 2.4, hand.y + 3, -PI / 2 + (i - 2) * 0.24 + sin(t * 19 + i) * 0.12, mix(15, 25, noise(i * 3)) * grow, 7, sin(t * 23 + i * 2) * 4);
+      const ring = z.radius * out((t - 0.14) / 0.35);
+      oval(c, BEAM[1], 3.4 * fade, z.x, z.y, ring, ring);
+      oval(c, '#ffffff', 1.8 * fade, z.x, z.y, ring, ring);
+      glints(c, z.x, z.y, 30, 6, t - 0.14, 0.55, 7, 1);
+    });
+    splinters(lit, z.x, z.y, (t - 0.16) / 0.5, 10, 9, 38, 5);
+  }
+
+  // Manifest Flame: the ends of his coat burn. They get smaller while it runs out.
+  function burning(lit, t, game) {
+    const { time } = game;
+    const left = t.flameUntil - time, k = clamp((time - t.flameFrom - 0.16) / 0.3) * mix(0.55, 1, clamp(left / 6)) * clamp(left / 0.4);
+    if (k <= 0) return;
+    const cut = swing(t, game), way = t.facing + (cut?.turn ?? 0), hx = t.x + (cut?.dx ?? 0), hy = t.y + (cut?.dy ?? 0), bx = hx - cos(way) * 17, by = hy - sin(way) * 17;
+    if (cut?.spirit) return;
+    lit.glow.push(c => bloom(c, bx, by, 27 * k, 0.5 + 0.08 * sin(time * 11)));
+    lit.keeper.push(c => glints(c, bx, by, 15, 3, time % 1.1, 0.9, 4.5 * k, floor(time / 1.1) * 1.9));
+    lit.keeper.push(c => placed(c, hx, hy, way + PI, () => {
+      for (let i = 0; i < 7; i++) {
+        const side = (i - 3) * 3, beat = sin(time * (9 + i % 3 * 2) + i * 2.1);
+        c.globalAlpha = 0.9;
+        tongue(c, 12 + abs(i - 3), side, side * 0.03 + beat * 0.12, (9 + 4 * noise(i * 3) + 2.5 * beat) * k, 5 * k, beat * 2.5);
+      }
+      for (let i = 0; i < 4; i++) { // sparks
+        const v = (time * 1.4 + i / 4) % 1;
+        c.globalAlpha = (1 - v) * k;
+        disc(c, i % 2 ? '#ffffff' : FLAME[2], 14 + 22 * v, (i - 1.5) * 5 + sin(time * 5 + i) * 3, 1.3 * (1 - v * 0.5));
+      }
+    }));
+  }
+
+  // ---- Northland Spearstorm ---------------------------------------------------------------
+
+  // 51.9 to 52.2: a star lights up at the spot, violet lines crawl over the ground
+  function crawl(c, x, y, r, k, seed, alpha) {
+    for (let i = 0; i < 8; i++) {
+      const a = i * TAU / 8 + noise(i * 3) * 0.5, d = r * k * mix(0.75, 1, noise(i * 7));
+      c.globalAlpha = alpha * (0.6 + 0.4 * noise(i + seed));
+      bolt(c, x + cos(a) * 6, y + sin(a) * 6, x + cos(a) * d, y + sin(a) * d, 0.9, i * 13 + seed, ['#7468f5', '#e6e2ff'], 0.12);
+    }
+  }
+  function gather(lit, z, t) {
+    const u = t / z.maxLife;
+    lit.keeper.push(c => {
+      crawl(c, z.x, z.y, z.radius, out(u), floor(t / 0.06) * 5, u);
+      c.globalAlpha = 0.8 * u;
+      oval(c, '#7a5cf0', 1.4, z.x, z.y, z.radius, z.radius); // as wide as the hit
+      c.globalAlpha = 1;
+      flare(c, z.x, z.y, mix(5, 22, out(u)), u * 1.2);
+      const away = 1 - clamp(t / 0.12);
+      if (away > 0 && z.from) flare(c, z.from.x, z.from.y, 18 * away, 0.4);
+    });
+    lit.glow.push(c => bloom(c, z.x, z.y, mix(12, 40, out(u)), 0.35 + 0.5 * u));
+    lit.hot.push(c => bloom(c, z.x, z.y, 11, u));
+  }
+
+  // 52.2 to 52.9: a white flash, then a crown of tall thin spears, the longest in the middle
+  function crown(lit, z, t) {
+    const u = t / z.maxLife, up = out(t / 0.12), fade = 1 - clamp((u - 0.55) / 0.45), r = z.radius;
+    const pop = 1 - clamp(t / 0.2);
+    lit.glow.push(c => { bloom(c, z.x, z.y - 6, r * 1.5, 0.55 * fade); bloom(c, z.x, z.y - 26 * up, 30, 0.6 * fade); });
+    flash(lit, z.x, z.y - 8, r * 1.9, pop);
+    lit.keeper.push(c => {
+      crawl(c, z.x, z.y, r * 1.1, 1, floor(t / 0.07) * 5, fade * 0.8);
+      if (pop > 0) { c.globalAlpha = pop; rays(c, z.x, z.y - 4, 10, r * 1.6 * out(t / 0.1), 14, 3, 0.85); }
+      c.globalAlpha = fade;
+      // The outer ones lean outward, all of them thinner while they fade
+      const thin = mix(1, 0.45, clamp((u - 0.3) / 0.6)), row = [];
+      for (let i = 0; i < 11; i++) { const a = i * TAU / 11 + 0.3; row.push([cos(a) * r * 0.62, sin(a) * r * 0.46, cos(a) * r * 0.5, sin(a) * r * 0.28 - mix(18, 30, noise(i * 5)), 4]); }
+      for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + 0.5; row.push([cos(a) * r * 0.34, sin(a) * r * 0.22, cos(a) * 7, sin(a) * 4 - mix(36, 46, noise(i * 9)), 4.6]); }
+      row.push([0, 4, 0, -62, 7]);
+      row.sort((a, b) => a[1] - b[1]);
+      for (const [x, y, dx, dy, w] of row) spike(c, z.x + x, z.y + y, dx * up, dy * up, w * thin, t < 0.12 ? HOT : BEAM);
+      flare(c, z.x, z.y + 4 - 62 * up, 11 * fade * (0.8 + 0.2 * sin(t * 30)), 0); // the star on the tallest one, 52.6
+      glints(c, z.x, z.y - 14, r * 1.1, 8, t - 0.06, 0.62, 7, 2);
+    });
+    splinters(lit, z.x, z.y - 8, u, 12, 10, r * 1.25, 5);
+  }
+
+  // ---- Thunderous Symphony --------------------------------------------------------------------
+
+  // 55.5 to 56.1: he folds into black and white bolts, and his lantern hangs alone over the spot
+  function vanish(lit, z, t) {
+    const u = t / z.maxLife, fold = clamp(t / 0.16), up = 12 * out(t / 0.2), ball = 1 - abs(t - 0.17) / 0.13, on = clamp((t - 0.08) / 0.08);
+    flash(lit, z.x, z.y - up, 62, ball); // 55.7: a ball of light, and when it is gone the lantern hangs there
+    lit.glow.push(c => bloom(c, z.x, z.y - up, 40 + 5 * u, on * (0.8 + 0.12 * sin(t * 40))));
+    lit.hot.push(c => bloom(c, z.x, z.y - up, 11, 0.55 * on));
+    lit.keeper.push(c => {
+      if (fold < 1) {
+        c.globalAlpha = 1 - fold * 0.6;
+        for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + 0.3, d = mix(26, 3, fold); bolt(c, z.x + cos(a) * d, z.y + sin(a) * d, z.x, z.y - up, 1.6, i * 7 + floor(t / 0.04)); }
+      }
+      if (ball > 0) { c.globalAlpha = ball; rays(c, z.x, z.y - up, 8, 46, 12, 4); }
+      c.globalAlpha = clamp((t - 0.08) / 0.08);
+      lamp(c, z.x, z.y - up - sin(t * 9), 1.5, 1 + 0.2 * sin(t * 40));
+      const long = 34 + 8 * sin(t * 31);
+      poly(c, '#ffffff', [z.x - long, z.y - up, z.x, z.y - up - 1.1, z.x + long, z.y - up, z.x, z.y - up + 1.1]); // the streak of 55.8
+      glints(c, z.x, z.y - up, 26, 6, t - 0.12, 0.45, 6, 6);
+      // Around it the light draws in, and shows how far the lightning reaches
+      c.globalAlpha = 0.55 * u;
+      oval(c, FLAME[1], 1.2, z.x, z.y, z.radius, z.radius);
+    });
+    splinters(lit, z.x, z.y, u, 9, 5, 30, 5, 3);
+  }
+
+  // The lightning itself: a narrow white pillar from the sky, thin curved lines around it, bolts on the ground (56.2 to 56.4)
+  function pillar(c, x, y, t, wide, high, seed) {
+    const fall = clamp(t / 0.05), k = 1 - clamp((t - 0.12) / 0.3), top = y - high, foot = mix(top, y, fall);
+    if (k > 0) {
+      const w = wide * (0.35 + 0.65 * k);
+      c.globalAlpha = min(1, k * 1.5);
+      for (const [color, f] of [[BEAM[0], 1], [BEAM[1], 0.84], [BEAM[2], 0.68], ['#ffffff', 0.5]]) poly(c, color, [x - w * f * 0.7, top, x + w * f * 0.7, top, x + w * f * 0.45, foot, x - w * f * 0.45, foot]);
+      for (const s of [-1, 1]) for (const f of [0.9, 1.5]) {
+        c.strokeStyle = f < 1 ? '#ffffff' : FLAME[2];
+        c.lineWidth = f < 1 ? 1.4 : 1;
+        c.beginPath();
+        c.moveTo(x + s * wide * f * 1.5, top);
+        c.quadraticCurveTo(x + s * wide * f * 0.9, y - high * 0.35, x + s * 2, foot);
+        c.stroke();
+      }
+    }
+    if (fall < 1) return;
+    const pop = 1 - clamp((t - 0.05) / 0.18);
+    if (pop > 0) { c.globalAlpha = pop; rays(c, x, y, wide * 0.5, wide * 4.2 * out((t - 0.03) / 0.1), 12, seed, 0.75); }
+    const run = 1 - clamp((t - 0.05) / 0.3);
+    if (run > 0) for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + noise(seed + i), d = wide * mix(1.8, 3.2, noise(i * 3 + seed)); c.globalAlpha = run; bolt(c, x, y, x + cos(a) * d, y + sin(a) * d * 0.8, 1.2, i * 5 + seed + floor(t / 0.05)); }
+  }
+
+  // The light where it hits the ground, and along the pillar while it stands
+  function foot(lit, x, y, t, wide, high = 0, share = 1) {
+    if (t < 0.03) return;
+    const pop = share * (1 - clamp((t - 0.05) / 0.16)), k = share * (1 - clamp((t - 0.12) / 0.32));
+    flash(lit, x, y, wide * 4.2, pop);
+    lit.glow.push(c => { bloom(c, x, y, wide * 3, 0.6 * k); for (let i = 1; i < 4; i++) if (high) bloom(c, x, y - high * i * 0.24, wide * 2.4, 0.42 * k); });
+  }
+
+  // A ring that stays on the ground, with moon crescents in it
+  function moons(c, x, y, r, k, turn, color = '#ffffff') {
+    if (k <= 0) return;
+    c.globalAlpha = k;
+    oval(c, BEAM[1], 3.2, x, y, r, r * 0.8);
+    oval(c, color, 1.6, x, y, r, r * 0.8);
+    oval(c, color, 0.8, x, y, r * 0.72, r * 0.58);
+    for (let i = 0; i < 3; i++) { const a = turn + i * TAU / 3; crescent(c, x + cos(a) * r * 0.86, y + sin(a) * r * 0.69, 4, a, color); }
+  }
+
+  function symphony(lit, z, t) {
+    const big = z.look === 'second', u = t / z.maxLife, wide = big ? 15 : 11;
+    foot(lit, z.x, z.y, t, wide, 150);
+    z.struck.forEach((e, i) => { if (hypot(e.x - z.x, e.y - z.y) > 4) foot(lit, e.x, e.y, t - 0.03 * (i % 4), wide * 0.42, 0, 0.6); });
+    lit.glow.push(c => bloom(c, z.home.x, z.home.y, 34, 1 - clamp(t / 0.3)));
+    lit.keeper.push(c => {
+      moons(c, z.x, z.y, (big ? 34 : 26) * mix(0.55, 1, out(t / 0.15)), clamp((t - 0.04) / 0.08) * (1 - clamp((u - 0.45) / 0.55)), t * 1.6);
+      // Everyone else in reach gets a thinner one, a moment later
+      z.struck.forEach((e, i) => { if (hypot(e.x - z.x, e.y - z.y) > 4) pillar(c, e.x, e.y, t - 0.03 * (i % 4), wide * 0.42, 70, i * 11); });
+      pillar(c, z.x, z.y, t, wide, 150, big ? 40 : 20);
+      const back = 1 - clamp(t / 0.3); // he comes out of his lantern
+      if (back > 0) { c.globalAlpha = back; flare(c, z.home.x, z.home.y, 24 * back); oval(c, BEAM[2], 2 * back, z.home.x, z.home.y, 30 * (1 - back) + 8, 30 * (1 - back) + 8); }
+      c.globalAlpha = 1;
+      glints(c, z.x, z.y - 6, big ? 40 : 30, big ? 8 : 6, t - 0.08, z.maxLife * 0.8, big ? 8 : 6.5, big ? 5 : 2);
+    });
+    splinters(lit, z.x, z.y, (t - 0.05) / 0.45, big ? 12 : 8, 6, big ? 46 : 34, 5, big ? 5 : 2);
+  }
+
+  // ---- Cometh the Night ---------------------------------------------------------------------------
+
+  // The burning mask with a grin (60.85)
+  function mask(c, x, y, s, k, time) {
+    const at = (...p) => p.map((v, i) => (i % 2 ? y : x) + v * s);
+    c.globalAlpha = k;
+    for (let i = 0; i < 7; i++) tongue(c, x + (i - 3) * 5 * s, y - 5 * s + abs(i - 3) * 1.5 * s, -PI / 2 + (i - 3) * 0.17, (15 + 9 * noise(i * 3) + 3 * sin(time * 17 + i)) * s, 7 * s, sin(time * 13 + i * 2) * 4 * s, FLAME.slice(0, 3));
+    poly(c, INK, at(-17, -7, -8, -10, 0, -8, 8, -10, 17, -7, 14, 7, 6, 16, 0, 20, -6, 16, -14, 7));
+    for (const d of [-1, 1]) { poly(c, FLAME[2], at(d * 3, 0, d * 13, -6, d * 15, -2, d * 9, 2.5)); poly(c, '#ffffff', at(d * 5, -0.4, d * 12, -4.4, d * 13, -2, d * 9, 1)); }
+    poly(c, FLAME[2], at(-12, 5, -6, 9, 0, 10.5, 6, 9, 12, 5, 7, 14, 0, 17.5, -7, 14));
+    line(c, INK, 1.4 * s, at(-9, 8.4, -6, 11.6, -3, 10.6, 0, 14, 3, 10.6, 6, 11.6, 9, 8.4));
+  }
+
+  // 60.4 to 61.8: it gets dark, chains hang down around him and the mask rises behind him
+  function night(lit, z, t) {
+    const u = t / z.maxLife, k = clamp(u / 0.3), face = clamp((u - 0.12) / 0.25), size = mix(0.7, 1.25, out(u)), my = z.y - 34 - 6 * out(u);
+    lit.glow.push(c => { bloom(c, z.x, my - 8 * size, 50 * size, 0.62 * face); bloom(c, z.x, z.y, 30, 0.35 * k); });
+    lit.hot.push(c => { for (const d of [-1, 1]) bloom(c, z.x + d * 10 * size, my - 2 * size, 11 * size, (0.7 + 0.2 * sin(t * 23)) * face); });
+    lit.keeper.push(c => {
+      c.globalAlpha = 0.8 * k;
+      oval(c, BEAM[0], 3, z.x, z.y, z.radius, z.radius);
+      oval(c, FLAME[2], 1, z.x, z.y, z.radius, z.radius); // as wide as the hits
+      for (let i = 0; i < 5; i++) { // bolts run toward the rim
+        const a = i * TAU / 5 + floor(t / 0.12) * 1.3;
+        c.globalAlpha = 0.6 * k;
+        bolt(c, z.x + cos(a) * 20, z.y + sin(a) * 20, z.x + cos(a) * z.radius, z.y + sin(a) * z.radius, 0.9, i * 9 + floor(t / 0.06));
+      }
+      mask(c, z.x, my, size, face, t);
+      // Its left eye flashes across the dark once (60.85), and sparks fly up around him
+      c.globalAlpha = 1;
+      flare(c, z.x + 10 * size, my - 3 * size, 24 * sin(PI * clamp((u - 0.3) / 0.35)), 0);
+      for (const n of [0, 1]) glints(c, z.x, z.y + 6, 44, 6, (t + n * 0.4) % 0.8, 0.75, 5.5, n * 2.6 + floor((t + n * 0.4) / 0.8));
+    });
+    lit.dark.push(c => {
+      c.globalAlpha = 0.9 * k;
+      for (const s of [-1, 1]) for (const d of [34, 52]) {
+        const x = z.x + s * d + sin(t * 3 + d) * 2;
+        for (let i = 0; i < 6; i++) oval(c, i % 2 ? '#8a90ac' : '#3a4066', 1.5, x, z.y - 58 + i * 8 + d * 0.2, i % 2 ? 1.2 : 2.6, 4.2);
+        poly(c, '#8a90ac', [x - 3, z.y - 8 + d * 0.2, x, z.y - 13 + d * 0.2, x + 3, z.y - 8 + d * 0.2, x, z.y + d * 0.2]);
+      }
+    });
+  }
+
+  // A slanted pillar of blue and gold that comes down on (x, y) with shards of ice at its foot (62.2 to 63.4)
+  function slanted(c, x, y, t, side, wide, high, seed, gold) {
+    const fall = clamp(t / 0.07), k = 1 - clamp((t - 0.22) / 0.4);
+    if (k <= 0 || t < 0) return;
+    const tx = x + side * high * 0.5, ty = y - high, fx = mix(tx, x, fall), fy = mix(ty, y, fall);
+    c.globalAlpha = min(1, k * 1.4);
+    for (const [color, f] of [[BEAM[0], 1.1], [FLAME[1], 0.88], [BEAM[2], 0.64], ['#ffffff', 0.42]]) { const w = wide * f * (0.4 + 0.6 * k) / 2; poly(c, color, [tx - w * 1.5, ty, tx + w * 1.5, ty, fx + w * 0.7, fy, fx - w * 0.7, fy]); }
+    for (const o of [-0.8, 0.8]) line(c, '#ffe9a0', 1.2, [tx + o * wide * 1.2, ty, mix(tx, fx, 0.5) + o * wide * 0.9, mix(ty, fy, 0.5), fx, fy]);
+    if (fall < 1) return;
+    const grow = out((t - 0.07) / 0.1), pop = 1 - clamp((t - 0.07) / 0.16);
+    if (pop > 0) { c.globalAlpha = pop; rays(c, x, y, wide * 0.4, wide * 3 * grow, 10, seed, 0.75); }
+    c.globalAlpha = k;
+    for (let i = 0; i < 5; i++) { const a = PI + (i + 0.5) * PI / 5, long = wide * mix(0.8, 1.7, noise(seed + i * 3)) * grow; spike(c, x + cos(a) * 3, y, cos(a) * long, sin(a) * long, 4.5); }
+    glints(c, x, y - 4, wide * 1.8, gold ? 6 : 3, t - 0.1, 0.5, gold ? 7 : 5, seed, gold ? '#ffd76a' : BEAM[1]);
+    c.globalAlpha = k;
+    if (gold) moons(c, x, y, wide * 1.9 * grow, k * 0.9, t * 2 + seed, '#fcd96a');
+  }
+
+  function pillars(lit, z, t) {
+    const { look } = z;
+    if (look === 'first') { // 61.9, the blast
+      const u = t / z.maxLife, k = 1 - clamp(u / 0.8);
+      const r = z.radius * out(t / 0.28), pop = 1 - clamp(t / 0.2);
+      flash(lit, z.x, z.y, z.radius * 1.35, pop);
+      lit.glow.push(c => bloom(c, z.x, z.y, z.radius, 0.35 * k));
+      lit.keeper.push(c => {
+        if (pop > 0) { c.globalAlpha = pop; rays(c, z.x, z.y, 14, z.radius * 1.15 * out(t / 0.12), 20, 8); }
+        c.globalAlpha = 1;
+        glints(c, z.x, z.y, z.radius * 0.8, 9, t - 0.08, z.maxLife * 0.8, 9, 4);
+        c.globalAlpha = k;
+        placed(c, z.x, z.y, t * 2, () => { for (let i = 0; i < 3; i++) band(c, 0, r, r, i * TAU / 3, i * TAU / 3 + 1.9, 8 * k + 1, t < 0.14 ? HOT : BEAM, 0.7); });
+        for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + noise(i) * 0.3, long = mix(14, 30, noise(i * 3)); spike(c, z.x + cos(a) * r * 0.72, z.y + sin(a) * r * 0.72, cos(a) * long, sin(a) * long, 6); }
+      });
+      splinters(lit, z.x, z.y, u, 16, 14, z.radius, 8, 9);
+      return;
+    }
+    const last = look === 'last', side = last ? 0 : z.order % 2 ? 1 : -1, wide = last ? 20 : 12, high = last ? 150 : 110;
+    // Where the enemies are, at most six pillars. The small ones hit from one side after the other.
+    const spots = z.struck.length ? z.struck.slice(0, 6) : [{ x: z.x - 30, y: z.y }, { x: z.x + 30, y: z.y }];
+    lit.keeper.push(c => spots.forEach((e, i) => {
+      if (last) for (const s of i ? [i % 2 ? 1 : -1] : [-1, 1]) slanted(c, e.x + (i ? 0 : s * 5), e.y, t - 0.02 * i, s, i ? wide * 0.7 : wide, high, i * 7, true);
+      else slanted(c, e.x, e.y, t - 0.015 * i, side, i ? wide * 0.7 : wide, high, i * 7 + z.order);
+    }));
+    // They land in warm light, as in 62.5
+    spots.forEach((e, i) => { const late = t - (last ? 0.02 : 0.015) * i - 0.04; if (late <= 0) return;
+      const crowd = spots.slice(0, i).filter(o => hypot(o.x - e.x, o.y - e.y) < wide * 2.5).length, share = 0.75 / (1 + 2 * crowd); // the light of neighbours doesn't pile up
+      foot(lit, e.x, e.y, late, (i ? wide * 0.7 : wide) * 0.85, 0, share);
+      lit.hot.push(c => bloom(c, e.x, e.y, wide * 1.1, share * (1 - clamp(late / 0.45)), 'gold'));
+    });
+    if (last) for (const e of spots.slice(0, 3)) splinters(lit, e.x, e.y, (t - 0.07) / 0.5, 9, 6, 44, 6, e.x);
+  }
+
+  // ---- Keeper's Lantern ------------------------------------------------------------------------------
+
+  function raise(lit, z, t) {
+    const u = t / z.maxLife, ly = z.y - 14 - 8 * out(u);
+    lit.glow.push(c => bloom(c, z.x, ly, mix(16, 44, u), 0.3 + 0.6 * u));
+    lit.hot.push(c => bloom(c, z.x, ly, 13, u));
+    lit.keeper.push(c => {
+      for (let i = 0; i < 12; i++) { // the light draws in before it opens
+        const a = i * TAU / 12 + noise(i), d = mix(34, 5, out(u)) * mix(0.7, 1.2, noise(i * 3));
+        c.globalAlpha = u;
+        disc(c, i % 2 ? '#ffffff' : FLAME[2], z.x + cos(a) * d, z.y - 14 + sin(a) * d, 1.4);
+      }
+      c.globalAlpha = 1;
+      lamp(c, z.x, z.y - 14 - 8 * out(u), mix(0.8, 1.7, out(u)), 1 + 0.2 * sin(t * 40));
+    });
+  }
+
+  function shine(lit, z, t) {
+    const u = t / z.maxLife, r = z.radius * out(t / 0.35), k = 1 - clamp((u - 0.45) / 0.55), y = z.y - 22, pop = 1 - clamp(t / 0.2);
+    flash(lit, z.x, y, z.radius * 0.8, 0.85 * pop);
+    lit.glow.push(c => bloom(c, z.x, y, 44, 0.6 * k));
+    lit.hot.push(c => bloom(c, z.x, y, 14, 0.8 * k));
+    lit.keeper.push(c => {
+      c.globalAlpha = k;
+      for (let i = 0; i < 16; i++) { // rays, long and short
+        const a = i * TAU / 16 + t * 0.35, near = 9, far = r * (i % 2 ? 0.55 : 0.92) * (0.92 + 0.08 * sin(t * 20 + i * 2)), w = i % 2 ? 0.08 : 0.12;
+        if (far > near) for (const [f, color] of [[1, BEAM[1]], [0.62, BEAM[2]], [0.3, '#ffffff']]) poly(c, color, [z.x + cos(a - w * f) * near, y + sin(a - w * f) * near, z.x + cos(a) * far, z.y + sin(a) * far, z.x + cos(a + w * f) * near, y + sin(a + w * f) * near]);
+      }
+      oval(c, BEAM[1], 5 * k + 1, z.x, z.y, r, r);
+      oval(c, '#ffffff', 2.4 * k + 0.4, z.x, z.y, r, r);
+      flare(c, z.x, y, 40 * k, 0);
+      c.globalAlpha = 1;
+      glints(c, z.x, z.y, z.radius * 0.8, 10, t - 0.12, z.maxLife * 0.75, 8, 3);
+    });
+  }
+
+  // As long as the light protects someone: a thin pale ring that breathes, and a flame that circles them
+  function sheltered(lit, list, time) {
+    lit.glow.push(c => { for (const o of list) bloom(c, o.x, o.y, (o.radius ?? 9) + 18, 0.3 * clamp((o.lanternUntil - time) / 0.4)); });
+    lit.keeper.push(c => {
+      for (const o of list) {
+        const k = clamp((o.lanternUntil - time) / 0.4), r = (o.radius ?? 9) + 7 + sin(time * 6 + o.id), a = time * 3.4 + o.id;
+        c.globalAlpha = 0.75 * k;
+        oval(c, BEAM[1], 2.2, o.x, o.y, r, r);
+        oval(c, '#ffffff', 1.1, o.x, o.y, r, r);
+        c.globalAlpha = k;
+        for (const s of [0, PI]) tongue(c, o.x + cos(a + s) * r, o.y + sin(a + s) * r, -PI / 2 + 0.3 * sin(time * 9), 9, 5, sin(time * 14) * 2);
+      }
+    });
+  }
+  // Until it is over: the lantern stays above him
+  function held(lit, t, time) {
+    const k = clamp((t.shinesUntil - time) / 0.3), y = t.y - 22 - sin(time * 4), long = 22 + 5 * sin(time * 9);
+    lit.glow.push(c => bloom(c, t.x, y, 36, k * (0.8 + 0.1 * sin(time * 13))));
+    lit.hot.push(c => bloom(c, t.x, y, 11, 0.55 * k));
+    lit.keeper.push(c => {
+      c.globalAlpha = k;
+      lamp(c, t.x, y, 1.6, 1 + 0.2 * sin(time * 30));
+      poly(c, '#ffffff', [t.x - long, y, t.x, y - 0.9, t.x + long, y, t.x, y + 0.9]);
+      glints(c, t.x, y, 20, 4, time % 0.9, 0.8, 5.5, floor(time / 0.9) * 1.7);
+    });
+  }
+  // A blinded hunter: two stars turn over the head
+  function dazzled(lit, list, time) {
+    lit.keeper.push(c => {
+      for (const e of list) for (const s of [0, PI]) { const a = time * 4 + s; star(c, e.x + cos(a) * 9, e.y - (e.radius ?? 9) - 9 + sin(a) * 3, 5.5, time * 2); }
+    });
+  }
+
+  // ---- Every frame ---------------------------------------------------------------------------------------
+
+  const AIR = { flinsSpear: spear, flinsWave: wave, flinsKindle: kindle, flinsGather: gather, flinsCrown: crown, flinsVanish: vanish, flinsBolt: symphony, flinsNight: night,
+    flinsPillars: pillars, flinsRaise: raise, flinsShine: shine };
+  const TONES = ['demonspear', 'keeper'];
+
+  function dusk(ctx, x, y, r, k) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(12, 14, 58, ${k})`);
+    g.addColorStop(0.55, `rgba(14, 17, 66, ${0.7 * k})`);
+    g.addColorStop(1, 'rgba(20, 24, 84, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  function ground(ctx, game) {
+    for (const z of game.enemyCombat.zones) {
+      if (!AIR[z.vfx]) continue;
+      const u = 1 - z.life / z.maxLife, k = (1 - u) ** 2;
+      // Big moves dim the ground for a moment, so their light stands out
+      const dim = { flinsGather: 0.34 * u, flinsCrown: 0.4 * k, flinsVanish: 0.5 * min(1, u * 3), flinsBolt: 0.5 * k, flinsRaise: 0.34 * u, flinsShine: 0.34 * k }[z.vfx];
+      if (dim) dusk(ctx, z.x, z.y, z.vfx === 'flinsShine' ? z.radius * 1.3 : 92, dim);
+      if (z.vfx === 'flinsCrown') light(ctx, z.x, z.y, z.radius * 1.7, 1.2 * k);
+      else if (z.vfx === 'flinsKindle') light(ctx, z.x, z.y, 52, k);
+      else if (z.vfx === 'flinsBolt') light(ctx, z.x, z.y, z.look === 'second' ? 80 : 62, 1.3 * k);
+      else if (z.vfx === 'flinsPillars') light(ctx, z.x, z.y, z.radius * 1.2, (z.look === 'small' ? 0.4 : 0.8) * k);
+      else if (z.vfx === 'flinsShine') light(ctx, z.x, z.y, z.radius * 1.1, 0.8 * (1 - u));
+      else if (z.vfx === 'flinsVanish') light(ctx, z.x, z.y, 44, 0.8 * min(1, u * 3));
+      else if (z.vfx === 'flinsNight') { // the dark
+        const g = ctx.createRadialGradient(z.x, z.y, 0, z.x, z.y, z.radius), a = 0.62 * clamp(u / 0.3);
+        g.addColorStop(0, `rgba(9, 11, 34, ${a})`);
+        g.addColorStop(0.8, `rgba(12, 14, 48, ${a * 0.8})`);
+        g.addColorStop(1, 'rgba(24, 28, 92, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(z.x, z.y, z.radius, 0, TAU); ctx.fill();
+      }
+    }
+    const t = game.lightkeeper?.();
+    if (t && game.inFlame(t)) light(ctx, t.x, t.y, 36, 0.75 + 0.1 * sin(game.time * 7));
+  }
+
+  function air(ctx, game) {
+    const lit = { dark: [], glow: [], demonspear: [], keeper: [], hot: [] }, t = game.lightkeeper?.();
+    if (t && game.inFlame(t) && !pose(t, game)?.gone) burning(lit, t, game);
+    if (t) embers(lit, t, game);
+    for (const z of game.enemyCombat.zones) AIR[z.vfx]?.(lit, z, z.maxLife - z.life, game);
+    if (t?.shinesUntil > game.time) held(lit, t, game.time);
+    const safe = game.towers.filter(o => o.lanternUntil > game.time), blind = game.enemies.filter(e => e.dazzledUntil > game.time);
+    if (safe.length) sheltered(lit, safe, game.time);
+    if (blind.length) dazzled(lit, blind, game.time);
+    const plain = (list, blend) => { for (const draw of list) { ctx.save(); if (blend) ctx.globalCompositeOperation = blend; draw(ctx); ctx.restore(); } };
+    plain(lit.glow);
+    plain(lit.dark);
+    // One picture per tone, because every `shine` costs several blurs
+    for (const tone of TONES) if (lit[tone].length) MASQUE.vfx.shapes.shine(ctx, tone, lit[tone]);
+    plain(lit.hot, 'lighter');
+  }
+
+  // He is inside his lantern until the first lightning falls. In the combo he has pictures of his own.
+  function pose(t, game) {
+    if (t.rite?.kind === 'symphony' && game.time < t.rite.from + def.symphony.away && game.time > t.rite.from + 0.1) return { gone: true };
+    return swing(t, game);
+  }
+
+  // The renderer already draws these two layers for everyone, his go right after.
+  const { vfx } = HEARTH, before = { ground: vfx.ground, air: vfx.air };
+  vfx.ground = (ctx, game) => { before.ground(ctx, game); ground(ctx, game); };
+  vfx.air = (ctx, game) => { before.air(ctx, game); air(ctx, game); };
+  window.GTD.FLINS_VFX = { ground, air, pose };
+})();
+
+;
 // src/arlecchino-vfx.js
 // Her All Is Ash, Balemoon Rising, the Blood-Debt marks, for the Arlecchino on your team and for her boss fight, and the embers of her Masque.
 // A fresh mark is a thin black X with a red outline. When it is due it grows into the X of her skill icon, glowing dark red.
@@ -32268,17 +38971,17 @@ window.GTD = window.GTD || {};
     }
   };
 
-  // Her cuts swing from her free hand out to her weapon side. The shapes and their seconds in the video are in hearth-vfx.js.
-  const cut = (ctx, z, u, gold) => {
-    const { scytheArc, wisp } = HEARTH.vfx.shapes, reach = Math.min(82, z.radius * 0.96);
-    if (gold && z.step > 2) wisp(ctx, z.x, z.y + 4, reach * 0.7, z.angle + 0.9, u); // the last two cuts stir up the wind
-    scytheArc(ctx, z.x, z.y, reach, z.angle + 1 + 0.3 * clamp(u * 2), gold ? 2.3 : 2.2, 1, gold ? reach * 0.2 : reach * 0.3, u, gold);
-  };
-  HEARTH.vfx.impacts.scytheOut = (ctx, z, u) => cut(ctx, z, u, false);
-  HEARTH.vfx.impacts.goldCut = (ctx, z, u) => cut(ctx, z, u, true);
-  HEARTH.vfx.impacts.goldSpin = (ctx, z, u) => HEARTH.vfx.shapes.scytheRing(ctx, z.x, z.y, Math.min(82, z.radius * 0.97), z.angle, u, true);
-  HEARTH.vfx.impacts.scytheThrust = (ctx, z, u) => HEARTH.vfx.shapes.lance(ctx, z.x, z.y, z.angle, Math.min(82, z.radius), u);
-  HEARTH.vfx.impacts.goldThrust = (ctx, z, u) => HEARTH.vfx.shapes.arrowhead(ctx, z.x, z.y, z.angle, Math.min(80, z.radius), u);
+  // Her six normal attacks. The shapes and their seconds in the video are in hearth-vfx.js, the boss uses them too.
+  for (const [vfx, gold] of [['scytheCombo', false], ['goldCombo', true]]) {
+    HEARTH.vfx.impacts[vfx] = (ctx, z, u) => HEARTH.vfx.shapes.knaveCut(ctx, z.x, z.y, Math.min(80, z.radius * 0.97), z.angle, z.step, u, z.maxLife, gold);
+  }
+
+  // Which of her pictures is shown, and how she turns, leaps and lunges in it
+  function pose(t) {
+    if (!(t.attackAnim > 0) || t.move !== 'normal') return null;
+    const step = t.cutStep ?? 0, k = Math.min(7.99, (1 - t.attackAnim) * 8 + 1e-6), { turn, go, lift } = HEARTH.vfx.shapes.figure(step, k), facing = t.facing ?? 0;
+    return { sheet: 'arlecchino_combo', frame: step * 8 + Math.floor(k), scale: 1, turn, lift, dx: Math.round(Math.cos(facing) * go), dy: Math.round(Math.sin(facing) * go - lift) };
+  }
 
   // Embers rise around her and a thin red ring shows her Bond while she wears the Masque.
   function behind(ctx, game, t) {
@@ -32305,7 +39008,7 @@ window.GTD = window.GTD || {};
     ctx.restore();
   }
 
-  window.GTD.ARLECCHINO_VFX = { marks, behind, ground };
+  window.GTD.ARLECCHINO_VFX = { marks, behind, ground, pose };
 })();
 
 ;
@@ -34606,7 +41309,8 @@ window.GTD = window.GTD || {};
     if (i < 1) return null;
     const [from, to] = [keys[i - 1], keys[i]], u = ease(clamp((t - from[0]) / Math.max(0.01, to[0] - from[0])));
     const moving = Math.hypot(to[1] - from[1], to[2] - from[2]) > 2;
-    return { x: from[1] + (to[1] - from[1]) * u - e.x, y: from[2] + (to[2] - from[2]) * u - e.y, moving, angle: Math.atan2(to[2] - from[2], to[1] - from[1]) };
+    return { x: from[1] + (to[1] - from[1]) * u - e.x, y: from[2] + (to[2] - from[2]) * u - e.y, moving, angle: Math.atan2(to[2] - from[2], to[1] - from[1]),
+      high: (from[3] ?? 0) + ((to[3] ?? 0) - (from[3] ?? 0)) * u }; // the fourth number of a key: how much of `y` is height above the ground
   }
 
   // Frames of his two sheets. Phase 1: 4 hand back, 5 open palm, 6 sweep, 7 recover.
@@ -37296,14 +44000,21 @@ window.GTD = window.GTD || {};
     }
   }
 
-  // The Electro Gnosis: a chess queen, drawn pixel by pixel. 1 violet, 2 pale, 3 gold.
-  const QUEEN = ['3.3.3', '.333.', '.121.', '.121.', '11211', '.121.', '.121.', '11211', '33333'];
-  function queen(ctx, p, size) {
-    QUEEN.forEach((row, y) => [...row].forEach((c, x) => {
-      if (c === '.') return;
-      ctx.fillStyle = { 1: VIOLET.main, 2: VIOLET.white, 3: '#ffd58a' }[c];
-      ctx.fillRect(p.x + (x - 2.5) * size, p.y + (y - 4.5) * size, size + 0.1, size + 0.1);
-    }));
+  // The Electro Gnosis, the third of the seven in the Tsaritsa's sheet (docs/sprite-sources/gnoses.py). Fetched when he appears.
+  // Its pixels are finer than the map's, so `fine` paints it on the layer above, three pixels for one of the game.
+  const CELL = 44;
+  let gnoses = null, lifted = null;
+  const fetchGnosis = () => { gnoses ??= window.GTD.loadImage?.('assets/sheets/fatui/gnoses_sheet.png?v=2') ?? null; };
+  const electroGnosis = (p, size) => { lifted = { x: p.x, y: p.y, size: CELL * size }; };
+  function fine(ctx) {
+    if (lifted && gnoses?.naturalWidth) {
+      const { x, y, size } = lifted;
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(gnoses, 2 * CELL, 0, CELL, CELL, x - size / 2, y - size / 2, size, size);
+      ctx.restore();
+    }
+    lifted = null;
   }
 
   // The wooden cross a puppet hangs from
@@ -37389,15 +44100,15 @@ window.GTD = window.GTD || {};
       }
     },
     scaGnosis(ctx, p, pos, game) {
-      const u = progress(p, game.time), q = { x: pos.x, y: pos.y - 16 - 12 * ease(u) };
+      const u = progress(p, game.time), q = { x: pos.x, y: pos.y - 20 - 12 * ease(u) };
       for (let i = 0; i < 8; i++) {
         // Sparks are drawn in from all around.
         const k = (u * 2.4 + i / 8) % 1, a = i * TAU / 8 + u * 2;
-        const far = at(q, a, 34 * (1 - k) + 5);
-        strokes(ctx, [far, at(q, a, 34 * (1 - k) + 9)], 1.8 * k, VIOLET);
+        const far = at(q, a, 34 * (1 - k) + 12);
+        strokes(ctx, [far, at(q, a, 34 * (1 - k) + 16)], 1.8 * k, VIOLET);
       }
-      hoop(ctx, q, 10 + Math.sin(game.time * 12), 1.4, VIOLET);
-      queen(ctx, q, 1.5);
+      hoop(ctx, q, 18 + Math.sin(game.time * 12), 1.4, VIOLET);
+      electroGnosis(q, 2 / 3);
     },
     // Lightning gathers on him in the air, then pulls a tail behind him as he falls.
     scaPlunge(ctx, p, pos, game) {
@@ -37506,9 +44217,9 @@ window.GTD = window.GTD || {};
       hoop(ctx, z, r, 4.4 * left, VIOLET);
       hoop(ctx, z, r * 0.66, 2 * left, VIOLET);
       for (let i = 0; i < 9; i++) bolt(ctx, at(z, i * TAU / 9, 8), at(z, i * TAU / 9 + 0.2, r), seed + i, 2.6 * left);
-      const up = { x: z.x, y: z.y - 28 };
+      const up = { x: z.x, y: z.y - 32 };
       glint(ctx, up, 30 * gone(u * 1.3), VIOLET);
-      if (u < 0.6) queen(ctx, up, 1.5 + u);
+      if (u < 0.6) electroGnosis(up, (2 + u) / 3);
     },
     scaSpark(ctx, z, u) {
       const left = gone(u);
@@ -37572,6 +44283,7 @@ window.GTD = window.GTD || {};
 
   function air(ctx, game) {
     const now = game.time, him = game.enemies.filter(e => e.typeId === 'scaramouche' && e.hp > 0);
+    if (him.length) fetchGnosis();
     for (const e of him) {
       if (e.cloud) {
         fumes(ctx, e.cloud, now, 1);
@@ -37641,7 +44353,7 @@ window.GTD = window.GTD || {};
     return { frame: time - release < Math.min(0.5, (until - release) * 0.7) ? 6 : 7 };
   }
 
-  SCARAMOUCHE.vfx = { ground, air, pose, offset: window.GTD.CAPITANO.vfx?.offset, object: () => false, overlay() {},
+  SCARAMOUCHE.vfx = { ground, air, fine, pose, offset: window.GTD.CAPITANO.vfx?.offset, object: () => false, overlay() {},
     shapes: { path, strokes, bolt, hoop, glint, slash, light, at, mix, gone, chance } }; // Shouki no Kami uses them too
 })();
 
@@ -41647,8 +48359,8 @@ window.GTD = window.GTD || {};
   }
 
   // Pictures that only the scenes need. They are fetched when the last wave begins.
-  const CELLS = { tsaritsa_seal: 80, tsaritsa_prism: 64, tsaritsa_wakes: 48, tsaritsa_farewell: 48, tsaritsa_true: 48, tsaritsa_aim: 64, pierro_feed: 64, gnoses: 16 }, IM = {};
-  const fetchAll = () => { for (const key of Object.keys(CELLS)) IM[key] ??= window.GTD.loadImage(`assets/sheets/fatui/${key}_sheet.png?v=1`); };
+  const CELLS = { tsaritsa_seal: 80, tsaritsa_prism: 64, tsaritsa_wakes: 48, tsaritsa_farewell: 48, tsaritsa_true: 48, tsaritsa_aim: 64, pierro_feed: 64, gnoses: 44 }, IM = {};
+  const fetchAll = () => { for (const key of Object.keys(CELLS)) IM[key] ??= window.GTD.loadImage(`assets/sheets/fatui/${key}_sheet.png?v=${key === 'gnoses' ? 2 : 1}`); };
   function put(c, key, f, x, y, turn = 0, s = 1) {
     const im = IM[key], w = CELLS[key]; if (!im?.naturalWidth) return;
     c.save(); c.imageSmoothingEnabled = false; c.translate(x, y); c.rotate(turn); c.drawImage(im, f * w, 0, w, w, -w * s / 2, -w * s / 2, w * s, w * s); c.restore();
@@ -41798,7 +48510,7 @@ window.GTD = window.GTD || {};
     const ring = (d, radius, wide, color, dash) => { d.setLineDash(dash || []); d.lineWidth = wide; d.strokeStyle = color; d.beginPath(); d.arc(0, 0, radius, 0, TAU); d.stroke(); d.setLineDash([]); };
     const spin = (d, i, turn, draw) => { const v = grow(i); if (!v) return; d.save(); d.translate(X, Y); d.rotate(turn); d.scale(v * size, v * size); draw(); d.restore(); };
     const kite = (d, a, from, mid, to, w, color) => { d.save(); d.rotate(a); d.fillStyle = color; d.beginPath(); d.moveTo(from, 0); d.quadraticCurveTo((from + mid) / 2, -w * .35, mid, -w); d.quadraticCurveTo((mid + to) / 2, -w * .28, to, 0); d.quadraticCurveTo((mid + to) / 2, w * .28, mid, w); d.quadraticCurveTo((from + mid) / 2, w * .35, from, 0); d.fill(); d.restore(); };
-    shine(c, 'descend', d => {
+    solid(c, 'descend', d => {
       spin(d, 5, .1 * q, () => { for (const [k, wide] of [[0, 1.6], [6, .9]]) for (let i = 0; i < 7; i++) { // outer double line with a notch and a ball between the points
         const m = (i + .5) * TAU / 7, R = 222 - k; d.lineWidth = wide; d.strokeStyle = '#7ec4ff'; d.beginPath(); d.arc(0, 0, R, m - TAU / 7 + .05, m - .05); d.lineTo(cos(m) * (R - 9), sin(m) * (R - 9)); d.lineTo(cos(m + .05) * R, sin(m + .05) * R); d.stroke(); if (!k) { d.fillStyle = '#d5efff'; d.beginPath(); d.arc(cos(m) * R, sin(m) * R, 2.6, 0, TAU); d.fill(); } } });
       spin(d, 4, -.35 * q, () => { ring(d, 152, 3.6, '#79c2ff', [8, 2.6]); for (let i = 0; i < 14; i++) { const a = i * TAU / 14; star(d, cos(a) * 152, sin(a) * 152, i % 2 ? 0 : 6, '#a9e2ff', a); } });
@@ -41822,6 +48534,24 @@ window.GTD = window.GTD || {};
     small.setTransform(1, 0, 0, 1, 0, 0); small.clearRect(0, 0, 520, 330); small.translate(20, 30); small.save(); draw(small); small.restore();
     if (hard) { const im = small.getImageData(0, 0, 520, 330), d = im.data; for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 105 ? 255 : 0; small.putImageData(im, 0, 0); }
     return small.canvas;
+  }
+  // Everything solid in her scenes: ice, glass, splinters, rings and stars lie on the pixel grid of the sprites, only the glow around them is soft (the user).
+  // Hard pixels can't be half transparent one by one, so what fades by itself gets smaller instead. `o` fades all of it together.
+  function solid(c, tone, draw, power = 1, o = 1) {
+    if (o <= 0) return;
+    if (!window.document) { c.save(); draw(c); c.restore(); return; } // the tests have no canvas
+    const drawn = pixels(draw, true);
+    shine(c, tone, d => { d.globalAlpha = min(1, o); d.drawImage(drawn, -20, -30); }, power);
+  }
+  function hard(c, draw, o = 1) {
+    if (o <= 0) return;
+    c.save(); if (window.document) { const drawn = pixels(draw, true); c.globalAlpha *= min(1, o); c.drawImage(drawn, -20, -30); } else draw(c); c.restore();
+  }
+  // A splinter of ice or glass with an ink edge, a lit side and a dark side. Its half length is `w`
+  function splinter(d, x, y, turn, w, color, flat = .5) {
+    if (w < .8) return;
+    const shape = (k, color, side = 0) => { d.fillStyle = color; d.beginPath(); d.moveTo(-w - k, 0); if (side <= 0) d.lineTo(0, -w * flat - k); d.lineTo(w * 1.3 + k, 0); if (side >= 0) d.lineTo(0, w * flat + k); d.fill(); };
+    d.save(); d.translate(x, y); d.rotate(turn); if (w > 2.4) shape(1, '#24409e'); shape(0, color); if (w > 2) shape(0, '#7fa6f5', 1); d.restore();
   }
   function gate(c, x, y, aim, q, grow, flat, size, near) {
     const ax = cos(aim), ay = sin(aim), deep = 1 - flat;
@@ -41893,7 +48623,7 @@ window.GTD = window.GTD || {};
     // The arrow, point first: a white whirl that grows until it is everything
     glow(c, X, Y, 60 + 230 * end, 1 + end, 'violet'); glow(c, X, Y, 46 + 300 * end, 1.1 + end);
     c.save(); c.translate(X, Y); c.scale(1 + 5 * end, 1 + 5 * end); for (let i = 0; i < 9; i++) { c.save(); c.rotate(i * TAU / 9 + q * 5); streak(c, 3, 0, 1.1, 17, 6, i % 2 ? '235,240,255' : '205,185,255', .9); c.restore(); } c.restore();
-    streak(c, X, Y, 0, 230, 3 + 5 * end, '140,215,255', 1); streak(c, X, Y, PI, 230, 3 + 5 * end, '140,215,255', 1); star(c, X, Y, 12 + 60 * end, '#fff', q);
+    streak(c, X, Y, 0, 230, 3 + 5 * end, '140,215,255', 1); streak(c, X, Y, PI, 230, 3 + 5 * end, '140,215,255', 1); hard(c, d => star(d, X, Y, 12 + 60 * end, '#fff', q));
     if (q < .16) { c.fillStyle = `rgba(255,255,255,${1 - q / .16})`; c.fillRect(-80, -80, 640, 430); }
     if (end > .5) { c.fillStyle = `rgba(255,255,255,${(end - .5) * 1.6})`; c.fillRect(-80, -80, 640, 430); }
   }
@@ -41904,12 +48634,12 @@ window.GTD = window.GTD || {};
     const g = c.createLinearGradient(0, 0, 0, 270); g.addColorStop(0, '#071030'); g.addColorStop(.6, '#1c3a78'); g.addColorStop(1, '#5f8fc8'); c.fillStyle = g; c.fillRect(-90, -90, 660, 450);
     if (!meet) { // from far away: a point of light on the horizon opens into a fan
       const v = clamp(q / .5), O = [92, 206], a = -.5, wide = 1 + .35 * q;
-      for (const [color, h, k] of [['#33558f', 26, 0], ['#1d3566', 16, 4]]) { c.fillStyle = color; c.beginPath(); c.moveTo(-90, 360); for (let i = 0; i <= 44; i++) c.lineTo(-90 + i * 15, 236 + k * 3 - h * noise(i + k * 9) * (i % 2 ? 1 : .4)); c.lineTo(570, 360); c.fill(); }
+      hard(c, c => { for (const [color, h, k] of [['#33558f', 26, 0], ['#1d3566', 16, 4]]) { c.fillStyle = color; c.beginPath(); c.moveTo(-90, 360); for (let i = 0; i <= 44; i++) c.lineTo(-90 + i * 15, 236 + k * 3 - h * noise(i + k * 9) * (i % 2 ? 1 : .4)); c.lineTo(570, 360); c.fill(); } });
       glow(c, ...O, 120, 1); glow(c, 330, 80, 260 * v, .7);
       for (let i = 0; i < 22; i++) { const b = a + (noise(i + 2) - .5) * .46 * wide, beat = .75 + .25 * sin(T * 21 + i); streak(c, ...O, b, 640 * v, (16 + 40 * noise(i + 5)) * wide, ['120,170,255', '200,140,255', '255,170,220', '235,242,255'][i % 4], .75 * beat); }
       for (const w of [70, 40, 18]) streak(c, ...O, a, 760 * v, w * wide, '255,255,255', 1);
-      for (let i = 0; i < 3; i++) { const k = (q * .9 + i / 3) % 1; c.save(); c.translate(O[0] + cos(a) * 430 * k, O[1] + sin(a) * 430 * k); c.rotate(a); c.strokeStyle = `rgba(225,240,255,${(1 - k) * v})`; c.lineWidth = 1 + 3 * k; c.beginPath(); c.ellipse(0, 0, 10 + 24 * k, 26 + 120 * k, 0, 0, TAU); c.stroke(); c.restore(); }
-      shine(c, 'descend', d => star(d, ...O, 26 + 5 * sin(T * 17), '#cfe6ff', T), .9);
+      for (let i = 0; i < 3; i++) { const k = (q * .9 + i / 3) % 1; hard(c, c => { c.translate(O[0] + cos(a) * 430 * k, O[1] + sin(a) * 430 * k); c.rotate(a); c.strokeStyle = '#e1f0ff'; c.lineWidth = 1.2 + 3 * k; c.beginPath(); c.ellipse(0, 0, 10 + 24 * k, 26 + 120 * k, 0, 0, TAU); c.stroke(); }, (1 - k) * v); }
+      solid(c, 'descend', d => star(d, ...O, 26 + 5 * sin(T * 17), '#cfe6ff', T), .9);
       if (q < .2) { c.fillStyle = `rgba(255,255,255,${1 - q / .2})`; c.fillRect(-90, -90, 660, 450); }
       return;
     }
@@ -41925,7 +48655,7 @@ window.GTD = window.GTD || {};
       const b = i * TAU / n + T * turn, k = hit * (1 + .7 * pierce), o = (.5 + .5 * sin(i * 2.7 + T * 6)) * (1 - .6 * pierce);
       streak(c, X + cos(b) * R * k, Y + sin(b) * R * squash * k, Math.atan2(cos(b) * squash, -sin(b)), 34, 5, RAINBOW[Math.floor(i * 14 / n) % 7], o); streak(c, X + cos(b) * R * k, Y + sin(b) * R * squash * k, Math.atan2(cos(b) * squash, -sin(b)), 26, 1.6, '255,255,255', o);
     }
-    shine(c, 'descend', d => { star(d, X, Y, (34 + 8 * sin(T * 31)) * hit, '#fff', T * 2); for (let i = 0; i < 18; i++) { const life = (T * (.8 + noise(i)) + noise(i + 90)) % 1, b = noise(i + 44) * TAU, e = 20 + 150 * life, w = 3 + 4 * noise(i + 5); d.globalAlpha = sin(PI * life) * hit; d.save(); d.translate(X + cos(b) * e, Y + sin(b) * e); d.rotate(b + T * 5); d.fillStyle = ['#dff1ff', '#ffd9ee', '#fff3c9'][i % 3]; d.beginPath(); d.moveTo(-w, 0); d.lineTo(0, -w * .5); d.lineTo(w, 0); d.lineTo(w * .2, w * .6); d.fill(); d.restore(); } d.globalAlpha = 1; }, .9);
+    solid(c, 'descend', d => { star(d, X, Y, (34 + 8 * sin(T * 31)) * hit, '#fff', T * 2); for (let i = 0; i < 18; i++) { const life = (T * (.8 + noise(i)) + noise(i + 90)) % 1, b = noise(i + 44) * TAU, e = 20 + 150 * life, w = 3 + 4 * noise(i + 5); splinter(d, X + cos(b) * e, Y + sin(b) * e, b + T * 5, w * sin(PI * life) * hit, ['#dff1ff', '#ffd9ee', '#fff3c9'][i % 3]); } }, .9);
     if (m < .16) { c.fillStyle = `rgba(255,255,255,${1 - m / .16})`; c.fillRect(-90, -90, 660, 450); }
     if (q > 4.6) { c.fillStyle = `rgba(255,255,255,${(q - 4.6) * 3.2})`; c.fillRect(-90, -90, 660, 450); }
   }
@@ -41939,7 +48669,7 @@ window.GTD = window.GTD || {};
     const g = c.createRadialGradient(X, Y, 0, X, Y, 300); g.addColorStop(0, '#6f8cff'); g.addColorStop(.25, '#2f46c8'); g.addColorStop(.65, '#161c70'); g.addColorStop(1, '#070a2a'); c.fillStyle = g; c.fillRect(-90, -90, 660, 450);
     // Everything runs out of the middle: light, hoops, the splinters of the shield
     for (let i = 0; i < 80; i++) { const v = (run * (1.1 + 1.2 * noise(i)) + noise(i + 20)) % 1, a = noise(i + 51) * TAU, d = 14 + 330 * v * v; streak(c, X + cos(a) * d, Y + sin(a) * d, a, (24 + 190 * v) * (.4 + .6 * rush), 2 + 10 * v, i % 4 ? ['150,190,255', '215,170,255', '235,244,255'][i % 3] : RAINBOW[i % 7], .85 * sin(PI * v)); }
-    for (let i = 0; i < 5; i++) { const v = (run * 1.3 + i / 5) % 1, k = v * v; c.strokeStyle = `rgba(200,225,255,${.7 * sin(PI * v)})`; c.lineWidth = .5 + 4 * k; c.beginPath(); c.arc(X, Y, 6 + 290 * k, 0, TAU); c.stroke(); }
+    for (let i = 0; i < 5; i++) { const v = (run * 1.3 + i / 5) % 1, k = v * v; hard(c, c => { c.strokeStyle = '#c8e1ff'; c.lineWidth = 1.2 + 4 * k; c.beginPath(); c.arc(X, Y, 6 + 290 * k, 0, TAU); c.stroke(); }, .7 * sin(PI * v)); }
     // Its shaft lies behind the head: only its light shows, and the seven Gnoses winding around it
     glow(c, X, Y, 26 + size * 1.7, 1.1); glow(c, X, Y, 16 + size * 1.15, .8, 'violet');
     COLORS.forEach((color, i) => { const rgb = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16)).join(','); for (let k = 0; k < 16; k++) { const w = (k + 1) / 16, a = i * TAU / 7 + spin * 1.2 - (1 - w) * 2.4, d = size * 1.12 * w ** 1.3; streak(c, X + cos(a) * d, Y + sin(a) * d, a - 1.9, 10 + size * .5 * w, 2 + size * .11 * w, rgb, w); } });
@@ -41958,8 +48688,8 @@ window.GTD = window.GTD || {};
     }, true);
     shine(c, 'descend', d => { d.drawImage(head, -20, -30); }, .8);
     // Glass of the broken shield flies past
-    shine(c, 'true', d => { for (let i = 0; i < 34; i++) { const v = run * (.7 + .8 * noise(i + 3)) + .12 + .3 * noise(i + 9); if (v > 1.1) continue; const a = noise(i + 77) * TAU, e = 20 + 330 * v * v, w = 1 + 15 * v * v * noise(i + 5) + 2 * v; d.save(); d.translate(X + cos(a) * e, Y + sin(a) * e); d.rotate(a + run * (3 + 5 * noise(i))); d.globalAlpha = .85; d.fillStyle = ['#cfe9ff', '#ffd9ee', '#fff3c9', '#d9ffe9'][i % 4]; d.beginPath(); d.moveTo(-w, 0); d.lineTo(0, -w * .6); d.lineTo(w * 1.1, w * .1); d.lineTo(w * .1, w * .7); d.fill(); d.fillStyle = '#fff'; d.beginPath(); d.moveTo(-w, 0); d.lineTo(0, -w * .6); d.lineTo(0, 0); d.fill(); d.restore(); } d.globalAlpha = 1; }, .7);
-    shine(c, 'descend', d => star(d, ...tip, 6 + min(size, 100) * .14 + (q > 1.2 && q < 1.62 ? 26 * (1 - (q - 1.2) / .42) : 0), '#e6f4ff', .3 + T), .9);
+    solid(c, 'true', d => { for (let i = 0; i < 34; i++) { const v = run * (.7 + .8 * noise(i + 3)) + .12 + .3 * noise(i + 9); if (v > 1.1) continue; const a = noise(i + 77) * TAU, e = 20 + 330 * v * v, w = 1 + 15 * v * v * noise(i + 5) + 2 * v; splinter(d, X + cos(a) * e, Y + sin(a) * e, a + run * (3 + 5 * noise(i)), w, ['#cfe9ff', '#ffd9ee', '#fff3c9', '#d9ffe9'][i % 4], .6); } }, .7, .9);
+    solid(c, 'descend', d => star(d, ...tip, 6 + min(size, 100) * .14 + (q > 1.2 && q < 1.62 ? 26 * (1 - (q - 1.2) / .42) : 0), '#e6f4ff', .3 + T), .9);
     if (q < .22) { c.fillStyle = `rgba(255,255,255,${1 - q / .22})`; c.fillRect(-90, -90, 660, 450); }
     if (q > 1.95) { c.fillStyle = `rgba(255,255,255,${(q - 1.95) * 6})`; c.fillRect(-90, -90, 660, 450); }
   }
@@ -41969,10 +48699,10 @@ window.GTD = window.GTD || {};
     const q = T - HIT, n = Math.floor(q / .1), [X, Y] = CENTER;
     if (n > 2) { const o = max(0, 1 - (q - .3) / .9); c.fillStyle = `rgba(236,244,255,${o * o})`; c.fillRect(-90, -90, 660, 450); return; }
     const [back, ray, core] = [['#05071c', '#ffffff', '#ffffff'], ['#f4f8ff', '#1a2fd0', '#05071c'], ['#0c1aa8', '#ffd0ee', '#ffffff']][n];
-    c.fillStyle = back; c.fillRect(-90, -90, 660, 450); c.fillStyle = ray;
+    hard(c, c => { c.fillStyle = back; c.fillRect(-90, -90, 660, 450); c.fillStyle = ray;
     for (let i = 0; i < 40; i++) { const a = (i + noise(i + n * 50)) * TAU / 40, w = .012 + .035 * noise(i + n * 9), from = 34 + 55 * noise(i + n * 17); c.beginPath(); c.moveTo(X + cos(a) * from, Y + sin(a) * from); c.lineTo(X + cos(a - w) * 420, Y + sin(a - w) * 420); c.lineTo(X + cos(a + w) * 420, Y + sin(a + w) * 420); c.fill(); }
     c.lineWidth = 5; c.strokeStyle = ray; for (const r of [70 + n * 26, 104 + n * 40]) { c.beginPath(); c.arc(X, Y, r, 0, TAU); c.stroke(); }
-    c.fillStyle = core; c.beginPath(); for (let i = 0; i < 28; i++) { const a = i * TAU / 28 + n, r = i % 2 ? 24 : i % 4 ? 48 + 30 * noise(i + n) : 80 + 90 * noise(i + n * 3); c.lineTo(X + cos(a) * r, Y + sin(a) * r); } c.fill();
+    c.fillStyle = core; c.beginPath(); for (let i = 0; i < 28; i++) { const a = i * TAU / 28 + n, r = i % 2 ? 24 : i % 4 ? 48 + 30 * noise(i + n) : 80 + 90 * noise(i + n * 3); c.lineTo(X + cos(a) * r, Y + sin(a) * r); } c.fill(); });
   }
 
   // The player's own screen breaks: every splinter shows the game a little out of place. It lies over everything and doesn't shake
@@ -41988,11 +48718,11 @@ window.GTD = window.GTD || {};
       c.save(); c.beginPath(); cell.forEach(p => c.lineTo(...p)); c.closePath(); c.clip(); c.drawImage(copy.canvas, dx - jx, dy - jy, 480, 270);
       c.fillStyle = tone > .62 ? `rgba(215,235,255,${.34 * o * tone})` : `rgba(8,14,50,${.42 * o * (1 - tone)})`; c.fillRect(-60, -60, 600, 390); c.restore();
     }
-    c.save(); c.globalAlpha = o; c.lineJoin = 'round';
-    const line = (points, wide) => { for (const [dx, w, color] of [[.8, wide + 1, '#060a2c90'], [-.5, wide * .8, '#8fc4ffb0'], [0, wide * .55, '#ffffff']]) { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); points.forEach(p => c.lineTo(p[0] + dx, p[1] + dx)); c.stroke(); } };
+    hard(c, c => { c.lineJoin = 'round';
+    const line = (points, wide) => { for (const [dx, w, color] of [[1, wide + 1, '#141c4e'], [0, wide + .3, '#8fc4ff'], [0, wide * .7, '#ffffff']]) { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); points.forEach(p => c.lineTo(p[0] + dx, p[1] + dx)); c.stroke(); } };
     for (let i = 0; i < RAYS; i++) { line([0, 1, 2, 3, 4, 5].filter(k => RINGS[k] <= reach).map(k => knot(i, k)), i % 3 ? 1 : 1.9); for (let k = 1; k < 5; k++) if (RINGS[k] <= reach && noise(i * 11 + k) > .25) line([knot(i, k), knot(i + 1, k)], .9); }
-    for (let i = 0; i < 26; i++) { const a = noise(i + 600) * TAU, r = 20 * noise(i + 640); c.strokeStyle = '#ffffffd0'; c.lineWidth = .7; c.beginPath(); c.moveTo(CENTER[0], CENTER[1]); c.lineTo(CENTER[0] + cos(a) * r, CENTER[1] + sin(a) * r); c.stroke(); }
-    c.restore(); c.restore();
+    for (let i = 0; i < 26; i++) { const a = noise(i + 600) * TAU, r = 20 * noise(i + 640); c.strokeStyle = '#ffffff'; c.lineWidth = 1; c.beginPath(); c.moveTo(CENTER[0], CENTER[1]); c.lineTo(CENTER[0] + cos(a) * r, CENTER[1] + sin(a) * r); c.stroke(); } }, o);
+    c.restore();
   }
   function glints(c, x, y, r, n, t, tone) { for (let i = 0; i < n; i++) { const u = (t * .45 + i / n) % 1, a = i * 2.4; star(c, x + cos(a) * r * (.5 + .5 * sin(i * 7)), y + sin(a) * r * .8 - 12 * u, 3.6 * sin(PI * u), tone); } }
   function white(c, o, color = '236,244,255') { if (o > 0) { c.fillStyle = `rgba(${color},${min(1, o)})`; c.fillRect(-90, -90, 660, 450); } }
@@ -42046,9 +48776,9 @@ window.GTD = window.GTD || {};
     for (const o of gnoses) { // not mirrored, so they always look the same way
       const color = COLORS[o.slot], a = -PI / 2 + o.slot * TAU / 7 + ANASTASYA.turned(T), cx = x + side * cos(aim) * reach;
       for (let k = 6; k > 0; k--) { const b = a - k * .05 * (.3 + 3.6 * time * time), way = b - PI / 2; streak(c, cx + side * cos(b) * orbit.x, my + sin(b) * orbit.y, side > 0 ? way : PI - way, 14, 7, rgbOf(color), .75 * u * (1 - k / 7)); }
-      if (o.slot < count) star(c, o.x, o.y, 9 + 1.5 * sin(T * 5 + o.slot), color, (T + o.slot) * .3);
-      put(c, 'gnoses', o.slot, Math.round(o.x), Math.round(o.y), 0, o.hitFlash > 0 ? .9 : 2 / 3);
-      const share = o.hp / o.maxHp; c.fillStyle = '#0a1030'; c.fillRect(o.x - 8, o.y - 12, 16, 3); c.fillStyle = color; c.fillRect(o.x - 7.5, o.y - 11.5, 15 * share, 2);
+      if (o.slot < count) star(c, o.x, o.y, 19 + 2 * sin(T * 5 + o.slot), color, (T + o.slot) * .3);
+      put(c, 'gnoses', o.slot, Math.round(o.x), Math.round(o.y), 0, o.hitFlash > 0 ? .8 : 2 / 3);
+      const share = o.hp / o.maxHp; c.fillStyle = '#0a1030'; c.fillRect(o.x - 8, o.y - 18, 16, 3); c.fillStyle = color; c.fillRect(o.x - 7.5, o.y - 17.5, 15 * share, 2);
     }
   }
 
@@ -42071,30 +48801,33 @@ window.GTD = window.GTD || {};
 
   function clock(c, x, y, t, o) { // time and space, frozen around her, begin to run again: rings of a clock with gears on the ground
     if (o <= 0) return;
-    shine(c, 'true', d => {
-      d.translate(x, y); d.scale(1, .42); d.globalAlpha = o;
+    const at = (a, r) => [x + cos(a) * r * o, y + sin(a) * r * .42 * o];
+    solid(c, 'true', d => {
       for (const [r, n, speed, wide] of [[58, 60, .5, 1.4], [46, 12, -.9, 2], [30, 7, 1.6, 1.4]]) {
-        const turn = t * speed * (1 + 2 * o); d.strokeStyle = '#9fcbff'; d.lineWidth = wide; d.beginPath(); d.arc(0, 0, r * o, 0, TAU); d.stroke();
-        d.strokeStyle = '#fff'; d.lineWidth = 1; d.beginPath();
-        for (let i = 0; i < n; i++) { const a = turn + i * TAU / n, long = n === 60 && i % 5 ? 3 : 8; d.moveTo(cos(a) * r * o, sin(a) * r * o); d.lineTo(cos(a) * (r - long) * o, sin(a) * (r - long) * o); }
+        const turn = t * speed * (1 + 2 * o); d.strokeStyle = '#9fcbff'; d.lineWidth = wide; d.beginPath(); d.ellipse(x, y, r * o, r * .42 * o, 0, 0, TAU); d.stroke();
+        d.strokeStyle = '#fff'; d.lineWidth = 1.2; d.beginPath();
+        for (let i = 0; i < n; i++) { const a = turn + i * TAU / n, long = n === 60 && i % 5 ? 3 : 8; d.moveTo(...at(a, r)); d.lineTo(...at(a, r - long)); }
         d.stroke();
       }
-      for (const [speed, long] of [[4, 40], [.8, 26]]) { d.lineWidth = 2.4; d.strokeStyle = '#e8f6ff'; d.beginPath(); d.moveTo(0, 0); d.lineTo(cos(t * speed) * long * o, sin(t * speed) * long * o); d.stroke(); }
-    }, .8);
+      for (const [speed, long] of [[4, 40], [.8, 26]]) { d.lineWidth = 2; d.strokeStyle = '#e8f6ff'; d.beginPath(); d.moveTo(x, y); d.lineTo(...at(t * speed, long)); d.stroke(); }
+    }, .8, o);
   }
 
   function petals(c, x, y, o, back) { // ice grows around her like a flower
     for (let i = 0; i < 11; i++) {
       const a = i * TAU / 11 + .2; if (sin(a) < 0 !== back) continue;
       const v = smooth(o * 1.6 - i % 3 * .25), long = (24 + 9 * (i % 2)) * v, bx = x + cos(a) * 15, by = y + 8 + sin(a) * 9, lean = cos(a) * .55, tx = bx + lean * long, ty = by - long; if (v <= 0) continue;
-      c.fillStyle = '#4f86ea'; c.beginPath(); c.moveTo(bx - 5, by); c.lineTo(tx, ty); c.lineTo(bx + 5, by); c.lineTo(bx, by + 4); c.fill();
-      c.fillStyle = '#d3f0ff'; c.beginPath(); c.moveTo(bx - 4, by); c.lineTo(tx, ty + 2); c.lineTo(bx, by + 2); c.fill();
+      // a block of ice like the ones in the sprites: ink edge, dark side, middle and lit face, a white ridge
+      const face = (color, ...points) => { c.fillStyle = color; c.beginPath(); points.forEach(p => c.lineTo(...p)); c.fill(); };
+      face('#14205e', [bx - 6.5, by - 1], [tx, ty - 3], [bx + 6.5, by - 1], [bx, by + 5.5]); face('#3762cc', [bx - 5, by], [tx, ty], [bx + 5, by], [bx, by + 4]);
+      face('#5fa8ee', [bx - 5, by], [tx, ty], [bx + 1.5, by + 3], [bx, by + 4]); face('#d3f4ff', [bx - 4, by], [tx, ty + 2], [bx - .5, by + 2]);
+      if (long > 14) face('#ffffff', [bx - 3, by - 3], [tx, ty + 3], [bx - 1.4, by - 3]);
     }
   }
 
   function snowflake(c, x, y, r, turn, power = 1) {
     if (r < 1) return;
-    shine(c, 'descend', d => {
+    solid(c, 'descend', d => {
       d.translate(x, y); d.rotate(turn); d.lineCap = 'round';
       for (const [wide, color] of [[5.4, '#1f3a9c'], [3.2, '#7fbcff'], [1.3, '#ffffff']]) {
         d.lineWidth = wide; d.strokeStyle = color; d.beginPath();
@@ -42107,17 +48840,22 @@ window.GTD = window.GTD || {};
 
   function shards(c, x, y, v, n, far, tone = 'true') {
     if (v <= 0 || v >= 1) return;
-    shine(c, tone, d => { for (let i = 0; i < n; i++) { const a = noise(i + 31) * TAU, r = far * (1 - (1 - v) ** 2.4) * (.3 + .7 * noise(i + 5)), w = (2 + 6 * noise(i + 9)) * (1 - v * .7); d.save(); d.globalAlpha = min(1, (1 - v) * 2); d.translate(x + cos(a) * r, y + sin(a) * r * .8 + 26 * v * v); d.rotate(a + v * 7 * (noise(i) - .5)); d.fillStyle = ['#cfe9ff', '#8fc4ff', '#ffffff'][i % 3]; d.beginPath(); d.moveTo(-w, 0); d.lineTo(0, -w * .45); d.lineTo(w * 1.4, 0); d.lineTo(0, w * .45); d.fill(); d.restore(); } }, .9);
+    solid(c, tone, d => { for (let i = 0; i < n; i++) { const a = noise(i + 31) * TAU, r = far * (1 - (1 - v) ** 2.4) * (.3 + .7 * noise(i + 5)), w = (2 + 6 * noise(i + 9)) * (1 - v * .7); splinter(d, x + cos(a) * r, y + sin(a) * r * .8 + 26 * v * v, a + v * 7 * (noise(i) - .5), w, ['#cfe9ff', '#a8d4ff', '#ffffff'][i % 3], .45); } }, .9, (1 - v) * 2);
   }
 
   function memory(c, x, y, t, u) { // she touches the crystal, light winds around its stem and shards of memory rise
     const p = .5 + .5 * sin(t * 1.9), foot = y + 33;
     glow(c, x, y - 12, 74 + 26 * u, .55 + .2 * p + .25 * u); glow(c, x, y - 12, 44 + 20 * u, .3 + .25 * u, 'rose'); glow(c, x, foot, 40, .4);
-    const wind = (d, near) => { for (const s of [0, PI]) for (let i = 0; i < 46; i++) { const k = i / 46, a = k * 9 + t * 1.6 + s; if ((sin(a) > 0) !== near) continue; const w = 9 + 15 * sin(k * PI); d.globalAlpha = sin(k * PI) * .95; d.fillStyle = s ? '#c7a4ff' : '#ffd6ee'; d.fillRect(x - 3 + cos(a) * w, foot - 4 - k * 48 + sin(a) * 3, 1.7, 1.7); } d.globalAlpha = 1; };
-    shine(c, 'true', d => { wind(d, false); put(d, 'tsaritsa_prism', Math.floor(t * 5) % 8, x, y); }, .75 + .25 * p);
-    shine(c, 'true', d => {
+    const wind = (d, near) => { for (const s of [0, PI]) for (let i = 0; i < 46; i++) { const k = i / 46, a = k * 9 + t * 1.6 + s; if ((sin(a) > 0) !== near) continue; const w = 9 + 15 * sin(k * PI); if (sin(k * PI) < .25) continue; d.fillStyle = s ? '#c7a4ff' : '#ffd6ee'; d.fillRect(Math.round(x - 3 + cos(a) * w), Math.round(foot - 4 - k * 48 + sin(a) * 3), 2, 2); } };
+    solid(c, 'true', d => wind(d, false), .75 + .25 * p);
+    shine(c, 'true', d => put(d, 'tsaritsa_prism', Math.floor(t * 5) % 8, x, y), .75 + .25 * p);
+    solid(c, 'true', d => {
       wind(d, true); glints(d, x, y - 8, 36, 6, t);
-      for (let i = 0; i < 9 && u; i++) { const k = (t * .16 + i / 9) % 1, a = i * 2.4 + t * .5, r = 30 + 26 * sin(i * 5), sx = x + cos(a) * r, sy = y + 28 - 80 * k, w = 4 + i % 3 * 1.6; d.globalAlpha = u * sin(PI * k); d.fillStyle = ['#bfe9ff', '#e3d4ff', '#ffdff0'][i % 3]; d.beginPath(); d.moveTo(sx, sy - w); d.lineTo(sx + w * .8, sy); d.lineTo(sx, sy + w); d.lineTo(sx - w * .8, sy); d.fill(); d.fillStyle = '#fff'; d.beginPath(); d.moveTo(sx, sy - w); d.lineTo(sx, sy + w); d.lineTo(sx - w * .8, sy); d.fill(); }
+      for (let i = 0; i < 9 && u; i++) {
+        const k = (t * .16 + i / 9) % 1, a = i * 2.4 + t * .5, r = 30 + 26 * sin(i * 5), sx = Math.round(x + cos(a) * r), sy = Math.round(y + 28 - 80 * k), w = (4 + i % 3 * 1.6) * min(1, 1.6 * sin(PI * k)) * u; if (w < 1.5) continue;
+        const cut = (q, color, side = 0) => { d.fillStyle = color; d.beginPath(); d.moveTo(sx, sy - q); if (side >= 0) d.lineTo(sx + q * .8, sy); d.lineTo(sx, sy + q); if (side <= 0) d.lineTo(sx - q * .8, sy); d.fill(); };
+        cut(w + 1.4, '#4a55bd'); cut(w, ['#bfe9ff', '#e3d4ff', '#ffdff0'][i % 3]); cut(w, '#ffffff', -1);
+      }
     });
   }
 
@@ -42130,13 +48868,13 @@ window.GTD = window.GTD || {};
     c.translate(240 + (noise(k) - .5) * 2 * quake, 135 + (noise(k + 500) - .5) * 2 * quake); c.scale(z, z); c.translate(-at(P.x, S.x + 18, 480), -at(P.y, S.y, 270));
     map();
     dark(c, .84 * smooth(T / 1.2) * (1 - back));
-    const gather = i => { const a = -PI / 2 + i * TAU / 7 + T * .9 + T * T * .03; return [P.x + cos(a) * 34, P.y - 6 + sin(a) * 25]; };
+    const gather = i => { const a = -PI / 2 + i * TAU / 7 + T * .9 + T * T * .03; return [P.x + cos(a) * 58, P.y - 10 + sin(a) * 46]; };
     if (T < over + .3) { // 1. The sacrifice
       const ice = smooth((T - 2) / 3.6), gone = smooth((T - 7) / 1), sky = { x: P.x, y: P.y - 44 };
       glow(c, P.x, P.y, 60 + 30 * ice, .6 + .4 * ice); glow(c, P.x, P.y, 34, .5, 'rose');
-      if (T < 7) shine(c, 'true', d => petals(d, P.x, P.y, ice, true), .5);
+      if (T < 7) solid(c, 'true', d => petals(d, P.x, P.y, ice, true), .5);
       c.save(); c.globalAlpha = 1 - gone; put(c, 'tsaritsa_farewell', Math.floor(T * 4) % 8, P.x, P.y, P.facing ?? 0); c.restore();
-      if (T < 7) shine(c, 'true', d => petals(d, P.x, P.y, ice, false), .5);
+      if (T < 7) solid(c, 'true', d => petals(d, P.x, P.y, ice, false), .5);
       if (T < 7) snowflake(c, sky.x, sky.y, 40 * smooth((T - 4.6) / 1.8), T * .4);
       shards(c, sky.x, sky.y, (T - 7) / 1.1, 30, 90, 'descend');
       for (let i = 0; i < 22 && gone; i++) { const v = clamp(gone * 1.5 - noise(i) * .5); streak(c, P.x + (noise(i + 3) - .5) * 30 + 18 * v, P.y + 10 - 70 * v * (.5 + noise(i + 6)), PI / 2, 26, 3, i % 3 ? '120,190,255' : '255,255,255', sin(PI * v)); }
@@ -42149,10 +48887,10 @@ window.GTD = window.GTD || {};
     } else if (T <= over - .5) crystal(c, S.x, S.y, T);
     shine(c, 'true', d => COLORS.forEach((color, i) => { // the seven Gnoses circle the first, cross the map one after the other and circle the second
       const rise = smooth((T - .5 - i * .35) / .6), fly = smooth((T - over - i * .2) / 1), burst = clamp((T - R.breaks) / 1.2); if (!rise || burst >= 1) return;
-      const a = i * TAU / 7 + T * (1.2 + 1.5 * smooth((T - R.gnoses) / 3)), home = [S.x + cos(a) * (38 - 34 * burst), S.y - 20 + sin(a) * (30 - 26 * burst)], [gx, gy] = gather(i), bow = -50 * sin(PI * fly) * (i % 2 ? 1 : .4);
-      const x = gx + (home[0] - gx) * fly, y = gy + (home[1] - gy) * fly + bow; d.globalAlpha = rise * (1 - burst);
+      const a = i * TAU / 7 + T * (1.2 + 1.5 * smooth((T - R.gnoses) / 3)), home = [max(13, S.x + cos(a) * (50 - 46 * burst)), max(18, S.y - 12 + sin(a) * (42 - 38 * burst))], [gx, gy] = gather(i), bow = -50 * sin(PI * fly) * (i % 2 ? 1 : .4);
+      const x = gx + (home[0] - gx) * fly, y = max(17, gy + (home[1] - gy) * fly + bow); d.globalAlpha = rise * (1 - burst);
       for (let q = 1; q < 6 && fly > 0 && fly < 1; q++) { const f = max(0, fly - q * .035); d.fillStyle = color; d.globalAlpha = .5 - q * .08; d.fillRect(gx + (home[0] - gx) * f - 1.5, gy + (home[1] - gy) * f - 50 * sin(PI * f) * (i % 2 ? 1 : .4) - 1.5, 3, 3); }
-      d.globalAlpha = rise * (1 - burst); star(d, x, y, 8, color, T + i); put(d, 'gnoses', i, x, y, 0, 2 / 3);
+      d.globalAlpha = rise * (1 - burst); d.drawImage(pixels(d => star(d, x, y, 17, color, T + i), true), -20, -30); put(d, 'gnoses', i, x, y, 0, 2 / 3);
     }), .9);
     if (T >= R.breaks) { // 3. She stands there with open hair, then 4. she touches the crystal with her memories
       const v = T - R.breaks, near = T > R.touch, u = smooth((T - R.touch) / .8) * (1 - back), prism = smooth((T - R.revived + .6) / .7) * (1 - back);
@@ -42173,7 +48911,7 @@ window.GTD = window.GTD || {};
 
   // Drawn last of all, on the fine layer: it holds the whole picture while a scene runs, so it can shake, zoom and break.
   function film(ctx, game, renderer, fine) {
-    const e = boss(game), state = e?.transition;
+    const e = boss(game), state = e?.transition ?? e?.brokenScreen;
     if (!state && !game.royalScene) {
       const at = game.state === 'playing' && ANASTASYA.combat.sealed(game), h = game.hoverPos;
       if (at && h && abs(h.x - at.x) < 34 && h.y > at.y - 66 && h.y < at.y + 18) label(ctx, '???', at.x, at.y + 26); // only under the mouse
@@ -42229,7 +48967,7 @@ window.GTD = window.GTD || {};
     for (const p of pending) {
       const u = part(now, p);
       if (p.kind === 'anaStar') { outline(ctx, p.x, p.y, p.radius * smooth(u * 8), '#bfe4ff', 1, [6, 4]); outline(ctx, p.x, p.y, p.radius * u, '#8fc4ff88', 1); }
-      if (p.kind === 'anaColumn') { const color = COLORS[p.seed]; glow(ctx, p.x, p.y, p.radius * 1.3, .25 + .4 * u); ctx.fillStyle = color + '30'; ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, TAU); ctx.fill(); outline(ctx, p.x, p.y, p.radius, color, 1.5); outline(ctx, p.x, p.y, p.radius * (1 - u), '#ffffff', 1); }
+      if (p.kind === 'anaColumn' && now >= p.start) { const color = COLORS[p.seed]; glow(ctx, p.x, p.y, p.radius * 1.3, .25 + .4 * u); ctx.fillStyle = color + '30'; ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, TAU); ctx.fill(); outline(ctx, p.x, p.y, p.radius, color, 1.5); outline(ctx, p.x, p.y, p.radius * (1 - u), '#ffffff', 1); }
       if (p.kind === 'anaComet') {
         ctx.save(); ctx.translate(p.from.x, p.from.y); ctx.rotate(p.angle); ctx.fillStyle = `rgba(110,170,255,${.14 + .16 * u})`; ctx.fillRect(0, -p.width, p.length, p.width * 2); ctx.fillStyle = '#d6efff'; for (const s of [-1, 1]) ctx.fillRect(0, s * p.width, p.length, 1); ctx.fillStyle = 'rgba(214,239,255,.35)'; ctx.fillRect(0, -p.width, p.length * u, p.width * 2); ctx.restore();
         ctx.fillStyle = 'rgba(110,170,255,.2)'; ctx.beginPath(); ctx.arc(p.goal.x, p.goal.y, p.radius, 0, TAU); ctx.fill(); outline(ctx, p.goal.x, p.goal.y, p.radius, '#d6efff', 1.5); outline(ctx, p.goal.x, p.goal.y, p.radius * (1 - u), '#ffffff', 1);
@@ -42320,6 +49058,7 @@ window.GTD = window.GTD || {};
     dendro: ['250, 255, 214', '170, 228, 70', '96, 190, 50'], star: ['255, 253, 232', '255, 224, 120', '255, 190, 70'],
     sango: ['244, 250, 255', '120, 176, 255', '92, 104, 250'], tide: ['232, 246, 255', '64, 150, 255', '42, 112, 255'],
     volt: ['250, 238, 255', '176, 84, 255', '157, 60, 255'],
+    sakura: ['255, 244, 255', '232, 110, 255', '150, 56, 248'], kitsune: ['252, 240, 255', '178, 104, 255', '116, 52, 240'], // Yae Miko
     soul: ['240, 255, 252', '70, 232, 210', '30, 190, 196'], // Chasca's wind and her Nightsoul
     song: ['244, 252, 255', '110, 188, 255', '150, 120, 255'], // Barbara
     moon: ['250, 253, 255', '110, 186, 255', '84, 104, 246'], iridescent: ['255, 246, 252', '255, 150, 196', '188, 96, 230'], frostmoon: ['255, 253, 236', '255, 218, 130', '240, 160, 90'], // Columbina and her sisters' moons
@@ -42654,6 +49393,501 @@ window.GTD = window.GTD || {};
   window.GTD.TOWER_LIGHT = {
     PAINT, ground: add('ground'), air: add('air'), flush, bloom, rim, band, glints, cut, cutTone, reach, blast, wave, hit, arrow,
   };
+})();
+
+;
+// src/yae-vfx.js
+// Yae Miko's effects, drawn after the user's showcase video and the pictures in reference images/Yae Miko.
+// The seconds behind each move are those of the video. Drawing only.
+//   Her light is pink with a white middle, the light of her foxes and totems is violet. Cherry petals fall where she strikes.
+(function () {
+  const { CHARACTERS, HEARTH, TOWER_LIGHT } = window.GTD;
+  const def = CHARACTERS.yae, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, hypot, atan2, PI } = Math;
+  const { palette, pixelated } = HEARTH.vfx.shapes;
+  const C = { ink: '#1a0a36', night: '#3a1a78', deep: '#7430e0', violet: '#a566ff', main: '#e070ff', pink: '#ff9ee8', pale: '#ffd8fa', white: '#ffffff' };
+  const TONES = palette(...Object.values(C), '#5a5cff', '#c9a4ff');
+  const PINK = 'sakura', FOX = 'kitsune'; // their light is in HALO, in signora-vfx.js
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const ease = u => { const k = clamp(u); return k * k * (3 - 2 * k); };
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+
+  // ---- Shapes ----
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function disc(c, color, x, y, r, squash = 1) {
+    if (r < 0.5) return;
+    c.fillStyle = color;
+    c.beginPath();
+    c.ellipse(x, y, r, r * squash, 0, 0, TAU);
+    c.fill();
+  }
+  function arc(c, color, width, x, y, r, from = 0, to = TAU, squash = 1) {
+    if (r < 1 || width < 0.3) return;
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.ellipse(x, y, r, r * squash, 0, from, to);
+    c.stroke();
+  }
+  // A band along a line of points [x, y, half its width]
+  function strip(c, color, points, k = 1) {
+    const left = [], right = [];
+    points.forEach(([x, y, w], i) => {
+      const [ax, ay] = points[max(0, i - 1)], [bx, by] = points[min(points.length - 1, i + 1)], long = hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / long * w * k, ny = (bx - ax) / long * w * k;
+      left.push(x + nx, y + ny);
+      right.unshift(x - nx, y - ny);
+    });
+    poly(c, color, [...left, ...right]);
+  }
+  // Lightning from a to b. `seed` picks its bends, so it stays the same until the seed changes.
+  function path(ax, ay, bx, by, seed, wild = 13) {
+    const dx = bx - ax, dy = by - ay, long = hypot(dx, dy) || 1, n = max(3, round(long / 9)), points = [];
+    for (let i = 0; i <= n; i++) {
+      const k = i / n, off = i % n ? (noise(seed + i * 3.7) - 0.5) * min(0.55, wild / long) : 0;
+      points.push([ax + dx * k - dy * off, ay + dy * k + dx * off]);
+    }
+    return points;
+  }
+  function bolt(c, ax, ay, bx, by, seed, width, branches = 0) {
+    const points = path(ax, ay, bx, by, seed), flat = points.flat();
+    line(c, C.deep, width * 3.4, flat);
+    line(c, C.main, width * 2.2, flat);
+    line(c, C.white, width, flat);
+    for (let i = 0; i < branches; i++) {
+      const [x, y] = points[1 + floor(noise(seed + i * 5) * (points.length - 2))], a = atan2(by - ay, bx - ax) + (i % 2 ? 0.9 : -0.9), l = 9 + 9 * noise(seed + i);
+      bolt(c, x, y, x + cos(a) * l, y + sin(a) * l, seed + 7 + i, width * 0.55);
+    }
+  }
+  // Pieces of lightning along a circle, with bent ends
+  function crackle(c, r, count, seed, width, share = 0.6, squash = 1) {
+    for (let i = 0; i < count; i++) {
+      const from = i * TAU / count + noise(seed + i) * 0.8, long = TAU / count * share * (0.5 + 0.7 * noise(seed + i * 5)), points = [];
+      for (let j = 0; j <= 5; j++) {
+        const a = from + long * j / 5, d = r * (0.93 + 0.14 * noise(seed + i * 7 + j * 2.3));
+        points.push(cos(a) * d, sin(a) * d * squash);
+      }
+      line(c, C.main, width * 2.4, points);
+      line(c, C.white, width, points);
+    }
+  }
+  function star(c, x, y, size, turn = 0, color = C.main) {
+    if (size < 1) return;
+    for (const [shade, k] of [[color, 1], [C.white, 0.66]]) {
+      const points = [];
+      for (let i = 0; i < 8; i++) {
+        const a = turn + i * PI / 4, d = size * k * (i % 2 ? 0.2 : i % 4 ? 0.7 : 1);
+        points.push(x + cos(a) * d, y + sin(a) * d);
+      }
+      poly(c, shade, points);
+    }
+  }
+  // One cherry petal: round, with a notch at its end
+  function petal(c, x, y, a, size, color = C.pink) {
+    if (size < 0.8) return;
+    if (size < 1.7) { c.fillStyle = color; c.fillRect(round(x), round(y), size < 1.2 ? 1 : 2, 1); return; }
+    const at = (f, s) => [x + (cos(a) * f - sin(a) * s) * size, y + (sin(a) * f + cos(a) * s) * size];
+    poly(c, color, [...at(-1, 0), ...at(-0.1, 0.62), ...at(0.8, 0.5), ...at(0.5, 0), ...at(0.8, -0.5), ...at(-0.1, -0.62)]);
+  }
+  // The blossom that opens where she vanishes (87.85 s)
+  function blossom(c, x, y, r, turn) {
+    if (r < 2) return;
+    for (let i = 0; i < 5; i++) {
+      const a = turn + i * TAU / 5;
+      petal(c, x + cos(a) * r * 0.55, y + sin(a) * r * 0.55, a, r * 0.52, C.pale);
+      petal(c, x + cos(a) * r * 0.6, y + sin(a) * r * 0.6, a, r * 0.34, C.white);
+    }
+    disc(c, C.main, x, y, r * 0.16);
+  }
+  // Her mark, as the shard is Skirk's: five petals of light that spring open around a strike, white inside and dark at the rim.
+  // `k` is how much of them is left. They grow outward while they get thinner.
+  function flower(c, r, open, k, turn) {
+    if (k <= 0.02 || r * open < 3) return;
+    for (const [color, wide] of [[C.deep, 1], [C.main, 0.86], [C.pale, 0.66], [C.white, 0.44]]) for (let i = 0; i < 5; i++) {
+      const a = turn + i * TAU / 5, from = r * open * mix(0.5, 0.06, k), to = r * open * (0.86 + 0.14 * wide), long = to - from, w = long * 0.3 * wide * k ** 0.7;
+      const at = (f, side) => [cos(a) * f - sin(a) * side, sin(a) * f + cos(a) * side];
+      poly(c, color, [...at(from, 0), ...at(from + long * 0.3, w * 0.62), ...at(from + long * 0.66, w), ...at(from + long * 0.93, w * 0.62), ...at(to - long * 0.12, 0), ...at(from + long * 0.93, -w * 0.62), ...at(from + long * 0.66, -w), ...at(from + long * 0.3, -w * 0.62)]);
+    }
+  }
+  // Petals burst away from a point, slow down in the air and sink
+  function petals(c, r, u, count, seed, lift = 6, squash = 1) {
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996 + seed, d = r * (0.35 + 0.75 * noise(i + seed)) * out(u * 1.6), sway = sin(u * 9 + i) * 2;
+      petal(c, cos(a) * d + sway, sin(a) * d * squash - lift * out(u * 2) + 14 * u * u, a + u * 6 * (i % 2 ? 1 : -1), (1 - u ** 3) * (1.6 + 1.6 * noise(i * 3 + seed)), [C.pink, C.pale, C.main][i % 3]);
+    }
+  }
+
+  // ---- Spiritfox Sin-Eater (44.33 to 46.8 s) ----
+
+  // The light gathers where her hand points, and a streak curls out of it
+  // Video 44.2, 45.1 and 46.3 s: a light flashes low beside her, or a star on both sides, and the path of the fox glows from there around her front.
+  function foxCall(c, z, t, u) {
+    const { angle: a, radius: r } = z, cross = (f, s) => [cos(a) * f - sin(a) * s, sin(a) * f + cos(a) * s];
+    for (const s of z.sides) {
+      const head = ease(t / 0.2), fade = 1 - clamp((t - 0.14) / 0.3), points = [];
+      for (let i = 0; i <= 10; i++) {
+        const v = i / 10 * head, b = s * (1.75 - 2.5 * v), d = r * (0.95 + 0.1 * sin(v * 9 + t * 6));
+        points.push([...cross(cos(b) * d, sin(b) * d), (0.6 + 2.6 * i / 10) * fade * (i < 10 ? 1 : 0.2)]);
+      }
+      strip(c, C.violet, points, 1.2); strip(c, C.pink, points, 0.7); strip(c, C.white, points, 0.25);
+      const [x, y] = cross(-3, s * r), flash = 1 - clamp(t / (z.last ? 0.2 : 0.16));
+      if (z.last) star(c, x, y, 17 * flash, 0, C.pink);
+      else { disc(c, C.main, x, y, 8.5 * flash); disc(c, C.pale, x, y, 6.5 * flash); disc(c, C.white, x, y, 4.5 * flash); }
+    }
+    petals(c, r * (z.last ? 1.5 : 1.1), u, z.last ? 16 : 5, a * 3, 3);
+  }
+  // The spirit itself, seen from above: a pointed snout, two long ears and a body of light that streams behind
+  function fox(c, p, time, a) {
+    const big = 1.1, ux = cos(a), uy = sin(a);
+    const at = (f, s) => [(ux * f - uy * s) * big, (uy * f + ux * s) * big];
+    const age = min(1, (time - p.born) * 8), tail = (phase, side, long) => {
+      const points = [];
+      for (let i = 0; i <= 8; i++) {
+        const v = i / 8, wave = sin(time * 22 - v * 5 + phase) * 3.4 * v;
+        points.push([...at(-1 - v * long * age, side * v * 7 + wave), big * (1.3 + (side ? 1.2 : 1.9) * sin(PI * v ** 1.7)) * (v < 1 ? 1 : 0)]); // slim body, bushy tail
+      }
+      return points;
+    };
+    const tails = [[0, 0, 22]];
+    for (const way of tails) strip(c, C.deep, tail(...way));
+    for (const way of tails) strip(c, C.main, tail(...way), 0.62);
+    strip(c, C.white, tail(...tails[0]), 0.26);
+    // Head: cheeks, ears and snout, then the light on it and two dark eyes
+    for (const [color, k] of [[C.deep, 1], [C.pink, 0.72]]) {
+      const e = 1 - k; // the inner shape keeps the same outline all around
+      poly(c, color, [...at(8.5 - e * 4, 0), ...at(4.4, 1.7 * k), ...at(2.2, 4.4 * k), ...at(1.2 - e * 3, 5.4 * k), ...at(-6.5 + e * 6, 9 - e * 7), ...at(-2.6 + e, 3 * k), ...at(-3.6 + e * 4, 0),
+        ...at(-2.6 + e, -3 * k), ...at(-6.5 + e * 6, -9 + e * 7), ...at(1.2 - e * 3, -5.4 * k), ...at(2.2, -4.4 * k), ...at(4.4, -1.7 * k)]);
+    }
+    poly(c, C.white, [...at(7, 0), ...at(3.4, 1.2), ...at(1.6, 0.6), ...at(-1.6, 0), ...at(1.6, -0.6), ...at(3.4, -1.2)]);
+    c.fillStyle = C.ink;
+    for (const s of [-1, 1]) { const [x, y] = at(2.4, 2.4 * s); c.fillRect(round(x - 0.5), round(y - 0.5), 1, 1); }
+    for (let i = 0; i < 3; i++) {
+      const v = (time * 4 + i / 3) % 1, [x, y] = at(-6 - v * 18, (i - 1) * 4 + sin(i + time * 9) * 2);
+      petal(c, x, y, v * 7, 1.8 * (1 - v), C.pale);
+    }
+  }
+  // Each fox starts beside her, crosses her front to the other side and only then runs straight at its target. The hit itself flies in the middle.
+  function shot(p, time) {
+    const ux = cos(p.angle), uy = sin(p.angle), t = time - p.born;
+    const off = (v, s) => { const k = max(0, 1 - v / 0.45); return [-15 * max(0, 1 - v / 0.2) ** 2, s * 18 * cos(PI * v / 0.3) * k]; };
+    for (const s of p.sides) {
+      const [f, w] = off(t, s), [f2, w2] = off(t + 0.02, s), x = p.x + ux * f - uy * w, y = p.y + uy * f + ux * w;
+      const turn = p.angle + atan2(w2 - w, def.fox.speed * 0.02 + f2 - f);
+      TOWER_LIGHT.air(FOX, c => pixelated(c, x, y, TONES, q => fox(q, p, time, turn), 36));
+    }
+  }
+
+  // It snaps shut around the enemy: two rows of light like jaws, then it bursts into petals
+  function foxBite(c, z, t, u) {
+    const r = z.radius, a = z.angle, shut = out(u / 0.3), k = 1 - clamp((u - 0.25) / 0.75);
+    for (const s of [-1, 1]) {
+      const points = [];
+      for (let i = 0; i <= 8; i++) {
+        const v = i / 8, b = a + s * mix(1.9, 0.5, shut) + s * (v - 0.5) * 2.2, d = r * (0.95 - 0.2 * shut);
+        points.push([cos(b) * d, sin(b) * d, 3.2 * sin(PI * v) * k]);
+      }
+      strip(c, C.violet, points, 1.3); strip(c, C.pink, points, 0.8); strip(c, C.white, points, 0.35);
+    }
+    star(c, 0, 0, r * 0.95 * (1 - u) ** 2, a + PI / 4);
+    if (z.last && u < 0.6) crackle(c, r * (0.6 + 0.5 * out(u * 2)), 4, 3 + floor(t * 20), 1);
+    petals(c, r * 1.2, u, z.last ? 11 : 6, a * 5);
+  }
+
+  // ---- Sesshou Sakura (87.85 to 92.6 s) ----
+
+  // A sitting fox of light on a violet blade. A ring lies around its neck and a wider one around its body, with one bead for each step.
+  function totem(c, s, game, time) {
+    const step = game.sakuraStep(s), age = game.time - s.born, grow = out((age - 0.18) / 0.35), lit = clamp(1 - (game.time - s.struckAt) / 0.4);
+    if (grow <= 0) return;
+    const y = -12 + sin(time * 2.2 + s.x) * 1.4 + (1 - grow) * 9, k = grow, at = (px, py) => [px * k, y + py * k];
+    const ring = (r, squash, cy, width, front) => {
+      const [, ry] = at(0, cy), from = front ? 0 : PI, to = front ? PI : TAU;
+      arc(c, C.violet, width + 1.2, 0, ry, r * k, from, to, squash);
+      arc(c, lit > 0.3 ? C.white : C.pale, max(1, width - 0.6), 0, ry, r * k, from, to, squash);
+    };
+    const bead = front => {
+      for (let i = 0; i < step; i++) {
+        const a = time * 1.5 + i * TAU / step;
+        if (sin(a) > 0 !== front) continue;
+        const [x, by] = at(cos(a) * 11, 3 + sin(a) * 4.4);
+        disc(c, C.deep, x, by, 2.9); disc(c, front ? C.pink : C.violet, x, by, 1.9);
+        c.fillStyle = C.white; c.fillRect(round(x) - 1, round(by) - 1, 1, 1);
+      }
+    };
+    ring(11, 0.4, 3, 1.4, false);
+    bead(false);
+    ring(5.4, 0.42, -5, 1, false);
+    // The blade, down to the ground
+    poly(c, C.night, [...at(-3.4, 2), ...at(3.4, 2), ...at(2.4, 13), ...at(0, 19), ...at(-2.4, 13)]);
+    poly(c, C.deep, [...at(-2.4, 2), ...at(2.4, 2), ...at(1.6, 12), ...at(0, 17), ...at(-1.6, 12)]);
+    line(c, C.violet, 1, [...at(1, 4), ...at(0.4, 15)]);
+    // Its tail wraps around the blade, then the body rises to the neck
+    poly(c, C.deep, [...at(2, -4), ...at(5.5, 2), ...at(3.5, 7), ...at(-1.5, 12), ...at(-5.5, 9), ...at(-6, 4), ...at(-3, 0), ...at(-2.6, -5)]);
+    poly(c, C.main, [...at(1.4, -4), ...at(4.3, 2), ...at(2.4, 6), ...at(-1.8, 10), ...at(-4.5, 8), ...at(-4.6, 4), ...at(-1.6, 0), ...at(-1.8, -5)]);
+    line(c, C.pale, 1.2, [...at(0, -3), ...at(2.4, 2), ...at(0, 6), ...at(-3, 8)]);
+    // The head looks to one side, with two tall ears
+    poly(c, C.deep, [...at(-5.6, -18.5), ...at(-2, -12.8), ...at(0.4, -18), ...at(2, -12), ...at(7.6, -9), ...at(2.4, -6.6), ...at(1.4, -3), ...at(-3, -4), ...at(-4, -9)]);
+    poly(c, C.pink, [...at(-4.6, -15.6), ...at(-1.8, -11.4), ...at(0.2, -15.4), ...at(1.4, -11), ...at(5.6, -9), ...at(1.6, -7.6), ...at(0.4, -4), ...at(-2.2, -5), ...at(-3, -9)]);
+    poly(c, lit ? C.white : C.pale, [...at(-1.8, -10.6), ...at(1, -10.4), ...at(4.6, -9), ...at(0.8, -8.2), ...at(-1.2, -6.4)]);
+    c.fillStyle = C.night;
+    { const [x, ey] = at(1.6, -9.6); c.fillRect(round(x), round(ey), 2, 1); }
+    ring(5.4, 0.42, -5, 1, true);
+    ring(11, 0.4, 3, 1.4, true);
+    bead(true);
+    if (lit) { star(c, ...at(0, -20), 9 * lit, 0); crackle(c, 13 + 4 * (1 - lit), 3, floor(game.time * 24), 0.9 * lit + 0.3); }
+    if (s.tower.edict) for (let i = 0; i < 4; i++) { const a = time * 3 + i * TAU / 4; star(c, ...at(cos(a) * 9, -4 + sin(a) * 9), 3, 0, C.violet); }
+    // A few petals sink around it
+    for (let i = 0; i < 3; i++) {
+      const v = (time * 0.4 + i / 3 + noise(s.x + i)) % 1;
+      petal(c, (noise(s.y + i * 3) - 0.5) * 26 + sin(v * 6 + i) * 3, -26 + v * 32, v * 8, 1.9 * sin(PI * v), C.pink);
+    }
+  }
+
+  // She turns into a violet streak (88.1 s), and where she lets go a blossom opens in a ring of sparks
+  function sakuraRises(c, z, t, u) {
+    const fx = z.from.x - z.x, fy = z.from.y - z.y, run = out(t / 0.2), gone = ease((t - 0.1) / 0.3), long = hypot(fx, fy);
+    if (gone < 1 && long > 12) for (const [s, w] of [[0, 4], [1, 2.2], [-1, 2.2]]) {
+      const points = [];
+      for (let i = 0; i <= 12; i++) {
+        const v = mix(gone, run, i / 12), side = sin(v * PI) * s * 7 + sin(v * 9 + s * 2 + t * 14) * 1.6;
+        points.push([fx * (1 - v) - fy / long * side, fy * (1 - v) + fx / long * side, w * sin(PI * i / 12)]);
+      }
+      strip(c, C.deep, points, 1.3); strip(c, C.main, points, 0.85); strip(c, C.white, points, 0.3);
+    }
+    if (t < 0.1) return;
+    const v = (t - 0.1) / (z.maxLife - 0.1), r = z.radius * (0.5 + 0.6 * out(v * 1.8));
+    crackle(c, r, 5, floor(t * 22), 1.7 * (1 - v), 0.7, 0.8);
+    blossom(c, 0, -6 * v, 11 * sin(PI * min(1, v * 1.5)), t * 3);
+    petals(c, r * 1.2, v, 10, z.x);
+  }
+
+  // The lightning jumps from the ears of the fox to its target and runs out over the ground as far as it hits
+  function sakuraBolt(c, z, t, u) {
+    const fx = z.from.x - z.x, fy = z.from.y - z.y - 30, r = z.radius, k = 1 - u, frame = floor(t * 20), strong = z.blessed ? 1.25 : 1;
+    if (u < 0.6) bolt(c, fx, fy, 0, 0, z.x + frame, (0.9 + 0.3 * z.step) * strong * (1 - u / 0.6), min(2, z.step));
+    flower(c, r * strong, out(u * 4), 1 - clamp((u - 0.12) / 0.6), z.x);
+    if (u < 0.3) disc(c, C.white, 0, 0, r * 0.3 * (1 - u / 0.3));
+    crackle(c, r * (0.5 + 0.5 * out(u * 2.4)), 2 + (z.step >> 1), z.y + frame, 1.2 * k, 0.5);
+    petals(c, r * 1.1, u, 5 + z.step * 2, z.x + z.y);
+  }
+  function sakuraFalls(c, z, t, u) {
+    petals(c, 20, u, 16, z.x, 16);
+    arc(c, C.violet, 2 * (1 - u), 0, 0, 6 + 14 * out(u), 0, TAU, 0.5);
+    star(c, 0, -14 - 8 * u, 8 * (1 - u) ** 2);
+  }
+  // Every totem lends its strength to the burst: light climbs up from it until its Thunderbolt falls
+  function sakuraLends(c, z, t, u) {
+    const k = sin(PI * clamp(u * 1.04)), h = 34 * ease(u * 2);
+    for (const s of [0, 1, 2]) {
+      const points = [];
+      for (let i = 0; i <= 8; i++) { const v = i / 8, a = t * 7 + v * 5 + s * TAU / 3; points.push([cos(a) * 8 * (1 - v * 0.7), 4 - v * h, 2 * (1 - v) * k]); }
+      strip(c, C.violet, points, 1.3); strip(c, C.pale, points, 0.5);
+    }
+    if (u > 0.9) star(c, 0, -h, 11 * (1 - (u - 0.9) / 0.1));
+  }
+
+  // ---- Great Secret Art: Tenko Kenshin (92.8 to 96.4 s) ----
+
+  // Her fox tails rise dark behind her, close around her like a bud and turn pale pink. When the lightning falls they open and are gone.
+  function foxTails(c, z, t, game) {
+    const lands = z.lands, close = ease(t / 0.7), open = ease((t - lands) / 0.55), facing = z.facing ??= game.towers.find(o => o.x === z.x && o.y === z.y)?.facing ?? 0;
+    const ready = ease((t - 0.6) / 0.6);
+    for (const s of [0, -1, 1, -2, 2, -3, 3]) { // the middle one lies lowest, the outer ones wrap around the front
+      const grow = out(t / 0.4 - abs(s) * 0.12), long = (30 + abs(s) * 2.5) * grow * (1 - 0.45 * open), side = Math.sign(s) || 1;
+      if (long < 4) continue;
+      const base = facing + PI + s * mix(0.34, 0.5, close) + side * 0.25 * open, turn = side * (abs(s) * mix(0.1, 0.62, close) - 0.5 * open), points = [];
+      let x = cos(base) * 9, y = sin(base) * 9;
+      for (let j = 0; j <= 12; j++) {
+        const v = j / 12, a = base + turn * v * 1.35 + sin(v * 5 - t * 5 + s) * 0.32 * v;
+        points.push([x, y, v < 1 ? (1.2 + 3.7 * sin(PI * v ** 1.35) ** 0.9) * (1 - 0.75 * open) : 0]);
+        x += cos(a) * long / 12; y += sin(a) * long / 12;
+      }
+      const [edge, fur, shine, tip] = ready < 0.5 ? ['#5a5cff', C.night, C.deep, C.violet] : [C.deep, C.main, C.pink, C.white];
+      strip(c, C.ink, points, 1.5); strip(c, edge, points, 1.12); strip(c, fur, points, 0.78); strip(c, shine, points.slice(1, 9), 0.36);
+      strip(c, tip, points.slice(9), 0.95); // the fur is light at the end of a tail
+    }
+    if (open > 0) petals(c, 46, open, 18, 4);
+    // Sparks are drawn in while she gathers it
+    if (t < lands) for (let i = 0; i < 8; i++) {
+      const v = (t * 1.6 + i / 8) % 1, a = i * 2.39996 + t, d = 44 * (1 - v);
+      star(c, cos(a) * d, sin(a) * d, 3.4 * sin(PI * v), 0, C.violet);
+    }
+  }
+
+  // Everything around the strike sinks into the dark, as from 93.97 to 95.13 s, so her light stands out
+  function dusk(ctx, x, y, r, k) {
+    if (k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r);
+    for (const [at, a] of [[0, 0.66], [0.55, 0.5], [1, 0]]) g.addColorStop(at, `rgba(26, 8, 58, ${a * k})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // Where it will strike: her blossom lights up on the floor petal by petal, inside a ring exactly as wide as the hit
+  function omenGround(ctx, z, t) {
+    const k = ease(t / 0.4), { x, y } = z.follows.spot, r = z.radius * k;
+    if (r < 3) return;
+    TOWER_LIGHT.rim(ctx, x, y, r, PINK, 0.6 + 0.6 * t / z.maxLife);
+    for (let i = 0; i < 5; i++) {
+      const lit = ease((t - 0.2 - i * 0.16) / 0.25), a = i * TAU / 5 - PI / 2, points = [];
+      if (!lit) continue;
+      for (const [f, side] of [[0.12, 0], [0.4, 0.17], [0.7, 0.28], [0.92, 0.17], [0.82, 0], [0.92, -0.17], [0.7, -0.28], [0.4, -0.17]]) points.push(x + (cos(a) * f - sin(a) * side) * r, y + (sin(a) * f + cos(a) * side) * r);
+      poly(ctx, `rgba(224, 112, 255, ${0.3 * lit})`, points);
+      line(ctx, `rgba(255, 216, 250, ${0.85 * lit})`, 1, [...points, points[0], points[1]]);
+    }
+    window.GTD.pixel.strokePixelCircle(ctx, x, y, round(r), 'rgba(255, 158, 232, 0.8)');
+  }
+  function tenkoOmen(c, z, t, u) {
+    const r = z.radius;
+    crackle(c, r * 0.97, 3, floor(t * 14), 0.5 + 0.6 * u, 0.3);
+    for (let i = 0; i < 3; i++) { // a few thin bolts reach down before the great one (94.13 s)
+      const a = i * TAU / 3 + 0.4;
+      if (u > 0.68 + i * 0.09) bolt(c, cos(a) * r * 0.2, -64, cos(a) * r * 0.5, sin(a) * r * 0.5, i + floor(t * 16), 0.7);
+    }
+    if (u > 0.7) star(c, 0, 0, r * 0.3 * (u - 0.7) / 0.3);
+  }
+
+  // The lightning (94.3 to 96.3 s): one thick pillar, and where it lands her blossom springs open in white. The dome is on the ground layer.
+  // The first is the greatest. The Thunderbolts of the totems are thinner, and each leans to another side.
+  function tenkoBolt(c, z, t, u) {
+    const r = z.radius, first = z.first, k = 1 - clamp((u - 0.22) / 0.4), frame = floor(t * 14), lean = first ? 0 : [30, -30, 12][z.nth % 3] * (1 + 0.5 * noise(z.x)), top = -124;
+    flower(c, r * 1.02, out(u * 5), 1 - clamp((u - 0.1) / 0.55), z.nth * 0.7 - PI / 2);
+    // Long rays between the petals
+    const rays = 1 - clamp(u / 0.38);
+    if (rays) for (let i = 0; i < (first ? 10 : 5); i++) {
+      const a = z.nth * 0.7 - PI / 2 + (i + 0.5) * TAU / (first ? 10 : 5), long = r * (0.85 + 0.5 * noise(i + z.nth * 7)) * out(u * 6 + 0.3), w = 2.8 * rays, d = long * (1 - rays) * 0.6, at = (f, s) => [cos(a) * f - sin(a) * s, sin(a) * f + cos(a) * s];
+      poly(c, C.main, [...at(d, 0), ...at(mix(d, long, 0.35), w), ...at(long, 0), ...at(mix(d, long, 0.35), -w)]);
+      poly(c, C.white, [...at(d, 0), ...at(mix(d, long, 0.3), w * 0.45), ...at(mix(d, long, 0.8), 0), ...at(mix(d, long, 0.3), -w * 0.45)]);
+    }
+    if (k > 0) {
+      const wide = (first ? 11 : 6.5) * k, bends = z.x + (first ? floor(frame / 2) : frame), spine = path(lean, top, 0, 0, bends, first ? 11 : 20);
+      const points = spine.map(([x, y], i) => [x, y, wide * (0.55 + 0.45 * i / spine.length) * (0.82 + 0.36 * noise(bends + i * 1.7))]);
+      points.at(-1)[2] = wide * 0.5;
+      strip(c, C.deep, points, 1.3); strip(c, C.main, points, 1); strip(c, C.pale, points, 0.72); strip(c, C.white, points, 0.5);
+      for (let i = 0; i < (first ? 2 : 1); i++) { // the ones beside it land at the edge
+        const side = first ? (i ? 1 : -1) : -Math.sign(lean), x = side * r * 0.8;
+        if (u > 0.06 + 0.08 * i) bolt(c, x * 0.7 + lean, top, x, r * (0.2 - 0.4 * i), frame + i * 9, (first ? 1.4 : 0.9) * k);
+      }
+    }
+    // One black bolt stays in the air after the light (95.8 and 96.3 s)
+    const dark = clamp((u - 0.3) / 0.1) * (1 - clamp((u - 0.5) / 0.3));
+    if (dark) line(c, C.ink, 2 * dark, path(lean * 0.6 - 6, top * 0.75, 4, -8, 40 + z.nth).flat());
+    crackle(c, r * (0.6 + 0.4 * out(u * 1.6)), first ? 4 : 3, frame, 1.5 * (1 - u), 0.45);
+    // Large petals are thrown out, the small ones sink after them
+    for (let i = 0; i < (first ? 11 : 6); i++) {
+      const a = i * 2.39996 + z.nth, d = r * (0.4 + 1.05 * out(u * 1.7) * (0.6 + 0.4 * noise(i * 3 + z.nth))), size = (4 + 3.5 * noise(i + 2)) * (1 - u ** 2);
+      const x = cos(a) * d, y = sin(a) * d * 0.9 - 10 * sin(PI * min(1, u * 1.3)) + 16 * u * u, turn = a + u * 5 * (i % 2 ? 1 : -1);
+      petal(c, x, y, turn, size, i % 4 === 3 ? C.night : C.main); petal(c, x, y, turn, size * 0.66, i % 4 === 3 ? C.ink : i % 2 ? C.white : C.pale);
+    }
+    petals(c, r * 1.5, u, first ? 22 : 12, z.nth * 3 + 1, 14);
+  }
+
+  // ---- On the map ----
+
+  const EFFECTS = { // how it is drawn, how far it reaches from its middle, its light
+    foxCall: [foxCall, 34, FOX], foxBite: [foxBite, 40, PINK], sakuraRises: [sakuraRises, 160, FOX], sakuraBolt: [sakuraBolt, 120, PINK],
+    sakuraFalls: [sakuraFalls, 44, FOX], sakuraLends: [sakuraLends, 48, FOX], foxTails: [foxTails, 64, FOX], tenkoOmen: [tenkoOmen, 84, FOX], tenkoBolt: [tenkoBolt, 126, PINK],
+  };
+
+  // Threads of light between totems that make each other stronger
+  function threads(c, game, time) {
+    const { link } = def.sakura;
+    game.sakuras.forEach((a, i) => {
+      for (const b of game.sakuras.slice(i + 1)) {
+        const long = hypot(a.x - b.x, a.y - b.y);
+        if (a.tower !== b.tower || long > link || min(game.time - a.born, game.time - b.born) < 0.5) continue;
+        const points = [];
+        for (let j = 0; j <= 14; j++) {
+          const v = j / 14, off = sin(v * PI) * sin(v * 7 + time * 3) * 3;
+          points.push(mix(a.x, b.x, v) + (a.y - b.y) / long * off, mix(a.y, b.y, v) + (b.x - a.x) / long * off);
+        }
+        line(c, 'rgba(176, 102, 255, 0.16)', 9, points);
+        line(c, 'rgba(116, 48, 224, 0.5)', 4, points);
+        line(c, C.violet, 1, points);
+        const v = (time * 0.7 + i * 0.3) % 1, j = floor(v * 14);
+        c.fillStyle = C.white;
+        c.fillRect(round(mix(points[j * 2], points[j * 2 + 2], v * 14 % 1)) - 1, round(mix(points[j * 2 + 1], points[j * 2 + 3], v * 14 % 1)) - 1, 2, 2);
+      }
+    });
+  }
+
+  function ground(ctx, game) {
+    const { fillPixelCircle, strokePixelCircle } = window.GTD.pixel, time = game.idle ?? game.time;
+    for (const s of game.sakuras) {
+      const k = clamp((game.time - s.born) / 0.4);
+      fillPixelCircle(ctx, s.x, s.y + 6, round(7 * k), 'rgba(40, 14, 84, 0.42)');
+      TOWER_LIGHT.bloom(ctx, s.x, s.y - 6, (20 + 3 * game.sakuraStep(s)) * k, FOX, 0.4 + 0.1 * game.sakuraStep(s));
+      if (s.tower.id === game.selectedTowerId) strokePixelCircle(ctx, s.x, s.y, round(game.getTowerStats(s.tower).sakuraRadius), 'rgba(224, 160, 255, 0.4)', true);
+    }
+    if (game.sakuras.length > 1) { ctx.save(); threads(ctx, game, time); ctx.restore(); } // without a blur of its own, which would cost as much as all totems
+    for (const t of game.towers) if (t.charId === 'yae') { // one dark for the whole burst, however many strikes fall
+      const mine = game.enemyCombat.zones.filter(z => (z.vfx === 'tenkoOmen' || z.vfx === 'tenkoBolt') && z.owner === t.id), last = mine.at(-1);
+      if (!last) continue;
+      const age = last.maxLife - last.life, k = last.vfx === 'tenkoOmen' ? ease(age / 0.5) : t.kenshin ? 1 : 1 - ease((age - 0.15) / 0.5), { x, y } = last.follows?.spot ?? last;
+      dusk(ctx, x, y, last.radius * 2.6, k);
+    }
+    for (const z of game.enemyCombat.zones) {
+      const t = z.maxLife - z.life, u = t / z.maxLife;
+      if (z.vfx === 'tenkoOmen') omenGround(ctx, z, t);
+      else if (z.vfx === 'tenkoBolt') { // the dome: clear in the middle, bright at its rim, exactly as wide as the hit (95.47 s)
+        const fade = 1 - clamp((u - 0.2) / 0.6), r = z.radius * out(u * 5);
+        TOWER_LIGHT.bloom(ctx, z.x, z.y, z.radius * 2, PINK, (1 - u) ** 1.5);
+        TOWER_LIGHT.rim(ctx, z.x, z.y, r, PINK, 2.2 * fade);
+        if (fade) strokePixelCircle(ctx, z.x, z.y, round(r), `rgba(255, 216, 250, ${0.9 * fade})`);
+      } else if (z.vfx === 'sakuraBolt' || z.vfx === 'foxBite') TOWER_LIGHT.bloom(ctx, z.x, z.y, z.radius * 1.5, PINK, 0.8 * (1 - u) ** 2);
+    }
+    aim(ctx, game);
+  }
+
+  // Where a click would put a totem, how far it reaches and which of her others it would join
+  function aim(ctx, game) {
+    const t = game.aimingId && game.hoverPos && game.towers.find(o => o.id === game.aimingId);
+    if (t?.charId !== 'yae') return;
+    const { strokePixelCircle } = window.GTD.pixel, { x, y } = game.hoverPos, { range, sakuraRadius } = game.getTowerStats(t), { link, apart } = def.sakura;
+    const own = game.sakurasOf(t), others = own.length >= game.sakuraLimit(t) ? own.slice(1) : own;
+    strokePixelCircle(ctx, t.x, t.y, range, 'rgba(255, 255, 255, 0.75)', true);
+    if (!game.kurageReaches(t, game.hoverPos) || others.some(o => hypot(o.x - x, o.y - y) < apart)) return strokePixelCircle(ctx, x, y, 9, 'rgba(255, 110, 110, 0.95)');
+    strokePixelCircle(ctx, x, y, sakuraRadius, 'rgba(232, 150, 255, 0.95)', true);
+    for (const o of others) {
+      const near = hypot(o.x - x, o.y - y) <= link;
+      strokePixelCircle(ctx, o.x, o.y, link, near ? 'rgba(255, 216, 250, 0.75)' : 'rgba(165, 102, 255, 0.45)', true);
+      if (near) line(ctx, 'rgba(255, 216, 250, 0.9)', 1, [o.x, o.y, x, y]);
+    }
+    TOWER_LIGHT.air(FOX, c => {
+      c.globalAlpha = 0.7;
+      pixelated(c, x, y, TONES, p => totem(p, { x, y, tower: { ...t, edict: null }, born: -9, struckAt: -9 }, game, game.idle ?? game.time), 32);
+    });
+  }
+
+  function air(ctx, game) {
+    const time = game.idle ?? game.time;
+    for (const s of game.sakuras) {
+      const left = s.until - game.time;
+      if (left < 3 && floor(left * 6) % 2) continue; // it flickers before it goes
+      TOWER_LIGHT.air(FOX, c => pixelated(c, s.x, s.y, TONES, p => totem(p, s, game, time), 38));
+    }
+    for (const z of game.enemyCombat.zones) {
+      if (!EFFECTS[z.vfx]) continue;
+      const [draw, half, tone] = EFFECTS[z.vfx], t = z.maxLife - z.life, at = z.follows?.spot ?? z;
+      TOWER_LIGHT.air(tone, c => pixelated(c, at.x, at.y, TONES, p => draw(p, z, t, draw === foxTails ? game : t / z.maxLife), half));
+    }
+  }
+
+  window.GTD.YAE_VFX = { ground, air, shot };
 })();
 
 ;
@@ -43753,6 +50987,559 @@ window.GTD = window.GTD || {};
 })();
 
 ;
+// src/fischl-vfx.js
+// Fischl's effects, drawn after her showcase video (youtube, "All Skills + Combat") and the pictures in reference images/Fischl.
+// The seconds behind each move are those of the video. Drawing only.
+//   Her light is blue-violet with a white middle, her dark is night blue. Feathers fall wherever the raven has been.
+(function () {
+  const { CHARACTERS, HEARTH, TOWER_LIGHT } = window.GTD;
+  const def = CHARACTERS.fischl, TAU = Math.PI * 2, { sin, cos, abs, max, min, round, floor, hypot, atan2, PI } = Math;
+  const { palette, pixelated } = HEARTH.vfx.shapes;
+  const C = { ink: '#0b0a26', night: '#1a1552', deep: '#3a2bb4', main: '#6f7dfc', violet: '#8f5cf6', pale: '#c3ccff', white: '#ffffff' };
+  const TONES = palette(...Object.values(C), '#5454fc', '#a4aaff');
+  // Her plain arrows are gold: near white in the middle, lemon at the edge (70.8-73.0)
+  const GOLD = { deep: '#dc9a14', main: '#f8d63a', pale: '#fff0a0', white: '#fffef2' }, GOLD_TONES = palette(...Object.values(GOLD), '#ffe66a');
+  const TONE = 'nightraven', GOLD_TONE = 'boltgold'; // its light is in HALO, in signora-vfx.js
+  const OZ_SIZE = 46, RAVEN_SIZE = 78, RAVEN_LIFT = 20;
+  const clamp = (v, lo = 0, hi = 1) => min(hi, max(lo, v));
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const ease = u => { const k = clamp(u); return k * k * (3 - 2 * k); };
+  const mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+
+  // ---- Shapes ----
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function line(c, color, width, points) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.stroke();
+  }
+  function arc(c, color, width, x, y, r, from, to) {
+    if (r < 1 || width < 0.2) return;
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.arc(x, y, r, from, to);
+    c.stroke();
+  }
+  // Lightning from a to b. `seed` picks its bends, so it stays the same until the seed changes.
+  function bolt(c, ax, ay, bx, by, seed, width, branch = false) {
+    const dx = bx - ax, dy = by - ay, long = hypot(dx, dy), n = max(3, round(long / 9)), points = [];
+    for (let i = 0; i <= n; i++) {
+      const k = i / n, off = i % n ? (noise(seed + i * 3.7) - 0.5) * min(0.5, 13 / long) : 0;
+      points.push(ax + dx * k - dy * off, ay + dy * k + dx * off);
+    }
+    line(c, C.main, width * 2.4, points);
+    line(c, C.white, width, points);
+    if (!branch) return;
+    for (const at of [0.35, 0.62]) {
+      const i = round(at * n) * 2, a = atan2(dy, dx) + (noise(seed + at) > 0.5 ? 0.8 : -0.8), l = 8 + 8 * noise(seed + at * 9);
+      bolt(c, points[i], points[i + 1], points[i] + cos(a) * l, points[i + 1] + sin(a) * l, seed + 5, width * 0.6);
+    }
+  }
+  // The broken arcs of lightning that stand around her (212.8, 169.2): pieces of a circle with bent ends
+  function crackle(c, x, y, r, count, seed, width, share = 0.6) {
+    for (let i = 0; i < count; i++) {
+      const from = i * TAU / count + noise(seed + i) * 0.8, long = TAU / count * share * (0.5 + 0.7 * noise(seed + i * 5)), points = [];
+      for (let j = 0; j <= 5; j++) {
+        const a = from + long * j / 5, d = r * (0.94 + 0.16 * noise(seed + i * 7 + j * 2.3));
+        points.push(x + cos(a) * d, y + sin(a) * d);
+      }
+      line(c, C.main, width * 2.2, points);
+      line(c, C.white, width, points);
+    }
+  }
+  function star(c, x, y, size, turn = 0, colors = C) {
+    if (size < 1) return;
+    for (const [color, k] of [[colors.main, 1], [colors.white, 0.68]]) {
+      const points = [];
+      for (let i = 0; i < 8; i++) {
+        const a = turn + i * PI / 4, d = size * k * (i % 2 ? 0.2 : i % 4 ? 0.7 : 1);
+        points.push(x + cos(a) * d, y + sin(a) * d);
+      }
+      poly(c, color, points);
+    }
+  }
+  // A dark feather with one light edge
+  function feather(c, x, y, a, long, edge = C.violet) {
+    if (long < 1.5) return;
+    const ux = cos(a), uy = sin(a), w = long * 0.24, at = (f, s) => [x + ux * long * f - uy * w * s, y + uy * long * f + ux * w * s];
+    poly(c, C.ink, [...at(-0.5, 0), ...at(-0.2, 1.1), ...at(0.3, 1), ...at(0.6, 0), ...at(0.2, -1), ...at(-0.25, -0.8)]);
+    if (long > 3.5) line(c, edge, 1, [...at(-0.4, 0), ...at(0.1, 0.5), ...at(0.55, 0)]);
+  }
+  // Feathers that burst away from a point, slow down in the air and sink
+  function feathers(c, x, y, r, u, count, seed, lift = 0) {
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996 + seed, d = r * (0.35 + 0.75 * noise(i + seed)) * out(u * 1.5), high = lift * (1 - u * u);
+      const sway = sin(u * 9 + i) * 2.5 * u, long = (4 + 3.5 * noise(i * 3 + seed)) * min(1, (1 - u) * 3);
+      feather(c, x + cos(a) * d + sway, y + sin(a) * d * 0.8 - high, a + u * 5 * (i % 2 ? 1 : -1), long, i % 3 ? C.deep : C.violet);
+    }
+  }
+  // One wing of white light (167.3), from the shoulder at 0,0 out along +x and swept back. `open` spreads its feathers.
+  function lightWing(c, long, open, colors) {
+    const n = 7;
+    for (const [color, fat] of colors) {
+      for (let i = 0; i < n; i++) {
+        const k = i / (n - 1), a = mix(-0.28, 1.5, k) * (0.3 + 0.7 * open), l = long * (1 - 0.52 * k) * (0.5 + 0.5 * open), w = long * 0.075 * fat;
+        const ux = cos(a), uy = sin(a), root = long * 0.1 * k;
+        poly(c, color, [root, 0, root + ux * l * 0.55 + uy * w, uy * l * 0.55 - ux * w, root + ux * l, uy * l, root + ux * l * 0.5 - uy * w, uy * l * 0.5 + ux * w]);
+      }
+    }
+  }
+
+  // Her own mark instead of a ring: feathers of light lie around the hit like an opened fan, their tips at its edge.
+  // `r` is how far they reach by now, `k` fades them from 1 to 0, first the white, then the blue.
+  function plumes(c, r, k, count, turn) {
+    if (r < 3 || k <= 0.02) return;
+    for (const [color, fat, from] of [[C.deep, 1, 0], [C.main, 0.68, 0.12], [C.white, 0.34, 0.4]]) {
+      if (k <= from) continue;
+      for (let i = 0; i < count; i++) {
+        const a = turn + i * TAU / count, small = i % 2, tip = r * (small ? 0.84 : 1), root = r * mix(small ? 0.5 : 0.3, 0.8, 1 - k), w = max(0.6, r * (small ? 0.09 : 0.13) * fat * min(1, k * 1.6));
+        const ux = cos(a), uy = sin(a), bend = r * 0.12, at = (d, side) => [ux * d - uy * side, uy * d + ux * side], half = mix(root, tip, 0.55);
+        poly(c, color, [...at(root, 0), ...at(half, bend * 0.7 + w), ...at(tip, bend * 0.2), ...at(half + r * 0.04, bend * 0.7 - w)]);
+      }
+    }
+  }
+
+  // Round soft light: nearly white, her blue, then deep blue
+  const BLUE_LIGHT = [[0, '242, 244, 255', 0.85], [0.24, '116, 128, 255', 0.5], [0.6, '66, 58, 246', 0.2], [1, '60, 50, 240', 0]];
+  const GOLD_LIGHT = [[0, '255, 253, 236', 0.8], [0.24, '255, 226, 92', 0.45], [0.6, '255, 186, 40', 0.16], [1, '255, 176, 30', 0]];
+  function light(ctx, x, y, r, k = 1, colors = BLUE_LIGHT) {
+    if (r < 1 || k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    for (const [at, color, a] of colors) g.addColorStop(at, `rgba(${color}, ${a * min(1, k)})`);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+  }
+  // Everything around her turns night blue
+  function dusk(ctx, x, y, r, k) {
+    if (k <= 0.01 || !window.document) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(16, 12, 84, ${k})`);
+    g.addColorStop(0.6, `rgba(20, 16, 96, ${0.66 * k})`);
+    g.addColorStop(1, 'rgba(30, 24, 120, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // ---- What each effect looks like. `t` are the seconds since it began, `u` its share from 0 to 1. ----
+  // Everything is drawn around 0,0 and lands on whole pixels.
+
+  // 82.4-82.65: a ball of white light at the bow, then two thin wide rings run outward and break, and white dots drift away
+  function release(c, z, t, u) {
+    const r = z.radius, k = 1 - u, ball = 1 - clamp(t / 0.13), go = out(u * 1.35), step = floor(t * 22);
+    if (ball > 0) {
+      c.fillStyle = C.white;
+      c.beginPath();
+      c.arc(0, 0, r * 0.36 * ball, 0, TAU);
+      c.fill();
+      star(c, 0, 0, r * 0.8 * ball, z.angle);
+    }
+    for (let i = 0; i < 4; i++) { // the rings, in pieces that get shorter
+      const from = z.angle + 0.5 + i * TAU / 4 + u * 0.9, long = 1.25 * (1 - 0.75 * u);
+      arc(c, C.main, 2.6 * k, 0, 0, r * (0.3 + 0.7 * go), from, from + long);
+      arc(c, C.white, 1.3 * k, 0, 0, r * (0.3 + 0.7 * go), from, from + long);
+      arc(c, C.pale, 1.1 * k, 0, 0, r * (0.15 + 0.45 * go), from + 0.8, from + 0.8 + long * 0.8);
+    }
+    if (u < 0.6) crackle(c, 0, 0, r * (0.28 + 0.2 * go), 3, step * 3 + 1, 1.4 * k);
+    for (let i = 0; i < 9; i++) {
+      const a = i * 2.39996 + 1, d = r * (0.3 + 0.75 * noise(i * 3)) * out(u * 1.6), s = i % 3 && k > 0.4 ? 2 : 1;
+      if (noise(i + 9) > u * 0.9) { c.fillStyle = i % 2 ? C.white : C.pale; c.fillRect(cos(a) * d, sin(a) * d - u * 4, s, s); }
+    }
+  }
+
+  // Her four plain shots. 1 and 2 (70.84, 71.34): a star of gold. 3 and 4 (72.1, 72.76): first a white ball, then a ring with sparks in it.
+  function goldRelease(c, z, t, u) {
+    const r = z.radius, k = 1 - u, ball = z.step > 1, burst = 1 - clamp(t / (ball ? 0.11 : 0.15)), go = out(u * 1.7);
+    if (burst > 0) for (let i = 0; i < 7; i++) { // uneven points, the longest ones forward
+      const a = z.angle + (i - 3) * 0.86 + 0.2 * noise(i + z.step * 7), long = r * (0.8 + (ball ? 0.75 : 0.6) * noise(i * 5 + z.step * 3)) * (0.6 + 0.4 * burst), w = r * 0.17 * burst;
+      for (const [color, f] of [[GOLD.main, 1], [GOLD.white, 0.62]]) poly(c, color, [cos(a) * long * f, sin(a) * long * f, -sin(a) * w * f, cos(a) * w * f, sin(a) * w * f, -cos(a) * w * f]);
+    }
+    if (ball && burst > 0) for (const [color, f] of [[GOLD.pale, 0.62], [GOLD.white, 0.52]]) { // over the rays, so only their points look out
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(0, 0, r * f * Math.sqrt(burst), 0, TAU);
+      c.fill();
+    }
+    if (t > 0.05) {
+      const x = cos(z.angle) * r * 0.25 * go, y = sin(z.angle) * r * 0.25 * go, R = r * (ball ? 0.4 + 0.55 * go : 0.35 + 0.4 * go);
+      for (let i = 0; i < 3; i++) {
+        const from = i * TAU / 3 + z.step + u * 2.2, long = (ball ? 2 : 1.7) * (1 - 0.7 * u);
+        arc(c, GOLD.main, (ball ? 2 : 1.5) * k, x, y, R, from, from + long);
+        if (k > 0.45) arc(c, GOLD.white, 1, x, y, R, from + 0.2, from + long * 0.8);
+      }
+      if (ball) star(c, x, y, r * 0.42 * k, z.angle, GOLD);
+      for (let i = 0; i < (ball ? 7 : 4); i++) {
+        const a = z.angle + (noise(i * 7 + z.step) - 0.5) * 4.4, d = R * (0.7 + 0.8 * noise(i * 3)) * (0.7 + 0.5 * u);
+        if (noise(i + 4) > u * 0.8) { c.fillStyle = i % 2 ? GOLD.pale : GOLD.main; const s = k > 0.55 ? 2 : 1; c.fillRect(x + cos(a) * d, y + sin(a) * d, s, s); }
+      }
+    }
+  }
+  // A plain arrow hits: a small gold star, and splinters fly on
+  function goldHit(c, z, t, u) {
+    const r = z.radius, k = 1 - u;
+    star(c, 0, 0, r * (1 - clamp(u * 1.7)), z.angle + PI / 4, GOLD);
+    for (let i = 0; i < 5; i++) {
+      const a = z.angle + (i - 2) * 0.55 + 0.2 * noise(i), d = r * (0.4 + 0.9 * out(u * 1.4)), l = 4 * k;
+      line(c, i % 2 ? GOLD.main : GOLD.pale, 1.2, [cos(a) * d, sin(a) * d, cos(a) * (d + l), sin(a) * (d + l)]);
+    }
+  }
+
+  // His bolt and her charged arrow burst forward, off the enemy
+  function spatter(c, z, t, u, count, wide) {
+    const r = z.radius, k = 1 - u, step = floor(t * 24);
+    star(c, 0, 0, r * 0.95 * (1 - clamp(u * 1.9)), z.angle + PI / 4);
+    if (u < 0.75) for (let i = 0; i < count; i++) {
+      const a = z.angle + (i / (count - 1) - 0.5) * wide + (noise(step + i) - 0.5) * 0.4, far = r * (0.7 + 0.5 * noise(i * 3 + step)) * (0.5 + 0.5 * out(u * 3));
+      bolt(c, cos(a) * r * 0.2, sin(a) * r * 0.2, cos(a) * far, sin(a) * far, i + step, 1.2 * k);
+    }
+    for (let i = 0; i < count + 2; i++) {
+      const a = z.angle + (noise(i * 5) - 0.5) * wide * 1.4, d = r * (0.3 + 1.1 * out(u * 1.3) * (0.5 + 0.6 * noise(i)));
+      c.fillStyle = i % 2 ? C.main : C.pale;
+      const s = k > 0.5 ? 2 : 1;
+      c.fillRect(cos(a) * d, sin(a) * d + u * u * 5, s, s);
+    }
+  }
+  const ozHit = (c, z, t, u) => spatter(c, z, t, u, z.radius > 10 ? 4 : 3, 2.4);
+  function downfallHit(c, z, t, u) {
+    spatter(c, z, t, u, 5, 3.4);
+    crackle(c, 0, 0, z.radius * (0.6 + 0.6 * out(u * 1.5)), 3, floor(t * 20), 1.3 * (1 - u), 0.7);
+  }
+
+  // Lightning out of the sky onto the target, and it runs outward over the ground to the edge of the hit
+  function thunder(c, z, t, u, tall) {
+    const r = z.radius, k = 1 - u, step = floor(t * 22);
+    if (t < 0.2) {
+      const from = z.from ? [z.from.x - z.x, z.from.y - z.y - 15] : [r * 0.25, -tall];
+      bolt(c, ...from, 0, 0, step * 7 + z.x, 2.6 * (1 - t / 0.24), true);
+      if (tall > 60) bolt(c, from[0] - 10, from[1], 0, 0, step * 5 + 3, 1.4 * (1 - t / 0.24));
+    }
+    star(c, 0, 0, r * 0.7 * (1 - clamp(t / 0.22)), PI / 4);
+    const go = out(u * 1.7);
+    plumes(c, r * go, clamp(k * 1.25), tall > 60 ? 12 : 8, z.x * 0.7);
+    if (u < 0.8) for (let i = 0; i < 6; i++) {
+      const a = i * TAU / 6 + noise(i + step) * 0.6, far = r * go * (0.8 + 0.25 * noise(step + i * 3));
+      if (noise(i * 7 + step) > 0.2) bolt(c, cos(a) * far * 0.35, sin(a) * far * 0.35, cos(a) * far, sin(a) * far, i + step * 3, 1.2 * k);
+    }
+  }
+  const retribution = (c, z, t, u) => thunder(c, z, t, u, 70);
+  const ravenBolt = (c, z, t, u) => { thunder(c, z, t, u, 26); feathers(c, 0, 0, z.radius, u, 3, z.x, 8); };
+
+  // Undone Be Thy Sinful Hex: his bolt, and an eye opens on the enemy for a moment
+  function sinfulHex(c, z, t, u) {
+    const r = z.radius, k = 1 - u, step = floor(t * 24), open = clamp(t / 0.07) * clamp((1 - u) * 2.4);
+    if (t < 0.16) bolt(c, z.from.x - z.x, z.from.y - z.y - 15, 0, 0, step + z.x, 1.6 * (1 - t / 0.2), true);
+    const w = r * 1.05, h = r * 0.62 * open;
+    if (h > 1) {
+      for (const [color, f] of [[C.main, 1], [C.ink, 0.74]]) {
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(-w * f, 0);
+        c.quadraticCurveTo(0, -h * 2 * f, w * f, 0);
+        c.quadraticCurveTo(0, h * 2 * f, -w * f, 0);
+        c.fill();
+      }
+      poly(c, C.white, [0, -h * 0.75, h * 0.26, 0, 0, h * 0.75, -h * 0.26, 0]);
+      for (const s of [-1, 0, 1]) line(c, C.pale, 1, [s * w * 0.5, -h * 1.1 - 2, s * w * 0.62, -h * 1.1 - 5 * k - 2]); // lashes of light
+    }
+  }
+
+  // 123.0-123.9: a ball of white lightning with wings in it bursts, and dark feathers fly out. At the edge of the hit the ground crackles.
+  function ozArrives(c, z, t) {
+    const y = -15, before = z.lands ? clamp(t / z.lands) : 1, step = floor(t * 24);
+    if (before < 1) {
+      const r = 4 + 12 * ease(before);
+      for (let i = 0; i < 6; i++) { // light is drawn together
+        const a = i * TAU / 6 + t * 3, far = mix(34, r, ease(before)), near = max(r * 0.6, far - 12);
+        line(c, i % 2 ? C.main : C.pale, 1.4, [cos(a) * far, y + sin(a) * far, cos(a) * near, y + sin(a) * near]);
+      }
+      crackle(c, 0, y, r, 4, step, 1.6);
+      c.fillStyle = C.white;
+      c.beginPath();
+      c.arc(0, y, r * 0.66, 0, TAU);
+      c.fill();
+      return;
+    }
+    const s = t - z.lands, u = clamp(s / 0.95), pop = 1 - clamp(s / 0.26), R = z.radius;
+    if (pop > 0) {
+      for (const side of [-1, 1]) { // the wings of light
+        c.save();
+        c.translate(0, y);
+        c.scale(side, 1);
+        c.rotate(-0.8 + 0.4 * (1 - pop));
+        lightWing(c, 38 * (0.7 + 0.3 * out(s / 0.1)), 1, [[C.main, 1.3 * pop + 0.2], [C.white, pop]]);
+        c.restore();
+      }
+      c.fillStyle = C.white;
+      c.beginPath();
+      c.arc(0, y, 11 * pop, 0, TAU);
+      c.fill();
+    }
+    if (z.lands) { // the hit. After her burst he is simply there
+      const k = 1 - clamp(s / 0.55), go = out(s / 0.32);
+      if (k > 0) {
+        plumes(c, R * go, clamp(k * 1.3), z.strong ? 16 : 12, 0.2 - 0.25 * go);
+        crackle(c, 0, 0, R * go * 0.8, z.strong ? 7 : 5, step, 1.5 * k);
+        if (z.strong) for (let i = 0; i < 5 && s < 0.3; i++) { // Devourer of All Sins: more lightning comes down with him
+          const a = i * TAU / 5 + 0.4, x = cos(a) * R * 0.74, d = sin(a) * R * 0.74;
+          if (s > i * 0.03) bolt(c, x + 5, d - 46, x, d, i * 9 + step, 1.6 * (1 - s / 0.32));
+        }
+      }
+    }
+    feathers(c, 0, 0, z.strong ? 38 : 30, u, z.strong ? 13 : 9, z.x, 15);
+  }
+
+  // He comes apart into feathers and a last bit of light
+  function ozLeaves(c, z, t, u) {
+    const y = -15, k = 1 - clamp(u * 2.2);
+    if (k > 0) crackle(c, 0, y, 14 * (1 - 0.6 * u), 4, floor(t * 22), 1.4 * k);
+    star(c, 0, y, 13 * k);
+    feathers(c, 0, 0, 24, u, 9, z.y, 15);
+  }
+
+  // 167.1-167.6: two great wings of white light open behind her, and lightning stands around her
+  function ravenRises(c, z, t, u) {
+    const open = out(t / 0.16), k = 1 - clamp((t - 0.24) / 0.3), up = -8 * open;
+    if (k > 0) for (const side of [-1, 1]) {
+      c.save();
+      c.translate(side * 3, up);
+      c.scale(side, 1);
+      c.rotate(-0.85 + 0.25 * open - 0.5 * (1 - k));
+      lightWing(c, z.radius * 1.5 * (0.45 + 0.55 * open), open, [[C.deep, 1.5 * k + 0.1], [C.main, 1.15 * k + 0.1], [C.white, 0.85 * k]]);
+      c.restore();
+    }
+    if (t < 0.45) crackle(c, 0, 0, z.radius * (0.55 + 0.5 * out(u * 1.6)), 5, floor(t * 20) * 3, 2 * (1 - t / 0.5), 0.75);
+    arc(c, C.pale, 2 * (1 - u), 0, 0, z.radius * 1.4 * out(u * 1.3), 0, TAU);
+    feathers(c, 0, 0, 46, u, 12, z.x, 12);
+  }
+  // 169.2: she stands there again, in a cage of broken lightning
+  function ravenLands(c, z, t, u) {
+    const k = 1 - u, r = z.radius;
+    star(c, 0, 0, r * (1 - clamp(u * 2)), PI / 4);
+    crackle(c, 0, 0, r * (0.75 + 0.25 * out(u * 2)), 6, floor(t * 18), 2 * k, 0.62);
+    crackle(c, 0, 0, r * 0.55, 4, floor(t * 18) + 40, 1.3 * k, 0.5);
+    feathers(c, 0, 0, 34, u, 9, z.y, 10);
+  }
+
+  // name: [the drawing, half the size of its picture, the size of its light, how strong it is, how high it lies, whether it is gold]
+  const EFFECTS = {
+    downfallRelease: [release, 34, 40, 1, 0], downfallGold: [goldRelease, 28, 22, 0.8, 0, true], goldHit: [goldHit, 20, 14, 0.6, 0, true], ozHit: [ozHit, 24, 20, 0.8, 0], downfallHit: [downfallHit, 34, 32, 0.95, 0], retribution: [retribution, 150, 44, 1, 0],
+    ozArrives: [ozArrives, 72, 52, 1, 15], ozLeaves: [ozLeaves, 40, 24, 0.7, 15], sinfulHex: [sinfulHex, 110, 26, 0.7, 0],
+    ravenRises: [ravenRises, 84, 78, 1, 4], ravenBolt: [ravenBolt, 44, 34, 0.9, 0], ravenLands: [ravenLands, 44, 52, 1, 0],
+  };
+
+  // ---- Oz and the raven ----
+
+  // Where he is now: on the way he rises a little and leans into the turn
+  function ozAt(oz, time, idle) {
+    const k = ease((time - oz.movedAt) / def.oz.moveRest), moving = k < 1, kick = 3 * (1 - clamp((time - oz.shotAt) / 0.18));
+    const x = moving ? mix(oz.fromX, oz.x, k) : oz.x, y = moving ? mix(oz.fromY, oz.y, k) : oz.y;
+    const lift = window.GTD.GameEngine.prototype.OZ_HEIGHT + 1.6 * sin(idle * 2.3 + oz.born * 5) + (moving ? 5 * sin(PI * k) : 0);
+    return { x: x - cos(oz.facing) * kick, y: y - sin(oz.facing) * kick, lift, moving };
+  }
+  const beat = (idle, pace) => floor((idle * pace % 1 + 1) % 1 * 32);
+
+  function drawOz(ctx, renderer, oz, game, layer) {
+    if (!renderer._isSheetReady('oz') || game.time < oz.lands) return;
+    const { time } = game, idle = game.idle ?? time, at = ozAt(oz, time, idle), born = out((time - oz.lands) / 0.3), size = round(OZ_SIZE * (0.35 + 0.65 * born));
+    const frame = beat(idle + oz.born, at.moving ? 2.6 : 1.15);
+    if (layer === 'ground') {
+      light(ctx, at.x, at.y, 20, 0.22 * born); // his glow on the ground, around his shadow
+      return renderer._drawFlightShadow(ctx, 'oz', frame, at.x, at.y, size, renderer.turns.get(oz)?.facing ?? oz.facing, at.lift);
+    }
+    const flash = 1 - clamp((time - oz.shotAt) / 0.2), facing = renderer._turned(oz, oz.facing);
+    // The last second he flickers
+    if (oz.until - time < 1 && floor(time * 10) % 3 === 0) ctx.globalAlpha = 0.45;
+    renderer._drawSheetFrame(ctx, 'oz', frame, at.x, at.y - at.lift, size, facing);
+    ctx.globalAlpha = 1;
+    if (flash > 0) {
+      const x = at.x + cos(oz.facing) * 13, y = at.y - at.lift + sin(oz.facing) * 13;
+      light(ctx, x, y, 15 * flash + 4, 0.8 * flash);
+      TOWER_LIGHT.air(TONE, c => star(c, round(x), round(y), 7 * flash, oz.facing));
+    }
+    const u = (idle * 0.45 + oz.born) % 1, n = floor(idle * 0.45 + oz.born); // now and then he loses a feather
+    if (noise(n) > 0.4) feather(ctx, round(at.x + sin(u * 7 + n) * 6), round(at.y - at.lift * (1 - u) + 2), u * 4 + n, 5 * min(1, (1 - u) * 4));
+  }
+
+  function drawRaven(ctx, renderer, t, game, layer) {
+    const at = game.ravenAt(t), { u } = at, age = game.time - t.raven.start, up = min(1, age / 0.22, (t.raven.until - game.time) / 0.16), size = round(RAVEN_SIZE * (0.5 + 0.5 * up)), lift = RAVEN_LIFT * up;
+    if (layer === 'ground') {
+      dusk(ctx, at.x, at.y, 104, 0.42 * up);
+      if (renderer._isSheetReady('fischl_raven')) renderer._drawFlightShadow(ctx, 'fischl_raven', beat(age, 1.7), at.x, at.y, size, renderer.turns.get(t.raven)?.facing ?? at.angle, lift);
+      return;
+    }
+    light(ctx, at.x, at.y - lift, 46, 0.5 * up);
+    // Feathers and sparks fall behind her
+    for (let i = 1; i <= 9; i++) {
+      const back = i * 0.07 - age % 0.07, when = game.time - back - 0.07;
+      if (when < t.raven.start) continue;
+      const p = game.ravenAt(t, when), n = round((when - t.raven.start) / 0.07), side = (noise(n) - 0.5) * 40, fall = clamp((game.time - when) / 0.65);
+      const x = p.x - sin(p.angle) * side, y = p.y + cos(p.angle) * side - lift * (1 - fall ** 1.5);
+      feather(ctx, round(x), round(y), n * 1.9 + fall * 4, 7.5 * min(1, (1 - fall) * 3), n % 2 ? C.main : C.violet);
+    }
+    const facing = renderer._turned(t.raven, at.angle);
+    // Two ribbons of light run off the tips of her wings, thinner and lower the longer ago
+    TOWER_LIGHT.air(TONE, c => {
+      for (const s of [-1, 1]) {
+        const way = [];
+        for (let i = 0; i <= 14; i++) {
+          const when = game.time - i * 0.03;
+          if (when < t.raven.start + 0.1) break;
+          const p = game.ravenAt(t, when), a = i ? p.angle : facing, far = size * (0.36 - 0.008 * i) * s;
+          way.push([p.x - sin(a) * far - cos(a) * 8, p.y + cos(a) * far - sin(a) * 8 - lift * (1 - i / 30)]);
+        }
+        // The path has corners, the ribbons don't
+        for (let n = 0; n < 5; n++) for (let i = 1; i < way.length - 1; i++) way[i] = [0, 1].map(j => (way[i - 1][j] + 2 * way[i][j] + way[i + 1][j]) / 4);
+        for (const [color, wide, share] of [[C.deep, 4.2, 1], [C.main, 2.6, 0.75], [C.white, 1.2, 0.5]])
+          for (let i = 1; i < way.length * share; i++) line(c, color, max(0.7, wide * up * (1 - i / (15 * share))), [...way[i - 1], ...way[i]]);
+      }
+    });
+    if (renderer._isSheetReady('fischl_raven')) {
+      TOWER_LIGHT.air(TONE, c => {
+        renderer._drawSheetFrame(c, 'fischl_raven', beat(age, 1.7), at.x, at.y - lift, size, facing);
+        // Lightning runs along her wings and down to the ground
+        const step = floor(age * 18), ux = cos(facing), uy = sin(facing), x = at.x, y = at.y - lift;
+        for (const s of [-1, 1]) {
+          const far = size * 0.42 * s;
+          if (noise(step + s) > 0.3) bolt(c, x + ux * 6, y + uy * 6, x - uy * far - ux * 4, y + ux * far - uy * 4, step + s * 3, 1);
+          if (noise(step * 3 + s) > 0.55) bolt(c, x - uy * far * 0.7, y + ux * far * 0.7, at.x - uy * far * 0.9, at.y + ux * far * 0.9, step + s * 5, 1.1, true);
+        }
+      });
+    }
+  }
+
+  // ---- Shots ----
+
+  // Returns true if the shot is one of hers.
+  function shot(ctx, p, time) {
+    if (!p.oz && !p.downfall) return false;
+    const ux = cos(p.angle), uy = sin(p.angle), low = p.lift ? p.lift * clamp(1 - (1.4 - p.life) / 0.22) : 0, x = p.x, y = p.y - low;
+    const along = (d, s = 0) => [x + ux * d - uy * s, y + uy * d + ux * s];
+    if (p.oz) { // 215.0: small and white, with a thin violet tail
+      const k = p.joint ? 0.72 : 1;
+      light(ctx, x, y, 14 * k, 0.75);
+      TOWER_LIGHT.air(TONE, c => {
+        poly(c, C.violet, [...along(4 * k), ...along(0, 2.6 * k), ...along(-19 * k), ...along(0, -2.6 * k)]);
+        poly(c, C.pale, [...along(5 * k), ...along(1, 1.9 * k), ...along(-9 * k), ...along(1, -1.9 * k)]);
+        star(c, x, y, 5.5 * k, p.angle + floor(time * 30) * 0.8);
+      });
+      return true;
+    }
+    const arrow = (c, main) => {
+      line(c, C.pale, 1.6, [...along(-7), ...along(3)]);
+      poly(c, C.white, [...along(6), ...along(1.5, 2), ...along(2.5), ...along(1.5, -2)]);
+      poly(c, main, [...along(-5), ...along(-8.5, 2.2), ...along(-7), ...along(-8.5, -2.2)]);
+    };
+    if (p.downfall < 2) { // 70.9, 71.5, 72.2: a long thin streak of gold, white at its head. It starts at the bow, so it grows as it flies.
+      const k = p.big > 2 ? 1.25 : 1, tail = min((p.big > 2 ? 34 : 27), hypot(p.x - p.from.x, p.y - p.from.y) + 4);
+      light(ctx, x, y, 14 * k, 0.55, GOLD_LIGHT);
+      TOWER_LIGHT.air(GOLD_TONE, c => {
+        poly(c, GOLD.deep, [...along(6), ...along(0, 2.1 * k), ...along(-tail), ...along(0, -2.1 * k)]);
+        poly(c, GOLD.main, [...along(7), ...along(0, 1.6 * k), ...along(-tail * 0.8), ...along(0, -1.6 * k)]);
+        poly(c, GOLD.white, [...along(7), ...along(1, 1.1 * k), ...along(-tail * 0.42), ...along(1, -1.1 * k)]);
+      });
+      return true;
+    }
+    light(ctx, x, y, 22, 0.8);
+    TOWER_LIGHT.air(TONE, c => {
+      const step = floor(time * 24);
+      poly(c, C.deep, [...along(7), ...along(-2, 4.4), ...along(-28), ...along(-2, -4.4)]);
+      poly(c, C.main, [...along(7), ...along(-1, 3), ...along(-20), ...along(-1, -3)]);
+      poly(c, C.white, [...along(7), ...along(0, 1.5), ...along(-12), ...along(0, -1.5)]);
+      for (const s of [-1, 1]) bolt(c, ...along(2, s * 2), ...along(-15 - 5 * noise(step + s), s * (4 + 4 * noise(step))), step + s, 0.9);
+      arrow(c, C.main);
+    });
+    return true;
+  }
+
+  // ---- Every frame ----
+
+  function ground(ctx, game, renderer) {
+    const { strokePixelCircle, fillPixelCircle } = window.GTD.pixel;
+    for (const z of game.enemyCombat.zones) {
+      if (!EFFECTS[z.vfx]) continue;
+      const [, , r, k, high, gold] = EFFECTS[z.vfx], t = z.maxLife - z.life, u = t / z.maxLife, lands = z.vfx === 'ozArrives' ? z.lands : 0;
+      if (z.vfx === 'ravenRises') dusk(ctx, z.x, z.y, 130, 0.6 * clamp(t / 0.08) * (1 - u));
+      if (z.vfx === 'ozArrives') dusk(ctx, z.x, z.y, z.radius * 1.9, 0.4 * (t < lands ? t / lands : 1 - clamp((t - lands) / 0.7)));
+      const power = t < lands ? 0.6 * t / lands : (1 - (t - lands) / (z.maxLife - lands)) ** 3;
+      light(ctx, z.x, z.y - high * 0.5, r, k * power, gold ? GOLD_LIGHT : BLUE_LIGHT);
+    }
+    const chosen = game.getSelectedTower();
+    for (const oz of game.ozes) {
+      if (oz.tower === chosen && !game.aimingId) strokePixelCircle(ctx, oz.x, oz.y, game.ozRange(oz), 'rgba(143, 148, 255, 0.6)', true);
+      drawOz(ctx, renderer, oz, game, 'ground');
+    }
+    for (const t of game.towers) if (t.raven) drawRaven(ctx, renderer, t, game, 'ground');
+    // Where Oz would go
+    if (!game.aimingId || !game.hoverPos) return;
+    const t = game.towers.find(o => o.id === game.aimingId);
+    if (t?.charId !== 'fischl') return;
+    const { x, y } = game.hoverPos, { range, ozRange } = game.getTowerStats(t), idle = game.idle ?? game.time;
+    strokePixelCircle(ctx, t.x, t.y, range, 'rgba(255, 255, 255, 0.75)', true);
+    if (!game.kurageReaches(t, game.hoverPos)) {
+      strokePixelCircle(ctx, x, y, 9, 'rgba(255, 110, 110, 0.95)');
+      return;
+    }
+    strokePixelCircle(ctx, x, y, ozRange, 'rgba(143, 148, 255, 0.9)', true);
+    if (!game.ozOf(t)) fillPixelCircle(ctx, x, y, t.level >= def.devourer.level ? def.devourer.radius : def.oz.radius, 'rgba(132, 120, 255, 0.24)');
+    if (!renderer._isSheetReady('oz')) return;
+    ctx.globalAlpha = 0.65;
+    renderer._drawSheetFrame(ctx, 'oz', beat(idle, 1.15), x, y - 15, OZ_SIZE, atan2(y - t.y, x - t.x));
+    ctx.globalAlpha = 1;
+  }
+
+  function air(ctx, game, renderer) {
+    for (const oz of game.ozes) drawOz(ctx, renderer, oz, game, 'air');
+    for (const t of game.towers) if (t.raven) drawRaven(ctx, renderer, t, game, 'air');
+    for (const t of game.towers) if (t.charId === 'fischl' && t.windup && !t.raven && t.move === 'normal' && game.downfallStep(t) === 4) charge(ctx, t, game);
+    for (const z of game.enemyCombat.zones) {
+      if (!EFFECTS[z.vfx]) continue;
+      const [draw, half, , , , gold] = EFFECTS[z.vfx], t = z.maxLife - z.life;
+      TOWER_LIGHT.air(gold ? GOLD_TONE : TONE, c => pixelated(c, z.x, z.y, gold ? GOLD_TONES : TONES, p => draw(p, z, t, t / z.maxLife), half));
+    }
+  }
+
+  // 81.4-82.2: while she draws the charged arrow, light is drawn to the bow, lightning jumps around her hand and a thin ring closes
+  function charge(ctx, t, game) {
+    const k = clamp((1 - t.attackAnim) / 0.5), x = round(t.x + 11 * cos(t.facing)), y = round(t.y + 11 * sin(t.facing)), step = floor(game.time * 24);
+    light(ctx, x, y, 12 + 14 * k, 0.35 + 0.5 * k);
+    TOWER_LIGHT.air(TONE, c => pixelated(c, x, y, TONES, p => {
+      arc(p, C.main, 1.4, 0, 0, mix(24, 9, ease(k)), step, step + 4.4);
+      crackle(p, 0, 0, 5 + 4 * k, 3, step * 3, 1.2 * (0.5 + 0.5 * k));
+      for (let i = 0; i < 6; i++) {
+        const a = i * TAU / 6 + noise(i) + k, d = mix(26, 5, (k + noise(i * 3)) % 1);
+        p.fillStyle = i % 2 ? C.pale : C.main;
+        p.fillRect(cos(a) * d, sin(a) * d, 2, 1);
+      }
+      star(p, 0, 0, 9 * k ** 3, t.facing);
+    }, 32));
+  }
+
+  // She is the raven, so she isn't standing there. While she shoots, each of her five shots has its own 8 pictures.
+  const JUMP = [0, 3, 6, 7, 6, 3, 0, 0]; // the fourth is shot in the air
+  function pose(t, game) {
+    if (t.raven) return { gone: true };
+    if (!(t.attackAnim > 0) || t.move !== 'normal') return null;
+    const step = game.downfallStep(t), f = min(7, floor((1 - t.attackAnim) * 8 + 1e-6)), lift = step === 3 ? JUMP[f] : 0;
+    return { sheet: 'fischl_shots', frame: step * 8 + f, scale: 1, lift, dy: -lift };
+  }
+
+  window.GTD.FISCHL_VFX = { ground, air, shot, pose };
+})();
+
+;
 // src/aether-vfx.js
 // Aether's moves in all seven elements, redrawn after the real ones. Drawing only: the hits come from src/game.js.
 // Anemo: https://www.youtube.com/watch?v=pv4Vtn9IvHA from 10 to 18 s. Geo, Electro, Dendro and Hydro: the "(Aether) Preview" pictures of each
@@ -44805,11 +52592,19 @@ window.GTD = window.GTD || {};
     if (u < 0.25) blob(c, white, x, y, r * 0.34 * (1 - u * 4), seed);
   }
 
-  // His arrow is a long narrow shaft of light (0.56 and 2.4 s). The charged one is a thick beam of white water.
+  // ---- His normal attacks, after https://www.youtube.com/watch?v=K9a-p0g90Sg ----
+  // His plain arrows shine gold (2.96 to 6.0 s): a long straight shaft that thins to a pale streak. A thin trail of water behind it shows
+  // that they are Hydro here. The charged one is a thick beam of white water.
   shots.childe = (ctx, p, time) => {
-    const full = p.arrow === 'charged', age = 1.4 - p.life, long = min(full ? 46 : 36, age * Math.hypot(p.vx, p.vy) + 6), [deep, color, pale, white] = PAINT.tide, w = full ? 3.4 : 1.7;
-    bloom(ctx, p.x, p.y, full ? 24 : 11, 'tide', full ? 0.75 : 0.4);
-    light.air('tide', c => {
+    const full = p.arrow === 'charged', age = 1.4 - p.life, flown = age * Math.hypot(p.vx, p.vy), long = min(full ? 46 : 40, flown + 6), tone = full ? 'tide' : 'star', [deep, color, pale, white] = PAINT[tone], w = full ? 3.4 : 1.8;
+    bloom(ctx, p.x, p.y, full ? 24 : 12, tone, full ? 0.75 : 0.5);
+    if (!full) light.air('tide', c => {
+      c.translate(round(p.x), round(p.y));
+      c.rotate(p.angle);
+      const far = min(62, flown + 6);
+      for (const [shade, k] of [[PAINT.tide[1], 1.1], [PAINT.tide[2], 0.6]]) polygon(c, shade, -long * 0.55, -k, -far, 0, -long * 0.55, k);
+    });
+    light.air(tone, c => {
       c.translate(round(p.x), round(p.y));
       c.rotate(p.angle);
       for (const [shade, l, k] of [[deep, 1, 1.2], [color, 0.92, 0.9], [pale, 0.72, 0.62], [white, 0.5, 0.36]]) polygon(c, shade, full ? 7 : 4, 0, 1, -w * k, -long * l, 0, 1, w * k);
@@ -44821,6 +52616,7 @@ window.GTD = window.GTD || {};
     });
   };
   zones.childe_release = (ctx, z, t, u) => { // 1.84 and 3.68 s: a ring where the arrow leaves the bow. Charged (2.24 to 2.64 s) it is a white flash and two wide arcs.
+    if (z.plain) return goldRelease(ctx, z, t, u);
     const { x, y, angle: a, full } = z, [, color, pale, white] = PAINT.tide, r = full ? 17 : 8;
     bloom(ctx, x, y, r * 1.9, 'tide', (1 - u) ** 2);
     light.air('tide', c => {
@@ -44831,6 +52627,21 @@ window.GTD = window.GTD || {};
       drops(c, x, y, r * 1.2, t, z.maxLife, 8, a * 7, PAINT.tide);
     });
   };
+  // A plain shot leaves the bow (3.28 to 3.44 s): a ball of golden light for a moment, a ring that opens across the arrow's way, and a streak ahead
+  function goldRelease(ctx, { x, y, radius: r, angle: a }, t, u) {
+    const [deep, color, pale, white] = PAINT.star, open = out(u * 1.8), thin = 1 - u;
+    bloom(ctx, x, y, r * 2.2, 'star', (1 - u) ** 2);
+    light.air('star', c => {
+      c.translate(x, y);
+      c.rotate(a);
+      hoop(c, color, 2.4 * thin, r * 0.5 * open, 0, r * 0.32 * open, r * 1.05 * open);
+      hoop(c, white, 1.1 * thin, r * 0.5 * open, 0, r * 0.32 * open, r * 1.05 * open);
+      hoop(c, pale, 1.4 * thin, r * 1.2 * open, 0, r * 0.18 * open, r * 0.6 * open);
+      for (const [shade, w, far] of [[deep, 2.6, 3], [pale, 1.6, 2.6], [white, 0.8, 2.2]]) spike(c, shade, 0, 0, 0, r * 2.4 * u, r * far * (0.5 + open * 0.5), w * thin);
+      if (t < 0.09) for (const [shade, k] of [[color, 0.72], [white, 0.46]]) blob(c, shade, 0, 0, r * k * (1 - t / 0.13), 3);
+      for (let i = 0; i < 5; i++) shard(c, r * (0.3 + 1.4 * u) * cos(i * 2.4), r * (0.3 + 1.1 * u) * sin(i * 2.4), i * 2.4, 2.6 * thin + 0.4, 1, color, white);
+    });
+  }
   zones.childe_arrowHit = (ctx, z, t, u) => {
     bloom(ctx, z.x, z.y, z.radius * 1.5, 'tide', (1 - u) ** 2);
     light.air('tide', c => waterStar(c, z.x, z.y, z.radius, u, z.x, PAINT.tide));
@@ -44871,22 +52682,135 @@ window.GTD = window.GTD || {};
     });
   };
 
-  // His cuts (0.8 to 3.6 s of the melee attacks): a wide crescent, almost white, with a thin circle of water that runs on behind it
+  // ---- His blades: six cuts in a row (32.7 to 35.4 s), and in the Delusion the same in violet with lightning ----
+  // Each is drawn around him with x toward the enemy. What is bright and thick stays in front of him, where it hits, thin water closes the loops behind.
+  const arc = (c, r, from, to, w, [deep, color, pale, white]) => {
+    for (const [shade, k, off] of [[deep, 1, 0], [color, 0.8, 0.5], [pale, 0.56, 1], [white, 0.3, 1.6]]) band(c, 0, 0, r - off, from, to, w * k, shade);
+  };
+  const tilted = (c, turn, flat, draw, x = 0, y = 0) => { c.save(); c.translate(x, y); c.rotate(turn); c.scale(1, flat); draw(); c.restore(); };
+  // A straight cut from one point to another: thick in the middle, pointed at both ends. It is drawn from its start and leaves from there too.
+  const gash = (c, x1, y1, x2, y2, w, u, [deep, color, pale, white]) => {
+    const at = k => [x1 + (x2 - x1) * k, y1 + (y2 - y1) * k], from = clamp((u - 0.35) / 0.65) ** 1.5, to = out(u * 4), a = Math.atan2(y2 - y1, x2 - x1), thin = 1 - u * 0.7;
+    if (to - from < 0.03) return;
+    const [ax, ay] = at(from), [bx, by] = at(to), [mx, my] = at((from + to) / 2);
+    for (const [shade, k] of [[deep, 1], [color, 0.78], [pale, 0.5], [white, 0.26]]) polygon(c, shade, ax, ay, mx - sin(a) * w * k * thin, my + cos(a) * w * k * thin, bx, by, mx + sin(a) * w * k * thin, my - cos(a) * w * k * thin);
+  };
+  const BLOWS = [
+    // 1 (32.8 s): both blades run through one tilted loop
+    (c, r, t, u, paint) => {
+      const head = 1.25 - 2.5 * out(u * 2.4), tail = 1.25 - 2.5 * clamp((u - 0.35) / 0.65), thin = 1 - u * 0.6;
+      tilted(c, 0.35, 0.82, () => {
+        band(c, 0, 0, r * 0.84, 1.3 + 2 * u, 5, 1.8 * (1 - u), paint[2]);
+        arc(c, r * 1.06, tail, head, r * 0.24 * thin, paint);
+        arc(c, r * 0.72, tail + 0.2, head + 0.35, r * 0.12 * thin, paint);
+      });
+    },
+    // 2 (33.0 to 33.2 s): a wide low circle, and one blade straight through it
+    (c, r, t, u, paint) => {
+      const go = out(u * 1.9), thin = 1 - u;
+      tilted(c, -0.12, 0.9, () => {
+        band(c, 0, 0, r * 0.94, 1 + 5.2 * clamp(u * 1.3), 1 + 5.2 * go, 3 * thin + 0.6, paint[1]);
+        band(c, 0, 0, r * 0.94, 1.2 + 5.2 * clamp(u * 1.3), 1 + 5.2 * go, 1.4 * thin + 0.3, paint[3]);
+        arc(c, r * 1.02, -1.15 + 1.9 * clamp((u - 0.4) / 0.6), -1.15 + 2.3 * out(u * 2.6), r * 0.2 * (1 - u * 0.6), paint);
+      });
+      gash(c, -r * 0.35, r * 0.55, r * 0.92, -r * 0.42, r * 0.06, u, paint);
+    },
+    // 3 (33.3 to 33.5 s): a large arc with two straight cuts crossed in front of him
+    (c, r, t, u, paint) => {
+      band(c, 0, 0, r * 0.98, -1.1 - 1.6 * u, 1.1 + 1.6 * u, 3.2 * (1 - u) + 0.4, paint[1]);
+      band(c, 0, 0, r * 0.98, -0.9 - 1.6 * u, 0.9 + 1.6 * u, 1.5 * (1 - u) + 0.3, paint[3]);
+      gash(c, r * 0.12, -r * 0.62, r * 0.98, r * 0.52, r * 0.115, u, paint);
+      gash(c, r * 0.12, r * 0.62, r * 0.98, -r * 0.52, r * 0.115, clamp(u * 1.15 - 0.12), paint);
+    },
+    // 4 (33.7 to 34.0 s): two tall narrow loops side by side as he leaps
+    (c, r, t, u, paint) => {
+      for (const side of [-1, 1]) {
+        const v = clamp(side > 0 ? u : u * 1.15 - 0.12), start = side * 2.6, thin = 1 - v * 0.6;
+        tilted(c, side * 0.32, 0.46, () => {
+          band(c, 0, 0, r * 0.44, 0, 6.28, 1.8 * (1 - v), paint[2]);
+          arc(c, r * 0.5, start - side * 5 * clamp((v - 0.35) / 0.65), start - side * 5 * out(v * 2.2), r * 0.21 * thin, paint);
+        }, r * 0.52, side * r * 0.24);
+      }
+    },
+    // 5 (34.3 to 34.7 s): he turns the joined spear at the height of his shoulders, a flat double ring
+    (c, r, t, u, paint) => {
+      const go = out(u * 1.5), thin = 1 - u;
+      tilted(c, 0.1, 0.72, () => {
+        for (const half of [0, PI]) band(c, 0, 0, r * 0.8, half + 5 * clamp(u * 1.2), half + 0.6 + 5 * go, 3.4 * thin + 0.5, half ? paint[2] : paint[3]);
+      });
+      tilted(c, 0, 0.94, () => arc(c, r * 1.02, -1.2 + 2 * clamp((u - 0.4) / 0.6), -1.2 + 2.4 * out(u * 2.4), r * 0.22 * (1 - u * 0.6), paint));
+      band(c, 0, 0, r * 0.5, -0.9, 0.9, 2 * thin, paint[1]);
+    },
+    // 6 (34.8 to 35.4 s): a low circle, then a huge white wave with crossed streaks, and water flies off it
+    (c, r, t, u, paint) => {
+      const low = clamp(u / 0.45), v = clamp((u - 0.14) / 0.86), thin = 1 - v * 0.75;
+      if (low < 1) tilted(c, 0, 0.8, () => { for (const [shade, w] of [[paint[1], 4], [paint[3], 2]]) band(c, 0, 0, r * 0.7, -2.6 + 5 * low * low, -2.6 + 5.6 * out(low * 1.6), w * (1 - low) + 0.5, shade); });
+      if (!v) return;
+      arc(c, r * 1.04, 1.12 - 1.9 * clamp((v - 0.45) / 0.55), 1.12 - 2.25 * out(v * 2.8), r * 0.4 * thin, paint);
+      gash(c, r * 0.05, r * 0.5, r * 1.02, -r * 0.3, r * 0.07, v, paint);
+      gash(c, r * 0.05, -r * 0.45, r * 1.02, r * 0.38, r * 0.07, clamp(v * 1.15 - 0.12), paint);
+      for (let i = 0; i < 12; i++) {
+        const a = (noise(i * 3) - 0.5) * 2, d = r * (0.55 + (0.35 + 0.25 * noise(i)) * out(v * 1.4));
+        shard(c, cos(a) * d, sin(a) * d, a + 0.6 * (noise(i * 7) - 0.5), 5 * (1 - v) + 0.8, 1.6, i % 3 ? paint[2] : paint[1], paint[3]);
+      }
+    },
+  ];
+  // Also for the boss's Raging Tide, see `tide` in childe-whale.js
+  function blow(c, r, step, u, life, tone) {
+    const paint = PAINT[tone];
+    c.globalAlpha *= min(1, (1 - u) * 4);
+    BLOWS[step](c, r, u * life, u, paint);
+    const spray = step === 1 ? -0.4 : step === 3 ? 0 : -0.9; // drops where the blade comes out
+    if (step !== 5) for (let i = 0; i < 6; i++) shard(c, cos(spray) * r * 0.86 + (4 + 14 * u) * cos(i * 2.4) * noise(i + 2), sin(spray) * r * 0.86 + (4 + 14 * u) * sin(i * 2.4) * noise(i + 2), i * 2.4, 3 * (1 - u) + 0.6, 1.2, paint[1], paint[3]);
+    if (tone === 'volt') for (let i = 0; i < 2; i++) {
+      const a = -0.8 + 1.2 * i + 0.4 * noise(floor(u * 5) + i * 7);
+      bolt(c, cos(a) * r * 0.45, sin(a) * r * 0.45, cos(a + 0.4) * r * 1.02, sin(a + 0.4) * r * 1.02, floor(u * 5) + i * 7, 0.9 * (1 - u));
+    }
+  }
   function cut(ctx, s) {
-    const tone = light.cutTone(s), paint = PAINT[tone], [deep, color, pale, white] = paint, t = 1 - s.life / s.maxLife, dir = s.swingDir > 0 ? 1 : -1, { x, y, range: r, angle } = s;
-    const head = out(t / 0.45), tail = clamp((t - 0.3) / 0.7) ** 1.2, thin = 1 - t * 0.6, at = k => angle + dir * s.coneAngle * (k - 0.5);
+    const tone = light.cutTone(s), u = 1 - s.life / s.maxLife, { x, y, range: r, angle, step = 0 } = s;
     light.reach(ctx, s);
-    bloom(ctx, x + cos(at(head)) * r * 0.75, y + sin(at(head)) * r * 0.75, 20, tone, 0.6 * (1 - t));
+    bloom(ctx, x + cos(angle) * r * 0.7, y + sin(angle) * r * 0.7, step === 5 ? 34 : 24, tone, (step === 5 ? 0.8 : 0.6) * (1 - u));
     light.air(tone, c => {
-      c.globalAlpha = min(1, (1 - t) * 3);
-      for (const [shade, w, off] of [[deep, 15, 0], [color, 12, 0.6], [pale, 8.5, 1.2], [white, 4.6, 1.8]]) band(c, x, y, r - w * 0.45 * thin - off, at(tail), at(head), w * thin, shade);
-      for (const [k, w] of [[0.66, 2.4], [0.5, 1.6]]) band(c, x, y, r * k, at(tail - 0.1), at(head - 0.12), w * thin, k > 0.6 ? pale : color);
-      const ring = at(head); // the water runs on past the cut, most of the way around him
-      band(c, x, y, r * 0.86, ring - dir * 3.9, ring - dir * 1, 1.3 * thin, pale);
-      const tip = [x + cos(ring) * r * 0.9, y + sin(ring) * r * 0.9];
-      for (let i = 0; i < 7; i++) shard(c, tip[0] + cos(ring + dir * 1.4 + (i - 3) * 0.3) * (4 + 12 * t) * noise(i + 2), tip[1] + sin(ring + dir * 1.4 + (i - 3) * 0.3) * (4 + 12 * t) * noise(i + 2), ring + i, 3 * (1 - t) + 0.8, 1.3, color, white);
-      if (tone === 'volt') for (let i = 0; i < 2; i++) { const k = head * (0.3 + 0.5 * i); bolt(c, x + cos(at(k)) * r * 0.45, y + sin(at(k)) * r * 0.45, x + cos(at(k + 0.16)) * r * 1.02, y + sin(at(k + 0.16)) * r * 1.02, floor(t * 12) + i * 7, 0.9 * (1 - t)); }
+      c.translate(round(x), round(y));
+      c.rotate(angle);
+      blow(c, r - 1, step, u, s.maxLife, tone);
     });
+  }
+
+  // How he moves in each of them, by picture 0 to 8. Arrow and blade leave on picture 4. `turn` in radians, `go` px toward the enemy, `lift` px off the ground.
+  const LOOSE = [
+    { go: [0, 0, 0, 0, -2, -2, -1, 0, 0] },
+    { turn: [-0.6, -0.35, -0.1, 0, 0, 0.15, 0.3, 0.12, 0], go: [0, 0, 0, 0, -2, -2, -1, 0, 0] },
+    { turn: [0.7, 0.4, 0.1, 0, 0, -0.15, -0.25, -0.05, 0], go: [0, 0, 0, 0, -2, -2, -1, 0, 0] },
+    { turn: [-TAU, -4, -1.2, 0, 0, 0, 0, 0, 0], go: [0, 1, 2, 2, -1, -1, 0, 0, 0] },
+    { turn: [0.5, 0.25, 0.05, 0, 0, -0.35, -0.5, -0.15, 0], go: [0, 0, 0, 0, -2, -3, -1, 0, 0] },
+    { go: [0, -1, -2, -2, -5, -4, -3, -1, 0] },
+  ];
+  const DANCE = [
+    { turn: [0.3, 0.8, 1, 0.4, -0.4, -0.6, -0.35, -0.1, 0], go: [0, -2, -2, 1, 5, 5, 3, 1, 0] },
+    { turn: [0, -0.4, -0.6, 1.4, 4, 5.7, TAU, TAU, TAU], go: [0, 0, 0, 2, 3, 3, 2, 1, 0] },
+    { go: [0, -2, -4, 2, 8, 7, 4, 1, 0] },
+    { turn: [-0.3, -0.7, -0.9, -0.3, 0.2, 0.25, 0.1, 0, 0], lift: [0, 0, 0, 4, 9, 8, 4, 1, 0], go: [0, -1, -1, 2, 4, 4, 2, 1, 0] },
+    { go: [0, 0, 1, 2, 3, 3, 2, 1, 0] },
+    { turn: [0, -0.5, -0.8, 2.4, 5.2, TAU, TAU, TAU, TAU], go: [0, -2, -3, 2, 8, 8, 5, 2, 0] },
+  ];
+  const figure = (moves, k) => {
+    const i = min(7, floor(k)), part = table => table ? table[i] + (table[i + 1] - table[i]) * min(1, k - i) : 0;
+    return { turn: part(moves.turn), go: part(moves.go), lift: part(moves.lift) };
+  };
+  function pose(t, game) {
+    if (!(t.attackAnim > 0) || t.move !== 'normal') return null;
+    const form = game.childeForm(t), sheet = { bow: 'childe_shots', blades: 'childe_combo', delusion: 'childe_electro_combo' }[form] ?? 'childe_shots';
+    const step = t.cutStep ?? 0, k = min(7.99, (1 - t.attackAnim) * 8 + 1e-6), { turn, go, lift } = figure((form === 'bow' ? LOOSE : DANCE)[step], k), facing = t.facing ?? 0;
+    return { sheet, frame: step * 8 + floor(k), scale: 1, turn, lift, dx: round(cos(facing) * go), dy: round(sin(facing) * go - lift) };
+  }
+  // The boss with his electro blades does the same six cuts in his Raging Tide. The hit still lands when his cast ends.
+  function bossPose(e, ready, stunned) {
+    const cast = e.cast?.ability.id === 'tide' ? e.cast : null, after = !e.cast && !e.dash && e.attackAnim > 0 && e.attackSpriteKey === 'childe_delusion_combo';
+    if (e.phase !== 1 || e.transition || stunned || !cast && !after || !ready('childe_electro_combo')) return null;
+    const k = cast ? 3.99 * clamp(1 - cast.remaining / cast.duration) : 4 + min(3.99, (0.8 - e.attackAnim) / 2.2 / 0.045), step = e.cutStep ?? 0, { turn, lift } = figure(DANCE[step], k);
+    return { own: true, spriteKey: 'childe_electro_combo', frame: step * 8 + floor(k), turn, rise: lift };
   }
   zones.childe_cutHit = (ctx, z, t, u) => {
     const tone = z.volt ? 'volt' : 'tide';
@@ -44964,7 +52888,7 @@ window.GTD = window.GTD || {};
     });
   };
 
-  window.GTD.CHILDE_VFX = { cut };
+  window.GTD.CHILDE_VFX = { cut, blow, pose, bossPose };
 })();
 
 ;
@@ -46619,38 +54543,6 @@ window.GTD = window.GTD || {};
     px().spark(c, p.x, p.y - p.lift, '#ffffff', round(1.5 + p.size));
   }
 
-  // The Nightsoul bar, traced from `Chasca nightsoul bar.png`: a blade with a long point, a barb, a hard shoulder and a sharp foot.
-  // Pyro Aether has the same one in his color.
-  const BLADE = (() => {
-    const at = list => list.map(([x, y]) => [(x - 222) / 456, (y - 320) / 456]);
-    return {
-      edge: at([[52, 80], [120, 150], [258, 262], [246, 330], [262, 398], [298, 456], [396, 535], [244, 556], [262, 518], [216, 492], [150, 424], [172, 424], [140, 370], [112, 290], [58, 234], [118, 254], [98, 172]]),
-      body: at([[112, 166], [236, 274], [222, 336], [240, 408], [278, 468], [340, 520], [276, 530], [290, 502], [240, 474], [184, 398], [148, 312], [134, 256], [140, 238]]),
-      core: at([[150, 250], [176, 270], [196, 330], [188, 326], [214, 392], [206, 388], [246, 452], [290, 494], [246, 470], [196, 396], [160, 308]]),
-      barbs: at([[226, 338], [200, 352], [230, 366], [238, 404], [214, 414], [250, 430]]),
-    };
-  })();
-  function soulBar(c, x, y, share, colors, low) {
-    const tall = 27, put = list => list.flatMap(([px0, py0]) => [x + px0 * tall, y + py0 * tall]), draw = (color, part) => px().polygon(c, color, ...put(part));
-    draw('#0b1230', BLADE.edge);
-    draw('#2b4468', BLADE.body);
-    if (share > 0.01) {
-      // It runs dry from the top, with a slanted edge
-      const top = y + (166 + (530 - 166) * (1 - share) - 320) / 456 * tall;
-      c.save();
-      c.beginPath();
-      c.moveTo(x - tall, top - 4);
-      c.lineTo(x + tall, top + 4);
-      c.lineTo(x + tall, y + tall);
-      c.lineTo(x - tall, y + tall);
-      c.clip();
-      draw(low ? '#ffffff' : colors[1], BLADE.body);
-      draw(low ? '#ffffff' : colors[2], BLADE.core);
-      c.restore();
-    }
-    for (const n of [0, 3]) draw('#0b1230', BLADE.barbs.slice(n, n + 3));
-  }
-
   // ---- In the air -----------------------------------------------------------------
 
   function flight(c, t, lift, time) {
@@ -47042,14 +54934,856 @@ window.GTD = window.GTD || {};
     for (const z of game.enemyCombat.zones) if (z.vfx !== 'chascaGust' && MOVES[z.vfx]) MOVES[z.vfx](ctx, z, age(z));
     for (const t of game.towers) {
       const bar = t.nightsoul;
-      if (!bar || !NIGHTSOUL) continue;
-      const share = clamp(bar.points / bar.max), tone = t.charId === 'chasca' ? 'soul' : 'pyro', lift = t.charId === 'chasca' ? heightOf(t, game) : 0;
+      if (!bar || !NIGHTSOUL?.bar) continue;
+      const share = clamp(bar.points / bar.max), lift = t.charId === 'chasca' ? heightOf(t, game) : 0;
       const low = share < 0.25 && Math.floor(game.time * 6) % 2;
-      L.air(tone, c => soulBar(c, t.x + (t.charId === 'chasca' ? barSide(t) * 38 : 24), t.y - lift + 6, share, L.PAINT[tone], low));
+      NIGHTSOUL.bar(ctx, t.charId, t.x + (t.charId === 'aether' ? 32 : barSide(t) * 44), t.y - lift + 6, share, low, idle(game)); // nightsoul-vfx.js
     }
   }
 
   window.GTD.CHASCA_VFX = { ground, air, pose, cartridge, bladeStar, MOVES };
+})();
+
+;
+// src/nightsoul-vfx.js
+// The Nightsoul bars beside everyone from Natlan. Each one is traced from its own picture, and all of them glow:
+//   Chasca   `reference images/Chasca/Chasca nightsoul bar with flames.png`: a dark blade, lilac inside its edge, teal where it is full.
+//   Mavuika  `reference images/Mavuika/Mavuika nightsoul bar.png`: a red wing with ribs and barbs, a golden edge, yellow fire up its left side.
+//   Aether   `reference images/Aether/Aether nightsoul bar.png`, with Pyro: a curved horn, nearly white where it is full. No tongues of fire, only a soft
+//            golden glow and sparkles (the user, December 22, 2026).
+// Flames and glow are as strong as the bar is full. The rules are in nightsoul.js.
+// A new one needs a drawing here with its own entry in BARS. chasca-vfx.js puts them beside the towers.
+(function () {
+  const { NIGHTSOUL, HEARTH, CONFIG } = window.GTD, { sin, cos, min, max, floor, PI } = Math;
+  const HALF = 34; // half the side of the picture a bar is drawn in, flames included
+  const noise = n => Math.abs(sin(n * 12.9898) * 43758.5453) % 1;
+
+  function poly(c, color, points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (const [x, y] of points) c.lineTo(x, y);
+    c.closePath();
+    c.fill();
+  }
+  function stroke(c, color, width, points, closed, join = 'miter') {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.lineJoin = join;
+    c.lineCap = join === 'round' ? 'round' : 'butt';
+    c.beginPath();
+    for (const [x, y] of points) c.lineTo(x, y);
+    if (closed) c.closePath();
+    c.stroke();
+  }
+  // Points of a reference picture, `tall` px high in the game, around the middle of the bar
+  const traced = (midX, midY, high, tall) => list => list.map(([x, y]) => [(x - midX) / high * tall, (y - midY) / high * tall]);
+
+  // Tongues of fire along the edge. Each is [x, y, direction in degrees, length, width]. One colour after the other over all of them, so they melt into one fire.
+  function flames(c, tongues, colors, time, strong) {
+    colors.forEach((color, layer) => {
+      tongues.forEach(([x, y, way, length, width], i) => {
+        const flick = 0.78 + 0.22 * sin(time * (6.5 + i % 3 * 1.7) + i * 2.3), long = length * flick * strong * [1, 0.7, 0.42][layer], w = width * (0.75 + 0.25 * strong) * [1, 0.68, 0.4][layer];
+        const a = way / 180 * PI + 0.16 * sin(time * 4.2 + i * 1.7), bend = long * 0.22 * sin(time * 7.3 + i * 2.9), ux = cos(a), uy = sin(a);
+        const at = (along, off) => [x + ux * along - uy * off, y + uy * along + ux * off];
+        poly(c, color, [at(-w * 0.8, 0), at(0, -w), at(long * 0.45, -w * 0.62 + bend * 0.4), at(long, bend), at(long * 0.5, w * 0.5 + bend * 0.5), at(0, w)]);
+      });
+    });
+  }
+  // Bits of it tear off and rise
+  function torn(c, spots, colors, time, strong) {
+    spots.forEach(([x, y], i) => {
+      const pace = time * 0.9 + i * 0.41, u = pace % 1, side = noise(floor(pace) + i * 7) - 0.5, s = 2.3 * (1 - u) * strong;
+      if (s < 0.5) return;
+      const px = x - 4 * u + side * 5, py = y - 10 * u;
+      poly(c, colors[u < 0.45 ? 1 : 0], [[px - s * 0.3, py - s * 1.5], [px + s * 0.8, py], [px, py + s], [px - s * 0.8, py + s * 0.2]]);
+    });
+  }
+  // It runs dry from the top, with a slanted edge
+  function filled(c, top, slope, draw) {
+    c.save();
+    c.beginPath();
+    c.moveTo(-HALF, top - HALF * slope);
+    c.lineTo(HALF, top + HALF * slope);
+    c.lineTo(HALF, HALF);
+    c.lineTo(-HALF, HALF);
+    c.clip();
+    draw();
+    c.restore();
+  }
+
+  // ---- Chasca: the blade ----------------------------------------------------------------
+
+  const BLADE = (() => {
+    const at = traced(222, 320, 456, 28);
+    return {
+      edge: at([[52, 80], [120, 150], [258, 262], [246, 330], [262, 398], [304, 448], [430, 540], [232, 566], [256, 520], [216, 492], [150, 424], [172, 424], [140, 370], [112, 290], [58, 234], [118, 254], [98, 172]]),
+      body: at([[112, 166], [236, 274], [222, 336], [240, 408], [282, 462], [362, 526], [268, 540], [288, 504], [240, 474], [184, 398], [148, 312], [134, 256], [140, 238]]),
+      core: at([[158, 234], [236, 274], [222, 336], [240, 408], [282, 462], [362, 526], [296, 530], [306, 502], [236, 474], [190, 404], [162, 322]]),
+      barbs: at([[226, 338], [196, 352], [230, 368], [240, 410], [212, 420], [254, 436]]),
+      // Long ones off the point and the barb, short ones along the back, a wisp off the shoulder
+      tongues: [...at([[66, 96], [84, 246], [112, 150], [118, 276], [150, 372], [186, 440], [236, 502], [190, 206], [262, 300], [350, 514]])].map(([x, y], i) =>
+        [x, y, [-122, -140, -112, -128, -126, -132, -150, -98, -62, -52][i], [15, 13, 11, 10, 10, 9, 8, 9, 10, 8][i], [3.8, 3.4, 4, 3.8, 3.8, 3.4, 3, 3.6, 3, 2.8][i]]),
+      loose: at([[30, 60], [40, 200], [250, 230]]),
+      from: at([[0, 186]])[0][1], to: at([[0, 530]])[0][1],
+    };
+  })();
+  const SOUL = { edge: '#0b1f38', empty: '#3b5061', inside: '#d2c4ee', full: '#38f8de', fire: ['#1fc4c0', '#58f4e4', '#d8fff8'] };
+  const blade = ({ edge, empty, inside, full, fire }) => (c, share, low, time) => {
+    const strong = 0.45 + 0.55 * min(1, share * 1.6);
+    flames(c, BLADE.tongues, fire, time, strong);
+    torn(c, BLADE.loose, fire, time, strong);
+    poly(c, edge, BLADE.edge);
+    poly(c, empty, BLADE.body);
+    if (share > 0.01) filled(c, BLADE.to + (BLADE.from - BLADE.to) * share, 0.35, () => {
+      poly(c, low ? '#ffffff' : inside, BLADE.body);
+      poly(c, low ? '#ffffff' : full, BLADE.core);
+    });
+    for (const n of [0, 3]) poly(c, edge, BLADE.barbs.slice(n, n + 3));
+  };
+
+  // ---- Mavuika: the wing ------------------------------------------------------------------
+
+  const WING = (() => {
+    const at = traced(196, 286, 375, 33), rib = list => at(list);
+    return {
+      body: at([[57, 99], [184, 182], [206, 206], [199, 268], [202, 335], [230, 405], [287, 461], [330, 474], [268, 468], [214, 446], [168, 402], [130, 350], [112, 300], [103, 240], [100, 160]]),
+      // The golden edge: a spike on top, the long hook, two teeth, and the foot
+      gold: at([[162, 112], [216, 168], [312, 258], [236, 268], [234, 304], [264, 337], [240, 356], [252, 390], [288, 407], [270, 426], [316, 458], [348, 478], [280, 468], [222, 410], [190, 335], [186, 268], [196, 208], [184, 180]]),
+      shine: at([[172, 126], [216, 176], [288, 246]]), // the light along its outer side
+      side: at([[230, 272], [229, 304], [250, 336], [234, 356], [246, 392]]),
+      notch: at([[222, 214], [262, 242], [226, 244]]),
+      ribs: [[[60, 178], [106, 196]], [[66, 238], [120, 258], [180, 284]], [[90, 297], [130, 312], [190, 326]], [[114, 348], [150, 350], [203, 356]], [[133, 384], [170, 384], [216, 390]], [[164, 416], [200, 412], [240, 420]], [[191, 440], [226, 436], [262, 446]]].map(rib),
+      tongues: [...at([[70, 116], [96, 150], [86, 190], [92, 246], [106, 300], [128, 352], [160, 398], [204, 440], [130, 146], [186, 150]])].map(([x, y], i) =>
+        [x, y, [-112, -118, -108, -106, -108, -114, -124, -140, -84, -74][i], [14, 13, 13, 12, 11, 10, 9, 7, 10, 9][i], [4.4, 5, 5, 4.8, 4.4, 4, 3.4, 2.8, 4.4, 3.4][i]]),
+      loose: at([[40, 70], [170, 80], [230, 90]]),
+      from: at([[0, 140]])[0][1], to: at([[0, 474]])[0][1],
+    };
+  })();
+  const HEAT = [['#f0401a', 0], ['#ff6a22', 0.34], ['#ff9630', 0.56], ['#ffd45c', 0.76]], INK = '#6a1610', RIB = '#8e1c10', EMPTY = '#7d2c22';
+  const GOLD = '#ffc630', GOLD_PALE = '#fff0a0', GOLD_FIRE = ['#ff8a14', '#ffd21e', '#fff56a'];
+  function wing(c, share, low, time) {
+    const strong = 0.45 + 0.55 * min(1, share * 1.6);
+    flames(c, WING.tongues, GOLD_FIRE, time, strong);
+    torn(c, WING.loose, GOLD_FIRE, time, strong);
+    stroke(c, INK, 1.8, WING.body, true);
+    stroke(c, INK, 1.8, WING.gold, true);
+    poly(c, EMPTY, WING.body);
+    if (share > 0.01) filled(c, WING.to + (WING.from - WING.to) * share, 0.5, () => {
+      // Red on top, yellow at the foot
+      c.save();
+      c.beginPath();
+      for (const [x, y] of WING.body) c.lineTo(x, y);
+      c.clip();
+      for (const [color, k] of HEAT) filled(c, WING.from + (WING.to - WING.from) * k, 0.35, () => { c.fillStyle = low ? '#ffffff' : color; c.fillRect(-HALF, -HALF, HALF * 2, HALF * 2); });
+      c.restore();
+    });
+    for (const rib of WING.ribs) stroke(c, RIB, 1, rib);
+    poly(c, GOLD, WING.gold);
+    for (const edge of [WING.shine, WING.side]) stroke(c, GOLD_PALE, 1, edge);
+    poly(c, INK, WING.notch);
+  }
+
+  // ---- Aether: the horn ---------------------------------------------------------------------
+
+  const HORN = (() => {
+    const at = traced(190, 305, 450, 30);
+    return {
+      body: at([[220, 78], [276, 134], [240, 170], [215, 210], [201, 255], [197, 305], [203, 360], [217, 410], [240, 448], [276, 483], [224, 534], [204, 500], [182, 478], [154, 472], [166, 448], [142, 400], [131, 350], [127, 322], [98, 305], [130, 288], [135, 240], [148, 200], [163, 160], [150, 142], [180, 138], [200, 115]]),
+      right: at([[258, 140], [226, 176], [204, 214], [190, 258], [186, 305], [192, 362], [206, 412]]), // red light inside its inner edge
+      pale: [at([[146, 160], [134, 196]]), at([[116, 334], [122, 372], [136, 416]])],                    // where the glow is nearly white
+      cracks: [at([[160, 470], [226, 472]]), at([[150, 410], [180, 428], [206, 424]]), at([[128, 306], [166, 326]]), at([[134, 250], [160, 236]]), at([[156, 144], [196, 146]])],
+      stars: at([[208, 38], [70, 222], [48, 322], [300, 420]]),
+      motes: at([[142, 118], [268, 258], [80, 358], [292, 70]]),
+      from: at([[0, 78]])[0][1], to: at([[0, 534]])[0][1],
+    };
+  })();
+  const DAWN = { rim: '#fd9b1f', sun: '#fdf04a', cream: '#fff3c8', edge: '#96431a', empty: '#b4604a', red: '#ff4a1e', full: '#fff8dc', low: '#ff7a3a', crack: '#d8702e', star: '#ffd98a', mote: '#f2fff0' };
+  function horn(c, share, low, time) {
+    const beat = 0.5 + 0.5 * sin(time * 2.6);
+    // The rim of light: orange, and yellow on top and along the inner side
+    stroke(c, DAWN.rim, 4 + 0.7 * beat, HORN.body, true, 'round');
+    c.save();
+    c.translate(0.9, -0.7);
+    stroke(c, DAWN.sun, 2.8 + 0.6 * beat, HORN.body.slice(0, 9), false, 'round');
+    stroke(c, DAWN.sun, 2.4, HORN.body.slice(22).concat([HORN.body[0]]), false, 'round');
+    c.restore();
+    for (const part of HORN.pale) stroke(c, DAWN.cream, 1.2, part, false, 'round');
+    stroke(c, DAWN.edge, 1.3, HORN.body, true);
+    poly(c, DAWN.empty, HORN.body);
+    stroke(c, DAWN.red, 1.4, HORN.right);
+    if (share > 0.01) filled(c, HORN.to + (HORN.from - HORN.to) * share, 0.3, () => poly(c, low ? DAWN.low : DAWN.full, HORN.body));
+    for (const crack of HORN.cracks) stroke(c, DAWN.crack, 0.9, crack);
+    // Four-pointed stars and round motes that come and go
+    HORN.stars.forEach(([x, y], i) => {
+      const k = sin(time * 1.9 + i * 1.9), size = k > 0.6 ? 2 : k > 0 ? 1 : 0, X = floor(x), Y = floor(y - 2 * k);
+      if (k < -0.35) return;
+      c.fillStyle = DAWN.star;
+      c.fillRect(X - size, Y, size * 2 + 1, 1);
+      c.fillRect(X, Y - size, 1, size * 2 + 1);
+    });
+    HORN.motes.forEach(([x, y], i) => {
+      const u = (time * 0.35 + i * 0.27) % 1;
+      if (u > 0.8) return;
+      c.fillStyle = DAWN.mote;
+      c.fillRect(floor(x), floor(y - 7 * u), u < 0.45 ? 2 : 1, u < 0.45 ? 2 : 1);
+    });
+  }
+  // The soft light around it, not in pixels
+  function dawnlight(ctx, share, time) {
+    const strong = (0.55 + 0.45 * min(1, share * 1.6)) * (0.88 + 0.12 * sin(time * 2.6));
+    ctx.globalCompositeOperation = 'screen';
+    for (const [color, blur, width, alpha] of [['#ff6a14', 20, 7, 0.55], ['#ffa22a', 11, 5, 0.75], ['#ffe04a', 6, 3, 0.7]]) {
+      ctx.globalAlpha = alpha * strong;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = blur;
+      stroke(ctx, color, width, HORN.body, true, 'round');
+    }
+  }
+
+  // ---- Which one for whom -------------------------------------------------------------------
+
+  // `tone` is the light around it, `light` a wide soft one behind it, see tower-light.js. `aura` draws more light on the map itself.
+  const BARS = {
+    chasca: { draw: blade(SOUL), tone: 'soul', light: 'soul', colors: [...Object.values(SOUL).flat(), '#ffffff'] },
+    mavuika: { draw: wing, tone: 'flamestrider', light: 'pyro', colors: [...HEAT.map(h => h[0]), INK, RIB, EMPTY, GOLD, GOLD_PALE, ...GOLD_FIRE, '#ffffff'] },
+    aether: { draw: horn, aura: dawnlight, tone: 'pyro', light: 'pyro', colors: Object.values(DAWN) },
+  };
+  const tones = {};
+
+  // Whole pixels, like the sprites. `low` blinks white, `clock` keeps the fire alive while the game is paused.
+  NIGHTSOUL.bar = (ctx, id, x, y, share, low, clock) => {
+    const L = window.GTD.TOWER_LIGHT, name = BARS[id] ? id : 'chasca', bar = BARS[name], { pixelated, palette } = HEARTH.vfx.shapes;
+    x = max(20, min(CONFIG.WIDTH - 20, x)); // beside someone at the edge it stays on the map
+    L.bloom(ctx, x, y, 27, bar.light, (0.34 + 0.05 * sin(clock * 3.1)) * (0.5 + 0.5 * min(1, share * 1.6)));
+    if (bar.aura) {
+      ctx.save();
+      ctx.translate(floor(x + 0.5), floor(y + 0.5));
+      bar.aura(ctx, share, clock);
+      ctx.restore();
+    }
+    L.air(bar.tone, c => pixelated(c, x, y, tones[name] ??= palette(...bar.colors), p => bar.draw(p, share, low, clock), HALF));
+  };
+  NIGHTSOUL.bars = BARS;
+})();
+
+;
+// src/moon-scene.js
+// Columbina comes down against the Heretic. Shot by shot after "Return of the Three Moons" (youtube rGgCqaS6drs, 157.0 to 182.6), the recording the
+// user gave. It runs as long as the original, because its whole sound plays on top (tools/build_columbina_scene.py). Pictures of it are in
+// reference images/Columbina ("Opens her eyes ...").
+// It works like the scenes of the Tsaritsa in anastasya-vfx.js: painted on the fine layer over the map, everything else stands still, a click skips it.
+// Drawing only, the rules are in columbina-tower.js.
+(function () {
+  const { CONFIG } = window.GTD, W = CONFIG.WIDTH, H = CONFIG.HEIGHT, TAU = Math.PI * 2, { sin, cos, min, max, PI, floor, round, abs } = Math;
+  const clamp = v => max(0, min(1, v)), smooth = u => (u = clamp(u)) * u * (3 - 2 * u), out = u => 1 - (1 - clamp(u)) ** 3, mix = (a, b, k) => a + (b - a) * k;
+  const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)'), calm = () => still?.matches ? 0.12 : 1;
+  // When each shot begins. Second 0 is 157.0 of the video, the cuts are measured in it. `down` to the end is on the map itself.
+  const AT = { white: 1.35, wake: 2.2, wings: 3.1, face: 5.67, behind: 9.13, eyes: 11.2, open: 12.35, team: 15.37, beat: 17.2, dive: 19.5, fly: 20.23, down: 21.97 };
+
+  const FINE = 3; // the fine layer has 3 x 3 dots for each pixel of the game
+  const poly = (c, color, points) => { c.fillStyle = color; c.beginPath(); for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]); c.closePath(); c.fill(); };
+  const painted = {};
+  function picture(name, draw, w = W, h = H, fine = FINE) { // painted once
+    if (!painted[name]) { const canvas = document.createElement('canvas'); canvas.width = w * fine; canvas.height = h * fine; const c = canvas.getContext('2d'); c.scale(fine, fine); draw(c); painted[name] = canvas; }
+    return painted[name];
+  }
+
+  // Everything bright: the drawing itself, and its light blurred at a quarter of the size. As `shine` in anastasya-vfx.js
+  const LIGHTS = { moon: [['#cfeaff', 7, 1], ['#5aa8ff', 24, 2], ['#5a62f6', 74, 1]], violet: [['#f0d2ff', 8, 1], ['#a45cff', 28, 2]] };
+  let sheet, halo;
+  function shine(c, tone, draw, power = 1) {
+    const layer = () => document.createElement('canvas').getContext('2d');
+    sheet ??= layer(); halo ??= layer();
+    const { width, height } = c.canvas, w = width / 4, h = height / 4, whole = c.globalAlpha;
+    if (sheet.canvas.width !== width) { Object.assign(sheet.canvas, { width, height }); Object.assign(halo.canvas, { width: w, height: h }); }
+    sheet.setTransform(1, 0, 0, 1, 0, 0); sheet.clearRect(0, 0, width, height); sheet.setTransform(c.getTransform());
+    sheet.save(); draw(sheet); sheet.restore();
+    halo.clearRect(0, 0, w, h); halo.save(); halo.globalCompositeOperation = 'screen'; halo.shadowOffsetX = w * 2;
+    for (const [color, blur, times] of LIGHTS[tone]) { halo.shadowColor = color; halo.shadowBlur = blur / 4 * width / 1440; for (let i = 0; i < times; i++) halo.drawImage(sheet.canvas, -w * 2, 0, w, h); }
+    halo.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'screen'; c.globalAlpha = whole * min(1, power); c.imageSmoothingEnabled = true; c.drawImage(halo.canvas, 0, 0, width, height);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = whole; c.drawImage(sheet.canvas, 0, 0); c.restore();
+  }
+  function glow(c, x, y, r, a, rgb = '120, 180, 255') {
+    if (a <= 0 || r < 1) return;
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb}, ${a})`); g.addColorStop(0.4, `rgba(${rgb}, ${a * 0.35})`); g.addColorStop(1, `rgba(${rgb}, 0)`);
+    c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore();
+  }
+  const white = (c, k) => { if (k > 0) { c.fillStyle = `rgba(246, 250, 255, ${clamp(k)})`; c.fillRect(0, 0, W, H); } };
+  function shaken(c, power, t, draw) { const k = floor(t * 60), v = power * calm(); c.save(); c.translate((noise(k) - 0.5) * 2 * v, (noise(k + 500) - 0.5) * 2 * v); draw(); c.restore(); }
+
+  // ---- The false sky ----------------------------------------------------------------------
+
+  // Black slabs with a burning red edge. Overlapping ones become one torn shape, because all edges are drawn before all fills.
+  function slabs(c, list, heat = 1) {
+    for (const [grow, color] of [[3, `rgba(150, 14, 26, ${0.5 * heat})`], [1, heat > 0.5 ? '#ff3b34' : '#b3202a'], [0, '#120308']]) {
+      c.fillStyle = color;
+      for (const [x, y, w, h] of list) c.fillRect(round(x) - grow, round(y) - grow, round(w) + grow * 2, round(h) + grow * 2);
+    }
+    c.fillStyle = '#2c060d'; // a faint shine on some of them
+    for (const [x, y, w, h] of list) if (noise(x * 3 + y) > 0.55 && w > 8) c.fillRect(round(x) + 2, round(y) + 1, round(w * 0.5), 1);
+  }
+  function pile(x, y, wide, high, n, seed, down = 1) { // steps of slabs that rise from (x, y)
+    return Array.from({ length: n }, (_, i) => {
+      const k = i / n, w = mix(wide * 0.62, wide * 0.24, k) * mix(0.7, 1.25, noise(seed + i * 3)), h = 5 + 7 * noise(seed + i * 5);
+      return [x + (noise(seed + i * 7) - 0.5) * wide * (1 - k * 0.55) - w / 2, y - down * high * k - h / 2, w, h];
+    });
+  }
+
+  // The hole in the sky (3.7): night, the moon that fills it, red light falling down behind the edges and a glowing horizon
+  const MOON = { x: 238, y: -132, r: 346 };
+  function heavens(c) {
+    const night = c.createLinearGradient(0, 0, 0, H);
+    for (const [at, color] of [[0, '#141a3e'], [0.7, '#0b0f30'], [0.88, '#1a1038'], [0.95, '#8a3a50'], [1, '#ee9a72']]) night.addColorStop(at, color);
+    c.fillStyle = night;
+    c.fillRect(0, 0, W, H);
+    for (const [from, side] of [[0, 1], [W, -1]]) for (let i = 0; i < 34; i++) { // red curtains at both sides
+      const d = 100 * noise(i * 3 + from) ** 1.3, x = from + side * d;
+      const red = c.createLinearGradient(0, 110, 0, H);
+      red.addColorStop(0, 'rgba(210, 30, 40, 0)');
+      red.addColorStop(1, `rgba(226, 36, 44, ${0.42 * (1 - d / 120)})`);
+      c.fillStyle = red;
+      c.fillRect(round(x), 100, 2 + round(5 * noise(i)), H - 100);
+    }
+    for (let i = 0; i < 70; i++) { c.fillStyle = i % 4 ? '#8fa6ea' : '#ffffff'; c.globalAlpha = 0.3 + 0.6 * noise(i); c.fillRect(floor(noise(i * 5) * W), floor(170 + noise(i * 7) * 80), 1, 1); }
+    c.globalAlpha = 1;
+    const { x, y, r } = MOON, rim = c.createRadialGradient(x, y, r - 6, x, y, r + 34);
+    for (const [at, color] of [[0, 'rgba(150, 200, 255, 0.95)'], [0.2, 'rgba(90, 140, 255, 0.6)'], [0.5, 'rgba(60, 80, 230, 0.24)'], [1, 'rgba(50, 60, 200, 0)']]) rim.addColorStop(at, color);
+    c.fillStyle = rim;
+    c.fillRect(0, 0, W, H);
+    const ball = c.createRadialGradient(x, y, r * 0.5, x, y, r);
+    for (const [at, color] of [[0, '#1b2348'], [0.5, '#212b58'], [0.76, '#3a457f'], [0.9, '#6b74b8'], [0.975, '#9aa6e6'], [1, '#e2f0ff']]) ball.addColorStop(at, color);
+    c.save();
+    c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip();
+    c.fillStyle = ball; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 26; i++) { // the lines and craters on it
+      const a = 0.45 + noise(i * 3) * 2.2, d = r * mix(0.66, 0.97, noise(i * 5)), px = x + cos(a) * d, py = y + sin(a) * d, s = 5 + 24 * noise(i * 7);
+      c.strokeStyle = i % 2 ? 'rgba(190, 202, 255, 0.2)' : 'rgba(20, 26, 70, 0.28)';
+      c.lineWidth = 1;
+      c.beginPath(); c.ellipse(px, py, s, s * 0.22, a - PI / 2, i % 3 ? 0.3 : 0, i % 3 ? 3.6 : TAU); c.stroke();
+    }
+    c.restore();
+  }
+  // The torn edges of the false sky around it: near piles at the sides, a thin broken line far away
+  function edges(c, spread = 0) {
+    const far = Array.from({ length: 46 }, (_, i) => [noise(i * 3) * W - 8, 241 + noise(i * 5) * 13 - 3 * Math.abs(i % 9 - 4) / 4, 5 + 15 * noise(i * 7), 2 + 2 * noise(i)]);
+    slabs(c, far, 0.4);
+    const s = spread;
+    slabs(c, [...pile(20 - s, 262 + s * 0.4, 118, 84, 20, 3), ...pile(98 - s, 262 + s * 0.4, 60, 44, 9, 47)]);
+    slabs(c, [...pile(462 + s, 262 + s * 0.4, 118, 84, 20, 91), ...pile(384 + s, 262 + s * 0.4, 66, 42, 9, 23)]);
+    slabs(c, [...pile(14 - s, 2 - s * 0.4, 84, 20, 8, 7, -1), ...pile(92 - s, -1 - s * 0.4, 92, 7, 6, 77, -1)]);
+    slabs(c, [...pile(466 + s, 4 - s * 0.4, 74, 34, 9, 31, -1), ...pile(400 + s, -1 - s * 0.4, 60, 14, 5, 53, -1)]);
+  }
+
+  // ---- Her wings --------------------------------------------------------------------------
+
+  // Wings of glass with white edges. `arm` and `hand` are the angles of the two halves in radians, 0 is straight out, up is negative.
+  // A few long outer feathers, a row of points below and diamonds of clear glass between them, as in the video. `spread` from 0, folded, to 1.
+  function wing(c, x, y, side, size, arm, hand, spread = 1, fine = true) {
+    const joint = [cos(arm) * 40, sin(arm) * 40 - 7 * spread], tip = [joint[0] + cos(hand) * 80, joint[1] + sin(hand) * 80];
+    c.save();
+    c.translate(x, y);
+    c.scale(side * size, size);
+    c.lineJoin = 'round';
+    const line = w => w * (fine ? 0.62 : 0.9) / size ** (fine ? 0.35 : 1);
+    const bend = [joint[0] * 1.25, joint[1] * 1.6 - 5 * spread]; // one round line from the shoulder over the wrist to the tip, that dips a little at the shoulder
+    const bone = k => [2 * k * (1 - k) * bend[0] + k * k * tip[0], 2 * k * (1 - k) * bend[1] + k * k * tip[1] + 8 * spread * sin(PI * min(1, k / 0.3)) * (k < 0.3 ? 1 : 0)];
+    const way = k => mix(1.7, hand + 0.12, k ** 0.85);
+    const feather = (k, long, wide, fill, edge, w, vein) => {
+      const [bx, by] = bone(k), u = cos(way(k)), v = sin(way(k)), ex = bx + u * long, ey = by + v * long;
+      c.beginPath();
+      c.moveTo(bx - v * wide * 0.7, by + u * wide * 0.7);
+      c.quadraticCurveTo(bx + u * long * 0.62 - v * wide, by + v * long * 0.62 + u * wide, ex, ey);
+      c.quadraticCurveTo(bx + u * long * 0.5 + v * wide * 1.1, by + v * long * 0.5 - u * wide * 1.1, bx + v * wide * 0.7, by - u * wide * 0.7);
+      c.closePath();
+      c.fillStyle = fill; c.fill();
+      c.strokeStyle = edge; c.lineWidth = line(w); c.stroke();
+      if (vein) { c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx + u * long * 0.4 + v * wide * 0.4, by + v * long * 0.4 - u * wide * 0.4, bx + u * long * 0.82, by + v * long * 0.82); c.lineWidth = line(w * 0.55); c.stroke(); }
+    };
+    for (let i = 0; i < 13; i++) { const k = 0.06 + 0.94 * i / 12; feather(k, mix(24, 54, sin(PI * min(1, k * 0.62)) ** 1.3) * mix(0.8, 1, spread), 6.6, 'rgba(112, 180, 255, 0.3)', '#dff4ff', 1.3, true); }
+    for (let i = 0; i < 9; i++) { const k = 0.05 + 0.8 * i / 8; feather(k, 21 + 7 * sin(PI * k), 5.6, 'rgba(166, 216, 255, 0.34)', '#f4fcff', 1.3); }
+    for (let i = 0; i < 8; i++) { // the diamonds
+      const k = 0.1 + 0.66 * i / 7, [bx, by] = bone(k), u = cos(way(k)), v = sin(way(k)), d = 12.5 + 3 * sin(PI * k), a = 3.6, b = 2.3, mx = bx + u * d, my = by + v * d;
+      c.beginPath(); c.moveTo(mx + u * a, my + v * a); c.lineTo(mx - v * b, my + u * b); c.lineTo(mx - u * a, my - v * a); c.lineTo(mx + v * b, my - u * b); c.closePath();
+      c.fillStyle = 'rgba(70, 104, 200, 0.55)'; c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = line(1); c.stroke();
+    }
+    c.beginPath(); // the broad glass along the arm
+    for (let i = 0; i <= 20; i++) c.lineTo(...bone(i / 20));
+    for (let i = 20; i >= 0; i--) { const k = i / 20, [bx, by] = bone(k), d = 8 * (1 - k) ** 0.6; c.lineTo(bx + cos(way(k)) * d, by + sin(way(k)) * d); }
+    c.fillStyle = 'rgba(214, 240, 255, 0.5)'; c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = line(2.4);
+    c.beginPath(); for (let i = 0; i <= 24; i++) c.lineTo(...bone(i / 24)); c.stroke();
+    c.restore();
+  }
+  // [arm, hand]: folded before her, spread, down and up. One beat goes down, up and back to spread.
+  const FOLDED = [1.15, 1.95], SPREAD = [-0.42, 0.16], DOWN = [0.12, 1.72], UP = [-0.8, -0.55];
+  const between = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+  function wings(c, x, y, size, [arm, hand], spread, fine) { for (const side of [-1, 1]) wing(c, x + side * 3 * size, y, side, size, arm, hand + (side > 0 ? 0.03 : 0), spread, fine); }
+
+  function feathers(c, t, n, seed = 0) { // white down that sinks slowly
+    for (let i = 0; i < n; i++) {
+      const y = (noise(i * 5 + seed) * H + t * (9 + 12 * noise(i))) % H, x = noise(i * 3 + seed) * W + 9 * sin(t * 1.1 + i * 2), a = sin(t * 1.4 + i) * 1.1 + i, s = 2.5 + 5 * noise(i * 7);
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = i % 3 ? '#cfe8ff' : '#ffffff'; c.globalAlpha = 0.85;
+      c.beginPath(); c.moveTo(-s, 0); c.quadraticCurveTo(0, -s * 0.8, s, -s * 0.3); c.quadraticCurveTo(0, s * 0.35, -s, 0); c.fill();
+      c.restore();
+    }
+  }
+  function petals(c, t, n) { for (let i = 0; i < n; i++) { const x = (noise(i * 9) * W + t * 11) % W, y = (noise(i * 4) * H + t * (14 + 9 * noise(i))) % H, s = 1.6 + 2 * noise(i * 6), a = t * 1.3 + i; poly(c, i % 2 ? '#4aa4ff' : '#8fd0ff', [x + cos(a) * s, y + sin(a) * s, x - sin(a) * s * 0.7, y + cos(a) * s * 0.7, x - cos(a) * s, y - sin(a) * s, x + sin(a) * s * 0.4, y - cos(a) * s * 0.4]); } }
+  function sparkle(c, x, y, r) { if (r < 0.4) return; c.fillStyle = '#ffffff'; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * PI / 4, d = i % 2 ? r * 0.13 : r; c.lineTo(x + cos(a) * d, y + sin(a) * d); } c.fill(); }
+  function stars(c, t, n, seed = 0) { for (let i = 0; i < n; i++) sparkle(c, noise(i * 3 + seed) * W, noise(i * 5 + seed) * H, (i % 6 ? 1.6 : 4) * (0.35 + 0.65 * sin(t * 2.4 + i * 2) ** 2)); }
+  function aura(c, x, y, s, t) { // the bubble of light behind her head, a star on top, and two thin orbits
+    c.save(); c.translate(x, y); c.lineWidth = 0.7;
+    c.strokeStyle = '#d8f0ff'; c.beginPath(); c.arc(0, 0, 17 * s, PI * 0.98, PI * 2.02); c.stroke();
+    const bubble = c.createLinearGradient(0, -17 * s, 0, 14 * s); bubble.addColorStop(0, 'rgba(156, 208, 255, 0.3)'); bubble.addColorStop(1, 'rgba(156, 208, 255, 0)');
+    c.fillStyle = bubble; c.beginPath(); c.arc(0, 0, 17 * s, 0, TAU); c.fill();
+    c.globalAlpha *= 0.7; c.beginPath(); c.ellipse(0, 9 * s, 24 * s, 21 * s, 0.4 + 0.1 * sin(t), -1.1, 0.5); c.stroke(); c.beginPath(); c.ellipse(0, 9 * s, 24 * s, 21 * s, -0.4, PI * 0.72, PI * 1.24); c.stroke();
+    c.restore(); sparkle(c, x, y - 17 * s, (5 + 1.4 * sin(t * 5)) * s);
+  }
+
+  // ---- She herself, large -------------------------------------------------------------------
+
+  // From the front with closed eyes, 5.67 to 9.13. The points are those of the video's picture at 1211 dots width.
+  const P = W / 1211;
+  function portrait(c) {
+    c.scale(P, P);
+    c.lineJoin = c.lineCap = 'round';
+    const path = (color, width, ...q) => { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 4) c.quadraticCurveTo(q[i], q[i + 1], q[i + 2], q[i + 3]); c.stroke(); };
+    const shape = (color, ...q) => { c.fillStyle = color; c.beginPath(); c.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 4) c.quadraticCurveTo(q[i], q[i + 1], q[i + 2], q[i + 3]); c.closePath(); c.fill(); };
+    const down = (y0, y1, ...stops) => { const g = c.createLinearGradient(0, y0, 0, y1); for (const [at, color] of stops) g.addColorStop(at, color); return g; };
+    // The small wings at her head
+    const plume = down(0, 130, [0, '#ffffff'], [0.6, '#dfeaff'], [1, '#8fb0ee']);
+    shape(plume, 380, 30, 300, 70, 220, 62, 170, 56, 137, 47, 160, 88, 214, 86, 236, 108, 268, 98, 292, 126, 340, 122, 380, 110, 380, 30);
+    shape(plume, 760, 26, 850, 22, 920, 8, 970, 0, 996, -4, 984, 22, 944, 34, 926, 62, 890, 56, 868, 88, 822, 82, 780, 80, 760, 26);
+    path('#a9c2f2', 3, 170, 60, 260, 92, 350, 84); path('#a9c2f2', 3, 960, 14, 880, 52, 800, 48);
+    // Her shoulders
+    const cloth = down(550, 690, [0, '#ffffff'], [1, '#c3d0ee']);
+    poly(c, '#b9a79c', [188, 690, 206, 640, 232, 640, 232, 690, 1010, 690, 1010, 640, 1030, 640, 1046, 690]);
+    shape(cloth, 212, 690, 212, 610, 226, 562, 236, 552, 262, 566, 306, 584, 340, 622, 344, 660, 346, 690);
+    shape(cloth, 904, 690, 904, 630, 916, 600, 956, 566, 1012, 560, 1030, 590, 1020, 690);
+    path('#a5b6dd', 3, 236, 566, 236, 620, 228, 690); path('#a5b6dd', 3, 270, 582, 268, 640, 262, 690); path('#a5b6dd', 3, 996, 572, 990, 630, 996, 690); path('#a5b6dd', 3, 962, 588, 962, 640, 954, 690);
+    // The hair behind, wine red below
+    const wine = down(330, 690, [0, '#2a1a30'], [0.3, '#4a1238'], [1, '#86185e']);
+    poly(c, wine, [420, 330, 770, 330, 770, 560, 700, 520, 530, 520, 480, 690, 420, 690]);
+    // Neck and collar
+    shape('#f3e2e2', 536, 480, 540, 520, 500, 580, 480, 640, 486, 690, 760, 690, 750, 610, 700, 560, 680, 520, 676, 470);
+    shape('rgba(222, 160, 160, 0.55)', 540, 484, 600, 560, 676, 478, 672, 520, 606, 560, 556, 556, 536, 520);
+    for (const q of [[492, 662, 652, 560], [716, 676, 540, 516], [520, 690, 690, 590], [700, 690, 560, 610]]) { path('#b7c2df', 25, q[0], q[1] + 3, (q[0] + q[2]) / 2, (q[1] + q[3]) / 2 + 3, q[2], q[3] + 3); path('#f7f9ff', 20, q[0], q[1], (q[0] + q[2]) / 2, (q[1] + q[3]) / 2, q[2], q[3]); }
+    poly(c, '#f6e6e4', [610, 602, 648, 630, 612, 662, 574, 632]); c.strokeStyle = '#c9b8c4'; c.lineWidth = 5; c.stroke();
+    path('#ffffff', 16, 534, 506, 580, 532, 640, 520);
+    // Her face
+    const skin = down(230, 520, [0, '#efdfe4'], [0.35, '#fdf4f3'], [1, '#fbeeee']);
+    shape(skin, 436, 220, 436, 320, 440, 380, 456, 440, 510, 478, 560, 512, 604, 520, 640, 512, 694, 458, 738, 410, 756, 340, 760, 280, 756, 220);
+    shape('rgba(244, 190, 178, 0.55)', 440, 300, 452, 400, 474, 446, 460, 380, 462, 300, 452, 290, 440, 300);
+    shape('rgba(244, 190, 178, 0.55)', 756, 300, 744, 390, 716, 436, 734, 380, 738, 300, 748, 290, 756, 300);
+    for (const x of [500, 694]) { const g = c.createRadialGradient(x, 404, 3, x, 404, 44); g.addColorStop(0, 'rgba(250, 176, 186, 0.42)'); g.addColorStop(1, 'rgba(250, 176, 186, 0)'); c.fillStyle = g; c.fillRect(x - 44, 360, 88, 88); }
+    shape('#f0c2b6', 582, 384, 570, 410, 573, 422, 582, 430, 589, 426, 588, 400, 582, 384); // nose and mouth
+    path('#b35a66', 3.4, 576, 464, 600, 467, 626, 462); path('rgba(214, 130, 136, 0.6)', 3, 590, 474, 602, 477, 614, 473);
+    path('#d9a09c', 3, 446, 338, 490, 350, 536, 343); path('#d9a09c', 3, 640, 330, 690, 338, 732, 324); // lids
+    path('#2b1a26', 5, 438, 311, 490, 311, 528, 314); path('#2b1a26', 5, 664, 298, 700, 290, 732, 284); // brows
+    shape('#241019', 444, 349, 464, 366, 492, 367, 522, 362, 544, 349, 524, 374, 492, 376, 462, 375, 444, 349); // lashes
+    shape('#241019', 637, 343, 662, 354, 692, 354, 720, 350, 737, 336, 724, 362, 692, 364, 660, 362, 637, 343);
+    for (const q of [[456, 366, 446, 372, 466, 372], [470, 370, 468, 386, 482, 373], [488, 371, 494, 382, 502, 370], [684, 360, 688, 370, 698, 360], [704, 358, 714, 368, 718, 354], [718, 352, 734, 358, 732, 342]]) poly(c, '#241019', q);
+    // The hair in front of her shoulders
+    const dark = down(0, 690, [0, '#3a3650'], [0.12, '#26222f'], [0.5, '#1d1826'], [0.66, '#3d1234'], [1, '#8a1a62']);
+    shape(dark, 392, -10, 330, 60, 306, 160, 290, 226, 234, 259, 290, 262, 334, 212, 342, 300, 336, 420, 330, 560, 328, 690, 500, 690, 506, 600, 480, 540, 440, 470, 432, 380, 432, 300, 450, 240, 460, 60, 500, -10);
+    shape(dark, 740, -10, 800, 40, 830, 104, 880, 178, 955, 191, 900, 216, 838, 172, 860, 300, 876, 400, 930, 520, 926, 600, 918, 650, 912, 690, 768, 690, 742, 620, 744, 560, 752, 470, 758, 400, 764, 300, 750, 240, 720, 60, 690, -10);
+    shape('#8d2063', 234, 259, 290, 226, 322, 150, 326, 190, 334, 212, 290, 262, 234, 259); shape('#8d2063', 955, 191, 890, 184, 846, 126, 842, 150, 838, 172, 900, 216, 955, 191);
+    for (const q of [[372, 380, 360, 560, 398, 690], [418, 440, 440, 570, 430, 690], [800, 420, 812, 560, 822, 690], [868, 440, 890, 560, 862, 690]]) path('rgba(196, 52, 146, 0.5)', 15, ...q);
+    for (const q of [[392, 60, 360, 260, 356, 620], [430, 100, 400, 300, 410, 560], [782, 60, 806, 280, 792, 620], [742, 80, 790, 260, 846, 560]]) path('rgba(12, 8, 18, 0.6)', 4, ...q);
+    path('#1d1826', 9, 850, 270, 900, 420, 940, 500); path('#1d1826', 7, 940, 500, 936, 560, 924, 600); path('#1d1826', 7, 336, 440, 306, 520, 318, 600);
+    shape('#1d1826', 440, 330, 440, 420, 516, 460, 456, 450, 432, 390); shape('#1d1826', 756, 330, 752, 400, 686, 446, 742, 430, 764, 380);
+    // Her fringe
+    const cap = down(0, 330, [0, '#5a5478'], [0.2, '#3a3550'], [0.45, '#23202e'], [0.8, '#2b2836'], [1, '#6d6a86']);
+    shape(cap, 440, 290, 432, 170, 470, 80, 520, 10, 604, 12, 690, 12, 744, 100, 768, 190, 757, 284, 724, 276, 704, 236, 690, 214, 681, 196, 676, 262, 664, 306, 650, 316, 638, 300, 636, 270, 633, 250, 628, 290, 608, 322, 580, 330, 556, 322, 540, 326, 520, 316, 508, 322, 494, 300, 488, 312, 476, 300, 470, 250, 462, 246, 452, 280, 440, 290);
+    const pink = down(80, 330, [0, 'rgba(120, 28, 96, 0)'], [0.4, '#7c1f66'], [1, '#c24a9a']);
+    for (const q of [[596, 130, 612, 230, 610, 322, 598, 326, 590, 322, 596, 230, 596, 130], [640, 90, 676, 160, 676, 262, 668, 300, 652, 306, 666, 200, 640, 90], [682, 196, 700, 250, 728, 276, 712, 230, 682, 196], [464, 180, 452, 236, 440, 284, 456, 262, 464, 180], [536, 250, 542, 300, 546, 324, 540, 326, 534, 322, 534, 290, 536, 250]]) shape(pink, ...q);
+    for (const q of [[520, 60, 500, 200, 510, 314], [556, 40, 548, 200, 560, 322], [604, 40, 584, 200, 580, 328], [640, 60, 640, 180, 634, 250], [690, 60, 742, 160, 750, 270], [482, 90, 462, 180, 474, 290]]) path('rgba(14, 10, 22, 0.65)', 3.4, ...q);
+    const sheen = c.createLinearGradient(0, 130, 0, 236); sheen.addColorStop(0, 'rgba(150, 144, 190, 0)'); sheen.addColorStop(0.5, 'rgba(150, 144, 190, 0.34)'); sheen.addColorStop(1, 'rgba(150, 144, 190, 0)');
+    c.fillStyle = sheen; for (const [x, w, y] of [[470, 34, 10], [512, 30, 0], [556, 26, -6], [650, 34, 0], [700, 26, 8]]) { c.save(); c.translate(0, y); c.fillRect(x, 130, w, 106); c.restore(); }
+    path('rgba(20, 16, 30, 0.75)', 5, 440, 130, 480, 20, 604, 6); path('rgba(20, 16, 30, 0.75)', 5, 604, 6, 716, 12, 764, 140);
+    // Ribbons across her hair, and the bow
+    for (const q of [[342, 506, 420, 566, 494, 604], [450, 464, 400, 530, 350, 622], [762, 444, 830, 510, 902, 592], [880, 440, 820, 510, 752, 592]]) { path('#9fb0dc', 27, q[0] + 2, q[1] + 4, q[2] + 2, q[3] + 4, q[4] + 2, q[5] + 4); path('#fbfcff', 22, ...q); }
+    const bow = down(420, 680, [0, '#ffffff'], [0.5, '#d9e5ff'], [1, '#a9c0f0']);
+    shape(bow, 668, 520, 660, 580, 642, 606, 606, 570, 594, 518, 640, 484, 676, 482); shape(bow, 686, 478, 730, 420, 756, 422, 752, 480, 762, 556, 720, 540, 692, 520);
+    poly(c, bow, [668, 520, 704, 516, 744, 664, 726, 676, 712, 660, 696, 676, 680, 662, 672, 672]); poly(c, '#eef4ff', [664, 482, 696, 474, 700, 520, 668, 526]);
+    path('#8ea8e4', 3, 676, 500, 640, 530, 620, 556); path('#8ea8e4', 3, 696, 494, 730, 480, 746, 450); path('#8ea8e4', 3, 690, 530, 700, 600, 710, 640);
+  }
+  function lace(c) { // her lace of light over the eyes, which goes out here
+    c.save(); c.scale(P, P); c.strokeStyle = '#bfe4ff'; c.lineWidth = 2.6; c.beginPath();
+    for (let i = -7; i <= 7; i++) for (const lean of [-1, 1]) { const x = 598 + i * 24; c.moveTo(x - lean * 26, 316 - abs(i)); c.lineTo(x + lean * 26, 396 - 3 * abs(i)); }
+    c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(438, 322); c.quadraticCurveTo(598, 336, 754, 300); c.moveTo(452, 392); c.quadraticCurveTo(598, 424, 742, 376); c.stroke();
+    for (let i = -3; i <= 3; i++) sparkle(c, 598 + i * 48, 356, 12);
+    c.restore();
+  }
+  function facing(c, t) { // 5.67 to 9.13
+    const u = t - AT.face, z = 1.02 + 0.016 * u, night = c.createLinearGradient(0, 0, 0, H);
+    for (const [at, color] of [[0, '#26376e'], [0.5, '#28366c'], [1, '#171d42']]) night.addColorStop(at, color);
+    c.fillStyle = night; c.fillRect(0, 0, W, H);
+    glow(c, 40, -20, 220, 0.3, '90, 120, 220'); glow(c, W - 40, -20, 220, 0.3, '90, 120, 220');
+    c.save(); c.translate(W / 2, H * 0.55); c.scale(z, z); c.translate(-W / 2, -H * 0.55);
+    shine(c, 'moon', d => {
+      stars(d, t, 34, 60);
+      d.strokeStyle = '#e2f2ff'; d.lineWidth = 0.9; // the great ring behind her, and a string of pearls
+      d.beginPath(); d.ellipse(W / 2, 70, 262, 250, 0, 0.42 * PI + 0.35, 0.42 * PI + 0.75); d.stroke(); d.beginPath(); d.ellipse(W / 2, 70, 262, 250, 0, 0.18, 0.62); d.stroke();
+      d.beginPath(); d.moveTo(104, 44); d.quadraticCurveTo(98, 104, 134, 166); d.stroke();
+      d.fillStyle = '#e6f0ff'; for (const [x, y, r] of [[102.6, 66, 3.6], [110, 123, 2.8]]) { d.beginPath(); d.arc(x, y, r, 0, TAU); d.fill(); }
+    }, 0.6);
+    c.imageSmoothingEnabled = true; c.drawImage(picture('portrait', portrait), 0, 0, W, H);
+    // Blue light runs down over her face and takes the lace with it
+    const run = clamp(u / 1.5), y = mix(90, 200, run);
+    if (run < 1) {
+      glow(c, W / 2 - 3, y, 78, 0.7 * sin(PI * clamp(run * 1.1 + 0.05)), '96, 160, 255');
+      shine(c, 'moon', d => { d.save(); d.beginPath(); d.rect(0, mix(110, 170, smooth(run * 1.15)), W, H); d.clip(); d.globalAlpha = 1 - run * 0.6; lace(d); d.restore(); });
+    }
+    if (u < 2.4) shine(c, 'moon', d => { for (let i = 0; i < 40; i++) { const v = clamp((u - 0.15 - noise(i) * 1.1) / 1); if (v > 0 && v < 1) sparkle(d, 176 + noise(i * 3) * 124 + 10 * v * (noise(i) - 0.5), 122 + noise(i * 7) * 34 - 30 * v, 3 * sin(PI * v)); } });
+    c.restore();
+    shine(c, 'moon', d => { feathers(d, t, 4, 90); petals(d, t, 5); });
+  }
+
+  // From behind, after "model back high" in reference images/Columbina, in the dots of that picture: x from the middle of her, y from her shoulders.
+  // Straight hair in eight strands with crimson edges and tips and a row of diamonds, the clasp with two pairs of wings and two long ribbons,
+  // wide sleeves with a golden moon. (0, 0) is between her shoulders, she is about 128 high.
+  const STRANDS = [[-80, -258, 512, 40, 0], [80, 258, 512, 40, 0], [-60, -190, 556, 52, 1], [60, 190, 556, 52, 1], [-38, -118, 574, 54, 0], [38, 118, 574, 54, 0], [-14, -46, 594, 54, 1], [14, 46, 594, 54, 1]];
+  function back(c, t) {
+    const sway = sin(t * 1.6);
+    c.save(); c.scale(0.15, 0.15); c.lineJoin = 'round'; c.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      c.save(); c.scale(s, 1);
+      const lift = sway * 8 * s;
+      poly(c, '#dbe9ff', [120, 440, 210, 420, 226, 480, 196, 540, 250, 650 + lift, 196, 600, 150, 560]); poly(c, '#9db4f2', [150, 470, 190, 520, 214, 600, 150, 540]); // the train
+      poly(c, '#4a62c8', [96, 60, 150, 200, 206, 350, 208, 420, 160, 500, 40, 640, 60, 300]); // the lining of the skirt
+      poly(c, '#cdd6fa', [70, 30, 132, 170, 192, 330, 196, 392, 130, 470, 58, 610, 30, 300]); poly(c, '#a9b5ee', [112, 180, 140, 200, 178, 380, 150, 420]);
+      poly(c, '#f0f3ff', [48, 440, 104, 470, 60, 590]);
+      poly(c, '#f6c3a8', [100, -20, 128, -10, 124, 120, 108, 110]); // a little of the bare arm
+      poly(c, '#3f58c0', [150, 60, 236, 130, 244, 210, 234, 288, 222, 270, 214, 320, 160, 230]); // the sleeve, blue inside
+      poly(c, '#dfe5ff', [112, -30, 176, 40, 240, 116, 242, 200, 224, 250, 222, 316, 178, 246, 130, 150, 118, 60]);
+      poly(c, '#b3bff2', [150, 60, 176, 80, 206, 230, 214, 290, 178, 246, 140, 160]);
+      c.strokeStyle = '#c09a7c'; c.lineWidth = 13; c.beginPath(); c.arc(214, 134, 24, -0.9, 2.3); c.stroke();
+      poly(c, '#c9d3fb', [92, -40, 122, -34, 152, 22, 196, 82, 168, 78, 130, 58, 104, 50]); poly(c, '#f4f6ff', [94, -42, 124, -36, 140, 0, 104, 4]);
+      c.strokeStyle = '#8f9fe6'; c.lineWidth = 7; c.beginPath(); c.moveTo(108, 26); c.lineTo(160, 60); c.stroke();
+      c.restore();
+    }
+    const cloth = c.createLinearGradient(0, 0, 0, 480); cloth.addColorStop(0, '#b9c4f4'); cloth.addColorStop(1, '#e6ecff'); poly(c, cloth, [-60, 0, 60, 0, 130, 470, -130, 470]); // the dress between the strands
+    for (const [x, u, v, wide, dim] of STRANDS) {
+      const s = Math.sign(x), swing = sway * (10 + abs(u) * 0.06), end = u + swing, path = (grow, low) => { c.beginPath(); c.moveTo(x - 22 - grow, -90); c.bezierCurveTo(x * 1.2 - 24 - grow, 180, end * 0.72 - wide * 0.6 - grow, 360, end - wide * 0.5 - grow + s * 10, v - 40 + low); c.lineTo(end + s * 26, v + low); c.lineTo(end + wide * 0.5 + grow - s * 4, v - 44 + low); c.bezierCurveTo(end * 0.72 + wide * 0.6 + grow, 360, x * 1.2 + 24 + grow, 180, x + 22 + grow, -90); c.closePath(); c.fill(); };
+      const tip = c.createLinearGradient(0, 120, 0, v); tip.addColorStop(0, '#2a2230'); tip.addColorStop(0.4, '#5c2744'); tip.addColorStop(1, '#93295f'); c.fillStyle = tip; path(5, 22);
+      const dark = c.createLinearGradient(0, -90, 0, v); dark.addColorStop(0, dim ? '#262030' : '#3a3148'); dark.addColorStop(0.75, dim ? '#1b1722' : '#322a3c'); dark.addColorStop(1, dim ? '#221b28' : '#3a2c3c'); c.fillStyle = dark; path(-2, -22);
+      const h = v - 138, at = mix(x * 1.2, end, 0.8), r = 19 - abs(u) * 0.03; poly(c, '#c23a80', [at, h - r * 1.7, at + r, h, at, h + r * 1.7, at - r, h]);
+    }
+    for (const s of [-1, 1]) { // a thin lock over each shoulder, and the two crimson horns of hair
+      c.strokeStyle = '#2b2432'; c.lineWidth = 9; c.beginPath(); c.moveTo(s * 86, -110); c.quadraticCurveTo(s * 112, 20, s * 96, 190); c.stroke();
+      poly(c, '#7a2450', [s * 78, -120, s * 98, -100, s * 130, -46, s * 92, -74, s * 80, -84]);
+    }
+    c.fillStyle = '#2f2839'; c.beginPath(); c.moveTo(-92, -20); c.bezierCurveTo(-98, -140, -70, -212, 0, -213); c.bezierCurveTo(70, -212, 98, -140, 92, -20); c.closePath(); c.fill();
+    c.strokeStyle = '#6f6390'; c.lineWidth = 15; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 16, -176); c.quadraticCurveTo(s * 50, -166, s * 62, -122); c.stroke(); } // the sheen on her head
+    c.strokeStyle = 'rgba(16, 12, 22, 0.6)'; c.lineWidth = 6; for (const x of [-30, 30]) { c.beginPath(); c.moveTo(x, -10); c.quadraticCurveTo(x * 1.2, 80, x * 1.7, 260); c.stroke(); }
+    for (const s of [-1, 1]) { // the clasp
+      c.save(); c.scale(s, 1);
+      const flow = sway * 9 * s;
+      poly(c, '#e4e8ff', [10, -30, 34, -28, 62, 90, 96 + flow, 208, 48 + flow * 0.5, 120, 22, 30]); poly(c, '#b4bcf0', [12, -20, 24, -10, 44, 90, 90 + flow, 200, 44 + flow * 0.5, 116, 20, 30]); // ribbon
+      poly(c, '#c3cbf8', [30, -30, 70, -24, 102, 18, 76, 8, 74, 22, 50, 2, 44, 10]); // the small wing below
+      poly(c, '#d5dbff', [28, -58, 82, -66, 152, -104, 118, -58, 132, -56, 96, -36, 36, -28]); // the one to the side
+      poly(c, '#f3f5ff', [10, -52, 40, -84, 66, -118, 134, -168, 118, -138, 128, -136, 104, -110, 112, -104, 84, -80, 76, -52, 30, -34]); // the big one up
+      c.strokeStyle = '#8d97e2'; c.lineWidth = 6; c.beginPath(); c.moveTo(38, -60); c.lineTo(108, -136); c.moveTo(52, -58); c.lineTo(96, -100); c.moveTo(44, -46); c.lineTo(116, -74); c.stroke();
+      c.restore();
+    }
+    poly(c, '#ffffff', [0, -72, 13, -44, 0, -10, -13, -44]); poly(c, '#5a4f86', [0, -54, 5, -44, 0, -32, -5, -44]);
+    c.restore();
+  }
+
+  // ---- The shots ----------------------------------------------------------------------------
+
+  // 0 to 1.6: the false sky over the map tears. Slabs grow in from the rim, moonlight breaks through the hole and swallows everything
+  function breaking(c, t, map) {
+    shaken(c, 3 * smooth(t / 1.2), t, () => {
+      map();
+      c.fillStyle = `rgba(34, 4, 20, ${0.72 * smooth(t / 0.8)})`; c.fillRect(-9, -9, W + 18, H + 18);
+      const k = clamp(t / 1.5), list = [];
+      for (let i = 0; i < 170; i++) {
+        const a = noise(i * 3) * TAU, d = mix(0.5, 1.12, noise(i * 7)), on = clamp((k - (1.12 - d) * 0.8) / 0.16); if (on <= 0) continue;
+        const w = (16 + 34 * noise(i * 11)) * on, h = (5 + 9 * noise(i * 13)) * on;
+        list.push([W / 2 + cos(a) * d * W * 0.55 - w / 2, H / 2 + sin(a) * d * H * 0.6 - h / 2, w, h]);
+      }
+      slabs(c, list);
+      const light = smooth((t - 0.45) / 1); glow(c, W / 2, H * 0.42, 260 * light, light); glow(c, W / 2, H * 0.42, 110 * light, light, '255, 255, 255');
+    });
+    white(c, smooth((t - 0.85) / 0.5));
+  }
+
+  // 2.2 to 3.1: close before her. She stands behind her own crossed wings of light
+  function waking(c, t) {
+    const u = t - AT.wake, part = smooth((u - 0.68) / 0.22) * 60, z = 1.12 - 0.1 * u;
+    c.fillStyle = '#1b2450'; c.fillRect(0, 0, W, H); glow(c, W / 2, 40, 260, 0.8);
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2);
+    c.imageSmoothingEnabled = true; c.drawImage(picture('portrait', portrait), W / 2 - 84, -14, 168, 94.5);
+    const mist = c.createLinearGradient(0, 56, 0, 92); mist.addColorStop(0, 'rgba(214, 228, 255, 0)'); mist.addColorStop(0.8, 'rgba(214, 228, 255, 1)'); mist.addColorStop(1, 'rgba(190, 210, 255, 1)');
+    c.fillStyle = mist; c.beginPath(); c.moveTo(150, 92); c.quadraticCurveTo(170, 58, 204, 56); c.lineTo(276, 56); c.quadraticCurveTo(310, 58, 330, 92); c.fill();
+    const dress = c.createLinearGradient(0, 78, 0, H); dress.addColorStop(0, '#e8eeff'); dress.addColorStop(1, '#a9bcec');
+    poly(c, dress, [150, 91, 330, 91, 356, 150, 410, H + 20, 74, H + 20, 126, 150]);
+    shine(c, 'moon', d => { // two great panes that cross before her
+      for (const s of [-1, 1]) {
+        d.save(); d.translate(W / 2 + s * part, 0); d.scale(s, 1); d.lineCap = 'round';
+        const pane = d.createLinearGradient(-70, H, 200, 0); pane.addColorStop(0, 'rgba(226, 240, 255, 0.72)'); pane.addColorStop(1, 'rgba(120, 180, 255, 0.55)');
+        d.fillStyle = pane; d.strokeStyle = '#ffffff'; d.lineWidth = 4.4;
+        d.beginPath(); d.moveTo(260, -12); d.quadraticCurveTo(120, 20, 18, 122); d.quadraticCurveTo(-34, 180, -72, H + 10); d.lineTo(260, H + 10); d.closePath(); d.fill(); d.stroke();
+        d.lineWidth = 3.4; for (const q of [[236, 8, 130, 120, 104, H], [252, 70, 196, 160, 200, H], [150, 40, 90, 150, 96, 280]]) { d.beginPath(); d.moveTo(q[0], q[1]); d.quadraticCurveTo(q[2], q[3], q[4], q[5]); d.stroke(); }
+        d.fillStyle = 'rgba(90, 130, 230, 0.4)'; d.beginPath(); d.moveTo(222, 214); d.lineTo(236, 238); d.lineTo(222, 262); d.lineTo(208, 238); d.closePath(); d.fill(); d.stroke();
+        d.restore();
+      }
+      stars(d, t, 12);
+    });
+    c.restore();
+    white(c, max(1 - u / 0.6, (u - 0.72) / 0.2));
+  }
+
+  // She before the moon, from far. `zoom` is how close the camera is, `tilt` and `dx` where it stands
+  function wide(c, t, renderer, { zoom = 1, pose, spread = 1, y = 104, size = 1, frame, wild = 0, tilt = 0, dx = 0 }) {
+    const cx = MOON.x, layer = (image, z, k) => { c.save(); c.translate(cx + dx * k, y); c.rotate(tilt * k); c.scale(z * 1.0001, z * 1.0001); c.drawImage(image, -cx - (tilt ? 26 : 0), -y - (tilt ? 15 : 0), W + (tilt ? 52 : 0), H + (tilt ? 30 : 0)); c.restore(); };
+    c.imageSmoothingEnabled = true;
+    layer(picture('heavens', heavens), 1 + (zoom - 1) * 0.35, 1);
+    const beams = c.createLinearGradient(0, 0, 0, y + 20); // light falls on her from above
+    beams.addColorStop(0, 'rgba(150, 196, 255, 0.3)'); beams.addColorStop(1, 'rgba(120, 170, 255, 0)');
+    if (!tilt) for (const [a, b, e, d] of [[-50, -6, -104, -10], [-26, 24, -52, 48], [4, 46, 8, 96]]) poly(c, beams, [cx + a, 0, cx + b, 0, cx + d, y + 20, cx + e, y + 20]);
+    layer(picture('edges', edges), 1 + (zoom - 1) * 0.8, 1);
+    glow(c, cx, y, 120 * size, 0.5);
+    shine(c, 'moon', d => {
+      aura(d, cx, y - 12 * size, size, t); wings(d, cx, y - 4 * size, size * 1.05, pose, spread);
+      if (wild > 0) for (let i = 0; i < 110; i++) { // everything flies apart as her wings open
+        const a = noise(i * 3) * TAU, r = mix(30, 340, (noise(i * 7) + (1 - wild) * 0.8) % 1), l = 30 * wild * noise(i);
+        d.strokeStyle = i % 4 ? '#bfe0ff' : '#ff6a5a'; d.lineWidth = 0.5 + 1.3 * noise(i * 5); d.globalAlpha = wild;
+        d.beginPath(); d.moveTo(cx + cos(a) * r, y + sin(a) * r); d.lineTo(cx + cos(a) * (r + l), y + sin(a) * (r + l)); d.stroke();
+      }
+    });
+    if (renderer._isSheetReady('columbina_front')) { const at = c.getTransform(); figure = f => { f.setTransform(at); renderer._drawSheetFrame(f, 'columbina_front', frame, cx, y + 3 * size, round(44 * size), 0); }; }
+    shine(c, 'moon', d => { stars(d, t, 30); feathers(d, t, 14); petals(d, t, 5); }, 0.8);
+  }
+
+  // 9.13 to 11.2: from behind her. Far below lies the map with the team, under the hole in the false sky
+  function overlook(c, t, map) {
+    const u = t - AT.behind;
+    c.save(); c.translate(W / 2, H / 2); c.rotate(-0.1 + 0.012 * u); c.scale(1.24 - 0.03 * u, 1.24 - 0.03 * u); c.translate(-W / 2 + 14, -H / 2 - 14); map(); c.restore();
+    const dusk = c.createLinearGradient(0, H, W, 0); dusk.addColorStop(0, 'rgba(92, 46, 60, 0.62)'); dusk.addColorStop(1, 'rgba(40, 30, 96, 0.72)');
+    c.fillStyle = dusk; c.fillRect(0, 0, W, H);
+    glow(c, W, 0, 260, 0.5); glow(c, 150, 90, 170, 0.35, '255, 180, 110');
+    const x = 344, y = 172 + 2 * sin(u * 2), beat = sin(u * 2.2) * 0.05;
+    shine(c, 'moon', d => { aura(d, x, y - 34, 3, t); wing(d, x - 10, y - 4, -1, 2.75, -0.26 + beat, 0.12 + beat); wing(d, x + 8, y - 4, 1, 2.75, -0.5 + beat, -0.35 + beat); });
+    c.save(); c.translate(x, y); c.scale(1.3, 1.3); back(c, t); c.restore();
+    shine(c, 'moon', d => { stars(d, t, 16, 30); feathers(d, t, 6, 20); petals(d, t, 7); });
+  }
+
+  // 15.37 to 17.2: someone of the team looks up, and her light falls on them
+  function team(c, t, map, game) {
+    const u = t - AT.team, who = game.towers.filter(o => o.hp > 0 && o !== game.moon?.guest?.tower).sort((a, b) => b.level - a.level || b.maxHp - a.maxHp)[0] ?? game.moonrise, z = 3.3 + 0.12 * u;
+    const px = min(W - W / 2 / z, max(W / 2 / z, who.x)), py = min(H - H / 2 / z, max(H / 2 / z, who.y));
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-px, -py); map(); c.restore();
+    c.fillStyle = 'rgba(58, 26, 48, 0.42)'; c.fillRect(0, 0, W, H);
+    const sx = W / 2 + (who.x - px) * z, sy = H / 2 + (who.y - py) * z;
+    glow(c, sx, sy, 150, 0.4, '255, 190, 130');
+    const ray = c.createLinearGradient(W, 0, sx, sy); ray.addColorStop(0, 'rgba(170, 212, 255, 0.62)'); ray.addColorStop(1, 'rgba(120, 170, 255, 0)');
+    c.save(); c.globalCompositeOperation = 'screen'; for (const [a, b] of [[-90, -10], [-40, 60]]) poly(c, ray, [W - 30, -20, W + 40, 40, sx + b, sy + 70, sx + a, sy + 40]); c.restore();
+    shine(c, 'moon', d => { feathers(d, t + 3, 9, 7); petals(d, t, 8); stars(d, t, 10, 11); });
+  }
+
+  // 20.23 to 21.97: past us and down over the map, seen from behind. She gets smaller and smaller
+  function flying(c, t, map, game) {
+    const u = clamp((t - AT.fly) / (AT.down - AT.fly)), k = out(u * 1.05), z = 1.5 - 0.42 * k, to = game.moonrise;
+    c.save(); c.translate(W / 2, H / 2); c.rotate(0.07 * (1 - k)); c.scale(z, z); c.translate(-W / 2, -H / 2); map(); c.restore();
+    const dusk = c.createLinearGradient(0, 0, 0, H); dusk.addColorStop(0, 'rgba(60, 40, 104, 0.6)'); dusk.addColorStop(1, 'rgba(190, 96, 70, 0.34)'); c.fillStyle = dusk; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) { const v = (noise(i * 3) + t * 0.5) % 1; c.strokeStyle = 'rgba(255, 70, 60, 0.7)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(W * noise(i * 7) + 60 - 60 * v, H * v); c.lineTo(W * noise(i * 7) + 78 - 60 * v, H * v - 26); c.stroke(); } // splinters of the false sky fall too
+    const x = mix(110, to.x, k), y = mix(200, to.y - 60, k), s = mix(2.4, 0.5, k);
+    shine(c, 'moon', d => { d.save(); d.translate(x, y); d.rotate(mix(0.5, 0.1, k)); wings(d, 0, 0, s, between(UP, SPREAD, smooth(u * 1.6)), 1); d.restore(); for (let i = 1; i < 16; i++) { const q = max(0, k - i * 0.03); sparkle(d, mix(110, to.x, q) + 14 * (noise(i) - 0.5), mix(200, to.y - 60, q) + 14 * (noise(i * 3) - 0.5), 4 - i * 0.2); } });
+    c.save(); c.translate(x, y); c.rotate(mix(0.5, 0.1, k)); c.scale(s * 0.7, s * 0.7); back(c, t); c.restore();
+  }
+
+  // 21.97 to the end: the map as it is. columbina-vfx.js draws her on it, here is only the camera and the last warm light
+  function landing(c, t, map, game, length) {
+    const k = smooth((t - AT.down - 0.5) / (length - AT.down - 0.7)), z = 1 + 0.55 * (1 - k), { x, y } = game.moonrise, px = min(W - W / 2 / z, max(W / 2 / z, x)), py = min(H - H / 2 / z, max(H / 2 / z, y - 26));
+    c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-px, -py); map(); c.restore();
+    const dusk = c.createLinearGradient(0, 0, 0, H); dusk.addColorStop(0, `rgba(66, 40, 110, ${0.45 * (1 - k)})`); dusk.addColorStop(1, `rgba(255, 140, 80, ${0.26 * (1 - k)})`); c.fillStyle = dusk; c.fillRect(0, 0, W, H);
+    c.save(); c.globalAlpha = 1 - k; shine(c, 'moon', d => { feathers(d, t, 8, 33); stars(d, t, 12, 5); }); c.restore();
+  }
+
+  // The eyes, 11.2 to 15.37. They open from 12.35 on, drawn at the size of the video's picture
+  const Z = (W + 8) / 605; // a little wider than the screen, because the picture drifts
+  function face(c) {
+    c.scale(Z, Z);
+    const blue = c.createLinearGradient(0, 0, 0, 340);
+    blue.addColorStop(0, '#22335e'); blue.addColorStop(1, '#4a6eae');
+    c.fillStyle = blue; c.fillRect(0, 0, 605, 340);
+    for (const [x, y, r, a] of [[14, 90, 8, 0.2], [30, 200, 7, 0.35], [12, 250, 12, 0.35], [36, 270, 9, 0.5], [18, 318, 22, 0.8]]) { c.fillStyle = `rgba(170, 216, 255, ${a})`; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+    // The long hair behind, dark on top and wine red below, with her white ribbon
+    const back = c.createLinearGradient(0, 0, 0, 340);
+    back.addColorStop(0, '#2a2534'); back.addColorStop(0.5, '#331c30'); back.addColorStop(1, '#5c1a3c');
+    poly(c, back, [58, 0, 66, 140, 52, 260, 30, 340, 300, 340, 300, 0]);
+    poly(c, '#7a2450', [70, 200, 92, 250, 70, 340, 56, 340]);
+    poly(c, '#e8ecff', [40, 340, 108, 296, 176, 262, 180, 282, 124, 318, 92, 340]);
+    poly(c, back, [500, 0, 605, 0, 605, 340, 440, 340]);
+    poly(c, '#d9b9c0', [556, 340, 605, 288, 605, 340]);
+    poly(c, '#f0dede', [560, 250, 588, 168, 592, 250, 520, 340, 480, 340]);
+    poly(c, '#7a2450', [592, 250, 605, 230, 605, 300]);
+    // Her face, a little warmer at the edge
+    poly(c, '#eebfb4', [126, 30, 400, 0, 500, 0, 506, 210, 494, 260, 462, 340, 240, 340, 200, 306, 166, 250, 146, 190]);
+    poly(c, '#f4e6e8', [132, 30, 400, 0, 470, 20, 492, 108, 498, 206, 484, 262, 446, 340, 248, 340, 208, 304, 174, 250, 152, 188]);
+    const warm = c.createRadialGradient(424, 256, 4, 424, 256, 62);
+    warm.addColorStop(0, 'rgba(244, 176, 194, 0.4)'); warm.addColorStop(1, 'rgba(244, 176, 194, 0)');
+    c.fillStyle = warm; c.fillRect(350, 190, 148, 130);
+    c.strokeStyle = '#dba2a2'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(249, 226); c.quadraticCurveTo(232, 258, 236, 276); c.stroke();
+    c.strokeStyle = '#9c4a52'; c.lineWidth = 2; c.beginPath(); c.moveTo(235, 268); c.quadraticCurveTo(235, 284, 243, 297); c.stroke();
+    poly(c, '#3a1c24', [368, 84, 440, 84, 500, 98, 500, 108, 440, 96, 368, 96]);
+  }
+  function fringe(c) {
+    c.scale(Z, Z);
+    // Strands with ragged ends, some of them magenta
+    const dark = '#2c2736', pink = c.createLinearGradient(0, 0, 0, 140);
+    pink.addColorStop(0, '#6d2560'); pink.addColorStop(1, '#bb4f9c');
+    poly(c, dark, [84, 0, 400, 0, 388, 62, 376, 100, 356, 130, 322, 139, 296, 134, 291, 150, 282, 130, 270, 138, 232, 134, 220, 134, 206, 130, 200, 137, 186, 128, 172, 116, 160, 128, 146, 96, 134, 60, 122, 84]);
+    poly(c, pink, [230, 0, 288, 0, 284, 60, 270, 137, 236, 134, 226, 60]);
+    poly(c, pink, [346, 0, 392, 0, 384, 62, 372, 100, 354, 131, 322, 139, 334, 72]);
+    poly(c, pink, [146, 44, 166, 78, 190, 128, 180, 126, 158, 92]);
+    for (const [x, y, u, v] of [[212, 0, 206, 126], [258, 6, 254, 128], [302, 0, 296, 128], [318, 0, 312, 130], [364, 10, 346, 122], [186, 10, 194, 122]]) { c.strokeStyle = '#1b1826'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(u, v); c.stroke(); }
+    for (const [x, y, u, v] of [[128, 20, 142, 84], [204, 24, 200, 92], [310, 20, 304, 96], [560, 30, 550, 170], [520, 60, 530, 190]]) { c.strokeStyle = 'rgba(140, 134, 176, 0.35)'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.lineTo(u, v); c.stroke(); } // where the light runs down her hair
+    poly(c, dark, [402, 0, 605, 0, 584, 60, 578, 180, 560, 250, 520, 340, 440, 340, 474, 300, 498, 246, 508, 180, 500, 112, 462, 82, 424, 40]);
+    poly(c, pink, [414, 0, 452, 0, 492, 60, 500, 108, 470, 78, 436, 40]);
+    poly(c, '#5a4a86', [520, 340, 550, 262, 566, 196, 556, 268, 534, 340]);
+    poly(c, dark, [84, 0, 122, 0, 128, 90, 150, 210, 196, 312, 148, 250, 108, 150]);
+  }
+  // One eye: the lid moves up from `shut` to `open`. Both are lists of points along the lash line.
+  function eye(c, shut, open, k, iris, low, lashes) {
+    const lid = shut.map((v, i) => mix(v, open[i], k)), n = lid.length, [ix, iy, rx, ry] = iris;
+    if (k > 0.04) {
+      c.save();
+      c.beginPath(); // what shows between the lids
+      for (let i = 0; i < n; i += 2) c.lineTo(lid[i], lid[i + 1]);
+      for (let i = 0; i < low.length; i += 2) c.lineTo(low[i], mix(shut[n - 1], low[i + 1], 0.25 + 0.75 * k));
+      c.closePath(); c.clip();
+      c.fillStyle = '#f6f0ff'; c.fillRect(ix - 90, iy - 60, 180, 120);
+      const violet = c.createLinearGradient(0, iy - ry, 0, iy + ry);
+      for (const [at, color] of [[0, '#4a2f8e'], [0.4, '#8a5fd6'], [0.75, '#c79af6'], [1, '#f0d2ff']]) violet.addColorStop(at, color);
+      c.fillStyle = '#4b2f7c'; c.beginPath(); c.ellipse(ix, iy, rx + 3, ry + 3, 0, 0, TAU); c.fill();
+      c.fillStyle = violet; c.beginPath(); c.ellipse(ix, iy, rx, ry, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(190, 214, 255, 0.85)'; c.beginPath(); c.ellipse(ix, iy - 4, rx * 0.5, ry * 0.45, 0, 0, TAU); c.fill();
+      c.fillStyle = '#ffffff';
+      for (const [dx, dy, r] of [[0, 0.62, 4.5], [-0.5, 0.35, 3], [0.46, 0.3, 3], [-0.2, -0.2, 3.4]]) { c.beginPath(); c.arc(ix + dx * rx, iy + dy * ry, r, 0, TAU); c.fill(); }
+      c.restore();
+    }
+    // The lashes: thick in the middle, spikes hang down from the lower lid
+    c.fillStyle = '#2c1218';
+    c.beginPath();
+    for (let i = 0; i < n; i += 2) c.lineTo(lid[i], lid[i + 1] - (i && i < n - 2 ? 7 : 1));
+    for (let i = n - 2; i >= 0; i -= 2) c.lineTo(lid[i], lid[i + 1] + (i && i < n - 2 ? 5 : 1));
+    c.closePath(); c.fill();
+    const foot = mix(0, low[3] - shut[n / 2 - n / 2 % 2 + 1], k);
+    for (const [x, y, dx, dy] of lashes) poly(c, '#2c1218', [x - 6, y + foot, x + 6, y + foot, x + dx, y + dy + foot]);
+  }
+  function eyes(c, t) {
+    const since = t - AT.open, k = smooth(since / 0.62), light = clamp(since / 0.5) * mix(1, 0.4, clamp((since - 0.9) / 0.9)), drift = mix(0, -8, clamp((t - AT.eyes) / (AT.team - AT.eyes)));
+    c.save();
+    c.translate(drift, 0);
+    c.imageSmoothingEnabled = true;
+    c.drawImage(picture('face', face, W + 8), 0, 0, W + 8, H);
+    c.save();
+    c.scale(Z, Z);
+    eye(c, [138, 138, 160, 152, 196, 158, 236, 155], [108, 98, 142, 114, 188, 122, 232, 132], k, [194, 140, 27, 22], [228, 156, 190, 163, 158, 146], [[158, 150, -14, 14], [172, 156, -8, 16]]);
+    eye(c, [356, 179, 396, 196, 446, 204, 506, 196], [352, 156, 390, 150, 446, 160, 508, 172], k, [434, 184, 48, 31], [504, 212, 444, 214, 396, 200], [[424, 206, 2, 22], [462, 207, 10, 24], [492, 203, 8, 14]]);
+    c.strokeStyle = '#d9948c'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(360, mix(166, 134, k)); c.quadraticCurveTo(410, mix(160, 126, k), 498, mix(180, 148, k)); c.stroke();
+    c.restore();
+    c.drawImage(picture('fringe', fringe, W + 8), 0, 0, W + 8, H);
+    if (light > 0) { glow(c, 194 * Z, 140 * Z, 62, 0.8 * light, '170, 110, 255'); glow(c, 434 * Z, 186 * Z, 92, 0.95 * light, '170, 110, 255'); }
+    if (since > 0.15 && since < 1.6) shine(c, 'violet', d => { const v = clamp((since - 0.15) / 1.4); sparkle(d, 194 * Z, 136 * Z, 26 * sin(PI * v)); sparkle(d, 432 * Z, 180 * Z, 42 * sin(PI * v)); });
+    c.restore();
+    shine(c, 'moon', d => { feathers(d, t, 4, 40); petals(d, t, 3); });
+  }
+
+  // The scene is pixelated (the user, December 22, 2026). It is painted fine on a sheet of its own, then made coarse with fewer steps of light,
+  // so that lines get stairs and glow gets rings. `large` is the size of a dot in pixels of the game. Shots in which the whole map can be seen
+  // keep the dots of the map, otherwise nobody on it could be recognized. Her own small figure stays as sharp as on the map and is put on top.
+  const GRAIN = { large: 2, map: 1, steps: 16 };
+  let stage, dots, figure = null, veil = 0;
+  function pixelate(size, steps) {
+    const w = round(W / size), h = round(H / size);
+    dots ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (dots.canvas.width !== w) Object.assign(dots.canvas, { width: w, height: h });
+    dots.imageSmoothingEnabled = true; dots.imageSmoothingQuality = 'medium';
+    dots.drawImage(stage.canvas, 0, 0, w, h);
+    if (!steps) return dots.canvas;
+    const image = dots.getImageData(0, 0, w, h), { data } = image, step = 255 / steps;
+    for (let i = 0; i < data.length; i += 4) { // only the brightness gets steps, so the colors stay as they are
+      const most = max(data[i], data[i + 1], data[i + 2]); if (!most) continue;
+      const k = max(step * 0.5, round(most / step) * step) / most; data[i] *= k; data[i + 1] *= k; data[i + 2] *= k;
+    }
+    dots.putImageData(image, 0, 0);
+    return dots.canvas;
+  }
+
+  // The whole scene. `fine` is the layer above the map, `ctx` the map with her on it.
+  function draw(fine, ctx, game, renderer) {
+    const { t } = game.moonrise, wholeMap = t < 1.6 || t >= AT.fly;
+    if (!stage) { stage = document.createElement('canvas').getContext('2d'); Object.assign(stage.canvas, { width: W * FINE, height: H * FINE }); stage.scale(FINE, FINE); }
+    figure = null; veil = 0;
+    paint(stage, ctx, game, renderer);
+    fine.save(); fine.imageSmoothingEnabled = false;
+    fine.drawImage(pixelate(wholeMap ? GRAIN.map : GRAIN.large, t < AT.down ? GRAIN.steps : 0), 0, 0, W, H);
+    fine.globalAlpha = 1 - veil; // the white flashes cover her too
+    figure?.(fine);
+    fine.restore();
+    if (game.paused) renderer._drawOverlayBanner(fine, 'PAUSED', 'Press Space or Resume', '#a8dadc');
+  }
+  function paint(c, ctx, game, renderer) {
+    const { t, length } = game.moonrise, map = () => { c.imageSmoothingEnabled = false; c.drawImage(ctx.canvas, 0, 0, W, H); };
+    c.save();
+    if (t < 1.6) breaking(c, t, map);
+    else if (t < AT.wake) white(c, 1);
+    else if (t < AT.wings) waking(c, t);
+    else if (t < AT.face) { // the wings burst open while the camera flies back
+      const u = t - AT.wings, far = out(u / 0.7), breath = sin(u * 2.2) * 0.05, [arm, hand] = between(FOLDED, SPREAD, out((u + 0.1) / 0.45));
+      shaken(c, 5 * clamp(1 - u / 0.6), t, () => wide(c, t, renderer, { zoom: 1.04 + 1.2 * (1 - far), size: 1 + 1.3 * (1 - far), pose: [arm + breath, hand + breath * 1.6], frame: 22, wild: clamp(1.2 - u * 1.3) }));
+      white(c, veil = clamp(1 - u / 0.22));
+    } else if (t < AT.behind) facing(c, t);
+    else if (t < AT.eyes) overlook(c, t, map);
+    else if (t < AT.team) eyes(c, t);
+    else if (t < AT.beat) team(c, t, map, game);
+    else if (t < AT.fly) { // one beat down, folded, up, then she dives past us
+      const u = t - AT.beat, dive = clamp((t - AT.dive) / (AT.fly - AT.dive)) ** 2.4, pose = u < 0.75 ? between(UP, DOWN, smooth(u / 0.75)) : between(DOWN, UP, smooth((u - 0.95) / 0.75));
+      wide(c, t, renderer, { zoom: 1.12 + 0.8 * dive, size: 1 + 6 * dive, y: 92 - 12 * sin(PI * clamp((u - 0.8) / 1.4)) + 60 * dive, pose: between(pose, SPREAD, smooth((u - 1.7) / 0.6)), frame: floor(t * 8) % 20, wild: dive * 0.9, tilt: 0.09, dx: 6 });
+      white(c, veil = clamp((dive - 0.7) / 0.3));
+    } else if (t < AT.down) { flying(c, t, map, game); white(c, 1 - (t - AT.fly) / 0.18); } else landing(c, t, map, game, length);
+    c.restore();
+  }
+
+  // How high she still is in the last shot: 1 to 0. Before it she isn't on the map yet.
+  const above = (t, length) => 1 - out((t - AT.down) / (length - 0.5 - AT.down));
+  // Her own tower is gone from the map from the first white flash until she lands
+  const away = game => game.moonrise?.kind === 'descent' && game.moonrise.t >= AT.white;
+  const present = game => !(game.moonrise?.kind === 'descent' && game.moonrise.t < AT.down);
+
+  // As long as she stays, the sky at the rim of the map is torn open. `k` from 0 to 1. It lies below everyone.
+  function sky(ctx, time, k) {
+    if (k <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = k;
+    ctx.drawImage(picture('rim', c => {
+      for (const [x0, y0, x1, y1] of [[0, 0, 0, 34], [0, H, 0, H - 34], [0, 0, 40, 0], [W, 0, W - 40, 0]]) {
+        const g = c.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(24, 34, 108, 0.72)'); g.addColorStop(0.5, 'rgba(120, 24, 60, 0.26)'); g.addColorStop(1, 'rgba(120, 24, 60, 0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      }
+      for (let i = 0; i < 90; i++) { const edge = i % 2, x = noise(i * 3) * W, y = noise(i * 5) * H; c.fillStyle = i % 5 ? '#9fc4ff' : '#ffffff'; c.globalAlpha = 0.7; c.fillRect(floor(edge ? x : (noise(i) < 0.5 ? noise(i * 7) * 10 : W - 1 - noise(i * 7) * 10)), floor(edge ? (noise(i) < 0.5 ? noise(i * 7) * 9 : H - 1 - noise(i * 7) * 9) : y), 1, 1); }
+      c.globalAlpha = 1;
+    }, W, H, 1), 0, 0);
+    // The slabs hang loose and sway a little, each corner by itself
+    const corner = (name, list, n) => { const image = picture(name, c => slabs(c, list), W, H, 1); ctx.drawImage(image, round(sin(time * 0.6 + n * 1.7) * 1.4), round(cos(time * 0.5 + n * 2.3) * 1.4)); };
+    corner('rim1', [...pile(8, -2, 62, 15, 9, 7, -1), ...pile(-2, 16, 20, 30, 6, 17, -1), ...pile(92, -4, 66, 5, 5, 77, -1)], 0);
+    corner('rim2', [...pile(W - 8, -2, 62, 15, 9, 31, -1), ...pile(W + 2, 16, 20, 34, 6, 41, -1), ...pile(W - 110, -4, 76, 5, 5, 53, -1)], 1);
+    corner('rim3', [...pile(8, H + 2, 66, 16, 9, 3), ...pile(-2, H - 16, 20, 34, 6, 13), ...pile(110, H + 4, 84, 5, 5, 47)], 2);
+    corner('rim4', [...pile(W - 8, H + 2, 66, 16, 9, 91), ...pile(W + 2, H - 16, 20, 30, 6, 101), ...pile(W - 120, H + 4, 80, 5, 5, 23)], 3);
+    ctx.restore();
+  }
+
+  window.GTD.MOON_SCENE = { GRAIN, draw, above, present, away, sky, wings, SPREAD, DOWN, UP, between, AT };
 })();
 
 ;
@@ -47060,8 +55794,8 @@ window.GTD = window.GTD || {};
 (function () {
   const { CHARACTERS, CONFIG } = window.GTD, def = CHARACTERS.columbina, light = window.GTD.TOWER_LIGHT;
   const { gate: GATE, trilune: TRILUNE } = def;
-  const TAU = Math.PI * 2, { sin, cos, min, max, PI, floor, round, hypot, abs } = Math;
-  const px = () => window.GTD.pixel, clamp = v => max(0, min(1, v)), out = u => 1 - (1 - clamp(u)) ** 3, smooth = u => (u = clamp(u)) * u * (3 - 2 * u);
+  const TAU = Math.PI * 2, { sin, cos, min, max, PI, floor, round, hypot, abs, atan2 } = Math;
+  const px = () => window.GTD.pixel, clamp = v => max(0, min(1, v)), out = u => 1 - (1 - clamp(u)) ** 3, smooth = u => (u = clamp(u)) * u * (3 - 2 * u), mix = (a, b, k) => a + (b - a) * k;
   const noise = n => abs(sin(n * 12.9898) * 43758.5453) % 1;
   const WHITE = '#ffffff', PALE = '#d8f0ff', BLUE = '#7cc4ff', DEEP = '#4a6cf0';
   // One moon for each sister: her own blue, the rose of the Iridescent one and the gold of the Frost Moon, as in "Three Moon Sisters.jpg"
@@ -47477,6 +56211,7 @@ window.GTD = window.GTD || {};
     }
     const g = game.moon?.gate;
     if (g && game.moonrise?.kind !== 'gate') gate(ctx, game, g, 1);
+    if (game.moon?.guest) { window.GTD.MOON_SCENE.sky(ctx, game.idle ?? game.clock, game.moonrise?.kind === 'descent' && game.moonrise.t < 1.6 ? 0 : 1 - lift(game) * (game.moon.guest.leaves ? 1 / 150 : 0)); if (window.GTD.MOON_SCENE.present(game)) { guestShadow(ctx, game); for (const t of game.towers) blessing(ctx, game, t); } }
     if (!game.towers.some(t => t.trilune) && !game.moon) return;
     if (game.rulingMoon?.() === 0) { // the tide of the Eternal Moon washes over the whole map
       light.ground('moon', c => {
@@ -47530,24 +56265,114 @@ window.GTD = window.GTD || {};
   }
 
   // She came down against the Heretic: she hangs in the air, her light over everyone
-  const lift = guest => (guest.leaves ? smooth((guest.clock - guest.leaves) / window.GTD.HERETIC.descent.leaves) : 1 - smooth((guest.clock - guest.born) / window.GTD.HERETIC.descent.opening)) * 150;
-  function descended(ctx, game, renderer) {
-    const { guest } = game.moon, now = game.clock, high = lift({ ...guest, clock: now }), x = guest.x, y = guest.y - high + sin((game.idle ?? now) * 1.3) * 2.5, alpha = 1 - high / 170;
-    light.bloom(ctx, x, y, 62, 'moon', 0.5 * alpha);
+  // The scene before it, with the broken false sky, is in moon-scene.js
+  const lift = game => { const { guest } = game.moon, m = game.moonrise, { MOON_SCENE, HERETIC: { descent } } = window.GTD;
+    return guest.leaves ? 150 * smooth((game.clock - guest.leaves) / descent.leaves) : m?.kind === 'descent' ? 92 * MOON_SCENE.above(m.t, m.length) : 0; };
+  // Her shadow lies on the ground below her feet. The higher she still is, the smaller and paler
+  function guestShadow(ctx, game) {
+    const { guest } = game.moon, near = 1 - lift(game) / 170, wide = 14 * near, flat = 4 * near;
+    if (game.moon.guestDraw?.t || guest.tower && fights(game)) return; // while she fights she throws her own outline, see flyerShadow
+    ctx.save();
+    ctx.globalAlpha *= 0.42 * near;
+    ctx.fillStyle = '#0a1420';
+    for (let v = -floor(flat); v <= flat; v++) {
+      const half = round(wide * Math.sqrt(1 - (v / (flat + 0.5)) ** 2));
+      ctx.fillRect(guest.x - half, guest.y + 38 + v, half * 2, 1);
+    }
+    ctx.restore();
+  }
+  // How far she is in her attack, or null
+  const blowOf = game => { const { blow, leaves } = game.moon.guest, u = blow && (game.time - blow.born) / blow.time; return !leaves && u >= 0 && u < 1 ? u : null; };
+
+  // Everyone she helps stands in moonlight: a pale moon on the ground, a crescent that circles its rim, and light that rises.
+  // It spreads from her when she lands and goes out when she leaves.
+  function blessing(ctx, game, t, up) {
+    const { guest } = game.moon;
+    if (guest.landed == null || t === guest.tower) return;
+    const now = game.clock, still = game.idle ?? now, since = now - guest.landed - hypot(t.x - guest.x, t.y - guest.y) / 260;
+    const grow = out(since / 0.6), power = grow * (guest.leaves ? 1 - smooth((now - guest.leaves) / 0.8) : 1), flash = 1 - clamp(since / 0.7);
+    if (power <= 0) return;
+    const { x } = t, y = t.y + 6, r = (t.radius + 7) * grow, turn = still * 1.1 + t.id * 1.7;
+    if (!up) {
+      light.bloom(ctx, x, y, r * 1.9, 'moon', (0.42 + 0.08 * sin(still * 2 + t.id)) * power);
+      light.ground('moon', c => {
+        c.globalAlpha = 0.85 * power;
+        ring(c, x, y, r, BLUE, 1.6, 0.62);
+        c.globalAlpha = 0.6 * power;
+        ring(c, x, y, r - 2.5, PALE, 0.7, 0.62);
+        c.globalAlpha = power;
+        light.band(c, x, y, r, turn, turn + 2.2, 3.4, BLUE, 0.62);
+        light.band(c, x, y, r, turn + 0.2, turn + 2, 1.6, WHITE, 0.62);
+        if (since > 0 && flash > 0) { c.globalAlpha = flash; ring(c, x, y, r + 16 * (1 - flash), WHITE, 2 * flash + 0.5, 0.62); }
+      });
+      return;
+    }
     light.air('moon', c => {
-      c.globalAlpha = 0.9 * alpha;
-      for (const s of [-1, 1]) wing(c, x + s * 5, y - 2, s, 40, 0.9 + 0.12 * sin((game.idle ?? now) * 2), s < 0 ? '#eaf6ff' : WHITE);
-      if (high > 1) shaft(c, x, guest.y + 10, 16, guest.y + 60, [DEEP, BLUE], 0.5 * alpha);
-    });
-    halo(game, x, y, -1, 0.9 * (1 - high / 260));
-    if (!guest.leaves && high < 1) light.air('moon', c => { // moonlight rises from everyone she helps
-      for (const t of game.towers) for (let i = 0; i < 2; i++) {
-        const k = (game.time * 0.7 + i / 2 + t.id * 0.37) % 1;
-        c.globalAlpha = 0.8 * sin(k * PI);
-        crescent(c, t.x + (i ? 9 : -9), t.y + 6 - 24 * k, 2.6, k * 4, WHITE);
+      for (let i = 0; i < 3; i++) {
+        const k = (still * 0.45 + i / 3 + t.id * 0.37) % 1, side = i === 1 ? 1 : -1;
+        c.globalAlpha = 0.85 * sin(k * PI) * power;
+        if (i < 2) crescent(c, x + side * (r - 1), y - 26 * k, 2.8, k * 4, WHITE);
+        else star(c, x + (r - 3) * sin(t.id + floor(still * 0.45 + 2 / 3 + t.id * 0.37)), y - 28 * k, 3.4);
       }
     });
-    return { x, y, alpha };
+  }
+
+  // In her scene she is seen from the front, on a sheet of her own. As soon as she fights she is the tower as you know her, seen from above (the user),
+  // with the same attacks, only that she hovers: bigger because she is closer, on her glass wings, with her own shadow on the ground.
+  const FRONT = 'columbina_front', HOVER = window.GTD.HERETIC.descent.hover;
+  const fights = game => game.moonrise?.kind !== 'descent';
+  // She as the renderer knows a tower. She keeps facing whomever she attacked last.
+  function flyer(game, x, y) {
+    const { guest } = game.moon, t = guest.flyer ??= { id: 0, charId: 'columbina', move: 'normal', facing: PI / 2 }, u = blowOf(game);
+    if (u != null) { const { target } = guest.blow; if (game.enemies.includes(target)) guest.aim = [target.x, target.y]; if (guest.aim) t.facing = atan2(guest.aim[1] - y, guest.aim[0] - x); }
+    return Object.assign(t, { x, y, beam: guest.blow?.step ?? 0, attackAnim: u == null ? 0 : 1 - u, windup: { target: guest.blow?.target } });
+  }
+  function beating(c, x, y, facing, beat) {
+    const { wings, between, SPREAD, DOWN, UP } = window.GTD.MOON_SCENE;
+    c.save(); c.translate(x, y); c.rotate(facing + PI / 2); wings(c, 0, -2, 0.42, between(SPREAD, beat > 0 ? UP : DOWN, abs(beat) * (beat > 0 ? 0.55 : 0.38)), 1, false); c.restore();
+  }
+  function arrival(game) { // the light she lands in
+    const { x, y, landed } = game.moon.guest, flash = 1 - clamp((game.clock - (landed ?? game.clock)) / 0.45);
+    if (flash > 0) light.air('moon', c => { c.globalAlpha = flash; star(c, x, y, 34 * flash); ring(c, x, y, 40 * out(1 - flash), WHITE, 3 * flash); });
+  }
+  // How high her own tower flies after it ascended. When he falls she sinks back to her place.
+  const heightOf = (t, game) => t.aloft ? HOVER + 2.5 * sin((game.idle ?? game.clock) * 1.3) : t.downAt != null ? HOVER * (1 - smooth((game.clock - t.downAt) / 1.2)) : 0;
+  function descended(ctx, game, renderer) {
+    const { guest } = game.moon, now = game.clock, high = lift(game), still = game.idle ?? now, front = !fights(game);
+    const x = guest.x, y = guest.y - high + sin(still * 1.3) * 2.5, alpha = guest.leaves ? 1 - high / 170 : 1, { wings, between, SPREAD, DOWN } = window.GTD.MOON_SCENE;
+    light.bloom(ctx, x, y, 52, 'moon', 0.5 * alpha);
+    if (front) {
+      light.air('moon', c => {
+        const landing = clamp(high / 20); // the wings of the scene beat while she comes down
+        c.globalAlpha = 0.95 * alpha * mix(0.62, 1, landing);
+        wings(c, x, y - 4, mix(0.4, 0.8, landing), between(SPREAD, DOWN, mix(0.1 + 0.07 * sin(still * 1.7), 0.42 + 0.42 * sin(game.moonrise.t * 9), landing)), 1, false);
+        c.globalAlpha = 1;
+        if (high > 1) shaft(c, x, guest.y + 10, 16, guest.y + 60, [DEEP, BLUE], 0.5 * alpha);
+      });
+      halo(game, x, y, -1, 0.9 * (1 - high / 260));
+      return { x, y, alpha };
+    }
+    const t = flyer(game, x, y), pose = t.attackAnim > 0 ? window.GTD.COLUMBINA_VFX.pose(t, game) : null, facing = renderer._turned(t, t.facing), beat = sin(still * (guest.leaves ? 11 : 4.2));
+    light.air('moon', c => { // seen from above the wings reach to both sides of her, wherever she looks
+      c.globalAlpha = 0.72 * alpha;
+      beating(c, x, y + (pose?.dy ?? 0), facing, beat);
+      if (guest.leaves) { c.globalAlpha = 1; shaft(c, x, guest.y + 10, 16, guest.y + 60, [DEEP, BLUE], 0.5 * alpha); }
+    });
+    arrival(game);
+    if (t.attackAnim > 0) calling(game, t);
+    return { x, y, alpha, t, facing, pose };
+  }
+  // Her outline on the ground, drawn before everyone so nobody stands under it
+  function flyerShadow(ctx, game, renderer) {
+    const { guest, guestDraw } = game.moon ?? {};
+    if (!guest || !guestDraw?.t || !fights(game) || !renderer._isSheetReady('columbina')) return;
+    const [, , size] = towerLook(game, renderer, guestDraw), high = HOVER + min(22, lift(game));
+    ctx.save(); ctx.globalAlpha *= guestDraw.alpha; renderer._drawFlightShadow(ctx, 'columbina', 0, guest.x, guest.y + HOVER, size, guestDraw.facing, high); ctx.restore();
+  }
+  // The sheet and picture the renderer would take for the tower, in the size of someone in the air
+  function towerLook(game, renderer, { t, facing, pose }) {
+    const own = window.GTD.MOTION?.tower(t, 'columbina', game.time, game.idle), motion = own && renderer._isSheetReady(own.key) ? own : null;
+    return [motion?.key ?? 'columbina', motion?.frame ?? renderer._getTowerFrame(t), round(def.spriteSize * renderer._airSize(HOVER)), facing + (pose?.turn ?? 0), (pose?.dy ?? 0) - (motion?.lift ?? 0)];
   }
 
   function air(ctx, game, renderer, flight) {
@@ -47556,12 +56381,13 @@ window.GTD = window.GTD || {};
       if (draw) draw(z, 1 - z.life / z.maxLife, ctx, game);
     }
     for (const t of game.towers) {
-      if (t.charId !== 'columbina') continue;
+      if (t.charId !== 'columbina' || away(t, game)) continue;
+      const high = heightOf(t, game);
       if (t.trilune?.until > game.time) {
-        light.bloom(ctx, t.x, t.y, 50, 'moon', 0.35);
-        halo(game, t.x, t.y, game.rulingMoon(t));
+        light.bloom(ctx, t.x, t.y - high, 50, 'moon', 0.35);
+        halo(game, t.x, t.y - high, game.rulingMoon(t));
       }
-      calling(game, t);
+      calling(game, high ? { ...t, y: t.y - high } : t);
       if (t.ripple || t.trilune) gravityMoon(game, t);
       if (t.dew > 0) light.air('dendro', c => { for (let i = 0; i < t.dew; i++) { c.fillStyle = '#c9f58a'; c.beginPath(); c.arc(t.x - 6 + i * 6, t.y + 17, 1.7, 0, TAU); c.fill(); } });
       if (t.lunarDomain?.until > game.time) light.air('moon', c => {
@@ -47579,9 +56405,15 @@ window.GTD = window.GTD || {};
     if (!moon) return;
     for (const d of moon.drops) falling(d, game);
     for (const e of game.enemies) if (e.moonWorn?.until > game.time && !e.hidden && !e.moonTrip) worn(game, e, flight(e));
-    if (moon.guest) {
-      const { x, y, alpha } = descended(ctx, game, renderer);
-      if (renderer._isSheetReady('columbina_trilune')) game.moon.guestDraw = { x, y, alpha };
+    if (moon.guest && window.GTD.MOON_SCENE.present(game)) {
+      for (const t of game.towers) blessing(ctx, game, t, true);
+      if (moon.guest.tower && fights(game)) { // the renderer draws her tower, see `pose`
+        moon.guestDraw = null;
+        arrival(game);
+      } else {
+        const shown = descended(ctx, game, renderer);
+        if (renderer._isSheetReady(shown.t ? 'columbina' : FRONT)) moon.guestDraw = shown;
+      }
     }
   }
 
@@ -47673,7 +56505,19 @@ window.GTD = window.GTD || {};
   }
 
   // Awakened she floats a little above the ground. With each attack she turns, and with the third she spins once around, off the ground.
+  const away = (t, game) => game.moon?.guest?.tower === t && window.GTD.MOON_SCENE.away(game);
   function pose(t, game) {
+    if (away(t, game)) return { gone: true }; // she is in her scene
+    const own = stance(t, game), high = heightOf(t, game);
+    if (high < 0.5) return own;
+    const still = game.idle ?? game.clock, dy = t.trilune?.until > game.time ? 0 : own?.dy ?? 0;
+    return { ...own, flying: true, lift: high, rise: high * 1.25, dy: dy - round(high), blessing: (ctx, renderer, who, key, frame, x, y, size, facing) => {
+      const near = clamp(high / HOVER);
+      light.bloom(ctx, x, y, 46, 'moon', 0.5 * near);
+      ctx.save(); ctx.globalAlpha *= 0.85 * near; beating(ctx, x, y, facing, sin(still * 4.2)); ctx.restore();
+    } };
+  }
+  function stance(t, game) {
     if (!(t.trilune?.until > game.time)) {
       if (!t.beam || t.move !== 'normal' || t.attackAnim <= 0) return null;
       const u = 1 - t.attackAnim, lands = def.cascade.lands[t.beam - 1], v = clamp(u / lands), rest = 1 - smooth((u - lands) / (1 - lands));
@@ -47686,16 +56530,23 @@ window.GTD = window.GTD || {};
 
   // ---- While the fight holds its breath: night falls, and the light comes from her ----
 
-  function film(ctx, game, renderer) {
-    const { guestDraw } = game.moon ?? {};
-    if (game.moon?.guest && guestDraw) { // in front of her own light
-      ctx.save();
+  function film(ctx, game, renderer, icons) {
+    const scene = game.moonrise?.kind === 'descent';
+    if (game.moonrise && !scene) moonrise(ctx, game, renderer);
+    const { guest, guestDraw } = game.moon ?? {};
+    if (guest && guestDraw && window.GTD.MOON_SCENE.present(game)) {
+      ctx.save(); // in front of her own light, and of the beam she comes down in, so her face stays visible
       ctx.globalAlpha = guestDraw.alpha;
-      renderer._drawSheetFrame(ctx, renderer._isSheetReady('columbina_trilune_stand') ? 'columbina_trilune_stand' : 'columbina_trilune', renderer._isSheetReady('columbina_trilune_stand') ? floor((game.idle ?? game.clock) * 8) % 32 : 0, guestDraw.x, guestDraw.y, 40, PI / 2, '');
+      const { x, y } = guestDraw;
+      if (!guestDraw.t) renderer._drawSheetFrame(ctx, FRONT, floor((game.idle ?? game.clock) * 8) % 32, x, y, 60, 0);
+      else { const [key, frame, size, turn, dy] = towerLook(game, renderer, guestDraw); renderer._drawSheetFrame(ctx, key, frame, x, y + dy, size, turn); }
       ctx.restore();
     }
+    if (scene) window.GTD.MOON_SCENE.draw(icons ?? ctx, ctx, game, renderer);
+  }
+
+  function moonrise(ctx, game, renderer) {
     const m = game.moonrise;
-    if (!m) return;
     const u = clamp(m.t / m.length), dark = min(1, u * 5, (1 - u) * 4), { x, y } = m;
     ctx.save();
     const night = ctx.createRadialGradient(x, y, 20, x, y, CONFIG.WIDTH * 0.8);
@@ -47746,12 +56597,12 @@ window.GTD = window.GTD || {};
       light.flush(ctx, 'ground');
       light.flush(ctx, 'air');
       if (renderer._isSheetReady(key)) renderer._drawSheetFrame(ctx, key, 20 + min(7, floor(u * 8)), t.x, t.y - 6 * out(u), 42, t.facing, '');
-    } else light.air('moon', c => { c.globalAlpha = dark * 0.8; shaft(c, x, y + 12, 26 * out(u * 2), y + 60, [DEEP, BLUE], 0.7 * dark); star(c, x, y, 50 * sin(u * PI), WHITE, 0.08); });
+    }
     light.flush(ctx, 'ground');
     light.flush(ctx, 'air');
   }
 
-  window.GTD.COLUMBINA_VFX = { ground, air, film, behind, pose, travel };
+  window.GTD.COLUMBINA_VFX = { ground, air, film, behind, pose, travel, flyerShadow };
 })();
 
 ;
@@ -48531,44 +57382,6 @@ const DRIFT = ['..g......g.', '.gG......Gg', '.gG.......G', 'gGW.......W', 'gGW.
       }
       star(ctx, z.x + Math.cos(from + 1.6) * r, z.y + Math.sin(from + 1.6) * r * 0.5, 9 * (1 - u));
     },
-    // Phase 2, her spear: one wide cut, two sweeps that answer each other, an ice flower, and three times crossing cuts.
-    royalSpear(ctx, z, u, time) {
-      const r = z.radius, look = z.look, start = z.turn - 1.6;
-      ctx.globalAlpha = 1 - u ** 3;
-      glow(ctx, z.x, z.y, r, (1 - u) * 0.55);
-      if (look === 'one') {
-        arc(ctx, z.x, z.y, r * 0.84, start, start + 3.2 * out(u * 1.8), 7 * (1 - u) + 1, ICE);
-      } else if (look === 'sweep') {
-        // "P2 M1 2.png": long, thin orbits of light, the second one backwards.
-        const way = z.hit ? -1 : 1, a = start + (z.hit ? 3.6 : 0), sweep = 4.6 * out(u * 1.7) * way;
-        arc(ctx, z.x, z.y, r * 0.95, Math.min(a, a + sweep), Math.max(a, a + sweep), 3.6 * (1 - u) + 0.8, z.hit ? HAZE : ICE);
-        arc(ctx, z.x, z.y, r * 0.6, Math.min(a, a + sweep * 0.8) + 0.5, Math.max(a, a + sweep * 0.8) + 0.5, 2.4 * (1 - u) + 0.5, BLUE);
-        star(ctx, z.x + Math.cos(a + sweep) * r * 0.93, z.y + Math.sin(a + sweep) * r * 0.93, 11 * (1 - u));
-      } else if (look === 'flower') {
-        // "(grows up very suddenly in a blink of a eye) P2 M1 3.png"
-        const grown = out(u * 7);
-        for (let i = 0; i < 13; i++) {
-          const a = i * TAU / 13 + 0.2, d = r * (i % 2 ? 0.2 : 0.36), lean = Math.atan2(Math.sin(a) * 0.65 - 0.55, Math.cos(a));
-          blade(ctx, z.x + Math.cos(a) * d, z.y + Math.sin(a) * d * 0.7, lean, r * (i % 2 ? 0.75 : 0.58) * grown, 3.6, i % 3 ? BLUE : HAZE);
-        }
-        pillar(ctx, z.x, z.y, 3.5 * (1 - u), 1 - u);
-      } else {
-        // "P2 M1 4 (multiple slash).png": straight lines cross at once, one after the other.
-        for (let i = z.hit * 3; i < z.hit * 3 + 3; i++) {
-          const t = clamp(u * 2 - i % 3 * 0.14);
-          if (t <= 0 || t >= 1) continue;
-          const a = i * 2.1 + 0.4, off = ((i * 0.618) % 1 - 0.5) * r * 0.9, c = Math.cos(a), s = Math.sin(a);
-          const mid = { x: z.x - s * off, y: z.y + c * off };
-          const long = r * 1.25, end = 2 * out(t * 2.4) - 1;
-          cut(ctx, { x: mid.x - c * long, y: mid.y - s * long }, { x: mid.x + c * long * end, y: mid.y + s * long * end }, 4.6 * (1 - t) + 0.6, 0, i % 2 ? HAZE : ICE);
-        }
-      }
-      star(ctx, z.x, z.y, r * 0.4 * (1 - ease(u)), Math.PI / 4 * (z.hit % 2));
-      for (let i = 0; i < 8; i++) {
-        const a = i * 2.4 + z.hit, d = r * (0.3 + 0.7 * out(u)) * (0.6 + i % 3 * 0.2);
-        blade(ctx, z.x + Math.cos(a) * d, z.y + Math.sin(a) * d, a + u * 4, 4 * (1 - u), 1.2, i % 2 ? BLUE : HAZE);
-      }
-    },
     // Palestar Edict: Doom. Spear cuts race along the line, then the spear itself flies as an arrow.
     royalDoom(ctx, z, u) {
       const from = z.from, angle = Math.atan2(z.y - from.y, z.x - from.x), c = Math.cos(angle), s = Math.sin(angle);
@@ -48876,41 +57689,10 @@ const DRIFT = ['..g......g.', '.gG......Gg', '.gG.......G', 'gGW.......W', 'gGW.
 
   function charge(ctx, e, time) {
     const { ability, end, remaining, duration } = e.cast, u = clamp(1 - remaining / duration);
-    if (ability.kind === 'cryo_arrow' && ability.sound !== 'spearshot') {
-      const at = front(e, 17), side = (e.facing || 0) + Math.PI / 2, count = ability.arrows ?? 1;
-      if (!ability.gold) {
-        // "P1 bow shot.png": two clear shells with a star in them.
-        glow(ctx, at.x, at.y, 8 + 12 * u, 0.4 + 0.5 * u, 'arctic');
-        for (const r of [15, 9]) {
-          ctx.fillStyle = `rgba(92, 216, 255, ${0.13 * u})`;
-          ctx.beginPath();
-          ctx.arc(at.x, at.y, r * ease(u), 0, TAU);
-          ctx.fill();
-          ring(ctx, at.x, at.y, r * ease(u), '#b4f2ff', 0.9);
-        }
-        star(ctx, at.x, at.y, 3 + 13 * ease(u));
-      } else {
-        // "DOuble shot.png" and "Triple shot.png": one golden orb of thin threads per arrow. The last shot gathers stars.
-        for (let i = 0; i < count; i++) {
-          const off = (i - (count - 1) / 2) * 19, x = at.x + Math.cos(side) * off, y = at.y + Math.sin(side) * off, r = (count > 1 ? 8 : 12) * ease(clamp(u * 1.6 - i * 0.15));
-          if (r < 1) continue;
-          glow(ctx, x, y, r * 1.7, 0.7 * u, 'dawn');
-          ring(ctx, x, y, r, GOLD, 0.9);
-          for (let k = 0; k < 3; k++) {
-            ctx.strokeStyle = k % 2 ? AMBER : CREAM;
-            ctx.lineWidth = 0.7;
-            ctx.beginPath();
-            ctx.ellipse(x, y, r, r * 0.35, time * 2 + k * Math.PI / 3 + i, 0, TAU);
-            ctx.stroke();
-          }
-          star(ctx, x, y, r * 1.1, 0, GOLD);
-        }
-        if (count === 1) for (const [i, [dx, dy]] of [[-16, -9], [15, -13], [13, 12], [-12, 13]].entries()) star(ctx, at.x + dx * (1.4 - 0.5 * u), at.y + dy * (1.4 - 0.5 * u), 8 * clamp(u * 2.4 - i * 0.3), 0, GOLD);
-      }
-    } else if (ability.kind === 'heal') {
+    if (ability.kind === 'heal') {
       pillar(ctx, e.x, e.y, 6 * ease(u), 0.8 * u);
       for (const [i, [dx, dy]] of [[-22, -6], [21, -11], [-14, 11], [17, 9]].entries()) star(ctx, e.x + dx, e.y + dy, 6 * clamp(u * 3 - i * 0.45), 0, i % 2 ? HAZE : ICE);
-    } else if (ability.kind === 'line' || ability.kind === 'cryo_arrow') {
+    } else if (ability.kind === 'line') {
       // "Bow switch before M1 5.png": the spear turns into a great bow of light, with stars along one bright line.
       const open = ease(clamp(u * 1.6)), a = e.facing || 0, at = front(e, 12), r = 26 * open;
       glow(ctx, at.x, at.y, 14 + 18 * u, 0.35 + 0.5 * u);
@@ -48942,8 +57724,8 @@ const DRIFT = ['..g......g.', '.gG......Gg', '.gG.......G', 'gGW.......W', 'gGW.
       list.push(ctx => glints(ctx, body.x, body.y - 4, e.phase ? 25 : 20, time, e.phase ? 6 : 3, 4 + 2 * strong));
       if (e.cast?.ability.kind === 'crown') list.push(ctx => barrage(ctx, e));
       else if (e.cast?.remaining > 0) {
-        const { ability, remaining, duration } = e.cast, shot = ability.kind === 'cryo_arrow' && ability.sound !== 'spearshot';
-        lit[!shot ? 'royal' : ability.gold ? 'dawn' : 'arctic'].push(ctx => charge(ctx, body, time));
+        const { ability, remaining, duration } = e.cast; // her normal attacks are in tsaritsa-tower-vfx.js
+        list.push(ctx => charge(ctx, body, time));
         // "P1 Skill 1 F1.png": one star over her is gold.
         if (ability.kind === 'heal') lit.dawn.push(ctx => star(ctx, e.x, e.y - 17, 4 + 15 * ease(1 - remaining / duration), 0, GOLD));
       }
@@ -49181,7 +57963,1004 @@ const DRIFT = ['..g......g.', '.gG......Gg', '.gG.......G', 'gGW.......W', 'gGW.
     for (const tone of Object.keys(lit)) if (lit[tone].length) shine(ctx, tone, lit[tone]);
   }
 
-  window.GTD.ROYAL_VFX = { ground, air, lift };
+  window.GTD.ROYAL_VFX = { ground, air, lift, // and her shapes, for her tower in tsaritsa-tower-vfx.js
+    shapes: { glow, star, ring, cut, blade, horn, sword, sigil, crown, skyRing, cracks, ribbons, glints, arc, pillar, evernight, arrow, greatBow } };
+})();
+
+;
+// src/tsaritsa-tower-vfx.js
+// Effects of Anastasya, the Tsaritsa as a tower, and the normal attacks of the boss in phases 1 and 2, which are the same. Her shapes come from royal-vfx.js, the effects of her boss fight.
+// New here: Palestar Edict: Triumph (second 75 to 77 of her combat video), the vortex of Stellar Swirl, the frozen look, and
+// the Authority of Love (reference images/Anastasya/Authority of Love). What each one shows is in docs/tsaritsa-tower.md.
+(function () {
+  const { ROYAL_VFX, MASQUE, CHARACTERS, ENEMIES, CONFIG } = window.GTD;
+  const def = CHARACTERS.tsaritsa;
+  const { glow, star, ring, cut, blade, horn, sword, sigil, crown, skyRing, cracks, ribbons, glints, arc, pillar, evernight, arrow, greatBow } = ROYAL_VFX.shapes;
+  const { clamp, ease, mix, shine } = MASQUE.vfx.shapes;
+  const { sin, cos, PI, min, max } = Math, TAU = PI * 2, HALF = PI / 2;
+  const WHITE = '#ffffff', PALE = '#dff3ff', ICE = '#9fdcff', BLUE = '#4a9cff', HAZE = '#a9c2ff', GOLD = '#ffd35a';
+  const GNOSES = ['#5fe0b8', '#ffc85a', '#b98cff', '#ffffff', '#8fe05a', '#5ab4ff', '#ff7a5a']; // the seven, the Cryo one in the middle
+  const out = u => 1 - (1 - clamp(u)) ** 3;
+  const ICED = 'brightness(1.25) saturate(0.45) sepia(0.35) hue-rotate(165deg) saturate(1.9)';
+
+  // ---- Her casts ----------------------------------------------------------------------
+
+  // ---- Her normal attacks --------------------------------------------------------------
+  // After second 0-21 and 46-54 of her combat video, pictures in reference images/Anastasya/Normal attacks. She never holds bow or spear:
+  // they float around her while she turns, leaps or is gone for a moment. The body is in tsaritsa_dance.py, 8 pictures for each attack.
+  // `pics`: when each picture starts. `turn` and `lift`: her body, [second, value]. `path`: the weapon, [second, px ahead of her, px to her right,
+  // its angle, height, light on it]. Everything is measured from where she aims. The hits are timed by `aim` and `gap` in data.js.
+  const REST = { bow: [6, 14, 0.5, 2, 0], spear: [4, 14, 0.08, 2, 0] };
+  const BOW_DANCE = [
+    // 1: from her side to the front, a short kick
+    { pics: [0, 0.06, 0.13, 0.2, 0.27, 0.4, 0.58, 0.74], turn: [[0, 0], [0.1, -0.35], [0.2, -0.1], [0.4, 0.15], [0.82, 0]], lift: [[0, 0]],
+      path: [[0, ...REST.bow], [0.1, 14, 8, 0.2, 3, 1], [0.2, 16, 0, 0, 2, 3], [0.25, 12, 0, 0, 2, 0], [0.45, 13, 3, 0.1, 2, 0], [0.84, ...REST.bow]] },
+    // 2: she stands sideways and the bow whirls around itself once
+    { pics: [0, 0.07, 0.15, 0.24, 0.32, 0.46, 0.62, 0.76], turn: [[0, 0], [0.14, -0.85], [0.24, -1.05], [0.46, -0.85], [0.82, 0]], lift: [[0, 0]],
+      path: [[0, ...REST.bow], [0.08, 12, 7, 2.3, 4, 1], [0.16, 15, 2, 4.6, 4, 2], [0.24, 16, 0, TAU, 2, 3], [0.29, 11, 0, TAU, 2, 0], [0.5, 12, 2, TAU + 0.1, 2, 0], [0.84, 6, 14, TAU + 0.5, 2, 0]] },
+    // 3, two arrows: one turn on one foot, the bow flies over her head from left to right
+    { pics: [0, 0.06, 0.13, 0.22, 0.34, 0.46, 0.6, 0.74], turn: [[0, 0], [0.18, 3.3], [0.36, TAU], [0.85, TAU]], lift: [[0, 0], [0.12, 4], [0.28, 3], [0.38, 0]],
+      path: [[0, ...REST.bow], [0.07, 10, -11, -0.4, 7, 0], [0.15, -1, -4, 1.4, 17, 1], [0.24, 1, 13, 3.6, 13, 2], [0.31, 11, 9, 5.4, 5, 3], [0.36, 15, 0, TAU, 2, 3], [0.41, 11, 0, TAU, 2, 0], [0.6, 12, 3, TAU + 0.1, 2, 0], [0.84, 6, 14, TAU + 0.5, 2, 0]] },
+    // 4, three arrows: a leap, she turns the other way and the bow circles far around her
+    { pics: [0, 0.07, 0.15, 0.25, 0.4, 0.5, 0.62, 0.76], turn: [[0, 0], [0.2, -2.9], [0.4, -TAU], [0.85, -TAU]], lift: [[0, 0], [0.1, 6], [0.25, 11], [0.42, 7], [0.54, 0]],
+      path: [[0, ...REST.bow], [0.08, 12, 20, 0.9, 5, 0], [0.16, -5, 24, 1.8, 9, 1], [0.24, -20, 4, 3.1, 10, 1], [0.31, -9, -21, 4.3, 9, 2], [0.37, 10, -16, 5.5, 6, 3], [0.42, 16, 0, TAU, 4, 3], [0.47, 11, 2, TAU, 3, 0], [0.62, 12, 11, TAU + 0.2, 2, 0], [0.84, 6, 14, TAU + 0.5, 2, 0]] },
+    // 5: low around her, then high over her head, where the light gathers. It drops and shoots
+    { pics: [0, 0.08, 0.18, 0.32, 0.48, 0.56, 0.66, 0.78], turn: [[0, 0], [0.1, -0.5], [0.2, 0], [0.45, 0], [0.55, -0.1], [0.66, -0.55], [0.85, 0]], lift: [[0, 0], [0.2, 3], [0.45, 4], [0.55, 0]],
+      path: [[0, ...REST.bow], [0.07, 14, 2, -0.8, 2, 0], [0.13, 5, -14, -1.8, 8, 0], [0.2, 0, -1, -HALF, 22, 1], [0.32, 0, 0, -HALF, 25, 2], [0.45, 0, 0, -HALF, 25, 3], [0.52, 15, 0, 0, 5, 3], [0.55, 16, 0, 0, 2, 3], [0.6, 7, 0, 0, 2, 0], [0.7, 8, 6, 0.2, 2, 0], [0.84, ...REST.bow]] },
+  ];
+  const SPEAR_DANCE = [
+    // 1: she rises, draws the spear back and thrusts
+    { pics: [0, 0.05, 0.12, 0.17, 0.25, 0.33, 0.42, 0.51], turn: [[0, 0], [0.07, 0.5], [0.14, -0.2], [0.3, -0.1], [0.55, 0]], lift: [[0, 0], [0.1, 5], [0.3, 5], [0.56, 0]],
+      path: [[0, ...REST.spear], [0.07, -9, 11, 0.12, 5, 0], [0.14, 24, 3, 0, 5, 1], [0.2, 27, 2, 0, 5, 1], [0.34, 12, 9, 0.05, 4, 0], [0.56, ...REST.spear]] },
+    // 2: the spear circles around her to the left and back
+    { pics: [0, 0.05, 0.13, 0.22, 0.3, 0.38, 0.46, 0.53], turn: [[0, 0], [0.08, 0.4], [0.2, -0.6], [0.46, TAU], [0.58, TAU]], lift: [[0, 0], [0.1, 4], [0.45, 4], [0.56, 0]], orbit: true },
+    // 3: it falls from above, straight into the ground, and is gone in the ice
+    { pics: [0, 0.07, 0.15, 0.2, 0.28, 0.36, 0.44, 0.52], turn: [[0, 0]], lift: [[0, 0], [0.09, 9], [0.16, 0]], away: [0.16, 0.42],
+      path: [[0, ...REST.spear], [0.09, 9, 0, -0.6, 26, 1], [0.12, 9, 0, -0.6, 24, 1], [0.16, 9, 0, -0.6, 2, 1], [0.42, 4, 14, 0.08, 6, 1], [0.56, ...REST.spear]] },
+    // 4: she vanishes, cuts, and comes back with a turn
+    { pics: [0, 0.03, 0.22, 0.28, 0.36, 0.43, 0.49, 0.54], turn: [[0, 0], [0.22, -3.6], [0.44, -TAU], [0.58, -TAU]], lift: [[0, 0], [0.22, 7], [0.4, 5], [0.54, 0]], gone: [0.05, 0.22], away: [0, 0.3],
+      path: [[0, ...REST.spear], [0.3, 4, 18, 0.8, 6, 1], [0.42, 6, 16, 0.2, 4, 1], [0.56, ...REST.spear]] },
+    // 5: one turn, then the spear lies on a great bow of ice and is shot
+    { pics: [0, 0.07, 0.17, 0.26, 0.37, 0.42, 0.48, 0.54], turn: [[0, 0], [0.1, 3.4], [0.19, TAU], [0.42, TAU], [0.47, TAU - 0.25], [0.58, TAU]], lift: [[0, 0], [0.12, 5], [0.4, 5], [0.56, 0]], away: [0.42, 0.52],
+      path: [[0, ...REST.spear], [0.07, 12, -8, -0.9, 3, 0], [0.13, 14, -4, -0.3, 4, 0], [0.2, 12, 0, 0, 5, 1], [0.38, 1, 0, 0, 5, 1], [0.41, 0, 0, 0, 5, 1], [0.42, 22, 0, 0, 5, 1], [0.52, 4, 14, 0.08, 5, 1], [0.58, ...REST.spear]] },
+  ];
+
+  // A smooth curve through [time, value, …]
+  function through(keys, time) {
+    const last = keys.length - 1;
+    if (time <= keys[0][0]) return keys[0].slice(1);
+    if (time >= keys[last][0]) return keys[last].slice(1);
+    const i = keys.findIndex(k => k[0] > time) - 1, a = keys[i], b = keys[i + 1], h = b[0] - a[0], u = (time - a[0]) / h;
+    const slope = (n, j) => n <= 0 || n >= last ? 0 : (keys[n + 1][j] - keys[n - 1][j]) / (keys[n + 1][0] - keys[n - 1][0]);
+    return a.slice(1).map((_, n) => {
+      const j = n + 1, v = 1 - u;
+      return a[j] * (1 + 2 * u) * v * v + slope(i, j) * h * u * v * v + b[j] * u * u * (3 - 2 * u) - slope(i + 1, j) * h * u * u * v;
+    });
+  }
+
+  // Everyone who dances is given as { x, y, facing, act, k }. `k`: how large she is, 1 for the tower. `shift`: where the boss's spear flies to.
+  const self = (t, time) => ({ x: t.x, y: t.y, facing: t.facing, act: dancing(t, time), k: 1 });
+
+  // The boss has the same attacks with longer warnings, so her dance runs slower until it strikes. Afterwards it goes at its own pace,
+  // or as fast as her further hits need.
+  const LARGE = ENEMIES.tsaritsa.spriteSize / def.spriteSize, LONG = { bow: 0.84, spear: 0.58 };
+  function bossAct(e, time) {
+    if (e.transition || e.flight || e.leap || e.frozenUntil > time || e.petrifiedUntil > time || e.stunnedUntil > time || e.liftedTimer > 0) return null;
+    const spear = !!e.phase, form = spear ? ENEMIES.tsaritsa.secondForm : ENEMIES.tsaritsa, set = spear ? def.spear : def.bow;
+    if (e.cast?.step != null) {
+      const strike = time + e.cast.remaining, { step, end, duration } = e.cast;
+      return { step, spear, end: strike + 1, start: strike - duration, strike, aim: set.aim[step], at: end };
+    }
+    const { danced } = e;
+    if (e.cast || !danced || danced.spear !== spear) return null;
+    const { step } = danced, rate = spear && set.gap[step] ? set.gap[step] / form.ability.strikeGap : 1, end = danced.at + (LONG[spear ? 'spear' : 'bow'] - set.aim[step]) / rate;
+    return time < end ? { step, spear, end, start: danced.at - 1, strike: danced.at, aim: set.aim[step], rate, at: danced.end } : null;
+  }
+  function boss(e, time, x = e.x, y = e.y, facing = e.facing) {
+    const act = bossAct(e, time), shift = act?.spear && act.step < 3 ? { x: act.at.x - e.x, y: act.at.y - e.y } : null;
+    return { x, y, facing, act, k: LARGE, shift };
+  }
+
+  // How far into the dance, in the seconds of BOW_DANCE and SPEAR_DANCE
+  function beat(act, time) {
+    const aim = act.aim ?? act.strike - act.start;
+    return time < act.strike ? aim * (1 - (act.strike - time) / (act.strike - act.start)) : aim + (time - act.strike) * (act.rate ?? 1);
+  }
+
+  // Which attack she is dancing right now, or null
+  const dancing = (t, time) => t.act && t.move === 'normal' && t.attackAnim > 0 && time < t.act.end && !(t.stunTimer > 0) ? t.act : null;
+  const danceOf = act => (act.spear ? SPEAR_DANCE : BOW_DANCE)[act.step];
+
+  // The two circles of the second spear attack: where the spear is, as an angle around her
+  const CIRCLE = [1.7, -2.7, 2.5];
+  const circling = u => u < 0.2 ? CIRCLE[0] + (CIRCLE[1] - CIRCLE[0]) * out(u / 0.2) : CIRCLE[1] + (CIRCLE[2] - CIRCLE[1]) * out((u - 0.2) / 0.26);
+
+  function weaponAt(who, u) {
+    const { act } = who, dance = danceOf(act);
+    if (dance.away && u >= dance.away[0] && u < dance.away[1]) return null;
+    let ahead, right, angle, lift, light;
+    if (dance.orbit) {
+      const a = circling(u), k = clamp((u - 0.44) / 0.12), r = 22;
+      [ahead, right, angle, lift, light] = [mix({ x: cos(a) * r, y: 0 }, { x: 4, y: 0 }, k).x, mix({ x: sin(a) * r, y: 0 }, { x: 14, y: 0 }, k).x, a * (1 - k) + 0.08 * k, 5 - 3 * k, k < 0.3 ? 1 : 0];
+    } else [ahead, right, angle, lift, light] = through(dance.path, u);
+    const place = placed(who, ahead, right, angle, lift, light);
+    if (who.shift) {
+      // To the place she hits, and back. The thrust starts before it.
+      const go = ease(clamp(u / def.spear.aim[act.step])) * (1 - ease(clamp((u - 0.42) / 0.14))) * (act.step ? 1 : 0.6);
+      place.x += who.shift.x * go;
+      place.y += who.shift.y * go;
+    }
+    return place;
+  }
+  function placed({ x, y, facing, k }, ahead, right, angle, lift, light) {
+    const c = cos(facing) * k, s = sin(facing) * k;
+    return { x: x + c * ahead - s * right, y: y + s * ahead + c * right, angle: facing + angle, lift: max(0, lift) * k, light: Math.round(max(0, light)) };
+  }
+
+  // The renderer calls this after her body, with the picture it has just drawn.
+  function weapon(ctx, renderer, who, key, frame, filter, idle = renderer.engine.idle ?? renderer.engine.time) {
+    if (!/_(stand|gesture|dance|walk|march)$/.test(key)) return; // in all her other pictures she carries it
+    const { engine } = renderer, { act, k } = who, spear = act ? act.spear : /spear|march/.test(key), sheet = spear ? 'anastasya_spear' : 'anastasya_bow';
+    if (!renderer._isSheetReady(sheet)) return;
+    let at;
+    if (act) at = weaponAt(who, beat(act, engine.time));
+    else {
+      const [ahead, right, angle, lift] = REST[spear ? 'spear' : 'bow'];
+      // During her gesture the spear turns over her hand once.
+      const u = spear && key.endsWith('gesture') ? clamp((frame / 4 - 1.2) / 4.6) : 0;
+      at = placed(who, ahead + 6 * sin(PI * u), right - 3 * sin(PI * u), angle + 0.05 * sin(idle * 1.3) + TAU * ease(u), lift + 1.2 + 1.2 * sin(idle * 2) + 5 * sin(PI * u), 0);
+    }
+    if (!at) return;
+    ctx.fillStyle = `rgba(0, 0, 0, ${0.26 - 0.006 * at.lift / k})`;
+    ctx.beginPath();
+    ctx.ellipse(at.x, at.y + 5 * k, (spear ? 7 : 5) * k, 2.4 * k, 0, 0, TAU);
+    ctx.fill();
+    renderer._drawSheetFrame(ctx, sheet, min(at.light, spear ? 1 : 3), at.x, at.y - at.lift, Math.round(def.spriteSize * k * (1 + 0.015 * at.lift / k)), at.angle, filter);
+  }
+
+  // The same light at another size, measured from `at`
+  function larger(lit, at, k, draw) {
+    const own = { royal: [], arctic: [], dawn: [] };
+    draw(own);
+    for (const tone of Object.keys(own)) for (const light of own[tone]) lit[tone].push(c => {
+      c.save();
+      c.translate(at.x, at.y);
+      c.scale(k, k);
+      c.translate(-at.x, -at.y);
+      light(c);
+      c.restore();
+    });
+  }
+
+  // Light while she dances: the trail of the weapon, and what gathers before the shot
+  function moves(lit, t, time) {
+    const { act, k: size } = t;
+    if (!act) return;
+    if (size !== 1) return larger(lit, t, size, own => moves(own, { ...t, k: 1, shift: t.shift && { x: t.shift.x / size, y: t.shift.y / size } }, time));
+    const u = beat(act, time), at = weaponAt(t, u), tone = act.spear ? ICE : HAZE, left = act.strike - time, k = clamp(1 - left / (act.strike - act.start));
+    const dx = cos(t.facing), dy = sin(t.facing);
+    if (at) lit.royal.push(c => {
+      let to = at;
+      for (let i = 1; i < 5; i++) {
+        const from = u > i * 0.022 && weaponAt(t, u - i * 0.022);
+        if (!from) break;
+        const p = { x: from.x, y: from.y - from.lift }, q = { x: to.x, y: to.y - to.lift };
+        c.globalAlpha = 0.7 - i * 0.13;
+        if (Math.hypot(p.x - q.x, p.y - q.y) > 2) cut(c, p, q, 5 - i * 0.7, 0, tone);
+        to = from;
+      }
+      c.globalAlpha = 1;
+      glow(c, at.x, at.y - at.lift, 13, 0.3);
+    });
+    if (act.spear) {
+      if (act.step === 4) iceBow(lit, t, u, def.spear.aim[4]);
+      if (act.step === 0 && left > 0) lit.royal.push(c => star(c, at.x + dx * 15, at.y - at.lift + dy * 15, 12 * k));
+      return;
+    }
+    if (left <= 0) return;
+    lit.dawn.push(c => {
+      if (act.step === 4) {
+        // Two golden crescents swing around her, and an arrow of light stands on the bow over her head.
+        const v = clamp((u - 0.16) / 0.26);
+        if (v > 0 && v < 1) for (const s of [0, 1]) arc(c, t.x, t.y - 3, 19 + 5 * s, t.facing + 2.4 + s * 2.6 - v * 4.4, t.facing + 4.6 + s * 2.6 - v * 4.4, 6 * sin(PI * v), GOLD);
+        if (u > 0.18 && u < 0.47) {
+          const y = at.y - at.lift, long = 30 * out((u - 0.18) / 0.12);
+          cut(c, { x: at.x, y: y + 5 }, { x: at.x, y: y - long }, 4, 0, GOLD);
+          star(c, at.x, y - long * 0.55, 6 + 8 * k + sin(time * 40), 0, GOLD);
+        }
+        for (let i = 0; i < 6; i++) { const a = i * 2.4, d = 30 - 12 * k; star(c, t.x + cos(a) * d, t.y + sin(a) * d * 0.8 - 8 * k, 5 * sin(PI * clamp(u * 2.4 - i * 0.1)), 0, GOLD); }
+        return;
+      }
+      for (const p of loosed(t, act.step, t.facing)) {
+        const near = clamp((k - 0.45) / 0.55);
+        if (near) star(c, p.x, p.y, 7 * near, 0, GOLD);
+      }
+      if (k > 0.6 && at) cut(c, { x: at.x - dx * 9, y: at.y - at.lift - dy * 9 }, { x: at.x + dx * 13, y: at.y - at.lift + dy * 13 }, 3 * k, 0, GOLD);
+    });
+  }
+
+  // Where the arrows of an attack start, the same places as in `_loose`
+  function loosed(t, step, angle) {
+    const count = def.bow.arrows[step], c = cos(angle), s = sin(angle);
+    return Array.from({ length: count }, (_, i) => { const side = (i - (count - 1) / 2) * def.bow.spread[step]; return { x: t.x + c * 12 - s * side, y: t.y + s * 12 + c * side }; });
+  }
+
+  // The bow shoots: a golden flash. With two or three arrows every one leaves out of a ball of light, which turns into a cage of thin gold and stars.
+  function shot(lit, z, u) {
+    if (z.boss) return larger(lit, z, LARGE, own => shot(own, { ...z, boss: false }, u));
+    if (z.spear) return void lit.royal.push(c => broken(c, z, z.angle, u));
+    lit.dawn.push(c => {
+      const dx = cos(z.angle), dy = sin(z.angle), flash = 1 - clamp(u * 2.6);
+      if (z.step === 4) {
+        const x = z.x + dx * 12, y = z.y + dy * 12;
+        glow(c, x, y, 40 * (0.6 + 0.4 * flash), 1.3 * flash, 'dawn');
+        star(c, x, y, 52 * flash, 0, GOLD);
+        star(c, x, y, 24 * flash, PI / 4, GOLD);
+        const r = 13 + 9 * out(u * 2), v = 1 - u;
+        c.globalAlpha = v;
+        ring(c, x, y, r, GOLD, 1.8 * v + 0.2);
+        ring(c, x, y, r * 0.72, '#fff2b8', 0.8);
+        for (let i = 0; i < 8; i++) { const a = i * PI / 4 + u, b = a + PI * 0.75; cut(c, { x: x + cos(a) * r, y: y + sin(a) * r }, { x: x + cos(b) * r, y: y + sin(b) * r }, 1.1 * v, 0, GOLD); }
+        for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 14 + 26 * out(u * 1.5) * (0.5 + (i * 0.37 % 1) * 0.5); cut(c, { x: x + cos(a) * d, y: y + sin(a) * d }, { x: x + cos(a) * (d + 7 * v), y: y + sin(a) * (d + 7 * v) }, 1.8 * v, 0, GOLD); }
+        return;
+      }
+      const many = def.bow.arrows[z.step] > 1;
+      for (const [n, p] of loosed(z, z.step, z.angle).entries()) {
+        const r = many ? 8.5 : 6, v = 1 - clamp((u - 0.15) / 0.85), flash = 1 - clamp((u - n * (z.gap ?? 0) / z.maxLife) * 2.6); // the boss's arrows leave one after the other
+        if (flash === 1 && n * (z.gap ?? 0) / z.maxLife > u) { star(c, p.x, p.y, 7, 0, GOLD); continue; }
+        glow(c, p.x, p.y, (many ? 17 : 20) * (0.5 + 0.5 * flash), 1.2 * flash, 'dawn');
+        star(c, p.x, p.y, (many ? 19 : 25) * flash, 0, GOLD);
+        cut(c, { x: p.x - dx * 6, y: p.y - dy * 6 }, { x: p.x + dx * 24 * out(u * 4), y: p.y + dy * 24 * out(u * 4) }, 4 * flash, 0, GOLD);
+        c.globalAlpha = v;
+        ring(c, p.x, p.y, r, GOLD, 0.9);
+        if (many) {
+          for (const flat of [0.35, 0.75]) { c.save(); c.translate(p.x, p.y); c.rotate(n + flat * 3 + u * 2); ring(c, 0, 0, r, '#fff2b8', 0.6, flat); c.restore(); }
+          for (let i = 0; i < 6; i++) { const a = i * 2.4 + n + u * 2, d = r * (0.4 + (i * 0.618 % 1) * 0.7); star(c, p.x + cos(a) * d, p.y + sin(a) * d, 4.5 * v, 0, GOLD); }
+        }
+        c.globalAlpha = 1;
+      }
+    });
+  }
+
+  // The first four attacks with the spear. `turn` is where she aims.
+  function spearCut(lit, z, u) {
+    const reach = def.spear.radius;
+    if (z.radius !== reach) return larger(lit, z, z.radius / reach, own => spearCut(own, { ...z, radius: reach }, u));
+    lit.royal.push(c => {
+      const { radius: r, turn, hit } = z, dx = cos(turn), dy = sin(turn), v = 1 - u;
+      if (z.look === 'one') {
+        // A huge leaf of ice grows out of the spear, and a thin crescent runs from its tip around her left side.
+        const long = 52 * out(u * 7) * (1 - ease(clamp((u - 0.45) / 0.55))), w = 11 * v, near = z.boss ? -24 : 10; // the boss stands outside the circle she hits
+        glow(c, z.x + dx * (near + 24), z.y - 5 + dy * (near + 24), 34, 0.9 * (1 - clamp(u * 1.8)));
+        blade(c, z.x + dx * near, z.y - 5 + dy * near, turn, long, w, BLUE);
+        blade(c, z.x + dx * (near + 8), z.y - 5 + dy * (near + 8), turn, long * 0.72, w * 0.5, ICE);
+        for (const s of [-1, 1]) blade(c, z.x + dx * (near + 6) - dy * s * 5, z.y - 5 + dy * (near + 6) + dx * s * 5, turn + s * 0.5, long * 0.42, w * 0.4, HAZE);
+        const run = 4.4 * out(u * 2.2);
+        arc(c, z.x, z.y, r * 0.92, turn - run, turn + 0.25, 7 * v + 0.4, BLUE);
+        star(c, z.x + cos(turn - run) * r * 0.9, z.y + sin(turn - run) * r * 0.9, 12 * v);
+        star(c, z.x + dx * r, z.y - 5 + dy * r, 26 * (1 - out(u * 1.8)));
+        for (let i = 0; i < 5; i++) { const a = turn + (i - 2) * 0.55; star(c, z.x + cos(a) * r * (0.75 + 0.12 * i % 0.3), z.y - 8 + sin(a) * r * 0.8, 8 * sin(PI * clamp(u * 1.6 - i * 0.08))); }
+      } else if (z.look === 'sweep') {
+        // A great circle of light. Splinters of ice stand on its front end like the crest of a wave.
+        const [from, to] = hit ? [CIRCLE[1], CIRCLE[2]] : [CIRCLE[0], CIRCLE[1]], way = Math.sign(to - from), head = turn + from + (to - from) * out(u * 2.4), tail = turn + from + (to - from) * out(u * 2.4 - 0.75) * 0.8;
+        arc(c, z.x, z.y - 3, r * 0.95, min(head, tail), max(head, tail), 8 * v + 0.6, hit ? HAZE : BLUE);
+        arc(c, z.x, z.y + 1, r * 0.78, min(head, tail), max(head, tail), 3 * v + 0.4, hit ? BLUE : HAZE);
+        for (let i = 0; i < 8; i++) {
+          const a = head - way * i * 0.14, d = r * (0.93 - 0.02 * i);
+          blade(c, z.x + cos(a) * d, z.y - 3 + sin(a) * d, a + way * 1.9, (17 - i * 1.4) * v, 3.4 * v, i % 2 ? BLUE : HAZE);
+        }
+        for (let i = 0; i < 5; i++) { const a = tail + (head - tail) * i / 4; star(c, z.x + cos(a) * r * 0.95, z.y - 3 + sin(a) * r * 0.95, (hit ? 15 : 10) * v * (i % 2 ? 0.6 : 1)); }
+      } else if (z.look === 'flower') {
+        // The spear strikes: a tent of white light, then a wreath of large crystals all at once. They shrink back into the ground.
+        const flash = 1 - clamp(u * 4.5), grown = out(u * 9) * (1 - ease(clamp((u - 0.62) / 0.38)));
+        glow(c, z.x, z.y, r * 1.15, 1.1 * (1 - clamp(u * 1.5)));
+        cracks(c, z.x, z.y, r * 0.95, u);
+        for (let i = 0; i < 22; i++) {
+          const a = i * TAU / 11 + (i > 10 ? 0.28 : 0), far = i > 10, d = r * (far ? 0.62 : 0.4), lean = Math.atan2(sin(a) * 0.7 - (far ? 0.25 : 0.8), cos(a));
+          blade(c, z.x + cos(a) * d, z.y + sin(a) * d * 0.8 + 3, lean, r * (far ? 0.38 : 0.55) * (0.75 + (i * 0.37 % 1) * 0.5) * grown, far ? 2.6 : 4.4, i % 3 ? BLUE : HAZE);
+        }
+        pillar(c, z.x, z.y, 5 + 13 * flash, 1 - clamp(u * 1.6));
+        if (flash) for (const s of [-1, 1]) cut(c, { x: z.x, y: z.y - 62 }, { x: z.x + s * 26, y: z.y + 8 }, 8 * flash, 0, BLUE);
+        ring(c, z.x, z.y, r * out(u * 3), WHITE, 3 * (1 - clamp(u * 1.8)) + 0.1, 0.85);
+        for (let i = 0; i < 6; i++) flake(c, z.x + cos(i * 2.4 + 0.6) * r * 0.6, z.y + sin(i * 2.4 + 0.6) * r * 0.45 - 16 - 10 * u, 4.5 * sin(PI * clamp(u * 1.2)), i + u);
+      } else if (!hit) {
+        // Gone: only the swirl she leaves is seen.
+        const run = 5 * out(u * 2.4);
+        arc(c, z.x, z.y, r * 0.8, turn + 2.6 - run, turn + 3, 8 * v + 0.4, HAZE);
+        arc(c, z.x, z.y + 3, r * 0.5, turn - 0.4, turn - 0.4 + run * 0.8, 4 * v + 0.3, BLUE);
+        star(c, z.x + cos(turn + 2.6 - run) * r * 0.8, z.y + sin(turn + 2.6 - run) * r * 0.8, 17 * v);
+        for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 6 + 24 * out(u) * (0.4 + (i * 0.618 % 1)); blade(c, z.x + cos(a) * d, z.y + sin(a) * d, a + 1.2, 8 * v, 1.8, i % 2 ? BLUE : HAZE); }
+      } else if (hit === 1) {
+        // Beams cross the whole circle, one after the other, and she is back.
+        for (const [i, a] of [0.75, -0.35, 2.3].entries()) {
+          const w = clamp(u * 1.9 - i * 0.16), b = turn + a, off = [-14, 10, 18][i], x = z.x - sin(b) * off, y = z.y + cos(b) * off, long = r * 1.35;
+          if (w <= 0 || w >= 1) continue;
+          const end = 2 * out(w * 3) - 1;
+          cut(c, { x: x - cos(b) * long, y: y - sin(b) * long }, { x: x + cos(b) * long * end, y: y + sin(b) * long * end }, 10 * (1 - w) + 0.6, 0, i % 2 ? HAZE : ICE);
+        }
+        star(c, z.x, z.y - 6, 26 * (1 - out(u * 1.5)));
+      } else {
+        // One flat cut through everything, and stars stand along it in a row.
+        const w = 1 - clamp(u * 2.2), c0 = cos(turn + HALF), s0 = sin(turn + HALF), long = r * 1.15;
+        for (const s of [-1, 1]) cut(c, { x: z.x - c0 * long, y: z.y - 4 - s0 * long }, { x: z.x + c0 * long, y: z.y - 4 + s0 * long }, 13 * w + 0.3, s * 16 * w, s > 0 ? ICE : HAZE);
+        for (let i = 0; i < 6; i++) {
+          const d = (i / 2.5 - 1) * r, x = z.x + c0 * d, y = z.y - 4 + s0 * d, k = sin(PI * clamp(u * 1.35 + 0.1 - Math.abs(i - 2.5) * 0.06));
+          star(c, x, y, (i % 2 ? 13 : 19) * k);
+          if (i % 2) cut(c, { x: x - dx * 20 + c0 * 9, y: y - dy * 20 + s0 * 9 }, { x: x + dx * 20 - c0 * 9, y: y + dy * 20 - s0 * 9 }, 2.4 * w, 0, BLUE);
+        }
+        glow(c, z.x, z.y, r * 0.8, 0.7 * w);
+      }
+    });
+  }
+
+  function flake(c, x, y, r, turn) {
+    if (r < 0.8) return;
+    c.strokeStyle = WHITE;
+    c.lineWidth = 0.7;
+    c.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = turn + i * PI / 3, p = (d, s) => [x + cos(a + s) * d, y + sin(a + s) * d];
+      c.moveTo(x, y); c.lineTo(...p(r, 0));
+      for (const s of [-0.4, 0.4]) { c.moveTo(...p(r * 0.55, 0)); c.lineTo(...p(r * 0.85, s)); }
+    }
+    c.stroke();
+  }
+
+  // The fifth spear attack: a great bow of ice opens before her, stars stand in a row beside it, and it breaks with the shot.
+  function iceBow(lit, t, u, strike) {
+    const open = out((u - 0.06) / 0.16), gone = clamp((u - strike) / 0.16), dx = cos(t.facing), dy = sin(t.facing);
+    if (open <= 0 || gone >= 1) return;
+    lit.royal.push(c => {
+      const x = t.x + dx * 10, y = t.y - 5 + dy * 10;
+      c.globalAlpha = 1 - gone;
+      c.save();
+      c.translate(x, y);
+      c.rotate(t.facing + HALF);
+      greatBow(c, 0, 0, 27 * (1 + 0.3 * gone), open, gone);
+      c.restore();
+      for (const s of [-1, 1]) for (const [d, size] of [[34, 15], [50, 9]]) star(c, x - dy * s * d, y + dx * s * d, size * open * (0.8 + 0.2 * sin(u * 50 + d)));
+      c.globalAlpha = 1;
+      if (u < strike) glow(c, x, y, 26 * u / strike, 0.8);
+    });
+  }
+
+  // An arrow made of her spear, across the whole map
+  function lance(lit, z, u) {
+    lit.royal.push(c => {
+      const { from } = z, dx = cos(z.angle), dy = sin(z.angle), far = 720, k = out(u * 3), tail = out(u * 2.2 - 0.5);
+      c.globalAlpha = 1 - u ** 2;
+      cut(c, { x: from.x + dx * far * tail, y: from.y + dy * far * tail }, { x: from.x + dx * far * k, y: from.y + dy * far * k }, 6 * (1 - u) + 0.6, 0, BLUE);
+      horn(c, from.x + dx * far * k, from.y + dy * far * k, z.angle, 30, 4);
+      glow(c, z.x, z.y, z.radius * 1.2, 1 - u);
+      ring(c, z.x, z.y, z.radius * out(u * 2), PALE, 1.8 * (1 - u) + 0.2);
+      star(c, z.x, z.y, z.radius * 1.3 * (1 - ease(u)), 0.4);
+      broken(c, from, z.angle, u);
+    });
+  }
+
+  // Where the spear left as an arrow: a white flash, and splinters of the ice bow fly apart.
+  function broken(c, from, angle, u) {
+    const x = from.x + cos(angle) * 16, y = from.y - 4 + sin(angle) * 16;
+    c.globalAlpha = 1;
+    glow(c, x, y, 38, 1.2 * (1 - clamp(u * 2)));
+    star(c, x, y, 44 * (1 - out(u * 1.6)));
+    for (let i = 0; i < 10; i++) {
+      const a = angle + PI / 2 + (i % 2 ? PI : 0) + (i - 5) * 0.16, d = 10 + 30 * out(u * 1.4) * (0.5 + (i * 0.618 % 1) * 0.5);
+      blade(c, x + cos(a) * d, y + sin(a) * d, a + u * 6, 10 * (1 - u), 2.6, i % 3 ? HAZE : BLUE);
+    }
+  }
+
+  // A star flies from her to whoever gets the Crown, and the crown opens over them.
+  function crowned(lit, z, u) {
+    lit.royal.push(c => {
+      const fly = clamp(u / 0.35), over = { x: z.x, y: z.y - 26 };
+      if (fly < 1) {
+        const at = mix({ x: z.from.x, y: z.from.y - 14 }, over, ease(fly));
+        cut(c, mix({ x: z.from.x, y: z.from.y - 14 }, over, max(0, ease(fly) - 0.3)), at, 3, 6, ICE);
+        star(c, at.x, at.y, 10);
+        return;
+      }
+      const v = (u - 0.35) / 0.65;
+      c.globalAlpha = 1 - v ** 3;
+      sigil(c, z.x, z.y, z.radius * out(v * 2), v * 0.5, 0.8 * (1 - v));
+      star(c, over.x, over.y, 26 * (1 - out(v * 1.6)));
+      ring(c, z.x, z.y, z.radius * out(v * 2.2), PALE, 2 * (1 - v) + 0.2);
+    });
+  }
+
+  // While it lasts, the crown floats over them and turns slowly. In its last three seconds it flickers.
+  function palestar(lit, t, time, bearer) {
+    const { crown: k } = t, left = k.until - time, grown = out((time - k.born - 0.28) / 0.3);
+    if (grown <= 0 || !bearer) return;
+    lit.royal.push(c => {
+      c.globalAlpha = (left < 3 && t.iceUntil <= time ? 0.55 + 0.35 * sin(time * 9) : 0.9) * grown;
+      const y = k.y - 27 + sin(time * 2.1) * 1.4;
+      ring(c, k.x, k.y + 2, def.crown.radius, 'rgba(112, 170, 255, 0.35)', 0.8);
+      crown(c, k.x, y, 9);
+      for (let i = 0; i < 3; i++) { const a = time * 0.9 + i * TAU / 3; star(c, k.x + cos(a) * 14, y + sin(a) * 4, 2.6, 0, HAZE); }
+    });
+  }
+
+  function kneel(lit, z, u) {
+    lit.royal.push(c => {
+      c.globalAlpha = 1 - u ** 3;
+      sigil(c, z.x, z.y, z.radius * out(u * 2), u * 0.6, 1 - u);
+      ribbons(c, z.x, z.y, z.radius * 1.3, u, 6, 0.4);
+      pillar(c, z.x, z.y, 8 * (1 - u), 1 - u);
+    });
+  }
+
+  // Ice comes in from all sides and closes.
+  function freeze(lit, z, u) {
+    lit.arctic.push(c => {
+      c.globalAlpha = 1 - u ** 3;
+      const near = 1 - ease(clamp(u * 1.7));
+      for (let i = 0; i < 8; i++) {
+        const a = i * TAU / 8 + 0.2, d = 8 + 24 * near;
+        blade(c, z.x + cos(a) * (d + 8), z.y + sin(a) * (d + 8), a + PI, 9, 2.4, i % 2 ? BLUE : HAZE);
+      }
+      ring(c, z.x, z.y, 10 + 22 * near, PALE, 1.4);
+      if (u > 0.55) star(c, z.x, z.y, 22 * (1 - (u - 0.55) / 0.45));
+    });
+  }
+
+  // Someone who is frozen: frost on the body itself (see ICED), a few crystals at their feet, and a cold shimmer.
+  function iced(lit, o, time) {
+    const grown = out((time - o.icedAt) / 0.25), late = o.iceUntil - time < 0.6 ? sin(time * 70) * 0.7 : 0;
+    lit.arctic.push(c => {
+      c.globalAlpha = 0.85 * grown;
+      for (const [dx, lean, long, wide] of [[-9, -0.5, 9, 2.6], [-5, -0.2, 6, 2], [8, 0.45, 10, 2.6], [4, 0.15, 5, 2]]) blade(c, o.x + dx + late, o.y + 11, -PI / 2 + lean, long * grown, wide, BLUE);
+      const t = (time * 0.45 + o.id * 0.31) % 1;
+      star(c, o.x + 8 * sin(o.id * 2.4 + Math.floor(time * 0.45) * 2), o.y - 7 + 6 * cos(o.id), 5 * sin(PI * t), 0);
+    });
+  }
+
+  // Everyone who has her Accolades carries a small star. To the New World makes it larger.
+  function blessed(lit, o, time, great) {
+    lit.arctic.push(c => {
+      const a = time * 1.6 + o.id, r = o.radius + 4;
+      c.globalAlpha = 0.85;
+      star(c, o.x + cos(a) * r, o.y + sin(a) * r * 0.5, great ? 4.4 : 3);
+      if (great) star(c, o.x - cos(a) * r, o.y - sin(a) * r * 0.5, 4.4, 0, HAZE);
+    });
+  }
+
+  function honor(lit, z, u) {
+    lit.royal.push(c => {
+      c.globalAlpha = 1 - u ** 3;
+      ribbons(c, z.x, z.y, z.radius, u, 8, 0.2);
+      ring(c, z.x, z.y, z.radius * out(u * 1.8), WHITE, 3 * (1 - u) + 0.2);
+      const rise = 30 * out(u * 2);
+      if (u < 0.75) horn(c, z.x, z.y - 12 - rise, -PI / 2, 28 * out(u * 4), 4 * (1 - u));
+      star(c, z.x, z.y - 14 - rise, 26 * (1 - ease(u)));
+    });
+  }
+
+  // ---- Palestar Edict: Triumph -------------------------------------------------------------
+
+  // A star flashes high over them, out of it comes a crystal cross, and its long blade drops onto the enemy.
+  function falling(lit, p, time) {
+    const u = (time - p.start) / (p.land - p.start);
+    if (u < 0) return;
+    lit.royal.push(c => {
+      const high = max(16, p.y - 118), fall = clamp((u - 0.5) / 0.5) ** 3, tip = high + 34 + (p.y - high - 34) * fall;
+      ring(c, p.x, p.y, def.triumph.radius * (1.25 - 0.25 * out(u * 2)), `rgba(150, 205, 255, ${0.5 * out(u * 3)})`, 1);
+      glow(c, p.x, high, 46 * (1 - u) + 10, u < 0.3 ? u / 0.3 : 1.1 - u);
+      star(c, p.x, high, 60 * clamp(u / 0.18) * (1 - clamp((u - 0.18) / 0.4)));
+      if (u < 0.25) return;
+      if (fall > 0.02) cut(c, { x: p.x, y: max(0, tip - 130) }, { x: p.x, y: tip - 40 }, 9 * fall, 0, BLUE);
+      sword(c, p.x, tip, 62 * out((u - 0.25) / 0.25), 6, BLUE);
+    });
+  }
+
+  // It stands in the ground, crystals shoot up around it like a palace, and everything breaks from the top down.
+  function triumph(lit, z, u) {
+    lit.royal.push(c => {
+      const r = z.radius, up = out(u * 7), gone = clamp((u - 0.55) / 0.35);
+      c.globalAlpha = 1 - gone ** 2;
+      glow(c, z.x, z.y, r * 1.5, 1.3 * (1 - clamp(u * 3)));
+      cracks(c, z.x, z.y, r * 0.95, u);
+      ring(c, z.x, z.y, r * 1.05 * out(u * 3), WHITE, 4 * (1 - clamp(u * 1.8)) + 0.3, 0.7);
+      for (let i = 0; i < 11; i++) {
+        const side = i / 10 * 2 - 1, a = i * 2.4, d = r * (0.3 + 0.55 * ((i * 0.618) % 1));
+        const x = z.x + side * d, y = z.y + 6 + sin(a) * r * 0.22;
+        blade(c, x, y, -PI / 2 + side * 0.85, (22 + 18 * ((i * 0.37) % 1)) * up * (1 - gone), 4.4 * (1 - gone * 0.6), i % 2 ? BLUE : HAZE);
+      }
+      const tall = 96 * (1 - gone);
+      if (tall > 3) sword(c, z.x, z.y + 3, min(tall, z.y), 7, BLUE);
+      for (let i = 0; i < 10; i++) {
+        const a = i * 0.63, t = clamp(u * 1.4), d = r * out(t) * (0.6 + 0.5 * ((i * 0.618) % 1));
+        blade(c, z.x + cos(a) * d, z.y + sin(a) * d * 0.7 - 26 * sin(PI * t), a + u * 8, 8 * (1 - t), 2, i % 2 ? PALE : HAZE);
+      }
+      star(c, z.x, z.y - 4, 44 * (1 - out(u * 2)));
+    });
+  }
+
+  // ---- Descend --------------------------------------------------------------------------------
+
+  // The great bow opens around her, a beam of light runs from Aether into the arrow, and it crosses the whole map.
+  function descend(ctx, lit, game, t, time) {
+    const { descend: d } = t, u = clamp((time - d.born) / def.descend.draw), angle = t.facing, dx = cos(angle), dy = sin(angle);
+    ctx.save();
+    ctx.fillStyle = `rgba(8, 18, 58, ${0.5 * clamp(u * 3)})`;
+    ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
+    ctx.restore();
+    const pull = ease(clamp((u - 0.3) / 0.6)), nock = { x: t.x + dx * (10 - 20 * pull), y: t.y + dy * (10 - 20 * pull) };
+    lit.royal.push(c => {
+      sigil(c, t.x, t.y, 58 * out(u * 2.5), time * 0.4, 0.8);
+      c.save();
+      c.translate(t.x + dx * 8, t.y + dy * 8);
+      c.rotate(angle + PI / 2); // the bow is drawn pointing up
+      greatBow(c, 0, 0, 58, out(u / 0.3), 0);
+      c.restore();
+      for (let i = 0; i < 14; i++) { // light gathers on the string
+        const k = (time * 1.4 + i * 0.37) % 1, a = i * 2.4, far = 74 * (1 - k);
+        star(c, nock.x + cos(a) * far, nock.y + sin(a) * far, 5 * k * u, 0, i % 2 ? HAZE : ICE);
+      }
+      if (u > 0.25) {
+        const long = 74 * out((u - 0.25) / 0.4);
+        horn(c, nock.x + dx * long, nock.y + dy * long, angle, long, 6);
+        glow(c, nock.x + dx * long * 0.6, nock.y + dy * long * 0.6, 14 + 22 * pull, 0.8);
+      }
+      ring(c, d.x, d.y, 22 + 26 * (1 - pull), 'rgba(190, 225, 255, 0.7)', 1.2);
+      star(c, d.x, d.y, 9 + 3 * sin(time * 8));
+      if (d.loosed) {
+        const k = clamp((time - d.shot) / def.descend.flight), at = mix(t, d, k);
+        cut(c, t, at, 11, 0, BLUE);
+        horn(c, at.x, at.y, angle, 60, 8);
+      }
+    });
+    for (const id of d.helpers) {
+      const o = game.towers.find(other => other.id === id), k = clamp((u - 0.12) / 0.3);
+      if (!o || k <= 0 || d.loosed) continue;
+      lit.dawn.push(c => {
+        const to = mix(o, nock, ease(k));
+        cut(c, o, to, 5 + sin(time * 20), 5 * sin(time * 3), GOLD);
+        star(c, o.x, o.y, 15 + 3 * sin(time * 9), 0, GOLD);
+        for (let i = 0; i < 4; i++) { const p = mix(o, to, (time * 0.9 + i / 4) % 1); star(c, p.x, p.y, 5, 0, GOLD); }
+      });
+    }
+  }
+
+  // Where it lands: white light, a long line of ice through the whole map, spires all around, and a ring that reaches everyone.
+  function descended(lit, z, u) {
+    lit.royal.push(c => {
+      const { from, radius: r } = z, a = Math.atan2(z.y - from.y, z.x - from.x), dx = cos(a), dy = sin(a), gone = clamp((u - 0.5) / 0.4);
+      c.globalAlpha = 1 - clamp(u * 2.4);
+      cut(c, from, { x: z.x + dx * 640, y: z.y + dy * 640 }, 22 * (1 - clamp(u * 2.4)) + 1, 0, BLUE);
+      c.globalAlpha = 1 - gone;
+      glow(c, z.x, z.y, r * 1.7, 1.5 * (1 - clamp(u * 2)));
+      cracks(c, z.x, z.y, r * 1.1, u);
+      for (let i = 0; i < 16; i++) {
+        const b = i * TAU / 16, d = r * (0.35 + 0.5 * ((i * 0.618) % 1));
+        blade(c, z.x + cos(b) * d, z.y + sin(b) * d * 0.7 + 5, -PI / 2 + cos(b) * 0.9, (28 + 26 * ((i * 0.37) % 1)) * out(u * 6) * (1 - gone), 5, i % 2 ? BLUE : HAZE);
+      }
+      for (const [late, w] of [[0, 5], [0.12, 2]]) ring(c, z.x, z.y, 620 * out((u - late) * 1.3), WHITE, w * (1 - u));
+      ribbons(c, z.x, z.y, r * 1.8, u, 9, a);
+      star(c, z.x, z.y, 130 * (1 - out(u * 1.8)));
+      star(c, z.x, z.y, 60 * (1 - out(u * 1.8)), PI / 4, HAZE);
+    });
+  }
+
+  // Aether, worn out: his own light is small and flickers.
+  function tired(lit, o, time) {
+    lit.dawn.push(c => { for (const s of [0, PI]) { const a = time * 1.5 + s; star(c, o.x + cos(a) * 9, o.y - 17 + sin(a) * 3, 2.6 + sin(time * 5 + s), 0, GOLD); } });
+  }
+
+  // ---- Stellar Swirl ------------------------------------------------------------------------
+
+  function whirl(lit, w, time) {
+    const age = time - w.born, grown = out(age / 0.3), near = clamp(1 - (w.until - time) / 0.5), r = def.whirl.radius * (1 - 0.25 * near);
+    lit.arctic.push(c => {
+      c.globalAlpha = 0.65 + 0.25 * near;
+      for (let i = 0; i < 6; i++) {
+        const a = age * (3 + 4 * near) + i * TAU / 6;
+        arc(c, w.x, w.y, r * grown * (i % 2 ? 0.95 : 0.58), a, a + 0.85, 2.4, i % 3 ? ICE : HAZE);
+      }
+      star(c, w.x, w.y, 6 + 9 * near, age);
+    });
+  }
+
+  function whirlBurst(lit, z, u) {
+    lit.arctic.push(c => {
+      c.globalAlpha = 1 - u ** 2;
+      glow(c, z.x, z.y, z.radius * 1.2, 1 - u, 'arctic');
+      ribbons(c, z.x, z.y, z.radius, u, 7, 1);
+      ring(c, z.x, z.y, z.radius * out(u * 2), WHITE, 2.4 * (1 - u) + 0.2);
+      star(c, z.x, z.y, z.radius * (1 - ease(u)));
+    });
+  }
+
+  // ---- Authority of Love -----------------------------------------------------------------------
+
+  // One of her seven swords: a long four-pointed star of crystal with the light of a Gnosis in it.
+  function gnosis(c, x, y, angle, long, light) {
+    if (long < 2) return;
+    blade(c, x, y, angle, long, long * 0.11, BLUE);
+    blade(c, x, y, angle + PI, long * 0.62, long * 0.11, HAZE);
+    for (const side of [-1, 1]) blade(c, x, y, angle + side * PI / 2, long * 0.36, long * 0.08, side > 0 ? BLUE : HAZE);
+    c.fillStyle = light;
+    c.beginPath(); c.arc(x, y, max(1, long * 0.075), 0, TAU); c.fill();
+  }
+
+  // The light around her and everyone her love reaches, after "glow on her" and the glowing Hilichurls: a thin white edge right at the
+  // figure, a blue light outside of it, and a little pink and orange where it breaks. The figure itself stays free.
+  const lights = [], rims = new WeakMap();
+  function rim(l) {
+    let byFrame = rims.get(l.img);
+    if (!byFrame) rims.set(l.img, byFrame = new Map());
+    const key = l.x + '/' + l.size;
+    if (byFrame.has(key)) return byFrame.get(key);
+    const s = 3, pad = 14, px = Math.ceil((l.size + pad * 2) * s), make = () => Object.assign(document.createElement('canvas'), { width: px, height: px });
+    const tinted = tone => {
+      const o = make(), c = o.getContext('2d');
+      c.imageSmoothingEnabled = false;
+      c.drawImage(l.img, l.x, 0, l.w, l.h, pad * s, pad * s, l.size * s, l.size * s);
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = tone;
+      c.fillRect(0, 0, px, px);
+      return o;
+    };
+    const white = tinted(WHITE), o = make(), c = o.getContext('2d');
+    const spread = (what, d, n = 12) => { for (let i = 0; i < n; i++) c.drawImage(what, cos(i * TAU / n) * d, sin(i * TAU / n) * d); };
+    for (const [tone, blur] of [['#2f5dff', 30], ['#4f9dff', 14], ['#8fd4ff', 6]]) { c.shadowColor = tone; c.shadowBlur = blur; c.drawImage(white, 0, 0); c.drawImage(white, 0, 0); }
+    c.shadowBlur = 0;
+    c.globalAlpha = 0.5;
+    c.drawImage(tinted('#ff9ec4'), 5.5, 4);
+    c.drawImage(tinted('#ffb98a'), -4.5, 5);
+    c.globalAlpha = 1;
+    spread(tinted('#a9e2ff'), 4);
+    spread(white, 2.4);
+    c.globalCompositeOperation = 'destination-out';
+    c.drawImage(white, 0, 0);
+    const made = { image: o, wide: px / s };
+    byFrame.set(key, made);
+    return made;
+  }
+
+  // 0 to 1: how strongly someone shines now
+  function shines(game, unit) {
+    const t = game.getAnastasya?.(), s = t?.star;
+    if (!s) return 0;
+    const { time } = game, end = clamp((s.until - time) / 0.8);
+    if (unit === t) return clamp((time - s.born) / 0.7) * end;
+    if (!unit.typeId || !game.isDisarmed(unit)) return 0;
+    // The light reaches them with the curtain that runs over the map.
+    return clamp((spread(time - s.shinesAt) - Math.hypot(unit.x - t.x, unit.y - t.y)) / 40) * end;
+  }
+
+  function drawLights(ctx, time) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    for (const l of lights) {
+      const { image, wide } = rim(l), { a, b, c, d, e, f } = l.at;
+      ctx.save();
+      ctx.transform(a, b, c, d, e, f);
+      ctx.globalAlpha = l.power * (0.88 + 0.12 * sin(time * 3 + e));
+      ctx.drawImage(image, -wide / 2, -wide / 2, wide, wide);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // The edge of the light on its way over the map, in pixels from her
+  const spread = shone => shone <= 0.1 ? 0 : 560 * ease(clamp((shone - 0.1) / 2.6));
+
+  // As over the planet: a curtain of aurora stands on a bright edge and runs outward in a circle, and the land behind it is light blue.
+  function curtain(ctx, lit, t, shone, time, left) {
+    const r = spread(shone), end = clamp(left / 0.8);
+    if (r <= 0) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const land = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, r);
+    land.addColorStop(0, `rgba(60, 120, 235, ${0.1 * end})`);
+    land.addColorStop(0.8, `rgba(60, 110, 230, ${0.08 * end})`);
+    land.addColorStop(1, `rgba(150, 200, 255, ${0.2 * end})`);
+    ctx.fillStyle = land;
+    ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, TAU); ctx.fill();
+    ctx.restore();
+    aurora(ctx, t, r, time, end);
+    const fade = 1 - clamp((shone - 2) / 0.8);
+    if (fade <= 0) return;
+    // Folded like cloth: the rays stand close together where it turns, and the colors run along it.
+    const n = Math.ceil(clamp(r / 200) * 260) + 90, tall = 24 + 58 * clamp(r / 220), wide = TAU * r / n * 1.7;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < n; i++) {
+      const a = i * TAU / n, k = a * 6, d = r + 3.5 * sin(k * 2 + time * 1.7) + 2 * sin(k * 5 - time * 1.1), x = t.x + cos(a) * d, y = t.y + sin(a) * d;
+      if (x < -20 || x > CONFIG.WIDTH + 20 || y < -5 || y > CONFIG.HEIGHT + 90) continue;
+      veil(ctx, x, y, wide, tall * (0.6 + 0.4 * sin(k * 1.5 - time * 1.3)), k * 0.5 + time * 0.25, fade * (0.1 + 0.66 * Math.abs(sin(a))) * rays(k * 9, time));
+    }
+    ctx.restore();
+    lit.royal.push(c => { c.globalAlpha = 0.8 * fade; ring(c, t.x, t.y, r, WHITE, 0.7); c.globalAlpha = 1; });
+  }
+
+  // One upright strip of aurora for each color: a bright lower edge, green and light blue above it, and violet or pink where it ends.
+  const VEILS = [['#c9ffe9', '#2fe6a0', '#2b8cff', '#7a4dff'], ['#d0f6ff', '#2fc4ff', '#3a62ff', '#9a4dff'], ['#dfe6ff', '#5a90ff', '#7a55ff', '#ff6cc4'], ['#ccfff4', '#2fdcc4', '#3a86ff', '#b45cff']];
+  let strips = null;
+  const makeStrips = () => VEILS.map(([edge, low, mid, high]) => {
+    const o = Object.assign(document.createElement('canvas'), { width: 1, height: 96 }), c = o.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 96);
+    for (const [at, tone, alpha] of [[0, high, 0], [0.34, high, 0.62], [0.64, mid, 0.8], [0.87, low, 0.95], [0.955, edge, 1], [1, edge, 0]]) g.addColorStop(at, tone + Math.round(alpha * 255).toString(16).padStart(2, '0'));
+    c.fillStyle = g;
+    c.fillRect(0, 0, 1, 96);
+    return o;
+  });
+
+  // The fine rays in it, 0.25 to 1
+  const rays = (k, time) => 0.62 + 0.24 * sin(k + time * 0.9) * sin(k * 0.37 - time * 0.5) + 0.14 * sin(k * 2.3 - time * 1.6);
+
+  // `hue` runs through the colors, one blends into the next.
+  function veil(ctx, x, foot, wide, tall, hue, alpha) {
+    strips ??= makeStrips();
+    const at = ((hue % 4) + 4) % 4, i = Math.floor(at), part = at - i;
+    for (const [strip, share] of [[strips[i], 1 - part], [strips[(i + 1) % 4], part]]) {
+      if (share * alpha < 0.01) continue;
+      ctx.globalAlpha = clamp(share * alpha);
+      ctx.drawImage(strip, x - wide / 2, foot - tall, wide, tall);
+    }
+  }
+
+  // Northern lights over the whole map for as long as her star shines. They begin where the circle has already been, and stay thin enough to see everyone.
+  const BANDS = [{ y: 52, tall: 62, slow: 0.5, hue: 0 }, { y: 118, tall: 74, slow: -0.38, hue: 1.3 }, { y: 188, tall: 82, slow: 0.44, hue: 2.4 }, { y: 262, tall: 88, slow: -0.33, hue: 3.3 }];
+  function aurora(ctx, t, r, time, end) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, TAU); ctx.clip();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = true;
+    BANDS.forEach((b, n) => {
+      const go = time * b.slow;
+      for (let x = 0; x <= CONFIG.WIDTH; x += 3) {
+        const k = x / 48, foot = b.y + 15 * sin(k * 0.8 + go + n * 2) + 6 * sin(k * 2.1 - go * 1.7) + 2 * sin(k * 5 + go * 2);
+        const cloud = clamp(0.5 + 0.55 * sin(k * 0.55 - go * 0.8 + n * 1.7)); // parts of a band go out and light up again
+        veil(ctx, x, foot, 4.4, b.tall * (0.75 + 0.25 * sin(k * 1.3 + go * 1.4)), b.hue + k * 0.22 + time * 0.08, 0.42 * end * cloud * rays(k * 7 + n * 5, time));
+      }
+    });
+    ctx.restore();
+  }
+
+  // The beam that rises from her to the sky while the light runs outward
+  function beam(ctx, t, shone, left) {
+    const k = out(shone / 0.45), w = (3 + 9 * (1 - clamp(shone / 2.8))) * k * clamp(left / 0.8);
+    if (k <= 0 || w <= 0) return;
+    const foot = t.y - 9, top = foot - (foot + 10) * k, on = shone < 2.8 ? 1 : 0.55;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const [wide, tone, a, off] of [[w * 5, '50, 100, 255', 0.3, 0], [w * 2.4, '120, 195, 255', 0.5, 0], [w * 0.7, '255, 160, 200', 0.35, w * 1.1], [w, '255, 255, 255', 0.95, 0]]) {
+      const x = t.x + off, g = ctx.createLinearGradient(x - wide, 0, x + wide, 0);
+      g.addColorStop(0, `rgba(${tone}, 0)`); g.addColorStop(0.5, `rgba(${tone}, ${a * on})`); g.addColorStop(1, `rgba(${tone}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(x - wide * 0.7, foot); ctx.lineTo(x - wide, top); ctx.lineTo(x + wide, top); ctx.lineTo(x + wide * 0.7, foot); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // The star in front of her: a cross of cut crystal, white and pale pink above, violet below
+  function crossOf(c, x, y, r, turn = 0) {
+    for (const [a, long, tone, side] of [[-PI / 2, 1.25, '#e9dcff', '#a8f0ff'], [PI / 2, 1.5, '#b9a4ff', '#8fd8ff'], [0, 0.85, '#ffd9ec', '#c4f4ff'], [PI, 0.85, '#c4f4ff', '#ffd9ec']]) {
+      const b = a + turn, gap = r * 0.2;
+      blade(c, x + cos(b) * gap, y + sin(b) * gap, b, r * long, r * 0.15, side);
+      blade(c, x + cos(b) * gap, y + sin(b) * gap, b + 0.045, r * long * 0.86, r * 0.07, tone);
+    }
+    star(c, x, y, r * 0.42);
+  }
+
+  function love(ctx, lit, t, time) {
+    const { star: s } = t, age = time - s.born, shone = time - s.shinesAt, left = s.until - time;
+    const { WIDTH, HEIGHT } = CONFIG, on = clamp(shone / 0.5) * clamp(left / 0.8), high = { x: t.x, y: max(30, t.y - 70) };
+    lit.royal.push(c => {
+      // The arc of swords opens from the middle and goes out one after another.
+      for (let i = 0; i < 7; i++) {
+        const side = i - 3, open = out((age - 0.08 * Math.abs(side)) / 0.6) * clamp((left - 0.1 * (3 - Math.abs(side))) / 0.25), a = -PI / 2 + side * 0.36;
+        c.globalAlpha = 0.95 * open;
+        gnosis(c, t.x + cos(a) * 36, t.y + 2 + sin(a) * 34, a, (side ? 15 : 22) * open, GNOSES[i]);
+      }
+      c.globalAlpha = 1;
+      if (shone < 0) { // light gathers in her hands
+        const k = clamp((age - 0.7) / 0.9);
+        glow(c, t.x, t.y, 34 * k, k);
+        for (let i = 0; i < 12; i++) {
+          const a = i * TAU / 12 + age, far = 18 + 34 * (1 - ((age * 1.6 + i * 0.37) % 1));
+          cut(c, { x: t.x + cos(a) * far, y: t.y + sin(a) * far }, { x: t.x + cos(a) * far * 0.6, y: t.y + sin(a) * far * 0.6 }, 1.6 * k, 0, i % 3 ? ICE : HAZE);
+        }
+        star(c, t.x, t.y, 18 * k);
+        return;
+      }
+      // The star rises and stays over the map.
+      const up = out(shone / 0.6), at = { x: high.x, y: t.y + (high.y - t.y) * up }, flash = 1 - clamp(shone / 0.7), last = clamp(left / 0.5);
+      glow(c, at.x, at.y, (46 + 70 * flash) * last, 0.8 + 0.3 * flash);
+      star(c, at.x, at.y, 100 * flash * last);
+      crossOf(c, at.x, at.y, (24 + 14 * flash + sin(time * 3)) * last);
+      if (flash > 0) { // one long level line of light
+        c.globalAlpha = flash;
+        cut(c, { x: at.x - 330 * up, y: at.y }, { x: at.x + 330 * up, y: at.y }, 3 * flash + 0.4, 0, ICE);
+        c.globalAlpha = 1;
+      }
+      for (let i = 0; i < 26; i++) { // sparks rise and snow falls
+        const x = (i * 97.3 + 11) % WIDTH, k = (time * (0.1 + (i % 5) * 0.02) + i * 0.618) % 1;
+        c.globalAlpha = 0.7 * on * sin(PI * k);
+        if (i % 2) star(c, x + 5 * sin(time + i), HEIGHT * (1 - k), 3.6, 0, ICE);
+        else { c.fillStyle = WHITE; c.fillRect(x + 7 * sin(time * 0.8 + i), HEIGHT * k, 1.6, 1.6); }
+      }
+    });
+  }
+
+  // Tall pillars of blue light beside the path, never on it, so they don't hide anybody.
+  let places = null, placesOf = null;
+  function pillars(lit, game, on, time) {
+    if (on <= 0) return;
+    if (placesOf !== game.pathSegments) {
+      placesOf = game.pathSegments;
+      places = [];
+      for (let i = 0; i < 7; i++) {
+        const at = game.getPointAtDistance(game.totalPathLength * (i + 0.6) / 7), side = i % 2 ? 1 : -1, off = game.map.pathWidth / 2 + 12;
+        places.push({ x: at.x - at.dy * off * side, y: at.y + at.dx * off * side });
+      }
+    }
+    lit.royal.push(c => places.forEach((p, i) => pillar(c, p.x, p.y, 4 + 1.5 * sin(time * 1.3 + i), on * (0.42 + 0.14 * sin(time * 1.7 + i * 2)))));
+  }
+
+  // White ribbons brush past everyone, and dark scraps fall off them.
+  function cleansed(ctx, lit, o, shone) {
+    const u = (shone - 0.15 - (o.id % 5) * 0.06) / 1.1;
+    if (u <= 0 || u >= 1) return;
+    ctx.save();
+    ctx.globalAlpha = 1 - u;
+    ctx.fillStyle = '#1a1030';
+    for (let i = 0; i < 6; i++) { const a = i * 1.1 + o.id; ctx.fillRect(Math.round(o.x + cos(a) * (6 + 12 * u)), Math.round(o.y + sin(a) * 6 + 16 * u * u), 2, 2); }
+    ctx.restore();
+    lit.arctic.push(c => {
+      c.globalAlpha = sin(PI * u);
+      for (const side of [0, PI]) { const a = side + u * 4.4; arc(c, o.x, o.y - 6 * u, 15, a, a + 1.5, 2.6, side ? HAZE : ICE); }
+      star(c, o.x, o.y - 18 * u, 8 * (1 - u));
+    });
+  }
+
+  // Someone lets go of their curse: light from the head down, then a few thin curved streaks that rise and go out.
+  function free(lit, z, u) {
+    lit.royal.push(c => {
+      const { radius: r, look = 0 } = z;
+      if (u < 0.55) {
+        const k = u / 0.55, foot = z.y + r * 0.7, top = z.y - r + (r * 1.7) * ease(k);
+        c.globalAlpha = 0.95 * (1 - k * 0.5);
+        c.fillStyle = PALE;
+        c.beginPath(); c.ellipse(z.x, (top + foot) / 2, r * 0.6, max(0.1, (foot - top) / 2), 0, 0, TAU); c.fill();
+        glow(c, z.x, top, r * 1.6, 1 - k * 0.4);
+        star(c, z.x, top, r * 1.2 * (1 - k * 0.5));
+      }
+      const t = clamp((u - 0.15) / 0.85);
+      c.globalAlpha = sin(PI * min(1, t * 1.1)) * 0.95;
+      for (let i = 0; i < 4; i++) {
+        const x = z.x + (i - 1.5) * r * 0.5, up = 12 + 34 * out(t) + i % 2 * 8, bend = ((i + look) % 2 ? 1 : -1) * 9;
+        cut(c, { x, y: z.y + r * 0.5 - up * 0.55 }, { x: x + bend * 0.5, y: z.y - r * 0.2 - up }, 2.4 * (1 - t) + 0.4, bend, i % 2 ? HAZE : ICE);
+      }
+    });
+  }
+
+  // ---- Aiming and choosing ------------------------------------------------------------------------
+
+  const short = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0) + 'K' : String(Math.round(n));
+
+  function aiming(ctx, lit, game) {
+    const t = game.aimingId && game.getAnastasya?.();
+    if (!t || t.id !== game.aimingId) return;
+    const over = game.hoverPos && game.towers.find(o => Math.hypot(o.x - game.hoverPos.x, o.y - game.hoverPos.y) <= o.radius + 7);
+    if (t.aims !== 'seal') {
+      if (!over) return;
+      lit.royal.push(c => { ring(c, over.x, over.y, def.crown.radius, ICE, 1.2); c.globalAlpha = 0.7; crown(c, over.x, over.y - 27, 9); });
+      return;
+    }
+    ctx.fillStyle = 'rgba(8, 18, 58, 0.34)';
+    ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
+    ctx.save();
+    ctx.font = 'bold 8px monospace';
+    ctx.textAlign = 'center';
+    for (const o of game.towers) {
+      if (!game.canLend(t, o)) continue;
+      const chosen = t.chosen.includes(o.id);
+      lit.arctic.push(c => {
+        ring(c, o.x, o.y, o.radius + (chosen ? 5 : 3), chosen ? WHITE : BLUE, chosen ? 2 : 1);
+        if (chosen) for (let i = 0; i < 4; i++) star(c, o.x + cos(i * PI / 2 + PI / 4) * 14, o.y + sin(i * PI / 2 + PI / 4) * 14, 5);
+      });
+      const text = '+' + short(game.lends(t, o)), wide = text.length * 5 + 4;
+      ctx.fillStyle = '#101a38';
+      ctx.fillRect(Math.round(o.x - wide / 2), o.y - o.radius - 19, wide, 10);
+      ctx.fillStyle = chosen ? '#ffffff' : '#9fdcff';
+      ctx.fillText(text, o.x, o.y - o.radius - 11);
+    }
+    ctx.restore();
+  }
+
+  // ---- Every frame -----------------------------------------------------------------------------------
+
+  const AIR = { nastyaShot: shot, nastyaCut: spearCut, nastyaLance: lance, nastyaCrowned: crowned, nastyaKneel: kneel, nastyaFreeze: freeze, nastyaHonor: honor, nastyaTriumph: triumph, nastyaWhirl: whirlBurst, nastyaDescend: descended, nastyaFree: free };
+
+  function air(ctx, game) {
+    paint(ctx, game);
+    lights.length = 0;
+  }
+
+  function paint(ctx, game) {
+    const t = game.getAnastasya?.(), { time } = game, lit = { royal: [], arctic: [], dawn: [] };
+    if (t?.star) {
+      const shone = time - t.star.shinesAt;
+      // Night over the map, so the light has something to shine on
+      ctx.fillStyle = `rgba(8, 16, 70, ${0.42 * clamp((time - t.star.born) / 0.8) * clamp((t.star.until - time) / 0.8)})`;
+      ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
+      if (shone > 0) { curtain(ctx, lit, t, shone, time, t.star.until - time); beam(ctx, t, shone, t.star.until - time); }
+      drawLights(ctx, time);
+      love(ctx, lit, t, time);
+      pillars(lit, game, clamp((shone - 0.4) / 0.6) * clamp((t.star.until - time) / 0.8), time);
+      if (shone > 0 && shone < 1.6) for (const o of game.towers) cleansed(ctx, lit, o, shone);
+      if (shone > 0) {
+        const calm = game.enemies.filter(e => !e.hidden && !e.moonTrip && game.isDisarmed(e));
+        if (calm.length) lit.arctic.push(c => { for (const e of calm) { star(c, e.x, e.y - (e.radius ?? 8) - 9, 4 + sin(time * 4 + e.id)); } });
+      }
+    }
+    for (const z of game.enemyCombat.zones) {
+      const u = 1 - z.life / z.maxLife;
+      if (z.vfx === 'nastyaNight') evernight(ctx, lit.royal, z, z.radius, 1, u);
+      else AIR[z.vfx]?.(lit, z, u);
+    }
+    for (const e of game.enemies) if (e.typeId === 'tsaritsa') moves(lit, boss(e, time), time);
+    if (t) {
+      moves(lit, self(t, time), time);
+      if (t.descend) descend(ctx, lit, game, t, time);
+      if (t.night) evernight(ctx, lit.royal, t.night, def.evernight.radius, clamp((time - t.night.start) / (t.night.land - t.night.start)), 0);
+      if (t.crown) palestar(lit, t, time, game.towers.some(o => o.id === t.crown.bearer));
+      for (const w of t.whirls ?? []) whirl(lit, w, time);
+      for (const p of t.triumphs ?? []) falling(lit, p, time);
+      for (const a of t.arrows ?? []) lit[a.gold ? 'dawn' : 'arctic'].push(c => arrow(c, { startX: a.sx, startY: a.sy, targetX: a.x + a.dx * 10, targetY: a.y + a.dy * 10, x: a.x, y: a.y, gold: a.gold, finisher: a.last }, time));
+      if (t.newWorldUntil > time) lit.arctic.push(c => glints(c, t.x, t.y, 24, time, 4, 6));
+    }
+    const great = t?.newWorldUntil > time;
+    for (const o of game.towers) {
+      if (o.iceUntil > time) iced(lit, o, time);
+      else if (o.tiredUntil > time) tired(lit, o, time);
+      else if (t && game.accolades(o) > 0) blessed(lit, o, time, great);
+    }
+    aiming(ctx, lit, game);
+    // One picture per tone, because every `shine` costs several blurs
+    for (const tone of Object.keys(lit)) if (lit[tone].length) shine(ctx, tone, lit[tone]);
+  }
+
+  // Which sheet she shows. Frozen, she keeps her hands folded. Her Authority is a prayer, also while she carries the spear.
+  function pose(t, game) {
+    const { time } = game;
+    if (t.newWorldUntil > time && t.iceUntil > time) return { sheet: 'tsaritsa_tower', frame: 23, scale: 1 };
+    if (t.descend) return { sheet: 'tsaritsa_tower', frame: t.descend.loosed ? 9 : time - t.descend.born < 0.5 ? 5 : 7, scale: 1 }; // the great shot is always with the bow
+    if (t.star) return { sheet: 'tsaritsa_tower', frame: 20 + min(3, Math.floor((time - t.star.born) / 0.3)), scale: 1 };
+    const after = (ctx, renderer, key, frame, filter) => weapon(ctx, renderer, self(t, time), key, frame, filter), act = dancing(t, time);
+    if (!act) return { after };
+    const { gone, turn, lift, ...picture } = figure(act, time);
+    return gone ? { gone } : { ...picture, scale: 1, turn, lift, dy: -Math.round(lift), after };
+  }
+
+  // Her body in the middle of an attack
+  function figure(act, time) {
+    const { pics, turn, lift, gone } = danceOf(act), u = beat(act, time);
+    return { gone: !!gone && u >= gone[0] && u < gone[1], sheet: act.spear ? 'tsaritsa_tower_spear_dance' : 'tsaritsa_tower_dance',
+      frame: act.step * 8 + pics.findLastIndex(at => at <= u + 1e-9), turn: through(turn, u)[0], lift: through(lift, u)[0] };
+  }
+
+  // The boss in phases 1 and 2. `own`: this picture goes before the ones her moves bring along.
+  // Her great moves (Crown, Evernight, Doom) keep their own sheets, with the weapon in her hand.
+  function bossPose(e, time, ready, stunned) {
+    const after = (ctx, renderer, key, frame, filter, x, y, facing) => weapon(ctx, renderer, boss(e, time, x, y, facing), key, frame, filter, time);
+    if (e.transition && !e.phase) return null; // her bow has just broken
+    const act = bossAct(e, time), dance = e.phase ? 'tsaritsa_tower_spear_dance' : 'tsaritsa_tower_dance', walk = e.phase ? 'empress_march' : 'empress_walk';
+    if (act && ready(dance)) {
+      const { gone, turn, lift, frame } = figure(act, time);
+      return { own: true, spriteKey: dance, frame, gone, turn, rise: lift * LARGE, after };
+    }
+    // Authority of Love: she lifts both hands and opens them.
+    if (e.cast?.ability.kind === 'heal' && ready(dance)) return { own: true, spriteKey: dance, frame: 17 + min(3, Math.floor(4 * (1 - e.cast.remaining / e.cast.duration))), after };
+    if (!e.cast && (stunned || e.attackAnim > 0) && ready(walk)) return { own: true, spriteKey: walk, frame: 0, after };
+    return { after };
+  }
+
+  const before = ROYAL_VFX.air;
+  ROYAL_VFX.air = (ctx, game) => { before(ctx, game); air(ctx, game); };
+  window.GTD.TSARITSA_TOWER_VFX = { air, pose, bossPose, ICED, shines, lights };
 })();
 
 ;
@@ -51987,7 +61766,7 @@ window.GTD = window.GTD || {};
     hilichurl: { sheet: 'hilichurl_walk', stride: 18, grow: 52 / 44, flourish: { sheet: 'hilichurl_dance', every: 6, lift: [0, 3, 0, 3, 0, 3, 0, 3] } },
     club_hilichurl: { sheet: 'club_walk', stride: 22, grow: 52 / 44 },
     rock_hilichurl: { sheet: 'rock_walk', stride: 16, grow: 52 / 44 },
-    mitachurl: { sheet: 'mitachurl_walk', stride: 22, beats: heavy },
+    mitachurl: { sheet: 'mitachurl_walk', stride: 22, beats: heavy, grow: 64 / 56 },
   };
   // Slimes: one round is one hop. [stride, beats, lift of a small one]. Large ones jump half as high again.
   const HOPS = {
@@ -52081,12 +61860,19 @@ window.GTD = window.GTD || {};
     kokomi: [4, 2.2, [1, 1, 1, 1, 1.3, 1.8, 0.4, 0.5], none],                                           // lets a bubble grow
     nahida: [3, 2.4, [1, 0.8, 0.8, 1, 1.4, 1.6, 0.8, 0.8], none],                                       // lets a flower sprout from her hands
     columbina: [2, 3, [0.8, 0.9, 1, 1.2, 1.2, 1, 0.9, 0.8], none, 'trilune'],                           // hums, and a small moon rises from her hands
+    hutao: [4, 2.2, [0.7, 0.6, 0.8, 1.4, 1.4, 1.2, 0.8, 0.6], none],                                    // lets a little ghost pop out of her hand
+    jean: [3, 2.2, [0.5, 0.6, 0.8, 1.4, 1.4, 1, 0.7, 0.6], none, 'favonius'],                             // salutes with her sword
+    fischl: [3, 2.4, [0.6, 0.7, 0.9, 1.6, 1.5, 1, 0.8, 0.6], none],                                      // raises her hand before her covered eye
+    flins: [3, 2.6, [0.6, 0.7, 1, 1.4, 1.2, 1, 0.8, 0.6], none],                                        // a dark spirit rises behind him, and he sends it away
+    mavuika: [3, 2.6, [0.6, 0.7, 1, 1.4, 1.4, 1, 0.8, 0.6], none],                                       // a small sun turns over her palm
+    yae: [3, 2.6, [0.6, 0.7, 1, 1.3, 1.2, 1, 0.8, 0.6], none],                                          // waves the wand of her shrine ritual
     zhongli: [2, 3.4, [0.3, 0.4, 2, 2.5, 2.5, 2, 0.4, 0.3], none],                                      // folds his arms
     zhongli_archon: [3, 2, [1, 1, 1, 1, 1, 1, 1, 1], none],                                             // the Gnosis turns
     arlecchino: [2, 2.6, [0.5, 0.4, 1.4, 1.6, 0.8, 1.2, 1.4, 0.5], none],                               // only her eyes move
     aether: [4, 2.2, [0.7, 0.8, 1, 1.8, 1.8, 1, 0.8, 0.7], none, 'anemo', 'geo', 'electro', 'dendro', 'hydro', 'pyro', 'cryo', 'light'], // stretches, in his Original Form with his wings
     childe: [5, 1, [1, 1, 1, 1, 1, 1, 1, 1], none, 'blades', 'electro'],                                // spins a blade
     sandrone_tower: [3, 3.2, [0.7, 0.8, 1, 1.6, 1.6, 1, 0.8, 0.5], none],                               // drinks a cup of tea
+    tsaritsa_tower: [3, 3, [0.7, 0.8, 1, 1.5, 1.5, 1, 0.8, 0.6], none, 'spear'],                         // an ice star turns over her hand
     pantalone_tower: [2, 2.8, [0.6, 0.7, 0.9, 1.5, 1.6, 1.1, 0.8, 0.4], none],                          // looks at his pocket watch
     skirk: [3, 3.4, [0.5, 0.6, 1, 1.8, 1.8, 1.2, 0.7, 0.5], none, 'flash'],                             // draws up one knee while a shard turns over her hand
   };
@@ -52102,16 +61888,21 @@ window.GTD = window.GTD || {};
   STANDS.sandrone_tower.air = { sheet: 'sandrone_tower_hover', fps: 3, moves: { normal: 'sandrone_tower_prism', prism: 'sandrone_tower_prism' },
     gesture: { sheet: 'sandrone_tower_hover_look', every: [8, 12], calm: 1.5, time: 2.4, beats: [0.8, 0.8, 1, 1.4, 1.4, 1, 0.8, 0.8], lift: none } };
   STANDS.pantalone_tower.moves = { guns: 'pantalone_tower_guns' };
+  // Sometimes Hu Tao dances to her hilichurl rhyme instead, a clip of 9 seconds. `apart`: seconds until anybody may dance again.
+  // An attack, a hit or the start of a wave ends it. audio.js sings for as long as `dancing` says so.
+  // Fischl declares that she is the Prinzessin der Verurteilung, until she notices that somebody is watching: 12.6 seconds.
+  STANDS.hutao.dance = { sheets: ['hutao_dance_1', 'hutao_dance_2', 'hutao_dance_3', 'hutao_dance_4'], time: 9, chance: 0.25, apart: 40, lift: [null, null, [0, 0, 0, 0, 0, 0, 4, 1], null] };
+  STANDS.fischl.dance = { sheets: [1, 2, 3, 4, 5, 6].map(act => 'fischl_decree_' + act), time: 12.6, chance: 0.25, apart: 40, lift: [] };
   const STEP = 0.22; // game.js adds this much to walkPhase for every pixel
   const DRAIN = 2.2, RELEASE = 0.8; // how fast attackAnim runs down, and where Childe's release starts it
 
   const actsOf = flourish => !flourish ? [] : flourish.acts ?? [{ sheets: [flourish.sheet] }];
   const HOVER = ['chasca_hover', 'chasca_look']; // Chasca in the air. chasca-vfx.js picks the picture
   // They start too fast to load them then, so these are there from the beginning.
-  const EAGER = new Set([...HOVER, 'sandrone_tower_claymore', 'sandrone_tower_hover', 'sandrone_tower_prism', 'pantalone_tower_guns']);
+  const EAGER = new Set([...HOVER, 'sandrone_tower_claymore', 'sandrone_tower_hover', 'sandrone_tower_prism', 'pantalone_tower_guns', ...STANDS.hutao.dance.sheets, ...STANDS.fischl.dance.sheets]);
   const keys = new Set([PLANT.sheet, COMMAND.sheet, SHOT.sheet, ...HOVER, 'vesna_dash', 'vesna_strike', 'vesna_spirits', 'true_windup', 'true_plant', 'true_throw']);
   for (const walk of Object.values(WALKS)) { keys.add(walk.sheet); for (const act of actsOf(walk.flourish)) act.sheets.forEach(key => keys.add(key)); }
-  for (const stand of Object.values(STANDS)) { keys.add(stand.sheet); keys.add(stand.gesture.sheet); if (stand.rest) keys.add(stand.rest.sheet); }
+  for (const stand of Object.values(STANDS)) { keys.add(stand.sheet); keys.add(stand.gesture.sheet); if (stand.rest) keys.add(stand.rest.sheet); stand.dance?.sheets.forEach(key => keys.add(key)); }
   for (const { moves, air } of Object.values(STANDS)) {
     for (const key of [...Object.values(moves ?? {}), ...(air ? [air.sheet, air.gesture.sheet, ...Object.values(air.moves)] : [])]) keys.add(key);
   }
@@ -52120,7 +61911,7 @@ window.GTD = window.GTD || {};
   const pics = {};
   for (const [key, reel] of Object.entries(REELS)) { keys.add(key); pics[key] = reel.pics.reduce((a, b) => a + b); }
   const sheets = Object.fromEntries([...keys].map(key => [key, { frames: pics[key] ?? STEPS * BETWEEN, lazy: !EAGER.has(key),
-     rotateMode: key.startsWith('slime_') ? 'none' : key === 'mitachurl_walk' ? 'flipX' : 'full', src: `assets/sheets/motion/${key}_sheet.png?v=11` }]));
+     rotateMode: key.startsWith('slime_') ? 'none' : 'full', src: `assets/sheets/motion/${key}_sheet.png?v=20` }]));
 
   // Where a movement is at `u`, 0 to 1 of its whole length: 2.5 is halfway from step 2 to step 3.
   function stepAt(beats, u, first = 0) {
@@ -52318,10 +62109,39 @@ window.GTD = window.GTD || {};
     ?? (walking ? walk(e, e.typeId === 'delusion_bearer' ? 'delusion_bearer' : key, time) : null);
 
   const rest = new WeakMap(); // since when each tower has had nothing to do
+  const rounds = new WeakMap(); // for those who dance: when their round of calm loop and gesture began, and which of the two gestures ends it
+  const floor = { tower: null, start: 0, seen: -Infinity, free: 0 }; // one dance at a time
+  function roundOf(t, { gesture, dance }, clock, quiet, first) {
+    let round = rounds.get(t);
+    if (round?.rest !== rest.get(t)) rounds.set(t, round = { rest: rest.get(t), start: rest.get(t) - first, dances: null });
+    for (;;) {
+      const since = clock - round.start;
+      if (since < quiet) return { since };
+      if (round.dances === null) {
+        round.dances = since - quiet < 0.2 && MOTION.mayDance && clock >= floor.free && Math.random() < dance.chance;
+        if (round.dances) Object.assign(floor, { tower: t, start: clock, free: clock + dance.time + dance.apart });
+      }
+      const length = round.dances ? dance.time : gesture.time;
+      if (since < quiet + length) return { since, dances: round.dances };
+      Object.assign(round, { start: round.start + quiet + length, dances: null });
+    }
+  }
+  // When the dance that is being shown right now began, or null.
+  const dancing = clock => floor.tower && clock - floor.seen < 0.3 ? floor.start : null;
+  const dancer = () => floor.tower?.charId; // whose it is
+  // Ends a dance and starts the calm loop over. The renderer calls it while an attack has pictures of its own, which tower() never hears about.
+  function rouse(t, clock) {
+    if (!t || !rounds.has(t)) return; // only those who dance
+    rest.set(t, clock);
+    if (floor.tower === t) floor.seen = -Infinity;
+  }
+  const waveStarts = clock => dancing(clock) !== null && rouse(floor.tower, clock);
   function tower(t, key, time, clock = time) { // `clock` is real time, so nobody freezes in a pause, between waves or at another speed
     const stand = (t.aloft || t.hover) && STANDS[key]?.air || STANDS[key]; // t.hover lasts until Sandrone is down again
+    const danced = floor.tower === t && clock - floor.seen < 0.3;
+    if (danced) floor.seen = -Infinity; // unless she goes on below
     const busy = t.attackAnim > 0 || t.leap?.land > time || t.stunTimer > 0 || t.stoneUntil > time;
-    if (busy || stand?.rest && t.hitFlash > 0 || !(rest.get(t) <= clock)) rest.set(t, clock);
+    if (busy || (stand?.rest || danced) && t.hitFlash > 0 || !(rest.get(t) <= clock)) rest.set(t, clock);
     if (t.attackAnim > 0 && stand?.moves?.[t.move]) return { key: stand.moves[t.move], frame: picture((1 - t.attackAnim) * STEPS), lift: 0 };
     if (!stand || t.attackAnim > 0) return null;
     if (busy) return { key: stand.sheet, frame: 0, lift: 0 };
@@ -52331,7 +62151,13 @@ window.GTD = window.GTD || {};
     }
     // Some whole rounds of the loop, then the gesture, which starts and ends where a round does. So nothing jumps.
     const { gesture } = stand, [least, most] = gesture.every, quiet = least + t.id * 1.7 % (most - least) - gesture.time;
-    const since = (clock - rest.get(t) + t.id * 1.37 % (quiet - gesture.calm)) % (quiet + gesture.time);
+    const first = t.id * 1.37 % (quiet - gesture.calm);
+    const { since, dances } = stand.dance ? roundOf(t, stand, clock, quiet, first) : { since: (clock - rest.get(t) + first) % (quiet + gesture.time) };
+    if (dances) {
+      const { sheets, time: length, lift } = stand.dance, acts = Math.min(sheets.length - 0.001, (since - quiet) / length * sheets.length), act = Math.floor(acts);
+      floor.seen = clock;
+      return { key: sheets[act], frame: picture(acts % 1 * STEPS), lift: Math.round(glide(lift[act], acts % 1 * STEPS)) };
+    }
     if (since >= quiet) {
       const step = stepAt(gesture.beats, (since - quiet) / gesture.time);
       return { key: gesture.sheet, frame: picture(step), lift: Math.round(glide(gesture.lift, step)) };
@@ -52404,7 +62230,8 @@ window.GTD = window.GTD || {};
     return null;
   }
 
-  window.GTD.MOTION = { sheets, enemy, tower, skirk, wanted, fistTimes, REELS };
+  // mayDance: main.js forbids it in a pause and while a boss talks.
+  const MOTION = window.GTD.MOTION = { sheets, enemy, tower, skirk, wanted, fistTimes, REELS, dancing, dancer, rouse, waveStarts, mayDance: true };
 })();
 
 ;
@@ -52421,22 +62248,50 @@ window.GTD = window.GTD || {};
     club_hilichurl: { frames: 4, rotateMode: 'full' },
     rock_hilichurl: { frames: 4, rotateMode: 'full' },
     unusual_hilichurl: { frames: 4, rotateMode: 'full' },
-    mitachurl: { frames: 4, rotateMode: 'flipX' },
+    mitachurl: { frames: 4, rotateMode: 'full', src: 'assets/sheets/mitachurl_sheet.png?v=14' },
     baron_bunny: { frames: 8, rotateMode: 'none' },
   };
   const elements = Object.keys(TRAVELER_ELEMENTS).filter(id => id !== 'none');
   const towerKeys = Object.values(CHARACTERS).map(def => def.spriteKey);
   const longSheets = Object.fromEntries(Object.values(CHARACTERS).filter(def => def.sheetFrames).map(def => [def.spriteKey, def.sheetFrames]));
   for (const key of [...towerKeys, ...elements.map(id => 'aether_' + id)]) {
-    SHEET_META[key] = { frames: longSheets[key] ?? 28, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=43' };
+    SHEET_META[key] = { frames: longSheets[key] ?? 28, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=48' };
   }
   const favoniusKeys = Object.values(CHARACTERS).filter(def => def.favonius).map(def => def.spriteKey + '_favonius');
-  for (const key of ['childe_blades', 'childe_electro', 'zhongli_archon', 'aether_light', 'columbina_trilune', 'arlecchino_thrust', 'chasca_flight', 'chasca_rifle', ...favoniusKeys]) {
-    SHEET_META[key] = { frames: 28, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=14' };
+  for (const key of ['childe_blades', 'childe_electro', 'zhongli_archon', 'aether_light', 'columbina_trilune', 'chasca_flight', 'chasca_rifle', ...favoniusKeys]) {
+    SHEET_META[key] = { frames: 28, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=16' };
   }
 
   // Skirk: her combat stance, five cuts and the spear in both outfits, taking in rifts, and leaving and stepping out of a crack
   for (const [key, frames] of Object.entries({ skirk_flash: 28, skirk_combo: 48, skirk_flash_combo: 48, skirk_absorb: 8, skirk_teleport: 16 })) {
+    SHEET_META[key] = { frames, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=1' };
+  }
+
+  // Oz, Fischl's raven: one beat of his wings, small beside her and large in her burst
+  SHEET_META.fischl_shots = { frames: 40, rotateMode: 'full', src: 'assets/sheets/fischl_shots_sheet.png?v=2' }; // her five shots, 8 pictures each
+  for (const key of ['oz', 'fischl_raven']) SHEET_META[key] = { frames: 32, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=2' };
+
+  // Mavuika: her four swings with red hair and with burning hair, the leap into the sun, and the motorcycle. See mavuika-vfx.js
+  for (const [key, frames] of Object.entries({ mavuika_combo: 32, mavuika_flame: 32, mavuika_flame_combo: 32, mavuika_catch: 8, mavuika_leap: 16, mavuika_ride: 72, mavuika_bike: 8 })) {
+    SHEET_META[key] = { frames, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=2' };
+  }
+
+  // The six normal attacks of Arlecchino and Childe, 8 pictures each. The bosses use them too, the moon sheet and the cat ears are only theirs
+  for (const key of ['arlecchino_combo', 'arlecchino_moon_combo', 'arlecchino_combo_cat', 'arlecchino_moon_combo_cat', 'childe_shots', 'childe_combo', 'childe_electro_combo']) {
+    SHEET_META[key] = { frames: 48, rotateMode: 'full', lazy: key.includes('cat'), src: 'assets/sheets/' + key + '_sheet.png?v=1' };
+  }
+
+  // Flins's five normal attacks, 11 pictures each. See COMBO in flins-vfx.js
+  SHEET_META.flins_combo = { frames: 55, rotateMode: 'full', src: 'assets/sheets/flins_combo_sheet.png?v=1' };
+
+  // Columbina from the front, only when she comes down in the Heretic's fight. See columbina-vfx.js
+  SHEET_META.columbina_front = { frames: 32, rotateMode: 'none', src: 'assets/sheets/motion/columbina_front_sheet.png?v=2' };
+
+  // Anastasya with her spear
+  SHEET_META.tsaritsa_tower_spear = { frames: 28, rotateMode: 'full', src: 'assets/sheets/tsaritsa_tower_spear_sheet.png?v=1' };
+
+  // Her normal attacks with empty hands, and the bow and the spear that float around her. See tsaritsa-tower-vfx.js
+  for (const [key, frames] of Object.entries({ tsaritsa_tower_dance: 40, tsaritsa_tower_spear_dance: 40, anastasya_bow: 4, anastasya_spear: 2 })) {
     SHEET_META[key] = { frames, rotateMode: 'full', src: 'assets/sheets/' + key + '_sheet.png?v=1' };
   }
 
@@ -53154,6 +63009,7 @@ window.GTD = window.GTD || {};
       this.tsaritsaEnteredAt = null;
       this.flights = new WeakMap();
       this.silhouettes = new Map();
+      this.lights = window.GTD.TSARITSA_TOWER_VFX?.lights ?? [];
       this.turns = new WeakMap(); // which way everyone was drawn last, see _turned
     }
 
@@ -53165,7 +63021,8 @@ window.GTD = window.GTD || {};
 
     // How far above the path a flyer is drawn. It bobs, and it sinks and climbs softly when it lands or takes off.
     _flightLift(e) {
-      const def = ENEMIES[e.typeId];
+      const def = ENEMIES[e.typeId], held = window.GTD.JEAN_VFX?.galeLift(e, this.engine.time);
+      if (held) return held; // in Jean's Gale Blade
       if (!def.airborne && !def.walkSpeed) return e.airborne ? 6 : 0;
       const now = this.engine.time;
       const goal = e.airborne ? def.cicin ? 9 : 14 : 0;
@@ -53174,6 +63031,12 @@ window.GTD = window.GTD || {};
       this.flights.set(e, { height, at: now });
       const bob = e.airborne && !(e.frozenUntil > now) ? Math.sin(now * 3.4 + e.id * 1.9) * 2 : 0;
       return Math.max(0, Math.round(height + bob));
+    }
+
+    // Whoever is in the air is closer to the camera, so they are drawn bigger. Towers do the same in _drawTower.
+    // `grown`: this pose already has a size of its own for the air, like Shouki no Kami's stomp.
+    _airSize(high = 0, grown) {
+      return grown ? 1 : 1 + Math.min(0.42, Math.max(0, high) * 0.015);
     }
 
     // A flyer's own outline, dark on the path below it. The higher it is, the smaller and further away.
@@ -53214,11 +63077,9 @@ window.GTD = window.GTD || {};
       ctx.translate(Math.round(x), Math.round(y));
       if (meta.rotateMode === 'full') {
         ctx.rotate(facing);
-      } else if (meta.rotateMode === 'flipX') {
-        if (Math.cos(facing) < -0.1) {
-          ctx.scale(-1, 1);
-        }
       }
+      // Anastasya's light around someone: she draws it later, on the layer above. See TSARITSA_TOWER_VFX.
+      if (this.lit) this.lights.push({ img, x: f * frameW, w: frameW, h: frameH, size: drawSize, power: this.lit, at: ctx.getTransform() });
       if (filterStr) ctx.filter = filterStr;
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(
@@ -53387,11 +63248,14 @@ window.GTD = window.GTD || {};
       this._drawPearlGround(ctx);
       this._drawIceLotuses(ctx);
       window.GTD.KOKOMI_VFX.ground(ctx, g);
+      window.GTD.YAE_VFX.ground(ctx, g);
       window.GTD.KEQING_VFX.ground(ctx, g);
+      window.GTD.FISCHL_VFX.ground(ctx, g, this);
       window.GTD.NAHIDA_VFX.ground(ctx, g, e => this._flightLift(e));
       window.GTD.CHASCA_VFX.ground(ctx, g);
       window.GTD.SANDRONE_TOWER_VFX.ground(ctx, g);
       window.GTD.COLUMBINA_VFX.ground(ctx, g);
+      window.GTD.COLUMBINA_VFX.flyerShadow(ctx, g, this);
       window.GTD.LUNAR_VFX.ground(ctx, g);
       window.GTD.NINGGUANG_VFX.ground(ctx, g);
       this._drawMelodyLoops(ctx);
@@ -53460,7 +63324,9 @@ window.GTD = window.GTD || {};
       this._drawPearls(ctx);
       window.GTD.TOWER_VFX.air(ctx, g);
       window.GTD.KOKOMI_VFX.air(ctx, g);
+      window.GTD.YAE_VFX.air(ctx, g);
       window.GTD.KEQING_VFX.air(ctx, g);
+      window.GTD.FISCHL_VFX.air(ctx, g, this);
       window.GTD.NAHIDA_VFX.air(ctx, g, e => this._flightLift(e));
       window.GTD.CHASCA_VFX.air(ctx, g, e => this._flightLift(e));
       window.GTD.COLUMBINA_VFX.air(ctx, g, this, e => this._flightLift(e));
@@ -53526,6 +63392,7 @@ window.GTD = window.GTD || {};
           }
         }
         window.GTD.ARLECCHINO_VFX.marks(indicators, g);
+        window.GTD.SCARAMOUCHE?.vfx?.fine(indicators); // the Gnosis he lifts
         for (const e of g.enemies) if (!e.moonTrip) this._drawApplications(indicators, e, this._enemyBarY(e, ENEMIES[e.typeId]));
       }
       window.GTD.ROYAL_VFX?.air(ctx, g);
@@ -53544,6 +63411,9 @@ window.GTD = window.GTD || {};
       window.GTD.COLUMBINA_VFX.film(ctx, g, this, this.applicationCtx); // her gate opens, or she awakens
       window.GTD.NAHIDA_VFX.film(ctx, g, this.applicationCtx); // her Samsara runs the last seconds backward
       window.GTD.AETHER_VFX.film(ctx, g, this); // the impact frames of his Celestial Surge
+      window.GTD.MAVUIKA_VFX.bikes(ctx, this); // the motorcycles her rings send out
+      window.GTD.MAVUIKA_VFX.film(ctx, g); // she falls from the sun
+      window.GTD.HUTAO_VFX.film(ctx, g); // the ritual of her Crimson Bouquet bursts
       this._drawFloatingTexts(ctx);
       if (!g.aimingId) this._drawHoveredEnemyTooltip(ctx); // it would cover what the player aims at
 
@@ -53699,10 +63569,11 @@ window.GTD = window.GTD || {};
       const time = this.engine.time;
       const active = unit.appliedElements ? [...unit.appliedElements] : [];
       if (unit.wetUntil > time) active.push('hydro');
-      const ward = this.engine.enemyCombat.elements.wardAura(unit);
-      if (ward && this.icons[ward] && !active.includes(ward)) active.push(ward);
+      const elements = this.engine.enemyCombat.elements;
+      const own = elements.wardAura(unit) ?? elements.bodyAura(unit); // what a shield or a slime's body carries
+      if (own && this.icons[own] && !active.includes(own)) active.push(own);
       if (unit.frozenUntil > time && !active.includes('cryo')) active.push('cryo');
-      if (unit.quickened) active.push('dendro', 'electro');
+      if (unit.quickened) active.push(...['dendro', 'electro'].filter(e => !active.includes(e)));
       if (unit.scorchUntil > time && !active.includes('pyro')) active.push('pyro');
       if (!active.length) return;
       const y = Math.max(7, barY - 8 - (unit.shield > 0 ? 4 : 0));
@@ -53723,13 +63594,13 @@ window.GTD = window.GTD || {};
 
     _enemyBarY(e, def) {
       return Math.round(e.y) - this._flightLift(e) - (e.flight || e.transition?.kind === 'honor' ? window.GTD.ROYAL_VFX.lift(e, this.engine.time) : 0) -
-        Math.max(e.radius + 9, Math.ceil((def.shape ? def.spriteSize || 0 : 0) / 2) + 4);
+        Math.round(Math.max(e.radius + 9, Math.ceil((def.shape ? def.spriteSize || 0 : 0) / 2) + 4) * this._airSize(this._flightLift(e)));
     }
 
     _getTowerFrame(t) {
       if (t.attackAnim <= 0) return Math.floor((this.engine.idle ?? this.engine.time) * 3 + t.id) % 4;
       if (t.frames) return t.frames[Math.min(t.frames.length - 1, Math.floor((1 - t.attackAnim) * t.frames.length))];
-      const start = t.move === 'burst' ? 20 : t.move === 'skill' ? 12 : 4;
+      const start = t.move === 'burst' ? 20 : t.move === 'skill' || t.move === 'mount' ? 12 : 4;
       return start + Math.min(7, Math.floor((1 - t.attackAnim) * 8));
     }
 
@@ -53773,7 +63644,14 @@ window.GTD = window.GTD || {};
       return p < 0.6 ? 1 - (1 - (p - 0.1) / 0.5) ** 2 : 1 - ((p - 0.6) / 0.4) ** 2;
     }
 
+    // `lit`: whoever is drawn now shines in the light of the Authority of Love
     _drawTower(ctx, t, isSelected) {
+      this.lit = window.GTD.TSARITSA_TOWER_VFX?.shines(this.engine, t) ?? 0;
+      this._paintTower(ctx, t, isSelected);
+      this.lit = 0;
+    }
+
+    _paintTower(ctx, t, isSelected) {
       const def = CHARACTERS[t.charId];
       const stats = this.engine.getTowerStats(t);
       const resonance = t.charId === 'aether' && stats.canSwitchElement && t.element !== 'none'
@@ -53784,15 +63662,16 @@ window.GTD = window.GTD || {};
       const shakeY = t.hurtShake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0;
       // Bennett's leap: up fast, a moment in the air, then straight down.
       const air = this._leapHeight(t);
-      const pose = t.charId === 'keqing' ? window.GTD.KEQING_VFX.pose(t, this.engine) : t.charId === 'nahida' ? window.GTD.NAHIDA_VFX.pose(t) : t.charId === 'chasca' ? window.GTD.CHASCA_VFX.pose(t, this.engine) : t.charId === 'sandrone' ? window.GTD.SANDRONE_TOWER_VFX.pose(t, this.engine) : t.charId === 'columbina' ? window.GTD.COLUMBINA_VFX.pose(t, this.engine) : t.charId === 'skirk' ? window.GTD.MOTION?.skirk(t, this.engine) : t.surge ? window.GTD.AETHER_VFX.pose(t, this.engine) : null;
-      if (t.charId === 'skirk' && pose?.gone) return; // between the two cracks of her teleport
+      const pose = t.charId === 'arlecchino' ? window.GTD.ARLECCHINO_VFX.pose(t) : t.charId === 'childe' ? window.GTD.CHILDE_VFX.pose(t, this.engine) : t.charId === 'fischl' ? window.GTD.FISCHL_VFX.pose(t, this.engine) : t.charId === 'flins' ? window.GTD.FLINS_VFX.pose(t, this.engine) : t.charId === 'keqing' ? window.GTD.KEQING_VFX.pose(t, this.engine) : t.charId === 'nahida' ? window.GTD.NAHIDA_VFX.pose(t) : t.charId === 'chasca' ? window.GTD.CHASCA_VFX.pose(t, this.engine) : t.charId === 'sandrone' ? window.GTD.SANDRONE_TOWER_VFX.pose(t, this.engine) : t.charId === 'columbina' ? window.GTD.COLUMBINA_VFX.pose(t, this.engine) : t.charId === 'skirk' ? window.GTD.MOTION?.skirk(t, this.engine) : t.charId === 'hutao' ? window.GTD.HUTAO_VFX.pose(t, this.engine) : t.charId === 'mavuika' ? window.GTD.MAVUIKA_VFX.pose(t, this.engine) : t.charId === 'tsaritsa' ? window.GTD.TSARITSA_TOWER_VFX.pose(t, this.engine) : t.surge ? window.GTD.AETHER_VFX.pose(t, this.engine) : null;
+      if ((t.charId === 'skirk' || t.charId === 'columbina') && pose?.gone) return; // between the two cracks of her teleport, or in her great scene
       const form = def.tide && this.engine.childeForm(t);
-      const lunging = t.thrusting && t.attackAnim > 0 && t.move === 'normal';
-      const variant = pose?.sheet ?? (lunging ? 'arlecchino_thrust' : form ? { blades: 'childe_blades', delusion: 'childe_electro' }[form]
-        : t.archonUntil > this.engine.time ? def.spriteKey + '_archon' : t.trilune?.until > this.engine.time ? def.spriteKey + '_trilune' : this.engine.hasFavonius(t) ? def.spriteKey + '_favonius' : t.flash ? def.spriteKey + '_flash' : isOriginal ? 'aether_light' : resonance && 'aether_' + t.element);
+      const variant = pose?.sheet ?? (form ? { blades: 'childe_blades', delusion: 'childe_electro' }[form]
+        : t.archonUntil > this.engine.time ? def.spriteKey + '_archon' : t.trilune?.until > this.engine.time ? def.spriteKey + '_trilune' : this.engine.hasFavonius(t) ? def.spriteKey + '_favonius' : t.flash ? def.spriteKey + '_flash' : t.honorUntil > this.engine.time ? def.spriteKey + '_spear' : isOriginal ? 'aether_light' : resonance && 'aether_' + t.element);
       const key = this._isSheetReady(variant) ? variant : def.spriteKey;
-      let motion = lunging || pose?.sheet ? null : window.GTD.MOTION?.tower(t, key, this.engine.time, this.engine.idle);
-      if (motion && !this._isSheetReady(motion.key)) motion = null;
+      let motion = pose?.sheet ? null : window.GTD.MOTION?.tower(t, key, this.engine.time, this.engine.idle);
+      if (pose?.sheet) window.GTD.MOTION?.rouse(t, this.engine.idle);
+      const iced = t.iceUntil > this.engine.time; // frozen by Anastasya: nothing about them moves
+      if (motion && (iced || !this._isSheetReady(motion.key))) motion = null;
       const drawX = t.x + shakeX + (pose?.dx ?? 0);
       const drawY = t.y + shakeY - Math.round(34 * air) + (pose?.dy ?? 0) - (motion?.lift ?? 0);
 
@@ -53822,7 +63701,7 @@ window.GTD = window.GTD || {};
       if (this.engine.contract?.tower === t) window.GTD.ZHONGLI_VFX.signed(ctx, this.engine, t);
 
       // Burst Ready pulsing indicator
-      if (def.loan ? this.engine.canBorrow(t) : t.energy >= t.maxEnergy && t.level >= (def.burstLevel ?? 1)) {
+      if (def.loan ? this.engine.canBorrow(t) : t.charId === 'flins' ? this.engine.canFlinsBurst(t) : t.charId === 'tsaritsa' ? this.engine.canHerBurst(t) : t.energy >= t.maxEnergy && t.level >= (def.burstLevel ?? 1)) {
         const pulse = Math.round(Math.sin(this.engine.time * 8) * 1.5);
         const burstColor = t.charId === 'amber'
             ? '#ff7b29'
@@ -53836,12 +63715,14 @@ window.GTD = window.GTD || {};
         // Keqing is only an afterimage now
       } else if (this._isSheetReady(key)) {
         const strike = key === 'aether_light' && !motion ? window.GTD.AETHER_VFX.strike(t) : null;
-        const frameIdx = motion?.frame ?? strike?.frame ?? (key === pose?.sheet ? pose.frame : this._getTowerFrame(t));
-        const lunge = lunging ? [0, -2, -3, 4, 7, 6, 3, 1][frameIdx - 4] : strike?.go ?? 0; // px toward the enemy
+        const frameIdx = motion?.frame ?? strike?.frame ?? (key === pose?.sheet ? pose.frame : iced ? 0 : this._getTowerFrame(t));
+        const lunge = strike?.go ?? 0; // px toward the enemy
         const facing = this._turned(t, t.facing);
         let filter = '';
         if (t.hitFlash > 0) filter = 'brightness(2.2) saturate(0.2)';
         else if (t.stoneUntil > this.engine.time) filter = window.GTD.ZHONGLI_VFX.STONE_FILTER;
+        else if (iced) filter = window.GTD.TSARITSA_TOWER_VFX.ICED;
+        else if (t.fightsOn) filter = window.GTD.MAVUIKA_VFX.OUTLINE; // fallen under Authority of War
         else if (isOriginal) filter = 'drop-shadow(0 0 1px #ffe46b)'; // tight, so the edges of his wings stay clear
         const size = Math.round(def.spriteSize * (1 + 0.4 * air + (pose?.rise ?? pose?.lift ?? 0) * 0.012) * (pose?.sheet === key ? pose.scale : key === 'aether_light' ? 2 : 1)); // his light pictures are 96 px, with room for the wings
         // In the air: her own shadow on the ground, like the flying enemies
@@ -53850,6 +63731,7 @@ window.GTD = window.GTD || {};
         if (pose?.fade < 1) ctx.globalAlpha = Math.max(0, pose.fade); // Skirk, on her way through a crack
         this._drawSheetFrame(ctx, motion?.key ?? key, frameIdx, drawX + Math.cos(facing) * lunge, drawY + Math.sin(facing) * lunge, size, facing + (pose?.turn ?? strike?.turn ?? 0), filter);
         if (pose?.fade < 1) ctx.globalAlpha = 1;
+        pose?.after?.(ctx, this, motion?.key ?? key, frameIdx, filter); // Anastasya's floating weapon
         // It vanishes while she is turned to stone
         if (def.circlingFish && !(t.stoneUntil > this.engine.time)) window.GTD.KOKOMI_VFX.circlingFish(ctx, drawX, drawY, this.engine.idle + t.id);
       } else {
@@ -53883,7 +63765,8 @@ window.GTD = window.GTD || {};
       // Character HP bar, with a gold shield bar on top of it
       const shielded = this.engine.enemyCombat.elements.shielded(t);
       const bond = this.engine.bondShare(t);
-      if (t.hp < t.maxHp || isSelected || bond > 0 || shielded) {
+      if (t.fightsOn && this.engine.sacredFlame) window.GTD.MAVUIKA_VFX.burningBar(ctx, Math.round(t.x - 12), Math.round(t.y - t.radius - 8), 24, this.engine);
+      else if (t.hp < t.maxHp || isSelected || bond > 0 || shielded) {
         const barW = 24;
         const pct = Math.max(0, t.hp / t.maxHp);
         const bx = Math.round(t.x - barW / 2);
@@ -53964,6 +63847,12 @@ window.GTD = window.GTD || {};
     }
 
     _drawEnemy(ctx, e) {
+      this.lit = window.GTD.TSARITSA_TOWER_VFX?.shines(this.engine, e) ?? 0;
+      this._paintEnemy(ctx, e);
+      this.lit = 0;
+    }
+
+    _paintEnemy(ctx, e) {
       const def = ENEMIES[e.typeId];
       if (e.moonTrip && !e.moonDrawn) { // Columbina's gate pulls them in, then nobody sees them
         const at = window.GTD.COLUMBINA_VFX.travel(this.engine, e);
@@ -53986,7 +63875,8 @@ window.GTD = window.GTD || {};
 
       // Shadow
       const aloft = (def.airborne || def.walkSpeed) && this._flightLift(e) > 3 && this._isSheetReady(def.spriteKey);
-      if (!aloft) fillPixelCircle(ctx, ex + 1, ey + 3, e.radius, 'rgba(0, 0, 0, 0.34)');
+      const held = window.GTD.JEAN_VFX?.galeLift(e, this.engine.time) ?? 0; // the shadow stays on the ground and shrinks
+      if (!aloft) fillPixelCircle(ctx, ex + 1, ey + 3, Math.round(e.radius * (1 - held / 90)), 'rgba(0, 0, 0, 0.34)');
 
       // Mitachurl fiery aura during windup
       if (e.typeId === 'berserker_hilichurl') {
@@ -54022,7 +63912,7 @@ window.GTD = window.GTD || {};
           ctx.save();
           ctx.globalAlpha *= 0.55 + 0.15 * Math.sin(this.engine.time * 30);
         }
-        this._drawTrialEnemy(ctx, e, def, ex, ey);
+        this._drawTrialEnemy(ctx, e, def, ex, ey, leap?.high ?? 0);
         if (dodging) ctx.restore();
       } else if (this._isSheetReady(def.spriteKey)) {
         const walking = !(e.attackAnim > 0 || e.windupTimer > 0 || e.liftedTimer > 0);
@@ -54031,9 +63921,9 @@ window.GTD = window.GTD || {};
         const frameIdx = motion?.frame ?? this._getEnemyFrame(e);
         const filter = e.hitFlash > 0 ? 'brightness(2.5) saturate(0.2)' : this.engine.enemyCombat.isPetrified(e) ? window.GTD.ZHONGLI_VFX.STONE_FILTER : '';
         // Visually lift & spin small enemies caught in Gust Surge tornado!
-        const liftY = e.liftedTimer > 0 ? -6 - Math.round(Math.sin(this.engine.time * 22 + e.id) * 3) : 0;
-        const rot = e.liftedTimer > 0 ? this.engine.time * 12 + e.id : this._turned(e, e.facing) + window.GTD.NAHIDA_CAPSULE.sway(e, this.engine.time);
-        this._drawSheetFrame(ctx, motion?.key ?? def.spriteKey, frameIdx, ex, ey + liftY - (motion?.lift ?? 0), Math.round(def.spriteSize * (motion?.grow ?? 1)), rot, filter);
+        const liftY = held ? -held : e.liftedTimer > 0 ? -6 - Math.round(Math.sin(this.engine.time * 22 + e.id) * 3) : 0;
+        const rot = e.liftedTimer > 0 ? this.engine.time * (held ? 5 : 12) + e.id : this._turned(e, e.facing) + window.GTD.NAHIDA_CAPSULE.sway(e, this.engine.time);
+        this._drawSheetFrame(ctx, motion?.key ?? def.spriteKey, frameIdx, ex, ey + liftY - (motion?.lift ?? 0), Math.round(def.spriteSize * (motion?.grow ?? 1) * this._airSize(-liftY)), rot, filter);
       } else {
         fillPixelCircle(ctx, ex, ey, e.radius + 1, def.outline);
         fillPixelCircle(ctx, ex, ey, e.radius, e.hitFlash > 0 ? '#ffffff' : def.color);
@@ -54074,7 +63964,7 @@ window.GTD = window.GTD || {};
       }
     }
 
-    _drawTrialEnemy(ctx, e, def, x, y) {
+    _drawTrialEnemy(ctx, e, def, x, y, leapt = 0) {
       if (e.spent) return;
       const radius = e.radius;
       const elementColor = TRAVELER_ELEMENTS[e.element]?.color ?? def.color;
@@ -54097,16 +63987,18 @@ window.GTD = window.GTD || {};
       }
       const stride = e.walkPhase % 4;
       let lift = e.liftedTimer > 0 || e.cast?.ability.kind === 'gust' ? 7 : 0;
+      let hop = 0; // a jump on the spot, not a flight
       const flying = this._flightLift(e);
       if (flying) lift = flying;
       if (def.shape === 'slime' && !lift && !e.cast) {
         const rise = e.dash
           ? Math.sin(Math.PI * (e.distance - e.dash.start) / Math.max(1, e.dash.end - e.dash.start))
           : e.attackAnim <= 0 ? Math.sin(Math.PI * Math.max(0, stride - 0.5) / 3.5) : 0;
-        lift = Math.round(rise * (e.dash ? 9 : def.isSmall ? 5 : 7));
+        lift = hop = Math.round(rise * (e.dash ? 9 : def.isSmall ? 5 : 7));
       }
       if (def.troupe) lift += window.GTD[def.troupe].vfx?.lift?.(e, this.engine.time) ?? 0;
       if (e.flight || e.transition?.kind === 'honor') lift += window.GTD.ROYAL_VFX.lift(e, this.engine.time);
+      const high = lift - hop + leapt;
       y -= lift;
       const guardian = this.engine.enemyCombat.getGuard(e.typeId);
       const guard = this.engine.enemyCombat.isGuardOpen(guardian) ? null : guardian; // see _damageEnemy
@@ -54163,9 +64055,10 @@ window.GTD = window.GTD || {};
       const troupe = def.troupe ? window.GTD[def.troupe].vfx : null;
       if (def.drawnBy) return; // Evernight's Seal, in src/royal-vfx.js
       if (troupe?.object(ctx, e, this.engine.time)) return;
-      const pose = troupe?.pose(e, this.engine.time, key => this._isSheetReady(key));
+      const pose = e.typeId === 'childe' ? window.GTD.CHILDE_VFX?.bossPose(e, key => this._isSheetReady(key), stunned) : e.typeId === 'tsaritsa' ? window.GTD.TSARITSA_TOWER_VFX?.bossPose(e, this.engine.time, key => this._isSheetReady(key), stunned) : troupe?.pose(e, this.engine.time, key => this._isSheetReady(key));
       if (pose?.spriteKey) spriteKey = pose.spriteKey;
-      if (e.cast?.ability.spriteKey) spriteKey = e.cast.ability.spriteKey;
+      if (pose?.own) y -= Math.round(pose.rise ?? 0);
+      else if (e.cast?.ability.spriteKey) spriteKey = e.cast.ability.spriteKey;
       else if (!e.cast && e.attackAnim > 0 && e.attackSpriteKey) spriteKey = e.attackSpriteKey;
       if (e.catEars && this._isSheetReady(spriteKey + '_cat')) spriteKey += '_cat';
       troupe?.behind?.(ctx, e, x, y, this.engine.time, this._turned(e, e.facing));
@@ -54201,7 +64094,7 @@ window.GTD = window.GTD || {};
           if (!motion.hop) y -= motion.lift;
           else if (e.liftedTimer <= 0) y += lift - motion.lift; // its own jump instead of the usual one
         }
-        const facing = e.liftedTimer > 0 ? this.engine.time * 12 + e.id : (pose?.facing ?? this._turned(e, e.facing)) + (moved && motion.turn || 0) + window.GTD.NAHIDA_CAPSULE.sway(e, this.engine.time);
+        const facing = e.liftedTimer > 0 ? this.engine.time * (window.GTD.JEAN_VFX?.galeLift(e, this.engine.time) ? 5 : 12) + e.id : (pose?.facing ?? this._turned(e, e.facing)) + (pose?.own && pose.turn || 0) + (moved && motion.turn || 0) + window.GTD.NAHIDA_CAPSULE.sway(e, this.engine.time);
         const filter = e.hitFlash > 0 ? 'brightness(2.5) saturate(0.2)' : this.engine.enemyCombat.isPetrified(e) ? window.GTD.ZHONGLI_VFX.STONE_FILTER : pose?.filter ?? '';
         const size = Math.round((pose?.size ?? (e.phase ? def.secondForm?.spriteSize : null) ?? def.spriteSize) * (moved && motion.grow || 1));
         ctx.save();
@@ -54219,7 +64112,8 @@ window.GTD = window.GTD || {};
         if (def.id === 'pyro_agent_clone') ctx.globalAlpha = 0.65 + 0.17 * Math.sin(this.engine.time * 17);
         if (e.skipFlicker) ctx.globalAlpha *= (Math.floor(this.engine.time * 40) % 2) ? 0.35 : 0.9;
         const sheetImg = e.mutation ? window.GTD.DOTTORE_WAVES_VFX?.mutatedSheet(spriteKey, e, this.sheets[spriteKey]) : null;
-        this._drawSheetFrame(ctx, spriteKey, frame, x, y, size, facing, filter, pose?.sheetOverlay, sheetImg);
+        if (!pose?.gone) this._drawSheetFrame(ctx, spriteKey, frame, x, y, Math.round(size * this._airSize(high + (pose?.rise ?? 0), pose?.size)), facing, filter, pose?.sheetOverlay, sheetImg);
+        pose?.after?.(ctx, this, spriteKey, frame, filter, x, y + (pose.rise ?? 0), this._turned(e, e.facing)); // the Tsaritsa's floating weapon
         ctx.restore();
       } else if (def.object) {
         strokePixelCircle(ctx, x, y, radius, color);
@@ -54531,7 +64425,8 @@ window.GTD = window.GTD || {};
       const light = window.GTD.TOWER_LIGHT, { time } = this.engine;
       for (const p of this.engine.projectiles) {
         if (p.screenBoost) strokePixelCircle(ctx, p.x, p.y, 6, '#ffda65');
-        if (window.GTD.TOWER_VFX.shot(ctx, p, time)) continue;
+        if (p.fox) { window.GTD.YAE_VFX.shot(p, time); continue; }
+        if (window.GTD.TOWER_VFX.shot(ctx, p, time) || window.GTD.FISCHL_VFX.shot(ctx, p, time)) continue;
         if (p.field) {
           if (p.age < 0 || window.GTD.AETHER_VFX.shot(ctx, p, time)) continue;
           light.bloom(ctx, p.x, p.y, p.kind === 'surge' ? 26 : 16, p.element, 0.45);
@@ -55158,7 +65053,7 @@ window.GTD = window.GTD || {};
     prodigal: () => tracks.polumnia,
     rerir: boss => boss.phase ? tracks.numquam : tracks.lostMoon,
     dottore: () => tracks.duhkha,
-    heretic: boss => boss.hp < boss.maxHp * window.GTD.HERETIC.lastTheme ? tracks.poem : tracks.calamities, // Columbina's Poem as his end comes near (the user)
+    heretic: boss => boss.hp < boss.maxHp * window.GTD.HERETIC.lastTheme ? tracks.poem : tracks.calamities, // Columbina's Poem from the moment she comes down (the user)
     exalted_master: boss => boss.phase ? tracks.heretical : tracks.data,
     regrator: () => tracks.gold,
     pierro: boss => boss.phase ? tracks.mors : tracks.jester,
@@ -55187,6 +65082,18 @@ window.GTD = window.GTD || {};
 
   // The two great scenes of the Tsaritsa bring their own sound with music in it (the user). Under Descend the game's music goes on quietly.
   const UNDER = { descend: 0.24, arise: 0, step: 0.02 };
+
+  // Authority of Love: "O Strings, My Strings", cut by tools/build_tsaritsa_love_song.py. It starts with her prayer, its loudest part falls on the burst
+  // of her star, and from `fades` on it fades by itself. Everything else goes on very quietly under it. It never runs faster with the game.
+  const LOVE = { file: 'assets/music/authority-of-love.m4a', volume: 0.75, fades: 11.6, under: 0.1, step: 0.03, early: 2.5, fallen: 1 };
+
+  // The end of Mavuika's Authority of War: the last chorus of "Ode of Resurrection: Recapitulation", cut by tools/build_mavuika_ode.py. It starts when the
+  // first teammate stands up again and plays to its own ending. From `fades` on the game's music comes back.
+  const ODE = { file: 'assets/music/ode-of-resurrection.m4a', volume: 0.75, fades: 16.3, lost: 1 };
+
+  // From the Heretic's theme into Columbina's Poem: his music sinks away as it begins. Under her scene, which brings its own sound, nothing plays, and
+  // `after` seconds after the picture, when the last phrase of that sound has ended, the Poem starts from its beginning and swells. After a skip it starts at once. `out` and `in` are how much of the volume changes per picture.
+  const POEM = { after: 1.8, out: 0.02, in: 0.008 };
 
   class RoyalMusic {
     constructor(onStatus) {
@@ -55218,8 +65125,59 @@ window.GTD = window.GTD || {};
       return pick;
     }
 
+    // True while other music has to stay underneath.
+    _loveSong(engine) {
+      const star = engine.state === 'playing' ? engine.getAnastasya?.()?.star : null, now = performance.now();
+      if (star && star !== this.loveStar) { // a new prayer
+        this.loveStar = star;
+        this.song?.pause();
+        this.song = new Audio(LOVE.file);
+        this.song.volume = LOVE.volume;
+        this.songOut = 0;
+      }
+      const { song } = this;
+      if (!song) return false;
+      const over = !star || star !== this.loveStar;
+      // Her star is gone and the loud part still plays: the game runs faster, or she fell.
+      if (over && !this.songOut && song.currentTime < LOVE.fades - 0.3) this.songOut = engine.time < this.loveStar.until - 0.05 ? LOVE.fallen : LOVE.early;
+      if (this.songOut) song.volume = Math.max(0, song.volume - LOVE.volume * Math.min(0.1, (now - (this.songAt ?? now)) / 1000) / this.songOut);
+      this.songAt = now;
+      if (song.ended || song.volume <= 0) {
+        song.pause();
+        this.song = null;
+        return false;
+      }
+      if (!this.enabled || engine.paused) song.pause();
+      else if (song.paused) song.play().catch(() => { if (this.song === song) this.song = null; });
+      return this.enabled && !this.songOut && song.currentTime < LOVE.fades;
+    }
+
+    // The same for Mavuika's song
+    _odeSong(engine) {
+      const now = performance.now();
+      if (engine.risenAt !== undefined && engine.risenAt !== this.odeAt) {
+        this.ode?.pause();
+        this.ode = new Audio(ODE.file);
+        this.ode.volume = ODE.volume;
+      }
+      this.odeAt = engine.risenAt;
+      const { ode } = this;
+      if (!ode) return false;
+      if (engine.state === 'gameover' || engine.risenAt === undefined) ode.volume = Math.max(0, ode.volume - ODE.volume * Math.min(0.1, (now - (this.odeSeen ?? now)) / 1000) / ODE.lost);
+      this.odeSeen = now;
+      if (ode.ended || ode.volume <= 0) {
+        ode.pause();
+        this.ode = null;
+        return false;
+      }
+      if (!this.enabled || engine.paused) ode.pause();
+      else if (ode.paused) ode.play().catch(() => { if (this.ode === ode) this.ode = null; });
+      return this.enabled && ode.currentTime < ODE.fades;
+    }
+
     sync(engine) {
       this.engine = engine;
+      const ode = this._odeSong(engine), love = this._loveSong(engine) || ode;
       const inBattle = engine.waveActive && engine.state === 'playing' && engine.waves[engine.waveIndex]?.royal;
       if (!inBattle) this.phase = 1;
       else if (this.phase === 1 &&
@@ -55260,6 +65218,13 @@ window.GTD = window.GTD || {};
       if (poem) source = tracks.poem;
       const back = !poem && this.held && this.held.source === source ? this.held.at : 0;
       if (!poem) this.held = null;
+      const scene = engine.moonrise?.kind === 'descent' ? engine.moonrise : null, now = performance.now() / 1000;
+      if (scene) this.rings = scene.t > scene.length - 0.5 ? POEM.after : 0;
+      else if (this.rings > 0 && !engine.paused) this.rings -= Math.min(0.1, now - (this.lastSync ?? now));
+      this.lastSync = now;
+      const waits = !!scene || this.rings > 0;
+      const sinks = source === tracks.poem && this.loaded === tracks.calamities && this.enabled && (this.under ?? 1) > 0;
+      if (sinks) source = this.loaded; // his theme fades out first
       const muffled = !!engine.realm;
       if (source !== this.loaded || muffled !== !!this.muffled) {
         this.player.volume = (volumes[source] ?? 0.55) * (muffled ? MUFFLED.volume : 1) * (this.under ?? 1);
@@ -55276,13 +65241,18 @@ window.GTD = window.GTD || {};
         if (back) this.player.currentTime = back;
       }
 
-      const under = her && UNDER[her.transition?.kind] !== undefined ? UNDER[her.transition.kind] : 1;
+      const hush = sinks || waits, shown = (her?.transition ?? her?.brokenScreen)?.kind, under = hush ? 0 : Math.min(love ? LOVE.under : 1, UNDER[shown] ?? 1);
+      if (hush) this.swells = true;
+      const step = hush ? POEM.out : this.swells ? POEM.in : love || this.wasLove ? LOVE.step : UNDER.step;
+      this.wasLove = love || this.wasLove && under !== this.under;
       if (under !== (this.under ?? 1)) {
-        this.under = this.under === undefined && under === 0 ? 0 : Math.abs(under - (this.under ?? 1)) < UNDER.step ? under : (this.under ?? 1) + Math.sign(under - (this.under ?? 1)) * UNDER.step;
-        this.player.volume = (volumes[source] ?? 0.55) * this.under;
+        this.under = this.under === undefined && under === 0 && !hush ? 0 : Math.abs(under - (this.under ?? 1)) < step ? under : (this.under ?? 1) + Math.sign(under - (this.under ?? 1)) * step;
+        this.player.volume = (volumes[source] ?? 0.55) * (muffled ? MUFFLED.volume : 1) * this.under;
       }
 
-      if (!source || !this.enabled || (engine.paused && !this.bgmKey)) {
+      if (!hush && this.under === under) this.swells = false;
+
+      if (!source || !this.enabled || (engine.paused && !this.bgmKey) || waits && source === tracks.poem) {
         this.pause();
       } else if (!this.playRequested) {
         this.onStatus('');
@@ -55411,10 +65381,12 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
   const HEAVY_HIT_FRACTION = 0.2;
 
   // Childe, Arlecchino, Sandrone and Pantalone have separate lines as towers and as bosses.
-  const voiceId = charId => ['childe', 'arlecchino', 'sandrone', 'pantalone'].includes(charId) ? charId + '_tower' : charId;
+  const voiceId = charId => ['childe', 'arlecchino', 'sandrone', 'pantalone', 'tsaritsa'].includes(charId) ? charId + '_tower' : charId;
 
   engine.onEvent = (type, payload) => {
-    audio.play(type, payload);
+    // Hu Tao's skill and burst are uncut recordings in which she speaks herself.
+    const uncut = payload?.charId === 'hutao' && !audio.muted && { skill_cast: 'skill', burst_cast: 'burst' }[type];
+    audio.play(type, payload, uncut ? voice.takeTurn('hutao', uncut) : 0);
     // Capitano's two heaviest landings, Sandrone's Reversion, and the falling ice of Polestar's Divine Judgment and Evernight.
     if (type === 'enemy_sound' && (payload.cue === 'impact' && ['giga', 'giantLand', 'reversion'].includes(payload.move) || payload.move === 'blast' && payload.typeId === 'rerir' ||
       payload.cue === 'cast' && ['crown', 'evernight', 'honor', 'command', 'setsuna'].includes(payload.move))) shakeScreen();
@@ -55453,6 +65425,14 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     } else if (type === 'upgrade' && payload?.charId === 'sandrone') {
       const rank = engine.sandroneRank(payload);
       if (rank) voice.play('sandrone_tower', 'rise', undefined, undefined, rank);
+    } else if (uncut) {
+      // already said
+    } else if (type === 'skill_cast' && payload?.charId === 'tsaritsa') { // in Honor it is one more shot with the spear
+      voice.play('tsaritsa_tower', engine.inHonor(payload) ? 'triumph' : 'skill');
+    } else if (type === 'burst_cast' && payload?.charId === 'tsaritsa') {
+      voice.play('tsaritsa_tower', engine.inHonor(payload) ? 'evernight' : 'burst');
+    } else if (type === 'tsaritsa_triumph' || type === 'tsaritsa_doom') { // she doesn't talk over herself: R at level 31 also calls the palace
+      if ((payload.falls || payload.begins) && !voice.talks('tsaritsa_tower')) voice.play('tsaritsa_tower', payload.falls ? 'triumph' : 'doom');
     } else if (type === 'skill_cast' && payload) {
       const element = engine.getTravelerAbility(payload, 'skill') ? payload.element : undefined;
       voice.play(voiceId(payload.charId), 'skill', element);
@@ -55463,6 +65443,15 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       voice.play('skirk', 'burst');
     } else if (type === 'skirk_disciple') {
       voice.play('skirk', 'join');
+    } else if (type === 'mavuika_war') {
+      if (payload.part === 'begin') voice.play('mavuika', 'join');
+    } else if (type === 'mavuika_unfettered') {
+      voice.play('mavuika', 'burst');
+    } else if (type === 'tsaritsa_descend') {
+      if (payload.part === 'draw') voice.play('tsaritsa_tower', 'descend');
+      if (payload.part === 'lands') canvas.animate([[0, 0], [5, -3], [-5, 3], [3, 3], [-2, -2], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px, ${y}px)` })), 360);
+    } else if (type === 'tsaritsa_honor') {
+      voice.play('tsaritsa_tower', 'honor');
     } else if (type === 'keqing_blink') {
       voice.play('keqing', 'blink');
     } else if (type === 'chasca_cover') {
@@ -55473,14 +65462,19 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       voice.play('pantalone_tower', 'guns');
     } else if (type === 'chamber_cast') {
       voice.play('ningguang', 'burst');
+    } else if (type === 'bouquet_cast') {
+      voice.play('hutao', 'burst');
     } else if (type === 'archon' || type === 'stone_forest') {
       voice.play(payload.charId, type === 'archon' ? 'burst' : 'skill');
     } else if (type === 'tower_hit' && payload.tower.charId === 'sandrone' && engine.isLowNow(payload)) {
       voice.play('sandrone_tower', 'low');
     } else if (type === 'tower_hit' && payload && payload.tower.hp > 0) {
-      // Skirk speaks up when a teammate drops below 30% of their HP, and then they cry out as usual.
+      // Skirk or Anastasya speaks up when a teammate drops below 30% of their HP, and then they cry out as usual.
       const { tower: { charId, hp, maxHp }, amount } = payload;
-      if (charId !== 'skirk' && hp < maxHp * 0.3 && hp + amount >= maxHp * 0.3 && engine.getSkirk()) voice.play('skirk', 'ally_low');
+      const low = hp < maxHp * 0.3 && hp + amount >= maxHp * 0.3, her = engine.getAnastasya?.();
+      if (low && charId !== 'skirk' && engine.getSkirk()) voice.play('skirk', 'ally_low');
+      else if (low && her && charId !== 'tsaritsa' && !engine.isIced(her) && !voice.talks('tsaritsa_tower')) voice.play('tsaritsa_tower', 'ally_low');
+      if (charId === 'tsaritsa' && (low || voice.talks('tsaritsa_tower'))) return low && voice.play('tsaritsa_tower', 'low');
       voice.play(voiceId(payload.tower.charId), payload.fraction >= HEAVY_HIT_FRACTION ? 'hith' : 'hitl');
     } else if (type === 'enemy_spawn' && payload) {
       const rival = payload.visit ? 'visit' : ENEMIES[payload.typeId].rivals?.find(id => engine.towers.some(t => t.charId === id));
@@ -55492,7 +65486,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       voice.play(who, 'hith', undefined, undefined, (payload.phase ?? 0) + 1);
     } else if (type === 'enemy_killed') {
       voice.play(payload.id, 'fallen', undefined, payload.unit);
-    } else if (type === 'trilune' || type === 'moon_descends') {
+    } else if (type === 'trilune' || type === 'moon_arrives') {
       voice.hush('columbina', 'phase');
       voice.play('columbina', 'phase');
     } else if (type === 'moon_gate') {
@@ -55817,6 +65811,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
   const btnBurst = document.getElementById('btn-burst');
   const btnSwap = document.getElementById('btn-swap');
   const btnContract = document.getElementById('btn-contract');
+  const btnDescend = document.getElementById('btn-descend');
   const elUpgDebt = document.getElementById('upg-debt');
   const elUpgDebtLabel = document.getElementById('upg-debt-label');
   const elUpgDebtText = document.getElementById('upg-debt-text');
@@ -55893,11 +65888,17 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     // With her mark out, Keqing's R teleports her there.
     if (tower.charId === 'keqing' && engine.canBlink(tower)) return CHARACTERS.keqing.blinkName;
     if (tower.flash) return CHARACTERS[tower.charId].teleport.name; // Skirk in her combat stance
+    if (tower.soulMode === 'ride') return CHARACTERS[tower.charId].dash.name; // Mavuika on her motorcycle
+    if (tower.charId === 'flins' && engine.inFlame(tower)) return CHARACTERS.flins.stormName;
+    if (tower.charId === 'fischl' && engine.ozOf(tower)) return CHARACTERS.fischl.moveName;
+    if (tower.charId === 'tsaritsa' && engine.inHonor(tower) && tower.level >= CHARACTERS.tsaritsa.spear.extraLevel) return 'HALO OF THE PALESTAR';
     return CHARACTERS[tower.charId].skillName;
   }
 
   function burstName(tower) {
     if (tower.flash) return CHARACTERS[tower.charId].extinction.name;
+    if (tower.charId === 'tsaritsa' && engine.inHonor(tower)) return CHARACTERS.tsaritsa.evernight.name;
+    if (tower.charId === 'flins' && engine.symphonyOpen(tower)) return CHARACTERS.flins.symphonyName;
     if (tower.charId === 'pantalone' && engine.lendsFree(tower)) return CHARACTERS.pantalone.loan.freeName;
     const namedBurst = engine.getTravelerAbility(tower, 'burst')?.name.toUpperCase() ?? CHARACTERS[tower.charId].burstName;
     if (namedBurst) return namedBurst;
@@ -55909,13 +65910,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
   // Characters with their own icons in assets/abilities. The rest show an element or symbol.
   // Aether needs a pair for each element.
   const ABILITY_ICONS = ['aether_anemo', 'aether_cryo', 'aether_dendro', 'aether_electro', 'aether_geo', 'aether_hydro',
-    'aether_pyro', 'amber', 'arlecchino', 'barbara', 'bennett', 'chasca', 'childe', 'columbina', 'ganyu', 'kaeya', 'keqing', 'klee', 'kokomi', 'nahida', 'ningguang', 'pantalone', 'sandrone', 'skirk', 'zhongli'];
+    'aether_pyro', 'amber', 'arlecchino', 'barbara', 'bennett', 'chasca', 'childe', 'columbina', 'fischl', 'flins', 'ganyu', 'hutao', 'jean', 'kaeya', 'keqing', 'klee', 'kokomi', 'mavuika', 'nahida', 'ningguang', 'pantalone', 'sandrone', 'skirk', 'tsaritsa', 'yae', 'zhongli'];
 
   function abilityIcon(charId, element, kind) {
     if (charId === 'keqing' && kind === 'swap') return null; // no picture of her own yet, so T shows the Electro symbol
     const id = ABILITY_ICONS.find(id => id === charId || id === charId + '_' + element);
-    return id && 'assets/abilities/' + id + '_' + kind + '.png?v=4';
+    return id && 'assets/abilities/' + id + '_' + kind + '.png?v=5';
   }
+
+  // Anastasya's Q with the spear asks who lends her their strength.
+  // Her great bow needs others, so its button only shows while they are on the map.
+  const descendShown = () => CHARACTERS.tsaritsa.descend.needs.every(id => engine.towers.some(t => t.charId === id));
+  const herSpear = id => engine.towers.some(t => t.id === id && t.charId === 'tsaritsa' && engine.inHonor(t));
 
   const ABILITIES = {
     swap: { key: 'T', name: tower => CHARACTERS[tower.charId].swapName, use: id => engine.useTowerSwap(id),
@@ -55932,25 +65938,36 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       ready: t => engine.canFireGuns(t) },
     disciple: { key: 'Y', name: tower => CHARACTERS[tower.charId].disciple?.name, use: id => engine.startTeaching(id),
       ready: t => engine.canTeach(t) },
-    burst: { key: 'Q', name: burstName, use: id => engine.useTowerBurst(id),
-      ready: t => t.charId === 'pantalone' ? engine.canBorrow(t) : t.charId === 'skirk' ? engine.canSkirkBurst(t) : t.stunTimer <= 0 && t.energy >= t.maxEnergy && !t.sparks && !t.waltz && !t.starward && !(t.burstRest > 0) },
+    authority: { key: 'Y', name: tower => CHARACTERS[tower.charId].authority?.name, use: id => engine.useAuthorityOfLove(id),
+      ready: t => engine.canLove(t) },
+    war: { key: 'Y', name: tower => CHARACTERS[tower.charId].war?.name, use: id => engine.useAuthorityOfWar(id),
+      ready: t => engine.canWar(t) },
+    unfettered: { key: 'U', name: tower => CHARACTERS[tower.charId].unfettered?.name, use: id => engine.useUnfettered(id),
+      ready: t => engine.canUnfetter(t) },
+    descend: { key: 'U', name: tower => descendShown() && CHARACTERS[tower.charId].descend?.name, use: id => engine.useDescend(id),
+      ready: t => engine.canDescend(t) },
+    burst: { key: 'Q', name: burstName, use: id => herSpear(id) ? engine.startSealing(id) : engine.useTowerBurst(id),
+      ready: t => t.charId === 'tsaritsa' ? engine.canHerBurst(t) : t.charId === 'pantalone' ? engine.canBorrow(t) : t.charId === 'skirk' ? engine.canSkirkBurst(t) : t.charId === 'mavuika' ? engine.canMavuikaBurst(t) : t.charId === 'flins' ? engine.canFlinsBurst(t) : t.stunTimer <= 0 && t.energy >= t.maxEnergy && !t.sparks && !t.waltz && !t.starward && !(t.burstRest > 0) },
   };
   // The level at which an ability opens up
-  const unlockLevel = (charId, kind) => (charId === 'skirk' && kind === 'burst' && engine.getSkirk()?.flash ? CHARACTERS.skirk.extinction.level : CHARACTERS[charId][kind + 'Level']) ?? 1;
+  const unlockLevel = (charId, kind) => (kind === 'descend' ? CHARACTERS[charId].descend?.level : charId === 'skirk' && kind === 'burst' && engine.getSkirk()?.flash ? CHARACTERS.skirk.extinction.level
+    : charId === 'tsaritsa' && kind === 'burst' && engine.inHonor(engine.getAnastasya() ?? {}) ? CHARACTERS.tsaritsa.evernight.level : CHARACTERS[charId][kind + 'Level']) ?? 1;
 
   // Who this card would use. T sends out someone with the bow first, and only calls someone back when nobody is left to send.
   function findCaster(charId, kind) {
     const ready = engine.towers.filter(t => t.charId === charId && t.level >= unlockLevel(charId, kind) && ABILITIES[kind].ready(t));
     const resting = kind === 'swap' && !ready.some(t => t.id === engine.selectedTowerId) ? ready.filter(t => t.stance !== 'blades') : [];
-    // Keqing and Kokomi aim by themselves from the bar, so prefer one who has an enemy in range or a mark to teleport to.
-    const aiming = kind === 'skill' && ['keqing', 'kokomi'].includes(charId) ? ready.filter(t => t.stiletto || engine.autoSpot(t)) : [];
-    return { ready, caster: engine.pickCaster(aiming.length ? aiming : resting.length ? resting : ready) };
+    // Keqing, Kokomi and Fischl aim by themselves from the bar, so prefer one who has an enemy in range or a mark to teleport to.
+    // A Fischl whose Oz is not out yet goes first, the others would only move him.
+    const home = kind === 'skill' && charId === 'fischl' && ready.some(t => !engine.ozOf(t)) ? ready.filter(t => !engine.ozOf(t)) : ready;
+    const aiming = kind === 'skill' && (['keqing', 'kokomi'].includes(charId) || CHARACTERS[charId].aimedSkill) ? home.filter(t => t.stiletto || engine.autoSpot(t)) : [];
+    return { ready, caster: engine.pickCaster(aiming.length ? aiming : resting.length ? resting : home) };
   }
 
   // The selected character acts. Otherwise the card picked with 1 to 5 decides whose ability it is.
   let mouse = null; // the last pointer event, wherever it was
-  // Zhongli, Nahida, Columbina, Pantalone and Skirk have a Y. The selected one or the card decides, otherwise whoever is ready. Zhongli, Nahida and Skirk ask for a click first.
-  const Y_KEYS = { zhongli: 'contract', nahida: 'wisdom', columbina: 'trilune', pantalone: 'guns', skirk: 'disciple' };
+  // Zhongli, Nahida, Columbina, Pantalone, Skirk and Anastasya have a Y. The selected one or the card decides, otherwise whoever is ready. Zhongli, Nahida and Skirk ask for a click first.
+  const Y_KEYS = { zhongli: 'contract', nahida: 'wisdom', columbina: 'trilune', pantalone: 'guns', skirk: 'disciple', tsaritsa: 'authority', mavuika: 'war' };
   function castY() {
     if (engine.signingId) return castAbility('contract');
     if (engine.towers.some(t => t.feeding && t.id === engine.aimingId)) return castAbility('wisdom');
@@ -55960,10 +65977,21 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     castAbility(chosen ?? Y_KEYS[ready] ?? 'contract');
   }
 
+  // Anastasya and Mavuika have a U.
+  function castU() {
+    const chosen = engine.getSelectedTower()?.charId ?? activeCard;
+    castAbility(chosen === 'mavuika' || chosen !== 'tsaritsa' && findCaster('mavuika', 'unfettered').caster && !findCaster('tsaritsa', 'descend').caster ? 'unfettered' : 'descend');
+  }
+
   function castAbility(kind) {
     if (engine.paused) return;
     const aiming = engine.towers.find(t => t.id === engine.aimingId);
-    if (aiming && kind === (aiming.feeding ? 'wisdom' : aiming.charId === 'ningguang' || aiming.charId === 'columbina' && aiming.aims === 'gate' ? 'swap' : aiming.charId === 'skirk' && aiming.aims === 'disciple' ? 'disciple' : 'skill')) { // the same key again cancels
+    if (engine.isSealing() && kind !== 'skill') { // the fight waits: only Q goes on, R puts it away
+      if (kind === 'burst') engine.startSealing(aiming.id);
+      syncUI();
+      return;
+    }
+    if (aiming && kind === (aiming.feeding ? 'wisdom' : aiming.charId === 'ningguang' || aiming.charId === 'hutao' || aiming.charId === 'columbina' && aiming.aims === 'gate' || aiming.charId === 'mavuika' && aiming.aims === 'ring' ? 'swap' : aiming.charId === 'skirk' && aiming.aims === 'disciple' ? 'disciple' : 'skill')) { // the same key again cancels
       engine.aimingId = null;
       aiming.feeding = false;
       syncUI();
@@ -55971,12 +65999,20 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     }
     const selected = engine.getSelectedTower();
     // Y works no matter who is selected, see castY.
-    const caster = kind === 'contract' ? findCaster('zhongli', kind).caster : kind === 'wisdom' ? findCaster('nahida', kind).caster : kind === 'trilune' ? findCaster('columbina', kind).caster : kind === 'guns' ? findCaster('pantalone', kind).caster : kind === 'disciple' ? findCaster('skirk', kind).caster : selected ?? (activeCard && findCaster(activeCard, kind).caster);
+    const caster = kind === 'contract' ? findCaster('zhongli', kind).caster : kind === 'wisdom' ? findCaster('nahida', kind).caster : kind === 'trilune' ? findCaster('columbina', kind).caster : kind === 'guns' ? findCaster('pantalone', kind).caster : kind === 'disciple' ? findCaster('skirk', kind).caster : kind === 'authority' || kind === 'descend' ? findCaster('tsaritsa', kind).caster : kind === 'war' || kind === 'unfettered' ? findCaster('mavuika', kind).caster : selected ?? (activeCard && findCaster(activeCard, kind).caster);
     if (!caster) return;
     ABILITIES[kind].use(caster.id, !selected);
     // Aiming starts right at the mouse, also if it was over a menu that has just closed.
     if (engine.aimingId && mouse && isPointOverCanvas(mouse.clientX, mouse.clientY)) engine.hoverPos ??= getCanvasCoords(mouse);
     syncUI();
+  }
+
+  // While Anastasya aims her Crown, or asks who lends her their strength
+  function herAimText() {
+    const t = engine.getAnastasya();
+    if (t.aims !== 'seal') return "DIVINE JUDGMENT • Click the character who gets the Crown • R/ESC/Right-click to cancel";
+    const { most, name } = CHARACTERS.tsaritsa.evernight, sum = t.chosen.map(id => engine.towers.find(o => o.id === id)).filter(Boolean).reduce((all, o) => all + engine.lends(t, o), 0);
+    return `${name} • Click who freezes and lends strength, ${t.chosen.length}/${most} • ${sum ? '+' + Math.round(Math.min(sum, engine.lentLimit(t))).toLocaleString('en-US') + ' damage • ' : ''}Q begins • ESC cancels`;
   }
 
   // What Pantalone's Q waits for. The rest counts waves, and there is no second loan before the first is paid.
@@ -55985,6 +66021,15 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     const waves = engine.bankWait();
     if (waves) return long ? `IN ${waves} WAVE${waves === 1 ? '' : 'S'}` : waves + 'W';
     return engine.bankDebt && !engine.towers.some(t => t.charId === 'pantalone' && engine.lendsFree(t)) ? (long ? 'PAY BACK FIRST' : 'OWED') : '';
+  }
+
+  // What the button of Mavuika waits for, or how long it still lasts
+  function mavuikaWait(t, kind) {
+    const s = n => Math.ceil(n) + 's';
+    if (kind === 'war') return engine.sacredFlame ? s(engine.sacredFlame.left) : t.warTimer > 0 ? s(t.warTimer) : 'not now';
+    if (kind === 'unfettered') return t.unfettered > 0 ? s(t.unfettered) : t.unfetteredTimer > 0 ? s(t.unfetteredTimer) : 'not now';
+    if (kind === 'burst') return t.spirit >= t.maxEnergy && t.burstRest > 0 ? s(t.burstRest) : Math.floor(t.spirit ?? 0) + '/' + t.maxEnergy;
+    return t.skillCooldownTimer > 0 ? s(t.skillCooldownTimer) : 'not now';
   }
 
   function abilityButton(row, charId, kind) {
@@ -56014,10 +66059,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         : kind === 'trilune' ? Math.ceil(open[0].triluneTimer ?? 0) + 's'
         : kind === 'guns' ? (open[0].gunsTimer > 0 ? Math.ceil(open[0].gunsTimer) + 's' : '')
         : charId === 'pantalone' ? (skill ? 'empty' : loanWait())
+        : charId === 'mavuika' ? mavuikaWait(open[0], kind)
         : kind === 'disciple' ? (open[0].disciple != null ? 'has one' : 'not now')
+        : kind === 'descend' ? (open[0].descendTimer > 0 ? Math.ceil(open[0].descendTimer) + 's' : 'not now')
+        : kind === 'authority' ? (open[0].starTimer > 0 ? Math.ceil(open[0].starTimer) + 's' : 'not now')
+        : charId === 'tsaritsa' && kind === 'swap' ? (engine.inHonor(open[0]) ? Math.ceil(open[0].honorUntil - engine.time) + 's' : open[0].skillCooldownTimer > 0 ? Math.ceil(open[0].skillCooldownTimer) + 's' : 'not now')
+        : charId === 'tsaritsa' && skill && engine.inHonor(open[0]) ? 'not now'
         : charId === 'skirk' && kind === 'burst' ? (open[0].flash ? (open[0].burstRest > 0 ? Math.ceil(open[0].burstRest) + 's' : 'not now') : Math.floor(open[0].subtlety) + '/' + open[0].maxEnergy)
         : charId === 'skirk' && kind === 'swap' && !(open[0].swapCooldownTimer > 0) ? (open[0].rifts.length ? 'not now' : 'no rifts')
+        : charId === 'flins' && kind === 'burst' ? (open[0].burstRest > 0 && !engine.symphonyOpen(open[0]) ? Math.ceil(open[0].burstRest) + 's' : Math.floor(open[0].energy) + '/' + engine.flinsBurstCost(open[0]))
+        : charId === 'flins' && skill && engine.inFlame(open[0]) ? Math.ceil(Math.max(0, open[0].stormReadyAt - engine.time)) + 's'
         : kind === 'swap' && (CHARACTERS[charId].debt || charId === 'keqing') ? ''
+        : kind === 'swap' && charId === 'hutao' ? (engine.bouquetWait() ? engine.bouquetWait() + 'W' : '')
         : kind === 'swap' && charId === 'ningguang' ? (engine.chamberWait() ? engine.chamberWait() + 'W' : CHARACTERS[charId].chamber.cost / 1000 + 'K')
         : kind === 'swap' ? Math.ceil(Math.min(...open.map(t => t.swapCooldownTimer ?? 0))) + 's'
           : skill ? open.some(t => t.aloft) ? 'in the air' : Math.ceil(Math.min(...open.map(t => t.skillCooldownTimer))) + 's'
@@ -56030,7 +66083,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         : charId === 'childe' && skill ? 'electro' : CHARACTERS[charId].element);
       button.style.color = TRAVELER_ELEMENTS[element]?.color ?? '';
       const symbol = button.firstChild;
-      const image = abilityIcon(charId, name === 'GUST SURGE' ? 'anemo' : resonance?.id, charId === 'skirk' && towers[0].flash ? { skill: 'teleport', burst: 'extinction' }[kind] ?? kind : name === CHARACTERS.keqing.blinkName ? 'blink' : kind)
+      const image = abilityIcon(charId, name === 'GUST SURGE' ? 'anemo' : resonance?.id, charId === 'skirk' && towers[0].flash ? { skill: 'teleport', burst: 'extinction' }[kind] ?? kind : name === CHARACTERS.keqing.blinkName ? 'blink' : name === CHARACTERS.fischl.moveName ? 'move' : name === CHARACTERS.flins.stormName ? 'storm' : name === CHARACTERS.flins.symphonyName ? 'symphony' : name === CHARACTERS.tsaritsa.evernight.name ? 'evernight' : name === 'HALO OF THE PALESTAR' ? 'halo' : name === CHARACTERS.mavuika.dash.name ? 'dash' : kind)
         ?? (element && 'assets/elements/' + element + '.png');
       symbol.classList.toggle('element-cast', !!image);
       symbol.style.backgroundImage = image ? 'url(' + image + ')' : '';
@@ -56038,11 +66091,13 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         'STARBLADE': '✦', 'CELESTIAL SURGE': '☀',
       }[name];
       const out = kind === 'contract' ? Number(engine.contract || engine.signingId ? 1 : 0) : kind === 'wisdom' ? Number(towers.some(t => t.feeding)) : kind === 'disciple' ? Number(towers[0].disciple != null)
+        : charId === 'tsaritsa' ? Number(kind === 'authority' ? !!towers[0].star : kind === 'descend' ? !!towers[0].descend : kind === 'swap' ? engine.inHonor(towers[0]) : kind === 'burst' && engine.isSealing())
+        : charId === 'mavuika' ? Number(kind === 'war' ? !!engine.sacredFlame : kind === 'unfettered' ? towers[0].unfettered > 0 : skill ? towers[0].soulMode === 'ride' : kind === 'swap' && towers[0].soulMode === 'ring')
         : charId === 'skirk' && skill ? Number(towers[0].flash) : kind !== 'swap' ? 0 : charId === 'skirk' ? towers[0].rifts.length
         : CHARACTERS[charId].debt ? engine.enemies.filter(e => e.bloodDebt && engine.time >= e.bloodDebt.ripe).length
           : towers.filter(t => t.stance === 'blades' || t.archonUntil > engine.time).length;
       button.classList.toggle('in-use', out > 0);
-      button.lastChild.textContent = charId === 'pantalone' && skill ? (caster ? thousands(caster.vault) : '') : charId === 'skirk' ? (!open.length ? 'L' + opens : kind === 'swap' ? out || '' : kind === 'skill' ? (towers[0].flash ? Math.ceil(Math.max(0, towers[0].flashUntil - engine.time)) + 's' : caster ? '' : progress) : kind === 'burst' && !caster && progress !== 'not now' ? progress : '') : ['contract', 'wisdom', 'guns'].includes(kind) || charId === 'pantalone' ? (!open.length ? 'L' + opens : caster ? '' : progress) : kind === 'swap' ? (out || (caster ? '' : open.length ? progress : 'L' + opens))
+      button.lastChild.textContent = charId === 'mavuika' ? (!open.length ? 'L' + opens : caster || progress === 'not now' ? '' : progress) : charId === 'tsaritsa' ? (!open.length ? 'L' + opens : caster || progress === 'not now' ? '' : kind === 'authority' && towers[0].star ? 'ON' : progress) : charId === 'pantalone' && skill ? (caster ? thousands(caster.vault) : '') : charId === 'skirk' ? (!open.length ? 'L' + opens : kind === 'swap' ? out || '' : kind === 'skill' ? (towers[0].flash ? Math.ceil(Math.max(0, towers[0].flashUntil - engine.time)) + 's' : caster ? '' : progress) : kind === 'burst' && !caster && progress !== 'not now' ? progress : '') : ['contract', 'wisdom', 'guns'].includes(kind) || charId === 'pantalone' ? (!open.length ? 'L' + opens : caster ? '' : progress) : kind === 'swap' ? (out || (caster ? '' : open.length ? progress : 'L' + opens))
         : !open.length ? 'L' + opens
           : skill && CHARACTERS[charId].skillCharges
             ? (caster?.skillCharges ?? 0) : ready.length > 1 ? ready.length : '';
@@ -56106,6 +66161,9 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         if (def.trilune) abilities.push(abilityButton(row, charId, 'trilune'));
         if (def.guns) abilities.push(abilityButton(row, charId, 'guns'));
         if (def.disciple) abilities.push(abilityButton(row, charId, 'disciple'));
+        if (def.authority) abilities.push(abilityButton(row, charId, 'authority'));
+        if (def.descend) abilities.push(abilityButton(row, charId, 'descend'));
+        if (def.war) abilities.push(abilityButton(row, charId, 'war'), abilityButton(row, charId, 'unfettered'));
       }
       slot.append(row, btn);
       elHotbar.appendChild(slot);
@@ -56226,6 +66284,26 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
   realmConfirm.addEventListener('click', () => { closeRealm(); engine.enterRealm(realmTeam); syncUI(); });
   document.getElementById('realm-cancel').addEventListener('click', closeRealm);
 
+  // Skirk's next disciple can't be sold, so a stray click has to be confirmed first.
+  const elPupil = document.getElementById('pupil-panel');
+  let asked = null; // { teacher, pupil } tower ids
+  function openPupil(pupil) {
+    asked = { teacher: engine.aimingId, pupil: pupil.id };
+    const { name, spriteKey } = CHARACTERS[pupil.charId], { perWave, max } = CHARACTERS.skirk.disciple;
+    document.getElementById('pupil-face').src = `assets/portraits/${spriteKey}.png?v=15`;
+    document.getElementById('pupil-title').textContent = `Make ${name} her disciple?`;
+    document.getElementById('pupil-text').textContent = `+${Math.round(100 * perWave)}% damage after every wave, up to +${Math.round(100 * max)}%. They can't be sold after that.`;
+    elPupil.hidden = false;
+  }
+  function closePupil() { elPupil.hidden = true; asked = null; }
+  document.getElementById('pupil-confirm').addEventListener('click', () => {
+    const pupil = engine.towers.find(t => t.id === asked?.pupil);
+    if (pupil) engine.chooseDisciple(pupil.x, pupil.y, asked.teacher);
+    closePupil();
+    syncUI();
+  });
+  document.getElementById('pupil-cancel').addEventListener('click', closePupil);
+
   // Drag-and-drop placement from hotbar (also supports click-to-place!)
   let dragState = null;
 
@@ -56336,7 +66414,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
 
   canvas.addEventListener('click', (e) => {
     if (engine.state !== 'playing') return;
-    if (window.GTD.ANASTASYA?.combat.skip(engine)) return syncUI(); // the revival of the Tsaritsa
+    if (window.GTD.ANASTASYA?.combat.skip(engine) || engine.skipDescent()) return syncUI(); // the revival of the Tsaritsa, or Columbina coming down
     const pos = getCanvasCoords(e);
 
     if (engine.placingCharId) {
@@ -56348,7 +66426,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     if (engine.aimingId) {
       // A disciple can't be sold, so a stray click has to be confirmed first.
       const pupil = engine.discipleAt?.(pos.x, pos.y);
-      if (pupil && !window.confirm(`Are you sure you want to make ${CHARACTERS[pupil.charId].name} a disciple?\nThey can't be sold after that.`)) return;
+      if (pupil) return openPupil(pupil);
       engine.placeAimed(pos.x, pos.y);
       syncUI();
       return;
@@ -56475,6 +66553,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
   });
 
   btnContract.addEventListener('click', () => castY());
+  btnDescend.addEventListener('click', () => castU());
 
   btnBurst.addEventListener('click', () => {
     if (!engine.selectedTowerId) return;
@@ -56547,6 +66626,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     engine.spawnEnemy(type, 0, { secondForm: phase === '2', phase: Number(phase || 1) - 1, catEars: look === 'cat', visit: look === 'visit', retreats: look === 'visit' });
   });
 
+  document.getElementById('test-boss-ult').addEventListener('click', () => {
+    const asked = window.GTD.BOSS_ULT.ask(engine.enemyCombat);
+    engine.spawnFloatingText(CONFIG.WIDTH / 2, 34, asked ? 'BOSS ULT!' : 'No boss with an ult here', asked ? '#ff9ac0' : '#ffe066');
+    syncUI();
+  });
+
+  document.getElementById('test-next-phase').addEventListener('click', () => {
+    const asked = window.GTD.BOSS_PHASE.ask(engine);
+    engine.spawnFloatingText(CONFIG.WIDTH / 2, 34, asked ? 'NEXT PHASE!' : 'No boss with another phase here', asked ? '#ff9ac0' : '#ffe066');
+    syncUI();
+  });
+
   document.getElementById('test-place-sahur')?.addEventListener('click', () => {
     if (engine.state !== 'playing') return;
     engine.placingCharId = 'tung_tung_tung_sahur';
@@ -56599,6 +66690,11 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       if (!sel.flash) sel.subtlety = CHARACTERS.skirk.subtlety.max;
       sel.burstRest = 0;
     }
+    if (sel.charId === 'tsaritsa') sel.starTimer = sel.descendTimer = 0;
+    if (sel.charId === 'mavuika') { // Fighting Spirit, and no wait for anything else
+      sel.spirit = CHARACTERS.mavuika.spirit.max;
+      sel.burstRest = sel.warTimer = sel.unfetteredTimer = 0;
+    }
     engine.spawnFloatingText(sel.x, sel.y - 18, 'BURST READY!', '#ffe46b');
     syncUI();
   });
@@ -56642,10 +66738,13 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       castAbility('swap');
     } else if ((e.key === 'y' || e.key === 'Y') && !e.metaKey && !e.ctrlKey) {
       castY();
+    } else if ((e.key === 'u' || e.key === 'U') && !e.metaKey && !e.ctrlKey) {
+      castU();
     }
   });
 
   function syncUI() {
+    if (asked && (engine.aimingId !== asked.teacher || !engine.towers.some(t => t.id === asked.pupil))) closePupil(); // Escape, or one of them is gone
     if (!elRealm.hidden && !window.GTD.HERETIC.combat.canEnter(window.GTD.HERETIC.combat.him(engine))) elRealm.hidden = true; // the fight goes on meanwhile
     if (engine.swapDue !== swapShown) {
       swapShown = engine.swapDue;
@@ -56731,12 +66830,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       elPlacementBanner.classList.remove('hidden');
     } else if (engine.aimingId) {
       const who = engine.towers.find(t => t.id === engine.aimingId)?.charId;
-      elPlacementBanner.textContent = who === 'ningguang'
+      elPlacementBanner.textContent = who === 'hutao'
+        ? 'CRIMSON BOUQUET • Click any spot on the map. Hu Tao will die • T/ESC/Right-click to cancel'
+        : who === 'ningguang'
         ? `JADE CHAMBER (${CHARACTERS.ningguang.chamber.cost.toLocaleString('en-US')}M) • Click any spot on the map • T/ESC/Right-click to cancel`
         : engine.towers.find(t => t.id === engine.aimingId).feeding ? 'Click the enemy who takes in the capsule • Y or ESC puts it away'
         : who === 'columbina' ? engine.towers.find(t => t.id === engine.aimingId).aims === 'gate' ? 'MOON GATE • Click the path • White: banished, gold: weakened • T/ESC/Right-click to cancel' : 'GRAVITY RIPPLE • Click the character it follows • R/ESC/Right-click to cancel'
         : who === 'skirk' ? engine.towers.find(t => t.id === engine.aimingId).aims === 'disciple' ? 'NEW DISCIPLE • Click a character near her • Y/ESC/Right-click to cancel' : 'TELEPORT • Click any free spot on the map • R/ESC/Right-click to cancel'
         : who === 'nahida' ? 'Click to link everyone in the frame • R or ESC closes it'
+        : who === 'tsaritsa' ? herAimText()
+        : who === 'mavuika' ? 'DASH • Click the path • R/ESC/Right-click to cancel'
+        : who === 'fischl' ? `${engine.ozOf(engine.towers.find(t => t.id === engine.aimingId)) ? 'OZ, FLY!' : 'NIGHTRIDER'} • Click a spot in her range • R/ESC/Right-click to cancel`
+        : who === 'yae' ? 'SESSHOU SAKURA • Click a spot in her range • R/ESC/Right-click to cancel'
         : (who === 'keqing' ? 'LIGHTNING STILETTO' : 'BAKE-KURAGE') + ' • Click a spot in her range • R/ESC/Right-click to cancel';
       elPlacementBanner.classList.remove('hidden');
     } else {
@@ -56750,11 +66855,12 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       const def = CHARACTERS[charId];
       const capEl = btn.querySelector('[data-cap]');
       if (capEl) {
-        const count = engine.getPlacedCount(charId);
+        const count = engine.getPlacedCount(charId) + (charId === 'columbina' && engine.moonHelper() ? 1 : 0);
         capEl.textContent = `${count}/${def.maxPlaced}`;
         capEl.classList.toggle('full', count >= def.maxPlaced);
       }
       btn.classList.toggle('active', (engine.placingCharId ?? activeCard) === charId);
+      btn.classList.toggle('iced', engine.towers.some(t => t.charId === charId && t.iceUntil > engine.time)); // frozen by Anastasya
       btn.classList.toggle('disabled', Boolean(engine.getPlacementLimitReason(charId)) || !engine.canAfford(def.cost));
     }
 
@@ -56816,7 +66922,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     const isSkirk = sel.charId === 'skirk', isBank = sel.charId === 'pantalone', held = sel.vault ?? 0, inVault = n => n.toLocaleString('en-US');
     const energyPct = Math.min(100, (sel.energy / sel.maxEnergy) * 100);
     const burstOpen = sel.level >= unlockLevel(sel.charId, 'burst'), skillOpen = sel.level >= unlockLevel(sel.charId, 'skill');
-    const burstReady = isBank ? engine.canBorrow(sel) : isSkirk ? engine.canSkirkBurst(sel) : burstOpen && sel.energy >= sel.maxEnergy && sel.stunTimer <= 0 && !sel.mind && !sel.sparks && !sel.waltz && !(sel.burstRest > 0);
+    const burstReady = isBank ? engine.canBorrow(sel) : sel.charId === 'tsaritsa' ? engine.canHerBurst(sel) : isSkirk ? engine.canSkirkBurst(sel) : def.spirit ? engine.canMavuikaBurst(sel) : sel.charId === 'flins' ? engine.canFlinsBurst(sel) : burstOpen && sel.energy >= sel.maxEnergy && sel.stunTimer <= 0 && !sel.mind && !sel.sparks && !sel.waltz && !(sel.burstRest > 0);
     elUpgEnergyText.textContent = `${Math.floor(sel.energy)} / ${sel.maxEnergy}`;
     elUpgEnergyFill.style.width = `${energyPct}%`;
     elUpgEnergyFill.classList.toggle('ready', sel.energy >= sel.maxEnergy);
@@ -56836,6 +66942,15 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       elUpgEnergyText.textContent = sel.flash ? `${Math.ceil(left)}s` : `${Math.floor(sel.subtlety)} / ${subtlety.max}`;
       elUpgEnergyFill.style.width = `${sel.flash ? Math.min(100, 100 * left / (sel.level >= flash.longLevel ? flash.long : flash.duration)) : 100 * sel.subtlety / subtlety.max}%`;
       elUpgEnergyFill.classList.toggle('ready', !sel.flash && sel.subtlety >= burstCost);
+    }
+
+    // Mavuika has Fighting Spirit. The line marks what Q costs.
+    if (def.spirit) {
+      const spirit = sel.spirit ?? 0;
+      elUpgEnergyLabel.textContent = 'FIGHTING SPIRIT';
+      elUpgEnergyText.textContent = `${Math.floor(spirit)} / ${def.spirit.max}`;
+      elUpgEnergyFill.style.width = `${100 * spirit / def.spirit.max}%`;
+      elUpgEnergyFill.classList.toggle('ready', spirit >= def.burstCost);
     }
 
     const auto = stats.autoSkill;
@@ -56866,6 +66981,10 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       if (def.skillCharges) {
         btnSkill.textContent = currentSkill + ' ×' + sel.skillCharges + (cd > 0 ? ' · ' + cd.toFixed(1) + 's' : ' [R]');
       }
+      if (sel.charId === 'fischl' && engine.ozOf(sel)) btnSkill.textContent = `${currentSkill} (${Math.ceil(engine.ozOf(sel).until - engine.time)}s) [R]`;
+      if (sel.charId === 'flins' && engine.inFlame(sel)) btnSkill.textContent = `${currentSkill} ${engine.canSpearstorm(sel) ? '[R]' : `(${Math.max(0, sel.stormReadyAt - engine.time).toFixed(1)}s)`}`;
+      if (sel.charId === 'tsaritsa' && engine.inHonor(sel)) btnSkill.textContent = engine.canExtraLance(sel) ? `${currentSkill} [R]` : sel.lanced ? `${currentSkill} · SHOT` : `${currentSkill} · NOT WITH THE SPEAR`;
+      if (sel.soulMode === 'ride') btnSkill.textContent = `${currentSkill} · ${def.dash.cost} NIGHTSOUL [R]`;
       if (sel.aloft) btnSkill.textContent = `${currentSkill} · IN THE AIR`;
       if (isBank) btnSkill.textContent = held ? `${currentSkill} +${inVault(engine.vaultPayout(sel))}M [R]` : `${currentSkill} · VAULT EMPTY`;
       if (!skillOpen) btnSkill.textContent = `${currentSkill} · LV ${def.skillLevel}`;
@@ -56885,20 +67004,46 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       else if (def.debt) {
         const debts = engine.debtsNear(sel), due = debts.filter(e => engine.time >= e.bloodDebt.ripe).length;
         btnSwap.textContent = debts.length ? `${def.swapName} · ${due ? due + ' DUE' : 'NOT DUE YET'} [T]` : `${def.swapName} · NO MARKS`;
+      } else if (def.bouquet) {
+        const waves = engine.bouquetWait();
+        btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
+          : waves ? `${def.swapName} · IN ${waves} WAVE${waves === 1 ? '' : 'S'}` : `${def.swapName} [T]`;
       } else if (def.chamber) {
         const waves = engine.chamberWait(), price = def.chamber.cost.toLocaleString('en-US') + 'M';
         btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
           : waves ? `${def.swapName} · IN ${waves} WAVE${waves === 1 ? '' : 'S'}`
             : engine.canAfford(def.chamber.cost) ? `${def.swapName} · ${price} [T]` : `NEEDS ${price}`;
-      } else if (sel.charId === 'nahida' || sel.charId === 'columbina') btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
+      } else if (sel.charId === 'nahida' || sel.charId === 'columbina' || sel.charId === 'flins') btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
         : sel.swapCooldownTimer > 0 ? `${def.swapName} (${Math.ceil(sel.swapCooldownTimer)}s)` : def.swapName + ' [T]';
+      else if (sel.charId === 'tsaritsa') btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
+        : engine.inHonor(sel) ? `${def.swapName} · ${Math.ceil(sel.honorUntil - engine.time)}s` : sel.skillCooldownTimer > 0 ? `${def.swapName} (${Math.ceil(sel.skillCooldownTimer)}s)` : def.swapName + ' [T]';
+      else if (sel.charId === 'mavuika') btnSwap.textContent = sel.level < def.swapLevel ? `${def.swapName} · LV ${def.swapLevel}`
+        : sel.soulMode === 'ring' ? `${def.swapName} · BURNING` : sel.skillCooldownTimer > 0 ? `${def.swapName} (${Math.ceil(sel.skillCooldownTimer)}s)` : def.swapName + ' [T]';
       else if (sel.charId === 'keqing') btnSwap.textContent = engine.canBlink(sel) ? def.swapName + ' [T]' : def.swapName + ' · NO MARK';
       else btnSwap.textContent = form === 'delusion' ? `DELUSION · ${left}s`
         : form === 'blades' ? `BACK TO BOW · ${left}s [T]`
           : sel.swapCooldownTimer > 0 ? `WATER BLADES (${sel.swapCooldownTimer.toFixed(1)}s)` : 'WATER BLADES [T]';
       btnSwap.disabled = engine.paused || !engine.canSwap(sel);
     }
-    btnContract.classList.toggle('hidden', !def.contract && !def.wisdom && !def.trilune && !def.guns && !def.disciple);
+    btnContract.classList.toggle('hidden', !def.contract && !def.wisdom && !def.trilune && !def.guns && !def.disciple && !def.authority && !def.war);
+    btnDescend.classList.toggle('hidden', !def.unfettered && (!def.descend || !descendShown()));
+    if (def.war) {
+      const wait = Math.ceil(sel.warTimer ?? 0), rest = Math.ceil(sel.unfetteredTimer ?? 0), flame = engine.sacredFlame, { war, unfettered } = def;
+      btnContract.textContent = sel.level < def.warLevel ? `${war.name} · LV ${def.warLevel}` : flame ? `${war.name} · ${Math.ceil(flame.left)}s · ${engine.victories()} WON` : wait ? `${war.name} (${wait}s)` : `${war.name} [Y]`;
+      btnContract.disabled = engine.paused || !engine.canWar(sel);
+      btnDescend.textContent = sel.level < def.unfetteredLevel ? `${unfettered.name} · LV ${def.unfetteredLevel}` : sel.unfettered > 0 ? `${unfettered.name} · ${Math.ceil(sel.unfettered)}s` : rest ? `${unfettered.name} (${rest}s)` : `${unfettered.name} [U]`;
+      btnDescend.disabled = engine.paused || !engine.canUnfetter(sel);
+    }
+    if (def.descend) {
+      const wait = Math.ceil(sel.descendTimer ?? 0), { name, level } = def.descend;
+      btnDescend.textContent = sel.level < level ? `${name} · LV ${level}` : wait ? `${name} (${wait}s)` : `${name} [U]`;
+      btnDescend.disabled = engine.paused || !engine.canDescend(sel);
+    }
+    if (def.authority) {
+      const wait = Math.ceil(sel.starTimer ?? 0), { name } = def.authority;
+      btnContract.textContent = sel.level < def.authorityLevel ? `${name} · LV ${def.authorityLevel}` : sel.star ? `${name} · ${Math.ceil(sel.star.until - engine.time)}s` : wait ? `${name} (${wait}s)` : `${name} [Y]`;
+      btnContract.disabled = engine.paused || !engine.canLove(sel);
+    }
     if (def.disciple) {
       const { name } = def.disciple, pupil = engine.towers.find(t => t.id === sel.disciple);
       btnContract.textContent = sel.level < def.discipleLevel ? `${name} · LV ${def.discipleLevel}` : pupil ? `DISCIPLE · ${CHARACTERS[pupil.charId].name.toUpperCase()}` : `${name} [Y]`;
@@ -56932,13 +67077,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     btnBurst.textContent = burstReady ? `${readyLabel} [Q]` : `${name} (${Math.floor(sel.energy)}/${sel.maxEnergy})`;
     if (isBank && !burstReady) btnBurst.textContent = `${name} · ${engine.realm ? 'NOT IN HERE' : loanWait(true) || (engine.contractWave === engine.waveIndex ? 'CONTRACT THIS WAVE' : 'NOT NOW')}`;
     if (isSkirk && !burstReady) btnBurst.textContent = sel.flash ? (sel.burstRest > 0 ? `${name} (${sel.burstRest.toFixed(1)}s)` : name) : `${name} (${Math.floor(sel.subtlety)}/${sel.maxEnergy})`;
+    if (sel.charId === 'flins' && !burstReady && engine.symphonyOpen(sel)) btnBurst.textContent = `${name} (${Math.floor(sel.energy)}/${engine.flinsBurstCost(sel)})`;
+    if (def.spirit && !burstReady) btnBurst.textContent = `${name} (${Math.floor(sel.spirit ?? 0)}/${sel.maxEnergy})`;
     if (!burstOpen) btnBurst.textContent = `${name} · LV ${unlockLevel(sel.charId, 'burst')}`;
-    if (!isSkirk && sel.burstRest > 0 && sel.energy >= sel.maxEnergy) btnBurst.textContent = `${name} (${sel.burstRest.toFixed(1)}s)`;
+    if (!isSkirk && sel.burstRest > 0 && (def.spirit ? sel.spirit : sel.energy) >= sel.maxEnergy && !(sel.charId === 'flins' && engine.symphonyOpen(sel))) btnBurst.textContent = `${name} (${sel.burstRest.toFixed(1)}s)`;
     btnBurst.disabled = engine.paused || !burstReady;
     btnBurst.classList.toggle('burst-ready', burstReady);
 
     if (sel.stunTimer > 0) {
-      elUpgStatus.textContent = `${sel.stoneUntil > engine.time ? 'PETRIFIED' : sel.sealedUntil > engine.time ? 'SEALED' : 'STUN'} ${sel.stunTimer.toFixed(1)}s`;
+      elUpgStatus.textContent = `${sel.stoneUntil > engine.time ? 'PETRIFIED' : sel.sealedUntil > engine.time ? 'SEALED' : sel.iceUntil > engine.time ? 'FROZEN' : sel.tiredUntil > engine.time ? 'WORN OUT' : 'STUN'} ${sel.stunTimer.toFixed(1)}s`;
+      elUpgStatus.classList.add('stunned');
+    } else if (sel.fightsOn) {
+      elUpgStatus.textContent = `FIGHTS ON ${Math.ceil(engine.sacredFlame?.left ?? 0)}s`;
       elUpgStatus.classList.add('stunned');
     } else if (sel.mind) {
       elUpgStatus.textContent = 'CONTROLLED';
@@ -57021,6 +67171,30 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         + (sel.level >= scar.level ? statRow('STARSLASH', Math.round(stats.damage * scar.power), nextStats ? Math.round(nextStats.damage * scar.power) : undefined) : '');
       if (engine.hasAccord()) elUpgStats.innerHTML += statRow('GREATER ACCORD', 'ON');
     }
+    if (stats.lunge) {
+      const { paramita, bouquet } = def, state = o => o ? Math.round(o.damage + o.maxHp * paramita.hpShare) : undefined;
+      elUpgStats.innerHTML += statRow('IN PARAMITA', state(stats), state(nextStats))
+        + statRow('BLOOD BLOSSOM', Math.round(state(stats) * stats.blossom), nextStats ? Math.round(state(nextStats) * nextStats.blossom) : undefined)
+        + (stats.sootherPower || nextStats?.sootherPower ? statRow('SPIRIT SOOTHER', Math.round(stats.damage * stats.sootherPower) || '–', nextStats ? Math.round(nextStats.damage * nextStats.sootherPower) : undefined) : '')
+        + (sel.level >= def.swapLevel || nextStats?.level === def.swapLevel ? statRow('BOUQUET', bouquet.damage.toLocaleString('en-US')) : '');
+      if (engine.inParamita(sel)) elUpgStats.innerHTML += statRow('PARAMITA PAPILIO', Math.ceil(sel.paramitaUntil - engine.time) + 's');
+      if (engine.hasHutaoAccord()) elUpgStats.innerHTML += statRow('LIYUE BONUS', 'ON');
+    }
+    if (stats.symphonyRadius) { // Flins
+      const { storm, symphony, night } = def, lunar = power => [stats, nextStats].map(o => o ? Math.round(o.damage * (o.level >= def.bald.level ? def.bald.all : 1) * (o.level >= def.stranger.level ? def.stranger.burst : 1) * power * engine.lunarPower(sel, 'charged')) : undefined);
+      elUpgStats.innerHTML += statRow('SPEARSTORM', Math.round(stats.damage * storm.power), nextStats ? Math.round(nextStats.damage * storm.power) : undefined)
+        + (sel.level >= def.burstLevel ? statRow('THUNDEROUS SYMPHONY', ...lunar(symphony.power)) + statRow('· WITH A CLOUD NEAR', ...lunar(symphony.power + symphony.second)) + statRow('COMETH THE NIGHT', ...lunar(night.first + 2 * night.small + night.last)) : '')
+        + statRow('LUNAR DAMAGE', '+' + Math.round(100 * (engine.lunarPower(sel, 'charged') - 1)) + '%');
+      if (engine.inFlame(sel)) elUpgStats.innerHTML += statRow('MANIFEST FLAME', Math.ceil(sel.flameUntil - engine.time) + 's');
+    }
+    if (sel.lanternUntil > engine.time) elUpgStats.innerHTML += statRow("KEEPER'S LANTERN", `PROTECTED · ${Math.ceil(sel.lanternUntil - engine.time)}s`);
+    if (stats.cutHeal) { // Jean
+      const row = (label, key) => stats[key] || nextStats?.[key] ? statRow(label, stats[key] || '–', nextStats?.[key] || undefined) : '';
+      elUpgStats.innerHTML += statRow('TEAM HEAL / 2 CUTS', stats.cutHeal, nextStats?.cutHeal) + statRow('GALE BLADE', Math.round(stats.damage * stats.galePower), nextStats ? Math.round(nextStats.damage * nextStats.galePower) : undefined)
+        + statRow('THROW', stats.throwFar, nextStats?.throwFar) + row('Q TEAM HEAL', 'burstHeal') + row('FIELD HEAL / S', 'fieldHeal');
+      if (engine.dandelionOpen(sel)) elUpgStats.innerHTML += statRow('DANDELION FIELD', Math.ceil(sel.dandelion.until - engine.time) + 's');
+    }
+    if (sel.aegisUntil > engine.time) elUpgStats.innerHTML += statRow("PEOPLE'S AEGIS", `+15% SPEED · ${Math.ceil(sel.aegisUntil - engine.time)}s`);
     if (stats.kurageHeal) {
       const row = (label, key) => stats[key] || nextStats?.[key] ? statRow(label, stats[key] || '–', nextStats?.[key] || undefined) : '';
       elUpgStats.innerHTML += row('JELLYFISH HEAL', 'kurageHeal') + row('JELLYFISH DMG', 'kurage') + row('FOAM, UP TO', 'foamCap')
@@ -57048,6 +67222,18 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
       elUpgStats.innerHTML += statRow(favonius.toUpperCase(), !engine.hasFavonius(sel) ? '–' : wait > 0 ? wait + 's' : 'READY', engine.hasFavonius(sel) ? undefined : 'READY');
     }
     if (stats.slow) elUpgStats.innerHTML += statRow('35% SLOW', stats.slow, nextStats?.slow, 's');
+    if (sel.charId === 'fischl') {
+      const of = share => [stats, nextStats].map(s => s ? Math.round(s.damage * (typeof share === 'function' ? share(s.level) : share)) : undefined);
+      elUpgStats.innerHTML += statRow('OZ, EACH SHOT', ...of(def.oz.power)) + statRow('OZ RANGE', stats.ozRange, nextStats?.ozRange)
+        + statRow('OZ ARRIVES', ...of(level => level >= def.devourer.level ? def.devourer.power : def.oz.arrival)) + statRow('RAVEN', ...of(def.raven.power));
+    }
+    if (stats.sakura) { // Yae Miko
+      const of = (key, k = 1) => [stats, nextStats].map(s => s ? Math.round(s.damage * s[key] * k) : undefined), { steps } = def.sakura, own = engine.sakurasOf(sel);
+      elUpgStats.innerHTML += statRow('TOTEM, STEP 1', ...of('sakura')) + statRow('TOTEM, STEP ' + steps.length, ...of('sakura', steps.at(-1))) + statRow('TOTEM REACH', stats.sakuraRadius, nextStats?.sakuraRadius)
+        + (stats.strike || nextStats?.strike ? statRow('GREAT STRIKE', of('strike')[0] || '–', of('strike')[1]) + statRow('THUNDERBOLT', of('bolt')[0] || '–', of('bolt')[1]) : '')
+        + statRow('TOTEMS', `${own.length} / ${engine.sakuraLimit(sel)}` + (own.length ? ` · STEP ${own.map(s => engine.sakuraStep(s)).join(', ')}` : ''));
+    }
+    if (sel.electroBoost?.until > engine.time) elUpgStats.innerHTML += statRow('SAKURA CHANNELING', `+${Math.round(100 * sel.electroBoost.by)}% ELECTRO`);
     if (sel.charId === 'klee') elUpgStats.innerHTML += statRow('BLAST RADIUS', stats.splashRadius, nextStats?.splashRadius);
     if (auto?.kind === 'star') elUpgStats.innerHTML += statRow('FROSTGLOW', `${sel.frostglow ?? 0} / 8`);
     if (isSkirk) {
@@ -57059,13 +67245,35 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
         + (sel.level >= def.swapLevel ? statRow('VOID RIFTS', `${sel.rifts.length} / ${def.rifts.max}`) : '')
         + (wither ? statRow(extinction.name, `+${Math.round(100 * wither.bonus)}% · ${wither.cuts} CUTS`) : '')
         + (sel.level >= crossing.level ? statRow("DEATH'S CROSSING", `${engine.crossings(sel)} / 3 · +${Math.round(100 * engine.crossingBoost(sel))}%`) : '')
-        + pupils.map(t => statRow('DISCIPLE', `${CHARACTERS[t.charId].name} +${Math.round(100 * (t.discipleBonus ?? 0))}%`)).join('');
+        + pupils.map(t => statRow('DISCIPLE', `${CHARACTERS[t.charId].name} +${Math.round(100 * (t.discipleBonus ?? 0))}%`)).join('')
+        + (sel.level >= def.discipleLevel ? statRow('DISCIPLE DMG / WAVE', `+${Math.round(100 * disciple.perWave)}%`) : '');
     }
+    if (sel.charId === 'tsaritsa') {
+      const of = share => [stats, nextStats].map(s => s ? Math.round(s.damage * share) : undefined), share = level => engine.accoladeShare({ level }), percent = n => '+' + Math.round(100 * n);
+      elUpgStats.innerHTML += statRow('CROWN ×20', ...of(def.crown.power))
+        + (share(stats.level) || share(nextStats?.level ?? 0) ? statRow('TEAM DAMAGE', percent(share(stats.level)), nextStats ? percent(share(nextStats.level)) : undefined, '%') : '')
+        + (sel.level >= def.burstLevel ? statRow('ICE PALACE', ...of(def.triumph.power)) : '')
+        + (sel.level >= def.evernight.level ? statRow('EVERNIGHT', ...of(def.evernight.power)) + statRow('CAN BORROW, UP TO', Math.round(engine.lentLimit(sel)).toLocaleString('en-US')) : '');
+      if (sel.lent?.whole) elUpgStats.innerHTML += statRow('BORROWED', Math.round(sel.lent.left).toLocaleString('en-US'));
+    }
+    if (def.spirit) {
+      const of = share => [stats, nextStats].map(s => s ? Math.round(s.damage * share) : undefined);
+      elUpgStats.innerHTML += statRow('MOTORCYCLE BLOWS', ...of(def.ride.blows.reduce((a, b) => a + b))) + statRow('CIRCLE AND SLASH', ...of(def.circle.power * def.circle.lasts / def.circle.every + def.circle.slash))
+        + (sel.level >= def.swapLevel ? statRow('RING / 2S', ...of(def.ring.power)) : '')
+        + (sel.level >= def.burstLevel ? statRow('SUNFELL SLICE', ...of(def.sunfall.power)) : '')
+        + statRow('NIGHTSOUL', `${Math.ceil(sel.nightsoul?.points ?? 0)} / ${sel.nightsoul?.max ?? (sel.level >= def.nightsoul.longLevel ? def.nightsoul.long : def.nightsoul.max)}`)
+        + (sel.giftLeft > 0 ? statRow('FLAMING FLOWERS', `+${Math.round(100 * def.gift.damage)}% DMG`) : '');
+    }
+    if (engine.leadBoost() > 0) elUpgStats.innerHTML += statRow('KIONGOZI', `+${Math.round(100 * engine.leadBoost())}% DMG`);
+    const accolades = engine.accolades(sel);
+    if (accolades > 0) elUpgStats.innerHTML += statRow('ACCOLADES', `+${Math.round(100 * accolades)}% DMG`);
     // Her lessons
     const skirk = engine.getSkirk();
     if (skirk ? engine.isDisciple(skirk, sel) : sel.discipleChosen) {
       const learned = Math.round(100 * (sel.discipleBonus ?? 0));
-      elUpgStats.innerHTML += statRow("SKIRK'S DISCIPLE", `+${learned}% DMG` + (skirk ? '' : ' · SHE IS AWAY'));
+      const { perWave, max } = CHARACTERS.skirk.disciple;
+      elUpgStats.innerHTML += statRow("SKIRK'S DISCIPLE", `+${learned}% DMG` + (skirk ? '' : ' · SHE IS AWAY'))
+        + statRow('DMG / WAVE', (sel.discipleBonus ?? 0) >= max ? 'MAX' : `+${Math.round(100 * perWave)}%`);
     }
     if (sel.charId === 'chasca') {
       const mates = engine.chascaMates(sel), element = Math.round(stats.shell * def.shell.element);
@@ -57129,6 +67337,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
 
   let lastTime = performance.now();
   let uiSyncAccum = 0;
+  let fighting = false;
 
   function loop(now) {
     // Book the next frame first, so one failed frame can't freeze the game.
@@ -57140,7 +67349,11 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     engine.update(dt);
     audio.sync(engine);
     royalMusic?.sync(engine);
+    window.GTD.MOTION.mayDance = !engine.paused && engine.state === 'playing' && !voice.bossTalks;
+    if (engine.waveActive && !fighting) window.GTD.MOTION.waveStarts(engine.idle);
+    fighting = engine.waveActive;
     renderer.render();
+    voice.sing(window.GTD.MOTION.dancing(engine.idle), window.GTD.MOTION.dancer()); // the picture leads, the rhyme follows it
 
     uiSyncAccum += dt;
     if (uiSyncAccum >= 0.1) {
@@ -57181,10 +67394,17 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     zhongli: ['Shielder', 'Shield everyone near him, block the path with a Stone Stele and petrify groups. Becomes the Geo Archon at max level.'],
     bennett: ['Buffer', 'Heal and strengthen everyone in his circle and knock enemies back. Random attacks always find him.'],
     ganyu: ['Ranged DPS', 'Fire charged Frostflake Arrows from far away, draw attacks with an Ice Lotus and rain ice on a crowd.'],
+    tsaritsa: ['Buffer or boss killer', 'With her bow she makes everyone stronger, and freezes herself to do it twice as well. With her spear she freezes teammates and fights with their strength. Lifts every curse from the map from level 25.'],
     skirk: ['Boss killer', 'Her combat stance makes her cuts much stronger, and she can teleport anywhere on the map. Teaches one teammate, and Childe, to hit harder with every wave. Her cuts can\'t reach flyers. Costs a fortune to upgrade.'],
+    mavuika: ['Crowd breaker', 'Rides her motorcycle down the path and circles her enemies in fire, or gives a teammate a burning ring instead. Her burst needs a team that keeps attacking. From level 25 teammates who fall can fight on and win their life back. Expensive.'],
     sandrone: ['Ranged DPS', 'Fagio fires fast shots and laser pulses until he overheats. Her skill cools him while she hovers out of reach of ground attacks, and that strengthens the lasers of her burst.'],
     childe: ['Melee DPS', 'Swap between a Hydro bow and water blades, spread Riptide and unleash his Delusion.'],
     kokomi: ['Healer', 'Place a jellyfish that heals characters and turns her healing into damage. Her burst heals with every hit.'],
+    hutao: ['Risk and sacrifice', 'Pay HP to fight in flames that keep burning. At level 10 she can give her life: fire across the whole map, and the team is healed.'],
+    jean: ['Healer', 'Heals everyone while she cuts, pulls enemies together and throws them back along the path. Her field of dandelions heals and cleanses. Needs a place next to the path.'],
+    flins: ['Boss hunter', 'Fights with a burning spear and calls lightning, strongest beside a teammate with Hydro. His lantern keeps stuns and elements off everyone near him and stuns the Wild Hunt.'],
+    fischl: ['Support DPS', 'Sends her raven Oz to any spot in her range. He shoots Electro there once a second, so your team keeps setting off reactions. Weak against big groups on her own.'],
+    yae: ['Area DPS', 'Leaves up to three fox totems near the path. Their lightning strikes by itself, and totems close together are stronger. Her burst sends one great bolt for each. Best against waves, weaker against a single boss.'],
     keqing: ['Boss hunter', 'Throw a Stiletto at any spot in her range, teleport there and fight with an Electro sword. Her burst cannot be interrupted.'],
     klee: ['Area DPS', 'Throw bouncing bombs, scatter mines and summon a red clover that fires exploding beams.'],
   };
@@ -57263,7 +67483,7 @@ window.GTD.startGame = function ({ id: encounter, mapId, waves }, party, setup) 
     const element = def.id === 'amber' ? 'pyro' : def.element;
     const symbol = element && element !== 'physical' ? `<img class="affinity" alt="${element}" src="assets/elements/${element}.png">` : '';
     button.innerHTML = `<img alt="" src="assets/portraits/${def.spriteKey}.png?v=15">
-      <span>${def.name}${symbol}<em>${role} · ${def.cost}M</em><small>${desc}</small></span><b></b>`;
+      <span>${def.name}${symbol}${def.special ? '<i class="special" title="Only one, can\'t be sold">Special</i>' : ''}<em>${role} · ${def.cost}M</em><small>${desc}</small></span><b></b>`;
     button.onclick = () => {
       const old = party.indexOf(def.id);
       if (old >= 0) party[old] = party[selected];
